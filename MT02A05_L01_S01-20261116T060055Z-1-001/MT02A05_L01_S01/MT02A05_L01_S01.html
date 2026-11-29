@@ -2669,12 +2669,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 @keyframes g7PicFade{0%{opacity:1;}100%{opacity:0;}}
 .fig-t12.fig-g3.fig-g7.g7-move .g3-tbl{animation:g7TblMove 1.5s cubic-bezier(.22,.61,.36,1) both;}
 @keyframes g7TblMove{0%{opacity:1;transform:none;}100%{opacity:1;transform:translateX(-318px);}}
-/* … and back (the right tap): the table to its place on the right and the picture in again, together — the same 318 px and the same
-   keyframes, so they never overlap; the picture fades in as it comes */
-.fig-t12.fig-g3.fig-g7.g7-back .g3-card, .fig-t12.fig-g3.fig-g7.g7-back .g3-pic{animation:g7PicBack .6s cubic-bezier(.2,.8,.3,1) both;}
-@keyframes g7PicBack{0%{opacity:0;transform:translateX(-318px);}60%{opacity:1;transform:translateX(3px) scale(1.005);}100%{opacity:1;transform:none;}}   /* = g7TblBack */
-.fig-t12.fig-g3.fig-g7.g7-back .g3-tbl{animation:g7TblBack .6s cubic-bezier(.2,.8,.3,1) both;}
-@keyframes g7TblBack{0%{opacity:1;transform:translateX(-318px);}60%{opacity:1;transform:translateX(3px) scale(1.005);}100%{opacity:1;transform:none;}}
+/* (the right tap: the table stays at the middle — pages 14–17 do not bring the picture back, 2026-11-29) */
 /* the cards (1056:882–966), at the frame's places */
 .fig-g7 .g7-opt{position:absolute;top:547px;width:244px;height:111px;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
 .g7-opt.p0{left:86px;}    /* 1056:882 / 885 */
@@ -9949,46 +9944,43 @@ function figSweetQRun(wrap, slide){
               the jalebi in the same row, on "जलेबी पर टैप" the reference's tapping hand taps on जलेबी — all held until it is tapped:
               "चार सबसे बड़ी संख्या है। चार बच्चे जलेबी खा रहे हैं। जलेबी पर टैप कीजिए।" (vo_g7_show);
      4. the right tap (जलेबी): it turns the correct green; the reference's correct sound and its confetti (+ its confetti sound
-        250 ms later); the jalebi row lights up (the row, its jalebi, its 4 — the values stay as they are); then the table slides
-        back to its place as the picture slides in again (the move, reversed) and the four jalebi-eating children (page 12's
-        cut-outs, fig_g5_kid_1–4) light up and pulse. Before a third wrong tap, "शाबाश! सबसे ज़्यादा बच्चे जलेबी खा रहे हैं।"
-        (vo_g7_correct) follows, the children pulsing one after another from "बच्चे"; then the page moves on (after the confetti has
-        landed). The title bar's chip says the page's current instruction again whenever the page is free. */
+        250 ms later); the jalebi row lights up (the row, its jalebi, its 4 — the values stay as they are) where the table is, at
+        the middle (2026-11-29: no move back, no picture again, no children). Before a third wrong tap, "शाबाश! सबसे ज़्यादा बच्चे
+        जलेबी खा रहे हैं।" (vo_g7_correct) follows; then the page moves on (after the confetti has landed). The title bar's chip
+        says the page's current instruction again whenever the page is free. */
 const FIG_G7 = { id: "G7", image_id: "scn_sweet_most", right: "jl", filled: { ld: 3, kk: 3, jl: 4, gj: 2 },
   // the cards, left → right (1056:882–966): the picture's x, y, w, h and the word's middle x, y and size, in the card's px
   opts: [{ k: "ld", word: "लड्डू",       img: "fig_g3_laddoo", pic: [25, 20, 70, 66],  w: [150.5, 53, 44] },
          { k: "kk", word: "काजू कतली",   img: "fig_g3_kaju",   pic: [-9, 20, 97, 65],  w: [156.5, 58, 35] },
          { k: "jl", word: "जलेबी",       img: "fig_g3_jalebi", pic: [10, 22, 101, 68], w: [165.5, 58, 40] },
          { k: "gj", word: "गुलाब जामुन", img: "fig_g3_jamun",  pic: [2, 20, 72, 72],   w: [155.5, 56, 35] }],
-  kid: FIG_G5.kid, kids: FIG_G5.kids,   // the four jalebi-eating children (page 12's)
   icon: "fig_g3_jalebi",                 // the answer row's picture in the table
   // word onsets, s into each clip (vo_g7_recipe.py)
-  at: { sabse: 0.928, char: 0.14, icon: 3.456, hand: 5.229, kids: 2.119 } };
+  at: { sabse: 0.928, char: 0.14, icon: 3.456, hand: 5.229 } };
 /* [fig-g8] PAGE 15 (G8) = the Figma frame 1057:967: page 14's page and flow for "सबसे कम" — the same table and cards, but it opens with
    the table already at the middle (title bar and table in together; no picture, no move); the answer is गुलाब जामुन (2): on the 3rd wrong
    tap its 2 lights up on "दो", its picture in the table on "(बच्चे) गुलाब जामुन", the hand on "गुलाब जामुन पर टैप"; on the right tap
-   its row lights up, the table goes to the right as the picture comes in, and the two gulab-jamun-eating children (page 13's cut-outs,
-   fig_g6_kid_1–2) light up and pulse. The lines: vo_g8_ask ("… सही उत्तर पर टैप कीजिए।"), vo_g8_retry (the 1st wrong's: "… सही मिठाई
+   its row lights up where the table is, at the middle (no picture, no children). The lines: vo_g8_ask ("… सही उत्तर पर टैप कीजिए।"), vo_g8_retry (the 1st wrong's: "… सही मिठाई
    पर टैप कीजिए।"), vo_g8_hint ("… सबसे छोटी संख्या …"), vo_g8_show, vo_g8_correct */
 const FIG_G8 = { id: "G8", image_id: "scn_sweet_least", right: "gj", filled: FIG_G7.filled, opts: FIG_G7.opts,
-  kid: FIG_G6.kid, kids: FIG_G6.kids, icon: "fig_g3_jamun", mid: true,
+  icon: "fig_g3_jamun", mid: true,
   // word onsets, s into each clip (vo_g8_recipe.py)
-  at: { sabse: 0.942, char: 0.15, icon: 3.295, hand: 5.535, kids: 1.97 } };
+  at: { sabse: 0.942, char: 0.15, icon: 3.295, hand: 5.535 } };
 /* [fig-g9] PAGE 16 (G9) = the Figma frame 1057:1025: page 15's page and flow for "लड्डू के मुकाबले जलेबी …" — the same table, at the
    middle from the start, and the word cards कम / अधिक / बराबर; the answer is अधिक (jalebi 4 > laddoo 3). 2nd wrong: from "संख्याएँ"
    the four number boxes pulse one after another (as pages 14–15); 3rd wrong: कम and बराबर switch off, on "चार" the jalebi row's 4
    lights up, as the word ends the jalebi in that row, on "अधिक पर टैप" the hand taps on अधिक; the right tap: the jalebi row lights
-   up, the table goes to the right as the picture comes in, and the four jalebi-eating children (page 12's cut-outs) light up and
-   pulse from "(जलेबी खाने वाले) बच्चों". The lines: vo_g9_ask (also the 1st wrong's), vo_g9_hint, vo_g9_show, vo_g9_correct */
+   up where the table is, at the middle (no picture, no children). The lines: vo_g9_ask (also the 1st wrong's), vo_g9_hint,
+   vo_g9_show, vo_g9_correct */
 const FIG_G9 = { id: "G9", image_id: "scn_sweet_compare", right: "ad", row: "jl", filled: FIG_G7.filled, cls: "fig-g9",
   // the cards, left → right (1058:1079–1087): words only — the word's middle x, y and size, in the card's px
   // (1px lower than the frame's numbers: as rendered, that is where the frame draws them)
   opts: [{ k: "km", word: "कम",    w: [137.5, 56.98, 45] },
          { k: "ad", word: "अधिक",  w: [137.5, 57.35, 45] },
          { k: "bb", word: "बराबर", w: [137.5, 56.98, 45] }],
-  kid: FIG_G5.kid, kids: FIG_G5.kids, icon: "fig_g3_jalebi", mid: true,
-  // word onsets, s into each clip (vo_g9_recipe.py): the pulses from "संख्याएँ"; चार, its end; the 2nd अधिक; the 1st बच्चों
-  at: { sabse: 2.477, char: 0.135, icon: 0.495, hand: 2.344, kids: 2.468 } };
+  icon: "fig_g3_jalebi", mid: true,
+  // word onsets, s into each clip (vo_g9_recipe.py): the pulses from "संख्याएँ"; चार, its end; the 2nd अधिक
+  at: { sabse: 2.477, char: 0.135, icon: 0.495, hand: 2.344 } };
 /* [fig-g10] PAGE 17 (G10) = the Figma frame 1058:1089: page 16's page for "लड्डू … काजू कतली … कम, अधिक या बराबर?" — the same table,
    at the middle from the start, the same word cards; the answer is बराबर (3 = 3). 2nd wrong: on "दोनों मिठाइयों" the laddoo and kaju
    katli rows light up, from "संख्याएँ" the 3 in each row pulses, one after the other; the line over, the lights fade (all cards stay
@@ -10001,16 +9993,13 @@ const FIG_G10 = { id: "G10", image_id: "scn_sweet_equal", right: "bb", rows: ["l
   opts: [{ k: "km", word: "कम",    w: [137.5, 56.98, 45] },
          { k: "ad", word: "अधिक",  w: [137.5, 56.98, 45] },
          { k: "bb", word: "बराबर", w: [137.5, 56.98, 45] }],
-  kid: FIG_G5.kid, kids: [], icon: null, mid: true, stay: true,
+  icon: null, mid: true, stay: true,
   // word onsets, s into each clip (vo_g10_recipe.py): "दोनों (मिठाइयों)", "संख्याएँ"; the first "तीन", the 2nd "बराबर"
   at: { rows: 0.235, sabse: 2.427, char: 0.135, hand: 7.066 } };
 const FIG_G10_ROWS_MS = 1500;   // the right tap: how long the two rows stay lit
 const FIG_G7_MOVE_AT_MS  = 1200;   // all in (t12In, .6 s) and a beat → the picture out, the table to the middle …
 const FIG_G7_MOVE_MS     = 1500;   // … that move (page 1's table: figAqTblIn's length) …
 const FIG_G7_ASK_MS      = 500;    // … and a beat → the question
-const FIG_G7_BACK_AT_MS  = 600;    // the right tap → the table back, the picture in again (once the row has lit up)
-const FIG_G7_KIDS_AT_MS  = 1200;   // the right tap → the children light up (the picture in)
-const FIG_G7_KIDS_GAP_MS = 650;    // one child's pulse → the next (page 10's FIG_G3_PULSE_GAP_MS)
 const FIG_G7_SOLO_DONE_MS = 3400;  // the right tap after the 3rd wrong (no line): on from here (+ FIG_TB_DONE_MS)
 function figSMP(slide){   // page 14's or page 15's values
   if(!slide || slide.type !== "STORY_SCENE" || !slide.data) return null;
@@ -10028,9 +10017,9 @@ window.addEventListener("load", ()=> setTimeout(()=>{
 function figSweetMostHTML(d, P){
   P = P || FIG_G7;
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  // page 13's page as it ended (pages 10–13's builder: the title bar, the picture with the jalebi children, the table all filled, the
-  // hand) — no number cards; the jalebi row's light goes in under the table's lines and words
-  const base = figSweetQHTML(d, { opts: [], right: 0, row: null, filled: P.filled, kid: P.kid, kids: P.kids })
+  // page 13's page as it ended (pages 10–13's builder: the title bar, the picture, the table all filled, the hand) — no number cards,
+  // no children cut-outs (the picture never comes back); the jalebi row's light goes in under the table's lines and words
+  const base = figSweetQHTML(d, { opts: [], right: 0, row: null, filled: P.filled, kid: "", kids: [] })
     .replace('<div class="h-cr"></div>', '<div class="h-cr"></div>' +
       (P.rows ? P.rows.map(c => '<div class="g7-band g10-band b-' + c + '"></div>').join("") : '<div class="g7-band"></div>'))
     // this frame's gulab jamun row sits 1px lower than pages 10–13's (1056:946 at y 298, 1056:947 at y 269)
@@ -10048,7 +10037,6 @@ function figSweetMostRun(wrap, slide){
   setNavActive(false);
   $("navBtn").style.display = "none";   // no आगे: the page moves on by itself after the right tap (as pages 4–13)
   const seq = state.mountSeq, live = ()=> seq === state.mountSeq;
-  const kids = Array.from(wrap.querySelectorAll(".g3-kid"));   // left → right
   const opts = Array.from(wrap.querySelectorAll(".g7-opt"));   // लड्डू, काजू कतली, जलेबी, गुलाब जामुन
   const boxes = ["ld", "kk", "jl", "gj"].map(c => wrap.querySelector(".g3-tbl .box." + c));   // top → bottom
   const pulsed = P.rows ? P.rows.map(c => wrap.querySelector(".g3-tbl .box." + c)) : boxes;   // the 2nd wrong's boxes (page 17: its two rows')
@@ -10173,12 +10161,8 @@ function figSweetMostRun(wrap, slide){
                        { at: P.at.icon, fn: ()=>{ if(!solved) lightIcon(); } },
                        { at: P.at.hand, fn: ()=>{ if(hand && !solved) hand.classList.add("show"); } }], null);
   };
-  // 4. the right tap: pages 4–13's tap, correct sound and confetti; the jalebi row lit (its band, its jalebi, its 4); the table back to
-  // its place and the picture in again; the four jalebi children light up and pulse; "शाबाश! …" before a 3rd wrong
-  let kidsTok = 0;
-  const kidsOn = ()=>{ if(!live()) return; kids.forEach(k =>{ k.classList.remove("out", "pp"); k.classList.add("on"); restart(k, "pp"); }); };
-  const kidsCount = ()=>{ const tok = ++kidsTok;
-    kids.forEach((k, i)=> slideLater(()=>{ if(live() && tok === kidsTok && k.classList.contains("on")) restart(k, "pp"); }, i * FIG_G7_KIDS_GAP_MS)); };
+  // 4. the right tap: pages 4–13's tap, correct sound and confetti; the jalebi row lit (its band, its jalebi, its 4) where the table is
+  // — it stays at the middle, the picture does not come back (2026-11-29); "शाबाश! …" before a 3rd wrong
   const right = o =>{
     solved = true; qOpen = false; wrap.classList.remove("q-tapping");
     cut(); setBusy(true);
@@ -10200,11 +10184,9 @@ function figSweetMostRun(wrap, slide){
     }
     if(band) band.classList.add("on");
     light4(); lightIcon();
-    slideLater(()=>{ if(!live()) return; wrap.classList.remove("g7-move", "g7-mid"); wrap.classList.add("g7-back"); }, FIG_G7_BACK_AT_MS);
-    slideLater(kidsOn, FIG_G7_KIDS_AT_MS);
     const finish = ()=>{ if(live()) slideLater(()=> completeSlide(praise), FIG_TB_DONE_MS); };
-    if(praise) slideLater(()=> say("praise", [{ at: P.at.kids, fn: kidsCount }], ()=> slideLater(finish, 500)), FIG_TB_PRAISE_MS);
-    else { slideLater(kidsCount, FIG_G7_KIDS_AT_MS + FIG_G7_KIDS_GAP_MS); slideLater(finish, FIG_G7_SOLO_DONE_MS); }
+    if(praise) slideLater(()=> say("praise", [], ()=> slideLater(finish, 500)), FIG_TB_PRAISE_MS);
+    else slideLater(finish, FIG_G7_SOLO_DONE_MS);
   };
   wrap.addEventListener("click", e =>{
     if(!qOpen || qLock || solved || !live()) return;
