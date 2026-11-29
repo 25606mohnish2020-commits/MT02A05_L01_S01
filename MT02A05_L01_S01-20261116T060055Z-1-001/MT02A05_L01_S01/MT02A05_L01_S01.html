@@ -3052,6 +3052,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "data": {
         "image_id": "scn_fish_intro",
         "emoji": "📊",
+        "gate_to": "guided",
         "alt_hi": "इस एक्वेरियम में अलग-अलग रंगों की मछलियाँ हैं। चलो, गिनकर उनकी संख्या दर्ज करें।",
         "caption_hi": "इस एक्वेरियम में अलग-अलग रंगों की मछलियाँ हैं। चलो, गिनकर उनकी संख्या दर्ज करें।"
       }
@@ -3088,7 +3089,6 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "data": {
         "image_id": "scn_toys_cars",
         "emoji": "📊",
-        "gate_to": "guided",
         "alt_hi": "हम हर खिलौने के लिए एक स्माइली बनाएँगे। एक स्माइली का मतलब है एक खिलौना। आठ कारें हैं, इसलिए कारों की पंक्ति में आठ स्माइली हैं।",
         "caption_hi": "हर कार के लिए एक बिंदु लगाया। 5 कारें, 5 बिंदु।"
       }
@@ -8276,8 +8276,8 @@ function figCupboardRun(wrap, slide){
      6. "आठ कारें हैं, इसलिए कारों की पंक्ति में आठ स्माइली हैं।" (vo_t11_conclude): on "आठ कारें" the eight cars pop together,
         on "आठ स्माइली" the eight smileys;
      7. the highlights go; the filled car row stays, the ball and teddy rows empty;
-     8. आगे appears. Its tap: the guided phase's bird screen ("चलिए, साथ में करें!", T11's data.gate_to — completeSlide),
-        then the next page. The 🔊 chip replays 2–7 once all of it is over.
+     8. आगे appears. Its tap: the next page (completeSlide; the guided phase's bird screen now comes after page 1 —
+        T1's data.gate_to). The 🔊 chip replays 2–7 once all of it is over.
    (all five lines: the same voice, joined from its own clips — see the recipe) */
 function figToys(slide){
   return !!(slide && slide.id === "T11" && slide.type === "STORY_SCENE" && slide.data && slide.data.image_id === "scn_toys_cars");
@@ -8355,7 +8355,7 @@ function figToysRun(wrap, slide){
   state.ownsAudio = true;
   setNavActive(false);
   $("navBtn").style.display = "none";   // आगे appears once the car row is filled (mountSlide restores it for every other page)
-  $("navBtn").onclick = ()=> completeSlide(true);   // → the guided phase's bird screen (T11's data.gate_to), then the next page
+  $("navBtn").onclick = ()=> completeSlide(true);   // → the next page (the guided phase's bird screen is T1's data.gate_to, after page 1)
   const chip = wrap.closest(".tut-card") ? wrap.closest(".tut-card").querySelector(".tut-audio") : null;
   const seq = state.mountSeq;
   const byLeft = (a, b)=> parseFloat(a.style.left) - parseFloat(b.style.left);
@@ -12556,10 +12556,10 @@ function completeSlide(success){
   // advance only AFTER the correct-answer confetti has landed (to the gate AND to the next slide alike).
   const fromIdx = state.idx, nextIdx = state.idx + 1, fromSeq = state.mountSeq;   // [dev nav] + this mount
   const next = CARD.slides[nextIdx];
-  // [fig-t11] a page may bring its next phase's gate forward (data.gate_to: page 3 → "चलिए, साथ में करें!"); each gate still plays once
+  // [fig-t11] a page may bring its next phase's gate forward (data.gate_to: page 1 → "चलिए, साथ में करें!"); each gate still plays once
   const gatePhase = (slide.data && slide.data.gate_to) || (next ? next.phase : null);
-  // [fig-g1] a phase whose gate an earlier page brings forward (page 3's data.gate_to: "चलिए, साथ में करें!") never gets it again
-  // at its own start — no bird screen before page 8 (G1), also when page 3 was not played (a page opened from the list / ?slide=)
+  // [fig-g1] a phase whose gate an earlier page brings forward (page 1's data.gate_to: "चलिए, साथ में करें!") never gets it again
+  // at its own start — no bird screen before page 8 (G1), also when page 1 was not played (a page opened from the list / ?slide=)
   const gateMoved = !(slide.data && slide.data.gate_to) && CARD.slides.some((s, i)=> i < state.idx && s.data && s.data.gate_to === gatePhase);
   if(next && !gateMoved && (gatePhase !== slide.phase || (slide.data && slide.data.gate_to)) && next.type !== "CELEBRATION" && next.type !== "PHASE_TRANSITION"
      && PHASE_GATE_TITLE[gatePhase] && !_gatedPhases.has(gatePhase)){
