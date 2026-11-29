@@ -2463,8 +2463,8 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
   100%{transform:scale(1.14);filter:var(--gb) drop-shadow(0 0 calc(3px * var(--gk, 1)) var(--g3)) drop-shadow(0 0 calc(8px * var(--gk, 1)) var(--g4));}}
 @keyframes t14nRel{from{transform:scale(1.14);filter:var(--gb) drop-shadow(0 0 calc(3px * var(--gk, 1)) var(--g3)) drop-shadow(0 0 calc(8px * var(--gk, 1)) var(--g4));}
   to{transform:scale(1);filter:var(--gb) drop-shadow(0 0 0 var(--g0)) drop-shadow(0 0 0 var(--g5));}}
-/* ===== [fig-t15n] PAGE 7 (T15) on the Figma frame 1337:995 (2026-11-29; .t15-n is page 7's alone — page 8 keeps the [fig-t14]
-   frame): page 6's turned screen (1316:481) with page 7's question in the title bar, no key — the title bar, page 3's table (all
+/* ===== [fig-t15n] PAGE 7 (T15) on the Figma frame 1337:995 (2026-11-29; .t15-n: pages 7 and 8 — page 8 on 1316:846, below):
+   page 6's turned screen (1316:481) with page 7's question in the title bar, no key — the title bar, page 3's table (all
    three rows filled: 1337:1018, at 410,212) with its title (1337:1051: Bold 38 centred at 640,177.5) and its white divider
    (1337:1050, x 552), the picture cards at 1316:481's places (the rules under C above). Page 7's moves as before: the title bar
    and the table come in together (the table and its title as one, t12In about the table's centre), the question, the cards'
@@ -2476,6 +2476,19 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .fig-t14.t15-n .t11-tw .t11-title{left:640px;top:177.5px;}                                     /* 1337:1051 */
 .fig-t14.t15-n .t11-tbl.t11-n .th.b{left:294.5px;}                                             /* 1337:1028 */
 .pc-teddy .t14-n .band{top:223.5px;height:70.5px;background:rgba(232,210,255,.7);}             /* the teddy row (under its lines), in the teddy's light purple */
+/* [fig-g1n] PAGE 8 (G1) on the Figma frame 1316:846 (2026-11-29): page 7's screen (the same table, its title and divider, the
+   cards at the same places — 1316:856–861 / 869–902) with page 8's question and its word cards (1316:863 / 865 / 903: कम SemiBold
+   48 centred at 132.5,59.5 in its card; अधिक and बराबर SemiBold 45 at 137.5,61), no key. Page 8's moves as before: its 2nd wrong
+   lights the car and ball rows and pairs their faces one pair at a time (a line from each car-row face down to the ball-row face
+   under it, both giving a pulse; the car row's last two faces alone), the 3rd lights those two, the hand on अधिक; the right tap
+   lights both rows — the lights and the lines at the smaller table's reach */
+.fig-t14.t15-n .t14-opt.o-less .word{left:132.5px;top:59.5px;font-size:48px;}   /* 1316:863 */
+.fig-t14.t15-n .t14-opt.o-more .word{left:137.5px;top:61px;}                     /* 1316:865 */
+.fig-t14.t15-n .t14-opt.o-equal .word{left:137.5px;top:61px;}                    /* 1316:903 */
+.pc-more .t14-n .band.bb{top:148.5px;height:72px;background:rgba(255,226,130,.6);}   /* the ball row (under its lines), the ball's warm yellow */
+/* the pairing lines: from just under the car-row face's visible edge (126 → 125) to the ball row's top (169), at each face's visible
+   middle (24.2 / 49 across); 3 px wide (the 4 px of the 62 px faces x .77) */
+.t14-n .pair{top:125px;width:3px;height:44px;border-radius:1.5px;background:#E86A00;z-index:2;opacity:0;transform:scaleY(0);transform-origin:50% 0;}
 
 /* ================= [fig-g1] page 8 (G1): the same pictograph frame — Figma 1053:548: "चित्रलेख में कारें, गेंदों से अधिक हैं, कम
    हैं या बराबर हैं?" — word cards कम / अधिक / बराबर; its help pairs the car and ball rows' faces. G1 is a guided page: the
@@ -2494,11 +2507,11 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 /* the 2nd wrong: a pairing line from each car-row face down to the ball-row face under it (between the faces' visible edges), one
    pair at a time, both faces giving a pulse; six pairs, the car row's last two faces left on their own; the lines fade after */
 .t14-tbl .pair{top:66px;width:4px;height:60px;border-radius:2px;background:#E86A00;z-index:2;opacity:0;transform:scaleY(0);transform-origin:50% 0;}
-.t14-tbl .pair.in{animation:pcPairIn .35s cubic-bezier(.2,.8,.3,1) both;}
+.t14-tbl .pair.in, .t14-n .pair.in{animation:pcPairIn .35s cubic-bezier(.2,.8,.3,1) both;}
 @keyframes pcPairIn{from{opacity:1;transform:scaleY(0);}to{opacity:1;transform:scaleY(1);}}
-.t14-tbl .pair.out{animation:pcPairOut .5s ease-out both;}
+.t14-tbl .pair.out, .t14-n .pair.out{animation:pcPairOut .5s ease-out both;}
 @keyframes pcPairOut{from{opacity:1;transform:scaleY(1);}to{opacity:0;transform:scaleY(1);}}
-.t14-tbl .sm.pp{z-index:1;animation:t12BallPulse .45s ease-in-out both;}
+.t14-tbl .sm.pp, .t14-n .sm.pp{z-index:1;animation:t12BallPulse .45s ease-in-out both;}
 
 /* ================= [fig-g2] page 9 (G2): the sweet shop — Figma 1115:682 (FLN-by-MJ): the same card, grid, standing Swiftie and
    🔊 chip as pages 1–3 (.fig-aq / .fig-in / .fig-swiftie). The picture (1115:681: 717x405 at .fig-in 174,39 — centred, +0.5 —, a
@@ -8622,8 +8635,8 @@ function figToysHTML(d){
 }
 /* the table of the frames 1314:2 (page 3) and 1316:251 (page 4): its title, the table with its header row, and the header's white
    divider, as one (.t11-tw), in the frames' paint order (their texts' trailing spaces dropped, as the table headings' on page 1);
-   its car row's smileys passed in (page 3: hidden until counted in; page 4: filled); x (page 6): the table's own class, the
-   answer row's light (.band, under the lines) and the picture's label */
+   its car row's smileys passed in (page 3: hidden until counted in; page 4: filled); x (pages 6–8): the table's own class, the
+   answer row's light (.band, under the lines), the picture's label and (page 8) its extra parts after the light */
 const FIG_TN_SMS = [[152, 48], [295, 48], [188, 48], [331, 48], [223, 49], [366, 49], [259, 49], [402, 48]];   // [left, width]: 1314:193–200 = 1316:342–349
 function figTblNHTML(sms, x){
   const hl = (c, n) => '<div class="fig-hl ' + c + '"><div><div><div><img src="assets/UI/fig_t11_line' + n + '.svg" alt="" draggable="false"></div></div></div></div>';
@@ -8632,7 +8645,7 @@ function figTblNHTML(sms, x){
   return '<div class="t11-tw"' + (x && x.label ? ' role="img" aria-label="' + x.label + '"' : ' aria-hidden="true"') + ">" +
       '<div class="t11-title"><p>अलमारी में रखे खिलौने</p></div>' +
       '<div class="t11-tbl t11-n' + (x && x.cls ? " " + x.cls : "") + '">' +
-        '<div class="c-cream"></div><div class="c-white"></div>' + (x && x.band ? '<div class="band"></div>' : "") + hl("h7", 7) + hl("h12", 12) +
+        '<div class="c-cream"></div><div class="c-white"></div>' + (x && x.band ? '<div class="band"></div>' : "") + ((x && x.extra) || "") + hl("h7", 7) + hl("h12", 12) +
         '<div class="c-hd a"></div><div class="c-hd b"></div>' + vl("v11", 11) + hl("h14", 7) +
         '<div class="th a"><p>खिलौने</p></div><div class="th b"><p>खिलौनों की संख्या</p></div>' +   // (the frames spell it "खिलोनों")
         im("ic ic-teddy", "fig_t11_tbl_teddy") + im("ic ic-ball", "fig_t11_tbl_ball") + im("ic ic-car", "fig_t11_tbl_car") + sms +   // (the same art as 1314:190–192)
@@ -9225,7 +9238,10 @@ const FIG_PC_PAGES = {
                unlight: 2.42 } } };     // vo_t15_correct (3.90 s): the 2nd "टेडी" (after "शाबाश! चार टेडी हैं।")
 // [fig-g1] page 8 (G1, Figma 1053:548): the same frame, a guided page; word cards कम / अधिक / बराबर (अधिक right); its 2nd-wrong help
 // pairs the car and ball rows' faces (cmp)
+// [fig-g1n] page 8 itself (2026-11-29, style [fig-g1n]): on Figma 1316:846 — page 7's screen (style [fig-t15n]), its own question
+// and word cards, no key; its moves and its help as before
 FIG_PC_PAGES.G1 = { image_id: "scn_toys_full", right: "more", row: 0, ready: false, cmp: true,
+  nt: true,   // 1316:846 (styles [fig-t15n] / [fig-g1n])
   opts: [{ k: "less", word: "कम", pic: false }, { k: "more", word: "अधिक", pic: false }, { k: "equal", word: "बराबर", pic: false }],
   // word onsets, s into each clip (vo_g1_recipe.py)
   at: { rows: 0.235, pairs: 1.896,        // vo_g1_hint (5.88 s): "दोनों (पंक्तियों)" — both rows lit; "मिलाकर" — the pairs, one at a time
@@ -9301,11 +9317,14 @@ function figPictoHTML(d, P){
       '<img class="nh-img" src="assets/UI/nudge_hand_new.svg" alt="" draggable="false"></div></div>';
   if(P && P.nt){
     // [fig-t15n] page 7 (1337:995): the title bar; page 3's table, all three rows filled (1337:1032–1049: as page 6's), with its
-    // title, its divider and the teddy row's light; no key; the cards
+    // title, its divider and the teddy row's light; no key; the cards. [fig-g1n] page 8 (1316:846): the same, the car row's light
+    // and (after it) the ball row's and the six pairing lines, each at its ball-row face's visible middle (24.2 / 49 across)
     const tops = [94, 169, 243];
     const smsN = [FIG_TN_SMS, FIG_TN_SMS.filter(m => m[0] < 360), FIG_TN_SMS.filter(m => m[0] < 290)].map((r, i)=>
       r.map(m => im("sm r" + i, "fig_t11_smiley", "left:" + m[0] + "px;top:" + tops[i] + "px;width:" + m[1] + "px")).join("")).join("");
-    return bar + figTblNHTML(smsN, { cls: "t14-n", band: true, label: esc(d.alt_hi) }) + tail;
+    const cmpN = P.cmp ? '<div class="band bb"></div>' +
+      FIG_TN_SMS.filter(m => m[0] < 360).map(m => '<div class="pair" style="left:' + (m[0] + m[1] * 0.4947 - 1.5).toFixed(2) + 'px"></div>').join("") : "";
+    return bar + figTblNHTML(smsN, { cls: "t14-n", band: true, label: esc(d.alt_hi), extra: cmpN }) + tail;
   }
   if(v2){
     // page 6: the card pages' background and the card (pages 1–3's, its grid) — gone when the screen turns; [fig-t14b] the bird
