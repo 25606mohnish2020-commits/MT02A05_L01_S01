@@ -2600,6 +2600,25 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .fig-t12.fig-g3 .fig-q-hand{left:calc(545px - 48px / var(--fig-s));top:calc(668px - 56px / var(--fig-s));}
 /* 0. all at once: the title bar, the picture and the empty table */
 .fig-t12.fig-g3.tb-go .g3-card, .fig-t12.fig-g3.tb-go .g3-pic, .fig-t12.fig-g3.tb-go .g3-tbl{animation:t12In .6s cubic-bezier(.2,.8,.3,1) both;}
+/* [fig-g3n] page 10's cards on the revised 1047:274 (2026-11-29; .g3-n is page 10's alone — pages 11–13 keep the cards above): 2 / 3 /
+   4 / 5 (1342:1067: 1047:353–359, 1053:600–606) 131.363 wide, the lip 115.18 high (its 0 4px 2px shadow, as before), the face
+   110.421, at x 248.508 / 466.031 / 683.563 / 901.086, y 545.91; each number Bold 64 centred 65.2 / 65.68 / 65.15 / 65.62 across
+   and 58.44 down its card. Their pops, the wrong tap's wiggle, the greying, the right tap's press and colours, the 3 that flies
+   from its card into the laddoo box: as before (the flight starts from the card's number wherever it is) */
+.fig-t12.fig-g3.g3-n .t12-opt{top:545.91px;width:131.363px;height:115.18px;}
+.fig-t12.fig-g3.g3-n .t12-opt.p0{left:248.508px;}   /* 1047:353 / 356 / 359 */
+.fig-t12.fig-g3.g3-n .t12-opt.p1{left:466.031px;}   /* 1047:354 / 357, 1053:604 */
+.fig-t12.fig-g3.g3-n .t12-opt.p2{left:683.563px;}   /* 1047:355 / 358, 1053:605 */
+.fig-t12.fig-g3.g3-n .t12-opt.p3{left:901.086px;}   /* 1053:600 / 601 / 606 */
+.fig-t12.fig-g3.g3-n .t12-opt .lip{width:100%;height:115.18px;}
+.fig-t12.fig-g3.g3-n .t12-opt .face{width:100%;height:110.421px;}
+.fig-t12.fig-g3.g3-n .t12-opt .num{top:58.44px;width:189.429px;}
+.fig-t12.fig-g3.g3-n .t12-opt.p0 .num{left:65.2px;}
+.fig-t12.fig-g3.g3-n .t12-opt.p1 .num{left:65.68px;}
+.fig-t12.fig-g3.g3-n .t12-opt.p2 .num{left:65.15px;}
+.fig-t12.fig-g3.g3-n .t12-opt.p3 .num{left:65.62px;}
+/* the hand on 3: the same spot on its card as before (its middle, at its foot: 466.031 + 65.68, 545.91 + 115.18) */
+.fig-t12.fig-g3.g3-n .fig-q-hand{left:calc(531.711px - 48px / var(--fig-s));top:calc(661.09px - 56px / var(--fig-s));}
 
 /* ================= [fig-g4] page 11 (G4): "कितने बच्चे काजू कतली खा रहे हैं?" — Figma 1114:355 (FLN-by-MJ): page 10's frame and moves
    ([fig-g3]) with the laddoo row's 3 written in (1114:407: Baloo 2 Bold 44px), the cards 4 / 2 / 3 / 5 and the kaju katli row the one
@@ -7274,7 +7293,7 @@ const SlideModules = {
       else if(figBalls(slide)){ wrap.className = "fig-t12 toy-" + figBallsPage(slide).toy + (figBallsPage(slide).cls ? " " + figBallsPage(slide).cls : ""); wrap.innerHTML = figBallsHTML(d, figBallsPage(slide)); }   // [fig-t12]
       else if(figPicto(slide)){ wrap.className = "fig-t12 fig-t14 pc-" + figPictoPage(slide).right + (figPictoPage(slide).v2 ? " t14-v2" : "") + (figPictoPage(slide).nt ? " t15-n" : ""); wrap.innerHTML = figPictoHTML(d, figPictoPage(slide)); }   // [fig-t14] pages 6–7
       else if(figSweets(slide)){ wrap.className = "fig-in"; wrap.innerHTML = figSweetsHTML(d); }   // [fig-g2] page 9
-      else if(figSweetQ(slide)){ wrap.className = "fig-t12 fig-g3" + (slide.id !== "G3" ? " fig-" + slide.id.toLowerCase() : ""); wrap.innerHTML = figSweetQHTML(d, figSQ(slide)); }   // [fig-g3] page 10; [fig-g4] page 11; [fig-g5] page 12; [fig-g6] page 13
+      else if(figSweetQ(slide)){ wrap.className = "fig-t12 fig-g3" + (slide.id !== "G3" ? " fig-" + slide.id.toLowerCase() : "") + (figSQ(slide).nc ? " g3-n" : ""); wrap.innerHTML = figSweetQHTML(d, figSQ(slide)); }   // [fig-g3] page 10; [fig-g4] page 11; [fig-g5] page 12; [fig-g6] page 13
       else if(figSweetCount(slide)){ wrap.className = "fig-t12 fig-g3 fig-g11"; wrap.innerHTML = figSweetCountHTML(d, FIG_G11); }   // [fig-g11] page 18
       else if(figBeach(slide)){ wrap.className = "fig-t12 fig-p1"; wrap.innerHTML = figBeachHTML(d); }   // [fig-p1] page 19
       else if(figFishing(slide)){ const FP = figFishCfg(slide); wrap.className = "fig-t12 fig-p2" + (FP.cls ? " " + FP.cls : ""); wrap.innerHTML = figFishingHTML(d, FP); }   // [fig-p2] page 20; [fig-p9] page 27
@@ -9642,6 +9661,7 @@ function figPictoRun(wrap, slide){
         wrong tap, "शाबाश! तीन बच्चे लड्डू खा रहे हैं।" (vo_g3_correct) follows; then the page moves on (after the confetti has
         landed). The title bar's chip says the page's current instruction again whenever the page is free. */
 const FIG_G3 = { id: "G3", image_id: "scn_sweet_table", opts: [2, 3, 4, 5], right: 3, row: "ld", filled: {}, kid: "fig_g3_kid_", numPx: 40,
+  nc: true,   // [fig-g3n] the revised 1047:274's cards (2026-11-29; page 10 only)
   // word onsets, s into each clip (vo_g3_recipe.py)
   at: {"glow": 0.12, "count": 1.625, "hand": 3.56} };
 const FIG_G3_KIDS = [[144, 472, 159, 374], [776, 215, 123, 302], [1006, 478, 157, 299]];   // left → right: x, y, w, h in the picture's px
