@@ -2947,6 +2947,25 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .fig-p2 .p2-scene > *{position:absolute;}
 .fig-p2 .p2-bg{left:-1px;top:-1px;width:1281px;height:721.377px;}
 .fig-p2 .p2-water,.fig-p2 .p2-weed{left:-1px;top:193.718px;width:1281px;height:526.659px;pointer-events:none;}   /* the picture's rows 254–941 */
+/* (2026-11-29) each seaweed on a small canvas of its own inside its box (figFishingHTML places them in the sea canvas's px) */
+.fig-p2 .p2-weed canvas,.fig-p2 .p9-weed-back canvas{position:absolute;display:block;}
+/* (2026-11-29) the water's light: a soft caustic net drifting slowly through the sea — two seamless strips (fig_p2_caustic_a, 512 x 380;
+   fig_p2_caustic_b, 742 x 380: the same net 1.45x) drifting across the opposite ways, so where they cross the light shifts and
+   shimmers; each breathes a little. Faded in under the surface and out above the seabed (the ground stays still) — the fade is in the
+   strips' own alpha, so there is no mask: moved by transform and opacity only, the compositor runs it on two plain layers and the
+   page's frames pay nothing for it. Under the light shafts, the fish and the seaweeds */
+.fig-p2 .p2-caus{left:0;top:232px;width:1280px;height:380px;overflow:hidden;pointer-events:none;}
+.fig-p2 .p2-caus i{position:absolute;left:0;top:0;height:380px;background-position:0 0;background-repeat:repeat-x;will-change:transform,opacity;
+  backface-visibility:hidden;}
+.fig-p2 .p2-caus .c1{width:1792px;background-image:url("assets/Images/fig_p2_caustic_a.webp");background-size:512px 380px;opacity:.1;
+  animation:p2Caus1 44s linear infinite,p2CausGlow1 11s ease-in-out infinite alternate;}
+.fig-p2 .p2-caus .c2{width:2022px;background-image:url("assets/Images/fig_p2_caustic_b.webp");background-size:742px 380px;opacity:.08;
+  animation:p2Caus2 60s linear infinite,p2CausGlow2 8.5s ease-in-out -3s infinite alternate;}
+@keyframes p2Caus1{from{transform:translate3d(0,0,0);}to{transform:translate3d(-512px,0,0);}}       /* one strip's width: seamless */
+@keyframes p2Caus2{from{transform:translate3d(-742px,0,0);}to{transform:translate3d(0,0,0);}}
+@keyframes p2CausGlow1{from{opacity:.075;}to{opacity:.115;}}
+@keyframes p2CausGlow2{from{opacity:.05;}to{opacity:.09;}}
+@media (prefers-reduced-motion:reduce){ .fig-p2 .p2-caus i{animation:none;} }
 .fig-p2 .p2-rays{left:0;top:200px;width:1280px;height:520px;overflow:hidden;pointer-events:none;mix-blend-mode:screen;
   -webkit-mask:linear-gradient(180deg,#000 0%,#000 60%,transparent 80%);mask:linear-gradient(180deg,#000 0%,#000 60%,transparent 80%);}
 .fig-p2 .p2-rays i{position:absolute;top:-30px;left:var(--x);width:var(--w);height:640px;transform-origin:50% 0;transform:rotate(var(--r));opacity:0;
@@ -2974,7 +2993,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
    cut out of the sea picture itself (its rows 864–941, at the picture's own place and scale: fig_p9_rocks); over the crabs, under the
    seaweeds */
 .fig-p2 .p9-rocks{left:-1px;top:661.348px;width:1281px;height:59.029px;pointer-events:none;}
-/* [fig-p9] page 27: the two middle seaweeds on a canvas of their own (as the seaweeds' canvas), under the crabs' own canvas */
+/* [fig-p9] page 27: the two middle seaweeds in a box of their own (as the seaweeds' box), under the crabs' own canvas */
 .fig-p2 .p9-weed-back{left:-1px;top:193.718px;width:1281px;height:526.659px;pointer-events:none;}
 .fig-p2 .p9-crabs{left:0;top:0;width:1280px;height:720px;pointer-events:none;}
 .fig-p2 svg.p2-line{left:0;top:0;width:1280px;height:720px;overflow:visible;pointer-events:none;}
@@ -10928,7 +10947,7 @@ const FIG_P2 = { id: "P2", image_id: "scn_fishing_game",
   sharkBreath: { first: [0.7, 1.5], every: [2.2, 3.4], n: [3, 4], gap: 0.16, sz: [8.8, 7.4, 6.0, 4.8], rise: [46, 8], dur: 2900, carry: 0.3, tau: 0.3 } };
 const FIG_P2_IMGS = ["fig_p2_bg", "fig_p2_front", "fig_p2_rod", "fig_p2_hook", "fig_p2_board", "fig_p2_fish_r", "fig_p2_fish_y",
   "fig_p2_fish_g", "fig_p2_fish_o", "fig_p2_shark", "fig_p2_weed_0", "fig_p2_weed_1", "fig_p2_weed_2", "fig_p2_weed_3",
-  "fig_p2_eye_l", "fig_p2_eye_r"].map(n => "assets/Images/" + n + ".webp");
+  "fig_p2_eye_l", "fig_p2_eye_r", "fig_p2_caustic_a", "fig_p2_caustic_b"].map(n => "assets/Images/" + n + ".webp");
 const FIG_P2_SFX = ["sfx_p2_board", "sfx_p2_reel", "sfx_p2_reel_s", "sfx_p2_reel_up", "sfx_p2_catch", "sfx_p2_count", "sfx_p2_done"];
 const FIG_P2_AMB = "assets/sfx/sfx_p2_ocean.ogg";
 const FIG_P2_VO = ["assets/Audio/vo_p2_intro.mp3", "assets/Audio/vo_p2_demo.mp3", "assets/Audio/vo_p2_tap.mp3"];
@@ -11203,9 +11222,11 @@ function figWave(onCover){
 /* the sea, alive: each row of the picture's sea drawn a little to the side (a slow wave travelling along it, growing under the surface)
    and the rows near the surface a little up or down together — the water creeping up the sand and back with each wave of the ocean
    sound (its swell, on the loop's own clock). The rows come from a copy of the picture with 8 px of itself mirrored at each side (no
-   edge shows, nothing is stretched); half of them are drawn each frame, the even and the odd rows in turn. Canvas px = picture px. */
+   edge shows, nothing is stretched); half of them are drawn each frame, the even and the odd rows in turn. Canvas px = picture px.
+   (2026-11-29) The seabed's rows (the picture's row 800 down) never move: they are drawn once, not every frame. */
 function figP2Sea(cv, img, swellAt){
   const ctx = cv.getContext("2d"), W = cv.width, H = cv.height, Y0 = FIG_P2.water.y0, PAD = 12, M = 6;
+  const RB = Math.max(0, Math.min(H, 800 - Y0));   // the first still row (bed = 0 from row 800: no sway, no lift)
   let src = null, all = true, par = 0;
   const DX = new Float32Array(H);   // each row's sway now (the seaweeds' roots go with it)
   const pad = ()=>{
@@ -11224,7 +11245,7 @@ function figP2Sea(cv, img, swellAt){
     const s = swellAt();                                         // 0 … 1
     const A = 0.85 + 0.7 * s;                                    // the sway grows with the swell
     const lvl = 3.6 * (s - 0.45) + 0.7 * Math.sin(t * 1.15);     // the surface creeps up the sand with each wave (picture px)
-    for(let r = all ? 0 : par; r < H; r += all ? 1 : 2){
+    for(let r = all ? 0 : par, end = all ? H : RB; r < end; r += all ? 1 : 2){
       const y = Y0 + r;
       const near = Math.min(1, Math.max(0, (y - 300) / 48));     // nothing at the foam, growing under it
       const bed = Math.min(1, Math.max(0, (800 - y) / 40));      // … and nothing from the seabed down (its sand, rocks, shells stay still)
@@ -11240,20 +11261,26 @@ function figP2Sea(cv, img, swellAt){
   return draw;
 }
 /* the seaweeds, alive: each drawn in 2 px rows over the sea, its root still in the (still) seabed, the rest bending in the current —
-   more towards the tip, a slow wave running up it, on the ocean sound's swell. Canvas px = picture px (as the sea's canvas). */
-function figP2Weeds(cv, imgs, sea, swellAt, only){
-  const ctx = cv.getContext("2d"), Y0 = FIG_P2.water.y0;
+   more towards the tip, a slow wave running up it, on the ocean sound's swell; (2026-11-29) and a small, quicker ripple running up
+   each blade on top of it. Each seaweed has a small canvas of its own (its box with FIG_P2_WEED_MX px of room for its bend at each side;
+   canvas px = picture px, placed and scaled as the sea's canvas): the same picture as the one whole-sea canvas it replaces, at a small
+   part of its cost. box: the page's .p2-weed ([fig-p9] or .p9-weed-back) holding the canvases (figFishingHTML) */
+const FIG_P2_WEED_MX = 26;   // the most a seaweed bends: 2.04 x its sway (11.5 px) = 23.5 px
+function figP2Weeds(box, imgs, sea, swellAt, only){
+  const MX = FIG_P2_WEED_MX;
+  const ws = Array.from(box.querySelectorAll("canvas[data-w]")).map(c =>({ i: +c.dataset.w, c, ctx: c.getContext("2d") }))
+    .filter(w => !only || only.indexOf(w.i) >= 0);   // [fig-p9] page 27 has its seaweeds in two boxes
   return t =>{
-    ctx.clearRect(0, 0, cv.width, cv.height);
     const s = swellAt();
-    FIG_P2.weeds.forEach((p, i)=>{
-      if(only && only.indexOf(i) < 0) return;   // [fig-p9] page 27 draws its seaweeds on two canvases
-      const img = imgs[i]; if(!img.complete || !img.naturalWidth) return;
-      const A = p.a * (0.75 + 0.55 * s), len = p.base - p.y;
+    ws.forEach(({ i, c, ctx })=>{
+      const p = FIG_P2.weeds[i], img = imgs[i]; if(!img.complete || !img.naturalWidth) return;
+      ctx.clearRect(0, 0, c.width, c.height);
+      const A = p.a * (0.75 + 0.55 * s), len = p.base - p.y, Rp = 0.24 * p.a * (0.8 + 0.4 * s);
       for(let r = 0; r < p.h; r += 2){
         const y = p.y + r, u = Math.max(0, Math.min(1, (p.base - y) / len)), hh = Math.min(2, p.h - r);   // u: 0 at the root, 1 at the tip
-        const bend = A * Math.pow(u, 1.7) * Math.sin(t * p.f + p.ph - 1.8 * u) + 0.35 * A * u * u * Math.sin(t * p.f * 0.47 + p.ph * 1.3);
-        ctx.drawImage(img, 0, r, p.w, hh, p.x + bend, y - Y0, p.w, hh);   // its root still in the still seabed
+        const bend = A * Math.pow(u, 1.7) * Math.sin(t * p.f + p.ph - 1.8 * u) + 0.35 * A * u * u * Math.sin(t * p.f * 0.47 + p.ph * 1.3) +
+          Rp * Math.pow(u, 1.2) * Math.sin(t * p.f * 2.3 + p.ph * 0.7 - 5.5 * u);   // (2026-11-29) the ripple: ~2.2 s, up the blade
+        ctx.drawImage(img, 0, r, p.w, hh, MX + bend, r, p.w, hh);   // its root still in the still seabed
       }
     });
   };
@@ -11271,19 +11298,25 @@ function figFishingHTML(d, P){
     return '<div class="p2-slot s-' + k + '" style="left:' + x0.toFixed(2) + 'px">' +
     '<i class="p2-glow"></i><div class="p2-icon" style="' + ib + '"><img src="' + I(P.icons ? P.icons[k] : "fig_p2_fish_" + k) + '" alt="" draggable="false" style="' + st + '"></div>' +
     '<b class="p2-num" style="' + nb + '"></b><div class="p2-sp"></div></div>'; }).join("");
+  // (2026-11-29) a seaweeds' box: a small canvas for each of its seaweeds (figP2Weeds), placed as the sea canvas's own px
+  const K = FIG_P2.K, Y0 = FIG_P2.water.y0, MX = FIG_P2_WEED_MX;
+  const weedBox = (cls, only) => '<div class="' + cls + '" aria-hidden="true">' + FIG_P2.weeds.map((p, i)=> only && only.indexOf(i) < 0 ? "" :
+    '<canvas data-w="' + i + '" width="' + (p.w + 2 * MX) + '" height="' + p.h + '" style="left:' + ((p.x - MX) * K).toFixed(3) + "px;top:" +
+    ((p.y - Y0) * K).toFixed(3) + "px;width:" + ((p.w + 2 * MX) * K).toFixed(3) + "px;height:" + (p.h * K).toFixed(3) + 'px"></canvas>').join("") + "</div>";
   return '<div class="p2-scene" role="img" aria-label="' + esc(d.alt_hi) + '">' +
       '<img class="p2-bg" src="' + I("fig_p2_bg") + '" alt="" draggable="false">' +
       '<canvas class="p2-water" width="1671" height="687" aria-hidden="true"></canvas>' +
+      '<div class="p2-caus" aria-hidden="true"><i class="c1"></i><i class="c2"></i></div>' +   // (2026-11-29) the water's drifting light
       '<div class="p2-rays" aria-hidden="true">' + [[150, 110, 15, .13, 9.5, -1.2], [430, 80, 19, .10, 8.2, -4.6], [760, 140, 14, .15, 11.4, -7.3],
         [1050, 95, 18, .11, 10.1, -2.9]].map(r => '<i style="--x:' + r[0] + "px;--w:" + r[1] + "px;--r:" + r[2] + "deg;--o:" + r[3] + ";--d:" + r[4] + "s;--dl:" + r[5] + 's"></i>').join("") + '</div>' +
       // (round 7) the fish and the shark swim behind the seaweeds: their canvas, their breath, then the seaweeds over them
       '<canvas class="p2-fish" width="1280" height="720" aria-hidden="true"></canvas>' +
       '<div class="p2-breathl" aria-hidden="true"></div>' +
       // [fig-p9] page 27: the middle seaweeds, the crabs over them, the stones in front of the crabs, then the corner seaweeds
-      (P.backWeeds ? '<canvas class="p9-weed-back" width="1671" height="687" aria-hidden="true"></canvas>' +
+      (P.backWeeds ? weedBox("p9-weed-back", P.backWeeds) +
         '<canvas class="p9-crabs" width="1280" height="720" aria-hidden="true"></canvas>' : '') +
       (P.rocks ? '<img class="p9-rocks" src="' + I(P.rocks) + '" alt="" draggable="false">' : '') +   // [fig-p9] the stones in front of the crabs
-      '<canvas class="p2-weed" width="1671" height="687" aria-hidden="true"></canvas>' +
+      weedBox("p2-weed", P.frontWeeds) +
       '<img class="p2-front" src="' + I("fig_p2_front") + '" alt="" draggable="false">' +
       '<div class="p2-eye p2-eye-l"><img src="' + I("fig_p2_eye_l") + '" alt="" draggable="false"></div>' +
       '<div class="p2-eye p2-eye-r"><img src="' + I("fig_p2_eye_r") + '" alt="" draggable="false"></div>' +
