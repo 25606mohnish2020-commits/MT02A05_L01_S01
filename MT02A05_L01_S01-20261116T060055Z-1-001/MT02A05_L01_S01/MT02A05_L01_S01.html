@@ -2021,8 +2021,8 @@ body.vo-speaking .tut-card.fig-aq .tut-audio{filter:none;}
    47x32 at 156 + 30 i, 22); the key: the smiley 1047:32 (98x66 at 740,156), "=" 1047:30 and "1  खिलौना" 1047:31 (44px,
    centred at 855.5 / 984.5, 196); the options 1047:72–80 (a 138x116 white face, 2.39px #D9D9D9 border, 12px corners, on a
    138x121 #D9D9D9 lip with a 0 4px 2px shadow; numbers Baloo 2 Bold 64 #002F76).
-   (2026-11-29: page 4 itself is now the frame 1316:251 — its places and sizes are the [fig-t12n] rules at the end of this
-   section, over these; page 5 keeps 1047:3's.) */
+   (2026-11-29: pages 4 and 5 are now the frames 1316:251 / 1328:905 — their places and sizes are the [fig-t12n] rules at the
+   end of this section, over these.) */
 .stage.fig-t12-stage{--fig-s:1.04140625;}
 body.fig-t12-page, .stage.tut.fig-t12-stage{background:#F2F7FA;}
 .stage.fig-t12-stage .slide-stage{padding:0;}
@@ -2168,7 +2168,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .fig-t12.toy-teddy .t12-cb .toy.ph.rel, .fig-t12.toy-teddy .t11-tbl .ic.hl.rel{animation-name:t13TeddyRel;}
 @keyframes t13TeddyRel{from{transform:scale(1.14);filter:drop-shadow(0 0 3px rgba(242,226,255,.95)) drop-shadow(0 0 8px rgba(176,112,232,.6));}
   to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(242,226,255,0)) drop-shadow(0 0 0 rgba(176,112,232,0));}}
-/* ===== [fig-t12n] PAGE 4 (T12) = the Figma frame "4 T12" 1316:251 (2026-11-29; .t12-n is page 4's alone — page 5 keeps the above) =====
+/* ===== [fig-t12n] PAGE 4 (T12) = the Figma frame "4 T12" 1316:251, PAGE 5 (T13) = "5 T13" 1328:905 (2026-11-29; .t12-n) =====
    The same title bar. The open cupboard (1316:355: 533x378 at 94,189) with its toys = page 3's unit (1314:2), its leftmost ball
    3px further left (1316:391); the table with its header row, its white divider and its title = page 3's (.t11-tw: 1316:328 at
    669,220, 1316:350 at x 811, 1316:351 centred at 899,185.5), its car row filled; the key under the cupboard (the smiley 1316:354
@@ -2237,6 +2237,24 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
   100%{transform:scale(1.14);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 2.8px rgba(255,246,194,.95)) drop-shadow(0 0 7.4px rgba(255,170,0,.6));}}
 @keyframes t12nIconRel{from{transform:scale(1.14);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 2.8px rgba(255,246,194,.95)) drop-shadow(0 0 7.4px rgba(255,170,0,.6));}
   to{transform:scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 0 rgba(255,246,194,0)) drop-shadow(0 0 0 rgba(255,170,0,0));}}
+/* page 5 (1328:905 = page 4's frame with the teddies' question): its ball row filled (1328:988–993, one row under the car row);
+   the teddies' own purple glow scaled with them (62 → 53 px wide: x .855: 6 / 14 px → 5.1 / 12, held 3 / 8 px → 2.6 / 6.8), the
+   table's teddy's with it (56 → 52 px: x .929: 5.6 / 13, held 2.8 / 7.4) over its own shadow */
+.fig-t12 .t11-tbl.t11-n .sm.r2{top:169px;}
+.fig-t12.t12-n.toy-teddy .t12-cb .toy.ph{animation-name:t13nTeddyPh;}
+.fig-t12.t12-n.toy-teddy .t12-cb .toy.ph.rel{animation-name:t13nTeddyRel;}
+.fig-t12.t12-n.toy-teddy .t11-tbl .ic.hl{animation-name:t13nIconHl;}
+.fig-t12.t12-n.toy-teddy .t11-tbl .ic.hl.rel{animation-name:t13nIconRel;}
+@keyframes t13nTeddyPh{0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(242,226,255,0)) drop-shadow(0 0 0 rgba(176,112,232,0));}
+  55%{transform:scale(1.22);filter:drop-shadow(0 0 5.1px rgba(242,226,255,1)) drop-shadow(0 0 12px rgba(176,112,232,.9));}
+  100%{transform:scale(1.14);filter:drop-shadow(0 0 2.6px rgba(242,226,255,.95)) drop-shadow(0 0 6.8px rgba(176,112,232,.6));}}
+@keyframes t13nTeddyRel{from{transform:scale(1.14);filter:drop-shadow(0 0 2.6px rgba(242,226,255,.95)) drop-shadow(0 0 6.8px rgba(176,112,232,.6));}
+  to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(242,226,255,0)) drop-shadow(0 0 0 rgba(176,112,232,0));}}
+@keyframes t13nIconHl{0%{transform:scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 0 rgba(242,226,255,0)) drop-shadow(0 0 0 rgba(176,112,232,0));}
+  55%{transform:scale(1.22);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 5.6px rgba(242,226,255,1)) drop-shadow(0 0 13px rgba(176,112,232,.9));}
+  100%{transform:scale(1.14);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 2.8px rgba(242,226,255,.95)) drop-shadow(0 0 7.4px rgba(176,112,232,.6));}}
+@keyframes t13nIconRel{from{transform:scale(1.14);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 2.8px rgba(242,226,255,.95)) drop-shadow(0 0 7.4px rgba(176,112,232,.6));}
+  to{transform:scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 0 rgba(242,226,255,0)) drop-shadow(0 0 0 rgba(176,112,232,0));}}
 
 /* ================= [fig-t14] page 6 (T14): the finished pictograph — Figma 1053:492 (FLN-by-MJ): "सबसे ज़्यादा कौन-से खिलौने हैं?"
    The whole-stage frame of pages 4–5 ([fig-t12]: its title bar with the bird and the chip, the key, the hand, the option cards'
@@ -8666,17 +8684,17 @@ function figToysRun(wrap, slide){
         first six smileys). Before a third wrong tap, "शाबाश! छह गेंदों के लिए छह चेहरे।" (vo_t12_correct) follows — the balls
         pop on "छह गेंदों", the six faces on "छह चेहरे"; then the table's ball lets go and the page moves on (after the
         confetti has landed). The title bar's chip says the page's current instruction again whenever the page is free.
-   [fig-t13] PAGE 5 (T13) = the Figma frame 1052:403: the same page for the TEDDIES — its title "टेडी की पंक्ति में कितनी स्माइली
-   आएँगी?", the table's car AND ball rows filled (1105:292–297: the ball row's six at 156 + 30 i, 95), the options 3 / 5 / 4 (4 is
-   right, in 6's place). Everything as page 4 with the teddies in the balls' place (they light up on "टेडी को देखिए", the table's
+   [fig-t13] PAGE 5 (T13) = the Figma frame "5 T13" 1328:905 (rebuilt 2026-11-29; it replaced 1052:403): page 4's frame for the
+   TEDDIES — its title "टेडी की पंक्ति में कितनी स्माइली आएँगी?", the table's car AND ball rows filled (1328:988–993: the ball
+   row's six under the car row's first six), the options 3 / 5 / 4 (4 is right, in 6's place). Everything as page 4 with the teddies in the balls' place (they light up on "टेडी को देखिए", the table's
    teddy on "टेडी की पंक्ति", four faces fly into the teddy row), except the 2nd wrong tap: the four teddies pulse, a number 1–4
    pops over each (on "गिनिए"), and the KEY "😊 = 1 खिलौना" is lit briefly (page 3's key pop and hold, "1 खिलौना" orange) on
    "हर टेडी के लिए एक चेहरा" — no glow on the teddies. Lines: vo_t13_ask / retry / hint / show / correct (vo_t13_recipe.py).
    The two pages are one module (figBallsRun), each page's own values in FIG_TB_PAGES. */
 const FIG_TB_PAGES = {
   T12: { image_id: "scn_toys_full", title: "गेंदों की पंक्ति में कितनी स्माइली आएँगी?", toy: "ball", icon: "ic-ball", n: 6,
-         opts: [4, 5, 6], right: 6, rowTop: 95, ballRow: false, hintKey: false,
-         cls: "t12-n",   // 1316:251's layout (style [fig-t12n]; page 5 keeps 1047:3's)
+         opts: [4, 5, 6], right: 6, ballRow: false, hintKey: false,
+         cls: "t12-n",   // the new layout (style [fig-t12n]): 1316:251
          numTop: 148.47, numR: 10.24, numAt: [[121, 60], [170, 59], [216, 60], [264, 60], [310, 60], [357, 60]],   // over the balls (unit px)
          // the right tap's faces land in the ball row (frame px): one under each of the car row's first six smileys
          faceTop: 392, faceAt: [[824, 48], [860, 48], [895, 49], [931, 49], [967, 48], [1003, 48]],
@@ -8686,9 +8704,13 @@ const FIG_TB_PAGES = {
                show: 2.886,                      // vo_t12_show (4.49 s): "छह पर"
                praise1: 1.147, praise2: 2.655 } },   // vo_t12_correct (3.60 s): "छह गेंदों", "छह चेहरे"
   T13: { image_id: "scn_toys_ball", title: "टेडी की पंक्ति में कितनी स्माइली आएँगी?", toy: "teddy", icon: "ic-teddy", n: 4,
-         opts: [3, 5, 4], right: 4, rowTop: 170, ballRow: true, hintKey: true,
+         opts: [3, 5, 4], right: 4, ballRow: true, hintKey: true,
          hintHold: true,   // 2nd wrong: the teddies pop and hold, lit, through the line (no pulse)
-         numTop: 280, numAt: [[167, 62], [245, 62], [324, 62], [402, 62]],                       // over the teddies (unit px)
+         cls: "t12-n",   // the new layout (style [fig-t12n]): 1328:905 = 1316:251 with the teddies' question
+         // over the teddies (unit px): page 4's circles, in the free space above the teddies (1047:3's 280, with the cupboard x .853)
+         numTop: 238.92, numR: 10.24, numAt: [[140, 53], [207, 53], [274, 53], [341, 53]],
+         // the right tap's faces land in the teddy row (frame px): one under each of the car row's first four smileys
+         faceTop: 467, faceAt: [[824, 48], [860, 48], [895, 49], [931, 49]],
          // word onsets, s into each clip (vo_t13_recipe.py)
          at: { ask1: 0.435, ask2: 2.055,         // vo_t13_ask (7.53 s): "टेडी को देखिए", "टेडी की पंक्ति"
                pulse: 0.12, ginie: 1.353, key: 2.362,   // vo_t13_hint (5.00 s): "चमकते", "गिनिए", "हर टेडी के लिए एक चेहरा"
@@ -8737,39 +8759,24 @@ function figBallsHTML(d, P){
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const im = (c, n, st) => '<img class="' + c + '" src="assets/Images/' + n + '.webp" alt="" draggable="false"' + (st ? ' style="' + st + '"' : "") + ">";
   const sh = (c, f, x, w) => '<img class="sh ' + c + '" src="assets/UI/' + f + '.svg" style="left:' + x + "px;width:" + w + 'px" alt="" draggable="false">';
-  const hl = (c, n) => '<div class="fig-hl ' + c + '"><div><div><div><img src="assets/UI/fig_t11_line' + n + '.svg" alt="" draggable="false"></div></div></div></div>';
-  const nw = P.cls === "t12-n";   // page 4: 1316:251's layout
-  // the toys in the unit's px, in the frame's own paint order (cars 1, 5, 2, 6, 3, 7, 4, 8; the balls right → left): page 4
-  // (1316:251, frame − 94,189) = page 3's unit (1314:2) but its leftmost ball; page 5 (1047:3's places, frame − 36,196)
+  // the toys in the unit's px (1316:251 / 1328:905: frame − 94,189), in the frames' own paint order (cars 1, 5, 2, 6, 3, 7, 4, 8; the
+  // balls right → left) = page 3's unit (1314:2) but its leftmost ball
   let toys = "";
-  if(nw){
-    [[72, 81], [248, 81], [116, 82], [291, 81], [159, 82], [335, 81], [204, 82], [379, 81]]
-      .forEach(c => toys += im("toy car", "fig_t10_toy_car", "left:" + c[0] + "px;width:" + c[1] + "px"));
-    [[98, 32, 3771], [273, 32, 3771], [141, 33, 3772], [315, 34, 3772], [184, 33, 3772], [359, 32, 3771], [227, 33, 3772], [402, 33, 3772]]
-      .forEach(s => toys += sh("sh-c", "fig_t11_sh_" + s[2], s[0], s[1]));
-    [[148, 37, 3773], [216, 36, 3779], [283, 36, 3779], [350, 37, 3773]].forEach(s => toys += sh("sh-t", "fig_t11_sh_" + s[2], s[0], s[1]));
-    [140, 207, 274, 341].forEach(x => toys += im("toy teddy", "fig_t10_toy_teddy", "left:" + x + "px"));
-    [[331, 20], [377, 21], [284, 20], [236, 21], [190, 20], [141, 20]].forEach(s => toys += sh("sh-b", "fig_t11_sh_3785", s[0], s[1]));
-    [[357, 60], [310, 60], [264, 60], [216, 60, ";height:41px"], [170, 59], [121, 60]]
-      .forEach(b => toys += im("toy ball", "fig_t10_toy_ball", "left:" + b[0] + "px;width:" + b[1] + "px" + (b[2] || "")));
-  } else {
-    [88, 292, 139, 343, 190, 394, 242, 446].forEach(x => toys += im("toy car", "fig_t10_toy_car", "left:" + x + "px"));
-    [[118, 37, 3771], [322, 37, 3771], [168, 38, 3772], [372, 38, 3772], [218, 38, 3772], [422, 38, 3772], [269, 37, 3771], [473, 37, 3771]]
-      .forEach(s => toys += sh("sh-c", "fig_t11_sh_" + s[2], s[0], s[1]));
-    [[176, 44, 3773], [255, 43, 3779], [333, 43, 3779], [411, 44, 3773]].forEach(s => toys += sh("sh-t", "fig_t11_sh_" + s[2], s[0], s[1]));
-    [167, 245, 324, 402].forEach(x => toys += im("toy teddy", "fig_t10_toy_teddy", "left:" + x + "px"));
-    [[437, 35, 3784], [384, 34, 3785], [329, 34, 3785], [274, 34, 3785], [219, 34, 3785], [164, 34, 3785]]
-      .forEach(s => toys += sh("sh-b", "fig_t12_sh_" + s[2], s[0], s[1]));
-    [[420, 71], [365, 71], [311, 70], [255, 71], [201, 70], [145, 71]]
-      .forEach(b => toys += im("toy ball", "fig_t10_toy_ball", "left:" + b[0] + "px;width:" + b[1] + "px"));
-  }
+  [[72, 81], [248, 81], [116, 82], [291, 81], [159, 82], [335, 81], [204, 82], [379, 81]]
+    .forEach(c => toys += im("toy car", "fig_t10_toy_car", "left:" + c[0] + "px;width:" + c[1] + "px"));
+  [[98, 32, 3771], [273, 32, 3771], [141, 33, 3772], [315, 34, 3772], [184, 33, 3772], [359, 32, 3771], [227, 33, 3772], [402, 33, 3772]]
+    .forEach(s => toys += sh("sh-c", "fig_t11_sh_" + s[2], s[0], s[1]));
+  [[148, 37, 3773], [216, 36, 3779], [283, 36, 3779], [350, 37, 3773]].forEach(s => toys += sh("sh-t", "fig_t11_sh_" + s[2], s[0], s[1]));
+  [140, 207, 274, 341].forEach(x => toys += im("toy teddy", "fig_t10_toy_teddy", "left:" + x + "px"));
+  [[331, 20], [377, 21], [284, 20], [236, 21], [190, 20], [141, 20]].forEach(s => toys += sh("sh-b", "fig_t11_sh_3785", s[0], s[1]));
+  [[357, 60], [310, 60], [264, 60], [216, 60, ";height:41px"], [170, 59], [121, 60]]
+    .forEach(b => toys += im("toy ball", "fig_t10_toy_ball", "left:" + b[0] + "px;width:" + b[1] + "px" + (b[2] || "")));
   // the hint's number circles (1–6 over the balls / 1–4 over the teddies), each centred over its toy (left → right)
-  const nr = P.numR || 12;   // half the circle (page 4's scaled with its cupboard)
-  P.numAt.forEach((b, i) => toys += '<div class="tb-num" style="left:' + (+(b[0] + b[1] / 2 - nr).toFixed(2)) + "px;top:" + P.numTop + 'px" aria-hidden="true"><span>' + (i + 1) + "</span></div>");
-  // the table's car row (page 4: 1316:342–349; page 5: 1047:22–29), in the frame's paint order; page 5: its ball row too (1105:292–297)
-  const sms = nw ? FIG_TN_SMS.map(m => im("sm", "fig_t11_smiley", "left:" + m[0] + "px;width:" + m[1] + "px")).join("") :
-    [156, 276, 186, 306, 216, 336, 246, 366].map(x => im("sm", "fig_t11_smiley", "left:" + x + "px")).join("") +
-    (P.ballRow ? [156, 276, 186, 306, 216, 246].map(x => im("sm r2", "fig_t11_smiley", "left:" + x + "px")).join("") : "");
+  P.numAt.forEach((b, i) => toys += '<div class="tb-num" style="left:' + (+(b[0] + b[1] / 2 - P.numR).toFixed(2)) + "px;top:" + P.numTop + 'px" aria-hidden="true"><span>' + (i + 1) + "</span></div>");
+  // the table's car row (1316:342–349 = 1328:938–945), in the frame's paint order; page 5: its ball row too (1328:988–993: the
+  // car row's first six, one row down)
+  const sms = FIG_TN_SMS.map(m => im("sm", "fig_t11_smiley", "left:" + m[0] + "px;width:" + m[1] + "px")).join("") +
+    (P.ballRow ? FIG_TN_SMS.filter(m => m[0] < 360).map(m => im("sm r2", "fig_t11_smiley", "left:" + m[0] + "px;width:" + m[1] + "px")).join("") : "");
   const chipSvg = FIG_TB_CHIP_SVG;
   const opt = (n, i) => '<div class="t12-opt o' + n + " p" + i + '" data-n="' + n + '" role="button" aria-label="' + n + '"><div class="lip"></div><div class="face"></div>' +
     '<div class="num"><p>' + n + "</p></div></div>";
@@ -8780,19 +8787,13 @@ function figBallsHTML(d, P){
       '<span class="t12-chip" role="button" aria-label="फिर से सुनिए">' + chipSvg + "</span></div>" +
     // the open cupboard and its toys
     '<div class="t12-cb" role="img" aria-label="' + esc(d.alt_hi) + '">' + im("cb-pic", "fig_t10_cb_open") + toys + "</div>" +
-    // the table (page 4: page 3's, with its title and header divider — 1316:328 / 350 / 351)
-    (nw ? figTblNHTML(sms) :
-    '<div class="t11-tbl" aria-hidden="true"><div class="c-cream"></div><div class="c-white"></div>' + hl("a", 7) + hl("b", 12) + hl("c", 11) +
-      im("ic ic-teddy", "fig_t11_tbl_teddy") + im("ic ic-ball", "fig_t11_tbl_ball") + im("ic ic-car", "fig_t11_tbl_car") + sms + "</div>") +
-    // the key: 😊 = 1 खिलौना (page 3's eyelids, at their places on the face: page 4's 111x74, page 5's 98x66), as one (.k-pop) for
-    // page 5's brief highlight
+    // the table: page 3's, with its title and header divider (1316:328 / 350 / 351 = 1328:924 / 946 / 947)
+    figTblNHTML(sms) +
+    // the key: 😊 = 1 खिलौना (page 3's eyelids, at their places on the 111x74 face), as one (.k-pop) for page 5's brief highlight
     '<div class="t12-key" aria-hidden="true"><div class="k-pop"><div class="k-smw">' + im("k-sm", "fig_t11_smiley_big") +
-      (nw ? im("k-lid b", "fig_t11_sm_blink_l", "left:35.771px;top:28.545px;width:15.176px;height:16.621px") +
-            im("k-lid b", "fig_t11_sm_blink_r", "left:58.535px;top:28.689px;width:15.465px;height:16.621px") +
-            im("k-lid w", "fig_t11_sm_wink_r", "left:58.535px;top:28.689px;width:15.465px;height:16.621px") :
-      im("k-lid b", "fig_t11_sm_blink_l", "left:31.403px;top:25.461px;width:13.536px;height:14.824px") +
-      im("k-lid b", "fig_t11_sm_blink_r", "left:51.707px;top:25.589px;width:13.793px;height:14.824px") +
-      im("k-lid w", "fig_t11_sm_wink_r", "left:51.707px;top:25.589px;width:13.793px;height:14.824px")) + "</div>" +
+      im("k-lid b", "fig_t11_sm_blink_l", "left:35.771px;top:28.545px;width:15.176px;height:16.621px") +
+      im("k-lid b", "fig_t11_sm_blink_r", "left:58.535px;top:28.689px;width:15.465px;height:16.621px") +
+      im("k-lid w", "fig_t11_sm_wink_r", "left:58.535px;top:28.689px;width:15.465px;height:16.621px") + "</div>" +
       '<div class="kt k-eq"><p>=</p></div><div class="kt k-one"><p>1  खिलौना</p></div></div></div>' +
     // the options (page 4: 4 / 5 / 6; page 5: 3 / 5 / 4)
     P.opts.map(opt).join("") +
@@ -8992,8 +8993,7 @@ function figBallsRun(wrap, slide){
     } else slideLater(finish, flyEnd + 600);
   };
   // the six faces: out of the 6 (a little cluster over it), then one after another along an arc into the ball row — one under
-  // each of the car row's first six smileys (page 4: P.faceAt; page 5: table padding box 715,229, the car row's 156 + 30 i, the
-  // ball row's middle)
+  // each of the car row's first six smileys (P.faceAt / P.faceTop; page 5: four, into the teddy row)
   const flyFaces = (o, faces)=>{
     if(!live()) return;
     const oFace = o.querySelector(".face");
@@ -9003,8 +9003,8 @@ function figBallsRun(wrap, slide){
     for(let i = 0; i < P.n; i++){
       const f = document.createElement("img");
       f.className = "t12-face"; f.src = "assets/Images/fig_t11_smiley.webp"; f.alt = ""; f.draggable = false;
-      const fx = P.faceAt ? P.faceAt[i][0] : 715 + 156 + 30 * i, fy = P.faceAt ? P.faceTop : 229 + P.rowTop, fw = P.faceAt ? P.faceAt[i][1] : 47;
-      f.style.left = fx + "px"; f.style.top = fy + "px"; if(P.faceAt) f.style.width = fw + "px";
+      const fx = P.faceAt[i][0], fy = P.faceTop, fw = P.faceAt[i][1];
+      f.style.left = fx + "px"; f.style.top = fy + "px"; f.style.width = fw + "px";
       wrap.appendChild(f); faces.push(f);
       const cx = ox - fw / 2 + (i % cols - (cols - 1) / 2) * 34 - fx, cy = oy - 16 + (i < cols ? -17 : 17) - fy;   // its place in the cluster, from its slot
       const mx = cx * 0.5, my = cy * 0.5 - 70;                                                  // the arc's top
