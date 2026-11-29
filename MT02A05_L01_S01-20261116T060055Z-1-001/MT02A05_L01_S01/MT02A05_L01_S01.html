@@ -3182,6 +3182,13 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
    pages 23/26's three in page 21's places (Bold 64px numbers / Bold 45px words) */
 .fig-p3.fig-p3n.fig-p6 .p3-title,.fig-p3.fig-p3n.fig-p7 .p3-title{left:348px;top:48px;width:584px;}
 .fig-p3.fig-p3n.fig-p8 .p3-title{left:138px;top:56px;width:1005px;font-size:31px;}   /* (1 px under 1358:1450's box: its ink where Figma's is) */
+/* [fig-p10n] pages 28–32 on page 21's board (Figma 1365:1562 / 1697 / 1759 / 1811 / 1856, 2026-11-30): the creatures on the board with their
+   0 1px 1px shadow (.3); each page's question on the top board (28/29/32 in a 584 px box, 30's at Bold 38px in 790 px, 31's at Bold 30px in
+   929 px); the names each at its own size (inline); pages 28/32's four cards in pages 24/25's places, 29–31's three */
+.fig-p3.fig-sea.fig-p3n.fig-sean .p3-fish{filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));}
+.fig-p3.fig-p3n.fig-p10 .p3-title,.fig-p3.fig-p3n.fig-p11 .p3-title,.fig-p3.fig-p3n.fig-p14 .p3-title{left:348px;top:48px;width:584px;}
+.fig-p3.fig-p3n.fig-p12 .p3-title{left:245px;top:53px;width:790px;font-size:38px;}
+.fig-p3.fig-p3n.fig-p13 .p3-title{left:176px;top:59px;width:929px;font-size:30px;}
 
 </style>
 </head>
@@ -12339,33 +12346,55 @@ const FIG_SEA = {   // Figma 1223:635's board (page 28); pages 29/30 have it 1 p
   cnUp: 6,   // the counting numbers' centres: 6 px over the top of their creature (their circles overlap it a little, as page 21's)
   lines: { v: [500, 70, 484], h: [[327, 953, 167], [327, 953, 273], [327, 953, 379]] },   // x, y0, y1 / x0, x1, y
   ok: [0.0467, 0.1531, 0.9066, 0.6939, 0.3469] };   // the correct green over a card's inner panel (left, top, width, height, radius of its h)
-const FIG_P10 = { id: "P10", image_id: "scn_sea_total", cls: "fig-sea fig-p10", sea: true, hintKind: "most",
+/* [fig-p10n] pages 28–32's board on Figma 1365:1562 / 1697 / 1759 / 1811 / 1856 (2026-11-30): page 21's new board (fig_p3n_bg, its lines and
+   card) with the creatures — the names Bold 30 / 26 / 28 / 28px each in its own box (1365:1595–1598), each creature the lesson's sprite (the
+   frames' own stickers, none cut by its box) where the frame's shows (its sticker object-cover in its box), its counting circle 6 px over it */
+const FIG_SEAN = { bg: "fig_p3n_bg", card: "fig_p3n_card",
+  rows: FIG_SEA.rows,
+  words: [[379, 196, 131, 30], [361, 285, 167, 26], [377, 370, 136, 28], [373, 459, 144, 28]],   // left, top, width, size
+  pics: { crab: [[521.86, 198.03, 51.91, 41.94], [579.86, 198.03, 51.91, 41.94], [637.36, 198.03, 51.91, 41.94], [695.36, 198.03, 51.91, 41.94], [753.36, 198.03, 51.91, 41.94], [811.36, 198.03, 51.91, 41.94]],
+          horse: [[527.61, 266.59, 38.99, 73.82], [585.88, 266.59, 38.48, 72.85], [643.88, 266.59, 38.48, 72.85], [702.88, 266.59, 38.48, 72.85]],
+          star: [[521.78, 363.64, 57.15, 51.99], [585.78, 363.64, 57.15, 51.99], [648.78, 363.64, 57.15, 51.99], [712.78, 363.64, 57.15, 51.99]],
+          jelly: [[527.78, 452.9, 51.11, 53.39], [587.78, 452.9, 51.11, 53.39]] },
+  cnUp: 6,
+  lines: FIG_P3N.lines };
+const FIG_P10 = { id: "P10", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p10", sea: true, hintKind: "most",
   rows: FIG_SEA.rows, off: [0, 0],
-  // the four cards (image 372's visible card), each with its creature and name where 1223:635 has them
-  cards: { x: [57.25, 356.13, 655.0, 953.5], y: 574.9, w: 268.0, h: 90.59 },
-  opts: [{ k: "horse", text: "समुद्री घोड़े", pic: [92.33, 579.63, 41.45, 78.68], cx: 217.5, top: 594, size: 35 },
-         { k: "crab", text: "केकड़ा", pic: [399, 592.47, 68.25, 55.17], cx: 529.5, top: 594, size: 38 },
-         { k: "star", text: "स्टारफिश", pic: [690.12, 590.91, 64.36, 58.25], cx: 828.5, top: 595, size: 35 },
-         { k: "jelly", text: "जेलीफ़िश", pic: [987.13, 592.9, 54.33, 56.49], cx: 1125.5, top: 595, size: 38 }], right: "crab",
+  // [fig-p10n] Figma 1365:1562: the new board with this page's question (1365:1575); the four cards (image 372's visible card in 1365:1617–1620's
+  // boxes: pages 24/25's places), each creature where 1365:1625–1628 show theirs, its name Bold 32px centred where 1365:1621–1624 have it
+  board: Object.assign({}, FIG_SEAN, { title: "कौन-से समुद्री जीव सबसे ज़्यादा हैं?" }),
+  cards: FIG_P6.cards,
+  opts: [{ k: "horse", text: "समुद्री घोड़े", pic: [92.27, 580.55, 41.55, 78.89], cx: 223.5, top: 600, size: 32 },
+         { k: "crab", text: "केकड़ा", pic: [398.88, 593.28, 68.42, 55.28], cx: 534.5, top: 600, size: 32 },
+         { k: "star", text: "स्टारफिश", pic: [690.06, 591.89, 64.42, 58.12], cx: 830.5, top: 600, size: 32 },
+         { k: "jelly", text: "जेलीफ़िश", pic: [987.23, 593.75, 54.13, 56.54], cx: 1128.5, top: 600, size: 32 }], right: "crab",
   row: 0,   // the crab row (the most: 6)
   emph: { fish: true },   // on उसके: the row lights, glows in and out, its crabs pulse
   // the hint line's words (s into vo_p10_hint, from its recipe, a few ms early): rows[i] = row i's numbers (सबसे, बड़ी, संख्या, देखिए); pulse = उसके
   vo: { hint: { rows: [0.06, 0.51, 0.93, 1.52], pulse: 2.50 } },
   hold: 5.0,   // s the emphasised hint stays (from उसके) before it goes
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
-const FIG_P11 = { id: "P11", image_id: "scn_sea_total", cls: "fig-sea fig-p11", sea: true, hintKind: "row",
-  rows: FIG_SEA.rows, off: [1, -1],
-  cards: { x: [170.13, 494.28, 818.43], y: 571.09, w: 290.66, h: 98.25 },   // page 21's three places
-  opts: [{ k: 3, text: "3", top: 573, size: 64 }, { k: 2, text: "2", top: 573, size: 64 }, { k: 4, text: "4", top: 571, size: 64 }], right: 2,
+const FIG_P11 = { id: "P11", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p11", sea: true, hintKind: "row",
+  rows: FIG_SEA.rows, off: [0, 0],
+  // [fig-p10n] Figma 1365:1697: page 28's new board with this page's question (1365:1710); page 21's three cards, 3 / 2 / 4 (Bold 64px) centred
+  // where 1365:1756–1758 have them
+  board: Object.assign({}, FIG_SEAN, { title: "कितनी जेलीफ़िश हैं?" }),
+  cards: FIG_P3.cards,
+  opts: [{ k: 3, text: "3", top: 573, size: 64, cx: 307.5 }, { k: 2, text: "2", top: 573, size: 64, cx: 640.5 },
+         { k: 4, text: "4", top: 573, size: 64, cx: 973.5 }], right: 2,
   row: 3,   // the jellyfish row
   // the hint line's words (s into vo_p11_hint): the row on जेलीफ़िश; 1 and 2 from की at page 22's pace
   vo: { hint: { word: 0.06, n: [0.71, 1.17] } },
   hold: 5.0,   // s the finished hint (both numbers) stays before it goes
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
-const FIG_P12 = { id: "P12", image_id: "scn_sea_total", cls: "fig-sea fig-p12", sea: true, hintKind: "steps",
-  rows: FIG_SEA.rows, off: [1, -1],
-  cards: FIG_P11.cards,
-  opts: [{ k: "kam", text: "कम", top: 584, size: 50 }, { k: "adhik", text: "अधिक", top: 584, size: 50 }, { k: "barabar", text: "बराबर", top: 584, size: 50 }],
+const FIG_P12 = { id: "P12", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p12", sea: true, hintKind: "steps",
+  rows: FIG_SEA.rows, off: [0, 0],
+  // [fig-p10n] Figma 1365:1759: page 28's new board with this page's question (1365:1772, Bold 38px); three cards 1 px left of page 21's
+  // (1365:1805–1807), the words Bold 45px centred where 1365:1808–1810 have them
+  board: Object.assign({}, FIG_SEAN, { title: "केकड़े, समुद्री घोड़ों से कम हैं, अधिक हैं या बराबर हैं?" }),
+  cards: { x: [170.58, 503.58, 836.58], y: 574.43, w: 271.03, h: 91.15 },
+  opts: [{ k: "kam", text: "कम", top: 586, size: 45, cx: 302.5 }, { k: "adhik", text: "अधिक", top: 586, size: 45, cx: 639.5 },
+         { k: "barabar", text: "बराबर", top: 586, size: 45, cx: 975.5 }],   // (1 px over the boxes' 587: the ink where Figma's is, as page 26's)
   right: "adhik",
   // the hint line's words (s into vo_p12_hint): the crab row (0) on छह, the seahorse row (1) on चार
   vo: { hint: { steps: [{ at: 0.06, row: 0 }, { at: 1.19, row: 1 }] } },
@@ -12383,9 +12412,11 @@ const FIG_P12 = { id: "P12", image_id: "scn_sea_total", cls: "fig-sea fig-p12", 
         second "चार" the whole starfish row lights and its starfish get 1–4 — both rows lit together from then on; every picture stays
         where it is (nothing paired); a beat after the line the lights and numbers go and the cards take taps again (page 30's);
      5. the right card after the hint: the bubble and the confetti with its sound (no line); then the next page. */
-const FIG_P13 = { id: "P13", image_id: "scn_sea_total", cls: "fig-sea fig-p13", sea: true, hintKind: "steps",
-  rows: FIG_SEA.rows, off: [1, -1],   // page 30's board, 1 px right and 1 px up of page 28's
-  cards: FIG_P11.cards,
+const FIG_P13 = { id: "P13", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p13", sea: true, hintKind: "steps",
+  rows: FIG_SEA.rows, off: [0, 0],
+  // [fig-p10n] Figma 1365:1811: page 30's new board and cards with this page's question (1365:1824, Bold 30px)
+  board: Object.assign({}, FIG_SEAN, { title: "समुद्री घोड़ों और स्टारफिश की संख्या कम है, अधिक है या बराबर है?" }),
+  cards: FIG_P12.cards,
   opts: FIG_P12.opts, right: "barabar",
   // the hint line's words (s into vo_p13_hint, from its recipe): the seahorse row (1) on the first चार, the starfish row (2) on the second
   vo: { hint: { steps: [{ at: 0.06, row: 1 }, { at: 1.677, row: 2 }] } },
@@ -12402,8 +12433,10 @@ const FIG_P13 = { id: "P13", image_id: "scn_sea_total", cls: "fig-sea fig-p13", 
         "संख्याओं को देखिए"; on "सबसे" (the smallest number) the whole jellyfish row lights and glows in and out and its 1, 2 labels pulse,
         bigger and warm-edged; held about 5 s from then, then it all goes and the cards take taps again;
      5. the right card after the hint: the bubble and the confetti with its sound (no line); then the next page. */
-const FIG_P14 = { id: "P14", image_id: "scn_sea_total", cls: "fig-sea fig-p14", sea: true, hintKind: "least",
+const FIG_P14 = { id: "P14", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p14", sea: true, hintKind: "least",
   rows: FIG_SEA.rows, off: [0, 0],   // page 28's board
+  // [fig-p10n] Figma 1365:1856: page 28's new board and cards with this page's question (1365:1869)
+  board: Object.assign({}, FIG_SEAN, { title: "कौन-से समुद्री जीव सबसे कम हैं?" }),
   cards: FIG_P10.cards,
   opts: FIG_P10.opts, right: "jelly",   // page 28's four picture cards
   row: 3,   // the jellyfish row (the fewest: 2)
@@ -12432,7 +12465,7 @@ window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_P3_VO.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
 }, 3400));
 /* [fig-sea] warm pages 28–32's pictures and lines while the pages before them play */
-const FIG_SEA_IMGS = ["fig_p10_bg", "fig_p10_card", "fig_p10_crab", "fig_p10_horse", "fig_p10_star", "fig_p10_jelly"].map(n => "assets/Images/" + n + ".webp");
+const FIG_SEA_IMGS = ["fig_p3n_bg", "fig_p3n_card", "fig_p10_crab", "fig_p10_horse", "fig_p10_star", "fig_p10_jelly"].map(n => "assets/Images/" + n + ".webp");   // ([fig-p10n] page 21's board now)
 const FIG_SEA_VO = ["vo_p10_ask", "vo_p10_hint", "vo_p10_correct", "vo_p11_ask", "vo_p11_hint", "vo_p11_correct", "vo_p12_ask", "vo_p12_hint",
   "vo_p12_correct", "vo_p13_ask", "vo_p13_hint", "vo_p13_correct", "vo_p14_ask", "vo_p14_hint", "vo_p14_correct"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
@@ -12451,7 +12484,8 @@ function figSeaHTML(d, P){
   if(B.title) h += '<div class="p3-title">' + B.title + '</div>';   // [fig-p3n] page 21: the question on its top board
   B.rows.forEach((r, i)=>{ h += '<i class="p3-hl h' + i + '"></i>'; });
   B.rows.forEach((r, i)=>{ const w = B.words[i];
-    h += '<div class="p3-word w' + i + '" style="left:' + (w[0] + o[0]) + 'px;top:' + (w[1] + o[1]) + 'px;width:' + w[2] + 'px">' + r.word + '</div>'; });
+    h += '<div class="p3-word w' + i + '" style="left:' + (w[0] + o[0]) + 'px;top:' + (w[1] + o[1]) + 'px;width:' + w[2] + 'px' +
+      (w[3] ? ';font-size:' + w[3] + 'px' : '') + '">' + r.word + '</div>'; });   // ([fig-p10n] each name at its own size)
   B.rows.forEach((r, i)=> B.pics[r.k].forEach(p =>{
     h += '<img class="p3-fish f' + i + '" src="' + I((B.pic || "fig_p10_") + r.k) + '" alt="" draggable="false" style="left:' + f(p[0] + o[0]) + 'px;top:' + f(p[1] + o[1]) +
          'px;width:' + p[2] + 'px;height:' + p[3] + 'px">'; }));
