@@ -2744,26 +2744,28 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .g3-tbl .g10-band.b-ld{top:59.5px;height:64px;}     /* the laddoo row (between the lines at 58 and 125) */
 .g3-tbl .g10-band.b-kk{top:126.5px;height:67px;}    /* the kaju katli row (between 125 and 195) */
 
-/* ================= [fig-g11] page 18 (G11): "चित्र में कुल कितने बच्चे हैं?" — Figma 1114:573 (FLN-by-MJ): page 13's frame as it ended
-   ([fig-g3]: the sweet-shop picture on its card, the table with every row filled — 3 / 3 / 4 / 2, Baloo 2 Bold 44px as page 13's) and
-   three number cards 10 / 12 / 13 (1114:585–595: page 4's 138x121 cards at x 375 / 572 / 769, y 547). All twelve children of the picture
-   are pages 10–13's cut-outs (fig_g3/g4/g5/g6_kid_*), counted left → right ================= */
-.fig-t12.fig-g11 .g3-tbl .box .n{font-size:44px;}
-.fig-t12.fig-g11 .g3-tbl .box .n span{transform:none;}                     /* 1114:624 / 627 centred in their boxes */
-.fig-t12.fig-g11 .g3-tbl .box.kk .n span{transform:translateX(1px);}       /* 1114:625 sits 1px right */
-.fig-t12.fig-g11 .g3-tbl .box.jl .n span{transform:translate(-1px,1px);}   /* 1114:626 ("4") sits 1px left, 1px low */
-.fig-t12.fig-g11 .t12-opt.p0{left:375px;}   /* 1114:585 / 589 */
+/* ================= [fig-g11] page 18 (G11): "चित्र में कुल कितने बच्चे हैं?" — Figma 1114:573 (FLN-by-MJ), revised 2026-11-29: the
+   sweet-shop picture alone, bigger and in the middle — no table (group 1342:1052: the white card 1114:596, 652x374.007 at 314,147; the
+   picture 1114:628, 623.218x351.54 at 328.517,153.693; page 10's corners and shadows) — and the three number cards 10 / 12 / 13 (group
+   1342:1094: 1114:585–595, page 4's 138x121 cards at x 344 / 572 / 800, y 547; each number Bold 64 at 68.5, 60.5 on its card, as page
+   4's). All twelve children of the picture are pages 10–13's cut-outs (fig_g3/g4/g5/g6_kid_*), counted left → right; they, their
+   glows and their number circles are in the picture's px, so they grow with it ================= */
+.fig-t12.fig-g11 .g3-card{left:314px;top:147px;width:652px;height:374.007px;}               /* 1114:596 */
+.fig-t12.fig-g11 .g3-pic{left:328.517px;top:153.693px;width:623.218px;height:351.54px;}     /* 1114:628 */
+/* the picture (1670x942) covers 623.218x351.54 as the frame's object-cover does: y 351.54/942 (its width then fits to 0.001 px) */
+.fig-t12.fig-g11 .g3-pic .g3-scene{left:0;transform:scale(.37318471);}
+.fig-t12.fig-g11 .t12-opt.p0{left:344px;}   /* 1114:585 / 589 */
 .fig-t12.fig-g11 .t12-opt.p1{left:572px;}   /* 1114:586 / 590 */
-.fig-t12.fig-g11 .t12-opt.p2{left:769px;}   /* 1114:587 / 591 */
+.fig-t12.fig-g11 .t12-opt.p2{left:800px;}   /* 1114:587 / 591 */
 .fig-t12.fig-g11 .fig-q-hand{left:calc(641px - 48px / var(--fig-s));}    /* on 12 (the same spot on its card as page 10's) */
-/* the 2nd wrong's count: a small number circle over each child as it is counted (in the picture's px: 84 = 28 on the stage) … */
+/* the 2nd wrong's count: a small number circle over each child as it is counted (in the picture's px: 84 = 31.3 on the stage) … */
 .g3-scene .g11-tag{width:84px;height:84px;box-sizing:border-box;border-radius:50%;background:#002F76;border:7px solid #FFFFFF;
   box-shadow:0 4px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',var(--font-hi);
   font-weight:700;font-size:50px;line-height:1;color:#FFFFFF;z-index:2000;opacity:0;transform:scale(.3);transition:opacity .35s ease;}
 .g3-scene .g11-tag span{display:block;transform:translateY(3px);}
 .g3-scene .g11-tag.on{opacity:1;transform:none;animation:figOptPop .4s cubic-bezier(.2,.7,.3,1) both;}
-/* … and the running count over the picture's top-right corner (the table's count-box look: white, navy, Baloo 2 Bold) */
-.fig-t12.fig-g11 .g11-count{left:620px;top:189px;width:72px;height:62px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;
+/* … and the running count over the picture's top-right corner, 12px in (the table's count-box look: white, navy, Baloo 2 Bold) */
+.fig-t12.fig-g11 .g11-count{left:867.735px;top:165.693px;width:72px;height:62px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;
   border:3px solid #002F76;box-shadow:0 3px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;z-index:3;
   font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:44px;line-height:1;color:#002F76;opacity:0;transform:scale(.3);
   transition:opacity .35s ease;pointer-events:none;}
@@ -10210,9 +10212,10 @@ function figSweetMostRun(wrap, slide){
   slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")) showOpt(0); }, 30000);
 }
 
-/* ---------- [fig-g11] PAGE 18 (G11) = the Figma frame 1114:573 (style [fig-g11]) — page 13's page as it ended, and the cards 10 / 12 / 13 ----------
-     0. once its pictures are decoded, the title bar ("चित्र में कुल कितने बच्चे हैं?"), the sweet-shop picture on its card and the
-        table with every row filled (3 / 3 / 4 / 2) come in together (as pages 10–13);
+/* ---------- [fig-g11] PAGE 18 (G11) = the Figma frame 1114:573 (style [fig-g11]; revised 2026-11-29) — the picture alone, bigger and in the
+   middle (no table), and the cards 10 / 12 / 13 ----------
+     0. once its pictures are decoded, the title bar ("चित्र में कुल कितने बच्चे हैं?") and the sweet-shop picture on its card come
+        in together (as pages 10–13);
      1. "अब आख़िरी सवाल! चित्र में कुल कितने बच्चे हैं? गिनकर सही संख्या पर टैप कीजिए।" (vo_g11_ask); then the cards 10, 12, 13 pop in
         one by one, each with the supplied pop (pages 4–17's);
      2. a wrong tap: the reference's wrong sound + one wiggle, then by the count of wrong taps:
@@ -10226,7 +10229,7 @@ function figSweetMostRun(wrap, slide){
      3. the right tap (12): it turns the correct green; the reference's correct sound and its confetti (+ its confetti sound 250 ms
         later); all twelve children light up together for a moment. Before a third wrong tap, "शाबाश! चित्र में कुल बारह बच्चे हैं।"
         (vo_g11_correct) follows; then the page moves on. The title bar's chip says the page's current instruction again. */
-const FIG_G11 = { id: "G11", image_id: "scn_sweet_count", opts: [10, 12, 13], right: 12, row: null, filled: { ld: 3, kk: 3, jl: 4, gj: 2 },
+const FIG_G11 = { id: "G11", image_id: "scn_sweet_count", opts: [10, 12, 13], right: 12, row: null, filled: {},   // no table (the revised 1114:573)
   kid: "fig_g3_kid_", kids: [], numPx: 44,
   // the twelve children in counting order, left → right (by their middles): image, x, y, w, h in the picture's px (pages 10–13's)
   count: [["fig_g3_kid_1", 144, 472, 159, 374], ["fig_g5_kid_1", 303, 644, 202, 269], ["fig_g6_kid_1", 450, 477, 183, 334],
@@ -10245,17 +10248,19 @@ window.addEventListener("load", ()=> setTimeout(()=>{
 }, 1900));
 function figSweetCountHTML(d, P){
   P = P || FIG_G11;
-  // page 13's page as it ended (pages 10–13's builder: the title bar, the picture, the table all filled, the cards, the hand); the twelve
-  // children go into the picture in depth order (the nearer one over the farther), each with its number circle over its head
-  const base = figSweetQHTML(d, P);
+  // pages 10–13's builder (the title bar, the picture, the cards, the hand) — its table cut out (the revised 1114:573 has none), the
+  // running count in its place; the twelve children go into the picture in depth order (the nearer one over the farther), each with
+  // its number circle over its head
+  const full = figSweetQHTML(d, P);
+  const t0 = full.indexOf('<div class="g3-tbl"'), t1 = full.indexOf('<div class="t12-opt', t0);
+  const base = t0 < 0 || t1 < 0 ? full : full.slice(0, t0) + '<div class="g11-count" aria-hidden="true"><span>1</span></div>' + full.slice(t1);
   const kids = P.count.map((k, i)=> ({ k, i })).sort((a, b)=> (a.k[2] + a.k[4]) - (b.k[2] + b.k[4])).map(({ k, i })=>
     '<div class="g3-kid g11-kid" data-i="' + i + '" style="left:' + k[1] + "px;top:" + k[2] + "px;width:" + k[3] + "px;height:" + k[4] + 'px">' +
     '<img src="assets/Images/' + k[0] + '.webp" alt="" draggable="false"></div>').join("");
   const tags = P.count.map((k, i)=> '<div class="g11-tag" data-i="' + i + '" style="left:' + (k[1] + k[3] / 2 - 42) + "px;top:" + (k[2] - 72) +
     'px"><span>' + (i + 1) + "</span></div>").join("");
   const scene = '<img class="g3-base" src="' + FIG_G3_IMGS[0] + '" alt="" draggable="false">';
-  return base.replace(scene, scene + kids + tags)
-    .replace('<div class="g3-tbl"', '<div class="g11-count" aria-hidden="true"><span>1</span></div><div class="g3-tbl"');
+  return base.replace(scene, scene + kids + tags);
 }
 function figSweetCountRun(wrap, slide){
   const P = FIG_G11;
