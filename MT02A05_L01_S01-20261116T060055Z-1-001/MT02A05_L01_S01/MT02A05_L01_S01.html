@@ -2191,6 +2191,16 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .fig-t12 .t11-tw{left:0;top:0;width:1280px;height:720px;opacity:0;transform-origin:899px 370px;pointer-events:none;}
 .fig-t12.tb-go .t11-tw{animation:t12In .6s cubic-bezier(.2,.8,.3,1) both;}
 .fig-t12 .t11-tw .t11-tbl.t11-n{left:669px;top:220px;opacity:1;}
+/* [vo] page 5's completion line ("हमारा चित्रलेख तैयार है!", vo_t13_done): the finished table lit round its edge (page 6's warm light,
+   without its scale, so the flown faces stay on their rows) and every face in it pulsing once; the line over, the light goes */
+.fig-t12.t13-done .t11-tw .t11-tbl.t11-n{animation:t13DoneOn .6s cubic-bezier(.2,.8,.3,1) both;}
+.fig-t12.t13-done.t13-drel .t11-tw .t11-tbl.t11-n{animation:t13DoneOff .5s ease-in-out both;}
+.fig-t12.t13-done .t11-tw .t11-tbl .sm{animation:t11Pulse .5s ease-in-out both;}
+@keyframes t13DoneOn{0%{box-shadow:0 3px 0 0 rgba(0,0,0,.3),0 0 0 0 rgba(255,206,64,0),0 0 0 0 rgba(255,190,30,0);}
+  55%{box-shadow:0 3px 0 0 rgba(0,0,0,.3),0 0 0 3px rgba(255,206,64,.6),0 0 20px 5px rgba(255,190,30,.42);}
+  100%{box-shadow:0 3px 0 0 rgba(0,0,0,.3),0 0 0 2px rgba(255,206,64,.5),0 0 14px 3px rgba(255,190,30,.32);}}
+@keyframes t13DoneOff{from{box-shadow:0 3px 0 0 rgba(0,0,0,.3),0 0 0 2px rgba(255,206,64,.5),0 0 14px 3px rgba(255,190,30,.32);}
+  to{box-shadow:0 3px 0 0 rgba(0,0,0,.3),0 0 0 0 rgba(255,206,64,0),0 0 0 0 rgba(255,190,30,0);}}
 .fig-t12.tb-go .t11-tw .t11-tbl{animation:none;}
 .fig-t12 .t11-tbl.t11-n .sm{top:94px;}                              /* the car row, filled (1316:342–349; widths set on each) */
 .fig-t12 .t11-tw .t11-title{left:899px;top:185.5px;}                /* 1316:351 (Bold 38 and the header words SemiBold 28, as page 3's) */
@@ -3486,7 +3496,8 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
         "retry": "vo_t13_retry",
         "glow_hint": "vo_t13_hint",
         "show_right": "vo_t13_show",
-        "praise": "vo_t13_correct"
+        "praise": "vo_t13_correct",
+        "done": "vo_t13_done"
       },
       "data": {
         "image_id": "scn_toys_ball",
@@ -3700,7 +3711,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "prompt_hi": "लड्डू के मुकाबले जलेबी खाने वाले बच्चे कम हैं, अधिक हैं या बराबर हैं?",
       "audio": {
         "ask": "vo_g9_ask",
-        "retry": "vo_g9_ask",
+        "retry": "vo_g9_retry",
         "glow_hint": "vo_g9_hint",
         "show_right": "vo_g9_show",
         "praise": "vo_g9_correct"
@@ -4060,7 +4071,8 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "audio": {
         "ask": "vo_p14_ask",
         "hint": "vo_p14_hint",
-        "praise": "vo_p14_correct"
+        "praise": "vo_p14_correct",
+        "done": "vo_game_done"
       },
       "data": {
         "image_id": "scn_sea_total",
@@ -4147,6 +4159,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "vo_t13_hint": "assets/Audio/vo_t13_hint.mp3",
       "vo_t13_show": "assets/Audio/vo_t13_show.mp3",
       "vo_t13_correct": "assets/Audio/vo_t13_correct.mp3",
+      "vo_t13_done": "assets/Audio/vo_t13_done.mp3",
       "vo_t14_ready": "assets/Audio/vo_t14_ready.mp3",
       "vo_t14_ask": "assets/Audio/vo_t14_ask.mp3",
       "vo_t14_retry": "assets/Audio/vo_t14_retry.mp3",
@@ -4202,6 +4215,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "vo_g8_show": "assets/Audio/vo_g8_show.mp3",
       "vo_g8_correct": "assets/Audio/vo_g8_correct.mp3",
       "vo_g9_ask": "assets/Audio/vo_g9_ask.mp3",
+      "vo_g9_retry": "assets/Audio/vo_g9_retry.mp3",
       "vo_g9_hint": "assets/Audio/vo_g9_hint.mp3",
       "vo_g9_show": "assets/Audio/vo_g9_show.mp3",
       "vo_g9_correct": "assets/Audio/vo_g9_correct.mp3",
@@ -4250,6 +4264,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "vo_p14_ask": "assets/Audio/vo_p14_ask.mp3",
       "vo_p14_hint": "assets/Audio/vo_p14_hint.mp3",
       "vo_p14_correct": "assets/Audio/vo_p14_correct.mp3",
+      "vo_game_done": "assets/Audio/vo_game_done.mp3",
       "vo_g4_prompt": "assets/Audio/vo_g4_prompt.mp3",
       "vo_g5_prompt": "assets/Audio/vo_g5_prompt.mp3",
       "vo_g6_prompt": "assets/Audio/vo_g6_prompt.mp3",
@@ -4270,7 +4285,10 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "vo_p8_prompt": "assets/Audio/vo_p8_prompt.mp3"
     },
     "audio_text": {
-      "vo_landing": "नमस्ते! आज हम तालिका और चित्रालेख से जानकारी खोजेंगे।",
+      "vo_t13_done": "हमारा चित्रलेख तैयार है!",
+      "vo_game_done": "शाबाश! खेल पूरा हुआ!",
+      "vo_g9_retry": "जलेबी खाने वाले बच्चों की संख्या, लड्डू खाने वाले बच्चों से कम है, अधिक है या बराबर है?",
+      "vo_landing": "नमस्ते दोस्त, मैं हूँ स्विफ्टी! आइए, चीज़ों को गिनकर उनकी संख्या तालिका और चित्रलेख में दिखाएँ।",
       "vo_well_done": "शाबाश, जानकारी खोजी! तुमने तालिका और चित्रालेख पढ़ना सीख लिया!",
       "vo_try_again_read": "फिर से देखो।",
       "vo_hint_read": "पहले सही पंक्ति ढूँढो, फिर उसे ध्यान से पढ़ो।",
@@ -4287,7 +4305,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "vo_total_3": "कुल तीन",
       "vo_t1_story": "इस एक्वेरियम में अलग-अलग रंगों की मछलियाँ हैं। चलो, गिनकर उनकी संख्या दर्ज करें।",
       "vo_t1_story_a": "इस एक्वेरियम में अलग-अलग रंगों की मछलियाँ हैं।",
-      "vo_t1_story_b": "चलो, गिनकर उनकी संख्या दर्ज करें।",
+      "vo_t1_story_b": "आइए, गिनकर उनकी संख्या लिखें।",
       "vo_t1_story_c": "तीन पीली मछलियाँ। पीली मछली के आगे तालिका में 3 लिखा है।",
       "vo_t1_pink_prompt": "अब गुलाबी मछलियाँ देखें।",
       "vo_t1_pink_conclude": "गुलाबी मछलियाँ दो हैं, इसलिए इनके सामने दो लिखा है।",
@@ -4322,7 +4340,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "vo_t12_hint": "चमकती हुई गेंदों को गिनिए। हर गेंद के लिए एक चेहरा चुनिए।",
       "vo_t12_show": "छह गेंदों के लिए छह चेहरे। छह पर टैप कीजिए।",
       "vo_t12_correct": "शाबाश! छह गेंदों के लिए छह चेहरे।",
-      "vo_t13_ask": "अब टेडी को देखिए। टेडी की पंक्ति में कितनी स्माइली आएँगी? सही संख्या पर टैप कीजिए।",
+      "vo_t13_ask": "अब टेडी को देखिए। टेडी की पंक्ति में कितने चेहरे आएँगे? सही संख्या पर टैप कीजिए।",
       "vo_t13_retry": "टेडी की पंक्ति में कितने चेहरे आएँगे? सही संख्या पर टैप कीजिए।",
       "vo_t13_hint": "चमकते हुए टेडी गिनिए। हर टेडी के लिए एक चेहरा चुनिए।",
       "vo_t13_show": "चार टेडी के लिए चार चेहरे। चार पर टैप कीजिए।",
@@ -4347,7 +4365,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "vo_t13_story": "गेंदें कितनी हैं? गेंद की पंक्ति के बिंदु गिनो — एक, दो, तीन। 3 बिंदु, यानी 3 गेंदें।",
       "vo_t15_story": "चित्रालेख में भी 3 जोड़ियाँ बनीं, 2 कार-बिंदु अकेले बचे। 5 घटा 3 बराबर 2। कारें 2 ज़्यादा, गेंदें 2 कम।",
       "vo_t2_prompt": "पहले पीली मछलियाँ गिनते हैं।",
-      "vo_t2_conclude": "ये तीन पीली मछलियाँ हैं।",
+      "vo_t2_conclude": "तीन पीली मछलियाँ हैं।",
       "vo_num_4": "चार",
       "vo_num_5": "पाँच",
       "vo_total_5": "कुल पाँच",
@@ -7903,7 +7921,7 @@ const FIG_AQ_STEP_GAP_MS  = 420;   // a number spoken + written → the next fis
 const FIG_AQ_CUE_MS       = 600;   // the small light's flight, fish → the yellow row's box
 const FIG_AQ_COUNT_BUB_VOL = 0.392; // each counted fish's bubble (auto counts and the child's taps alike): 30% below full volume, then 30% lower again, then 20% lower again (0.7 x 0.7 x 0.8)
 const FIG_AQ_CONCLUDE_MS  = 400;   // the 3 written → "ये तीन पीली मछलियाँ हैं।" (page 2's 400)
-const FIG_AQ_TEEN_AT      = 0.40;  // s into vo_t2_conclude where "तीन" starts (measured: "ये" .10–.34, "तीन" from .41)
+const FIG_AQ_TEEN_AT      = 0.29;  // s into vo_t2_conclude where "तीन" starts (its first word: "तीन पीली मछलियाँ हैं।", the 2026-11-30 recording)
 const FIG_AQ_RECAP_MS     = 500;   // that line's end → "तीन पीली मछलियाँ। … 3 लिखा है।" (the old T3's line)
 const FIG_AQ_YELLOW = [0, 1, 2];   // the aquarium's yellow fish (FIG_AQ_LAYERS.fish, the top row), left → right
 /* [fig-t1] then the pink fish */
@@ -7911,13 +7929,13 @@ const FIG_AQ_PINK = [3, 4];        // the aquarium's pink fish (FIG_AQ_LAYERS.fi
 const FIG_AQ_HOLD_MS     = 400;    // the last yellow line's end (the 3 navy again, still held) → the release
 const FIG_AQ_RELEASE_MS  = 400;    // the release (back to their own size, the CSS's figYRelease / figNumRelease)
 const FIG_AQ_PINK_MS     = 300;    // released → "अब गुलाबी मछलियाँ देखें।"
-const FIG_AQ_DO_AT       = 1.41;   // s into vo_t1_pink_conclude where the first "दो" starts (its release at 1.42–1.43)
+const FIG_AQ_DO_AT       = 1.54;   // s into vo_t1_pink_conclude where the first "दो" starts ("गुलाबी मछलियाँ दो हैं, …")
 /* [fig-t1] then the child's turn: the purple fish, tapped */
 const FIG_AQ_PURPLE = [5, 6, 7, 8];   // the aquarium's purple fish (FIG_AQ_LAYERS.fish, the bottom row), left → right
 const FIG_AQ_PURPLE_MS   = 300;    // the pink fish released → "अब आपकी बारी! …"
 const FIG_AQ_TAP_OPEN_MS = 9000;   // the purple fish take taps once that line is over — or, if it stalls, after this long
 const FIG_AQ_TAP_STEP_MS = 5000;   // a tapped fish's count never waits longer than this on its number's clip
-const FIG_AQ_CHAR_AT     = 1.13;   // s into vo_t1_purple_conclude where the first "चार" starts (its च, after "शाबाश!")
+const FIG_AQ_CHAR_AT     = 1.78;   // s into vo_t1_purple_conclude where the first "चार" starts (its च, after "शाबाश!")
 const FIG_AQ_END_WATCH_MS = 20000; // after the 4th tap: if the last line stalls, show the 4 and move on anyway
 /* [fig-t1] then the question: the aquarium leaves, "किस रंग की मछलियाँ सबसे ज़्यादा हैं?" and its options, the hand's tap */
 const FIG_AQ_MOST_MS      = 400;   // the purple fish and its 4 released → the aquarium leaves
@@ -7933,7 +7951,7 @@ const FIG_AQ_TAP_AT_MS    = 585;   // the finger at its lowest (45% of the beat)
 const FIG_AQ_TAP_SFX_MS   = 500;   // the bubble pop starts here, so its main burst (.09–.25 s into it) lands with the touch and the ripples
 const FIG_AQ_TAP_POP_VOL  = 0.175; // the tap's bubble pop (sfx_tap_bubble_pop): levelled to the counting bubble's loudness (0.25), then 30% lower
 const FIG_AQ_ANSWER_MS    = 1550;  // the hand shown → "चार सबसे बड़ी संख्या है। …" (a beat after the hand has gone)
-const FIG_AQ_MOST_CHAR_AT = 0.10;  // s into vo_t1_most_conclude where "चार" starts (its च)
+const FIG_AQ_MOST_CHAR_AT = 0.32;  // s into vo_t1_most_conclude where "चार" starts (its च)
 const FIG_AQ_MOST_WATCH_MS = 30000;   // from the aquarium's exit: if a clip stalls, show the answer and move on anyway
 const figTextPop = ()=> _tone([720], "sine", 0.10, 0.07);   // the reference's (hi02h12l01s01) text-appearing sound: its sfxPopSoft, the engine's own _tone
 /* [fig-t1] then the second question: "किस रंग की मछलियाँ सबसे कम हैं?", answered by the child's own tap */
@@ -7947,7 +7965,7 @@ const FIG_AQ_WRONG_VOL    = 0.85;  // the reference's wrong-answer sound (sfx_wr
 const FIG_AQ_WRONG_LOCK_MS = 750;  // a wrong tap: no tap is taken while its sound (.75 s) plays (the reference's [tap-lock])
 const FIG_AQ_WG_MS = 640, FIG_AQ_WG_REL_MS = 260;   // the reference's wrong select: .wg-wrong 640 ms, then .wg-rel 260 ms
 const FIG_AQ_LEAST_ANSWER_MS = 600;   // the right tap (its bubble pop) → "शाबाश! दो सबसे छोटी संख्या है। …"
-const FIG_AQ_LEAST_DO_AT  = 1.13;  // s into vo_t1_least_conclude where "दो" starts (after "शाबाश!")
+const FIG_AQ_LEAST_DO_AT  = 1.59;  // s into vo_t1_least_conclude where "दो" starts (after "शाबाश!")
 const FIG_AQ_LEAST_WATCH_MS = 25000;   // after the right tap: if a clip stalls, show the 2 and move on anyway
 /* [fig-t1] then the totals: the aquarium back, the totals table, 3 + 2 = 5, 5 + 4 = 9 */
 const FIG_AQ_TOTAL_MS     = 400;   // the 2 released → the question and the table leave
@@ -8670,9 +8688,9 @@ const FIG_TS_BLINK_LEN_MS = 860, FIG_TS_WINK_LEN_MS = 1050;   // each one's whol
 // word onsets, s into each clip (where each word was placed in the joined line — see the recipe, vo_t11_recipe.py)
 const FIG_TS_AT = {
   smiley: 1.827,                                                // vo_t11_smiley_intro (3.65 s): "एक" of "एक स्माइली"
-  one: 2.225,                                                   // vo_t11_meaning (3.09 s): the 2nd "एक" ("एक खिलौना")
-  count: [0.12, 1.07, 2.02, 2.97, 3.92, 4.87, 5.82, 6.77],      // vo_t11_count8 (7.23 s): एक … आठ, one every .95 s
-  aath: 0.132, aath2: 3.596                                     // vo_t11_conclude (4.99 s): "आठ कारें" (1st "आठ"), "आठ स्माइली" (2nd "आठ")
+  one: 1.86,                                                   // vo_t11_meaning (3.26 s): the 2nd "एक" ("एक खिलौना")
+  count: [0.34, 1.42, 2.79, 4.09, 5.51, 6.88, 8.32, 9.66],      // vo_t11_count8 (10.54 s): एक … आठ, each where its sound starts after the pause
+  aath: 0.33, aath2: 3.18                                     // vo_t11_conclude (4.42 s): "आठ कारें" (1st "आठ"), "आठ स्माइली" (2nd "आठ")
 };
 function figToysHTML(d){
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -8933,8 +8951,8 @@ const FIG_TB_PAGES = {
          faceTop: 392, faceAt: [[824, 48], [860, 48], [895, 49], [931, 49], [967, 48], [1003, 48]],
          // word onsets, s into each clip (vo_t12_recipe.py)
          at: { ask1: 0.46, ask2: 2.255,          // vo_t12_ask (7.91 s): "गेंदों को देखिए", "गेंदों की पंक्ति"
-               pulse: 0.123, ginie: 1.728,       // vo_t12_hint (5.45 s): "चमकती", "गिनिए"
-               show: 2.886,                      // vo_t12_show (4.49 s): "छह पर"
+               pulse: 0.29, ginie: 1.7,       // vo_t12_hint (5.02 s): "चमकती", "गिनिए"
+               show: 2.99,                      // vo_t12_show (4.49 s): "छह पर"
                praise1: 1.147, praise2: 2.655 } },   // vo_t12_correct (3.60 s): "छह गेंदों", "छह चेहरे"
   T13: { image_id: "scn_toys_ball", title: "टेडी की पंक्ति में कितनी स्माइली आएँगी?", toy: "teddy", icon: "ic-teddy", n: 4,
          opts: [3, 5, 4], right: 4, ballRow: true, hintKey: true,
@@ -8945,10 +8963,10 @@ const FIG_TB_PAGES = {
          // the right tap's faces land in the teddy row (frame px): one under each of the car row's first four smileys
          faceTop: 467, faceAt: [[824, 48], [860, 48], [895, 49], [931, 49]],
          // word onsets, s into each clip (vo_t13_recipe.py)
-         at: { ask1: 0.435, ask2: 2.055,         // vo_t13_ask (7.53 s): "टेडी को देखिए", "टेडी की पंक्ति"
+         at: { ask1: 0.6, ask2: 2.1,         // vo_t13_ask (6.82 s): "टेडी को देखिए", "टेडी की पंक्ति"
                pulse: 0.12, ginie: 1.353, key: 2.362,   // vo_t13_hint (5.00 s): "चमकते", "गिनिए", "हर टेडी के लिए एक चेहरा"
-               show: 2.641,                      // vo_t13_show (4.26 s): "चार पर"
-               praise1: 1.15, praise2: 2.355 } } // vo_t13_correct (3.33 s): "चार टेडी", "चार चेहरे"
+               show: 2.96,                      // vo_t13_show (4.70 s): "चार पर"
+               praise1: 1.89, praise2: 3.02 } } // vo_t13_correct (4.58 s): "चार टेडी", "चार चेहरे"
 };
 function figBallsPage(slide){
   if(!slide || slide.type !== "STORY_SCENE" || !slide.data) return null;
@@ -8964,7 +8982,7 @@ const FIG_TB_IMGS = ["fig_t10_cb_open", "fig_t10_toy_car", "fig_t10_toy_ball", "
   .concat([3771, 3772, 3773, 3779, 3785].map(n => "assets/UI/fig_t11_sh_" + n + ".svg"), [3784, 3785].map(n => "assets/UI/fig_t12_sh_" + n + ".svg"),
           [7, 12, 11, 18].map(n => "assets/UI/fig_t11_line" + n + ".svg"), ["assets/UI/nudge_hand_new.svg"]);
 const FIG_TB_SOUNDS = ["vo_t12_ask", "vo_t12_retry", "vo_t12_hint", "vo_t12_show", "vo_t12_correct",
-                       "vo_t13_ask", "vo_t13_retry", "vo_t13_hint", "vo_t13_show", "vo_t13_correct"].map(n => "assets/Audio/" + n + ".mp3")
+                       "vo_t13_ask", "vo_t13_retry", "vo_t13_hint", "vo_t13_show", "vo_t13_correct", "vo_t13_done"].map(n => "assets/Audio/" + n + ".mp3")
   .concat(["sfx_option_pop", "sfx_wrong_new", "sfx_correct_feedback", "sfx_confetti_std"].map(n => SFX_DIR + n + ".ogg"));
 const FIG_TB_SAY_MS      = 1200;   // the landing (.7 s) and a beat → the question's line
 const FIG_TB_REL_AT_MS   = 300;    // the line's end → the balls let go
@@ -9217,7 +9235,17 @@ function figBallsRun(wrap, slide){
     const finish = ()=>{
       if(!live()) return;
       if(icRow && icRow.classList.contains("hl")) icRow.classList.add("rel");
+      if(audioFor(slide, "done")){ slideLater(completed, 300); return; }   // [vo] page 5: its completion line first
       slideLater(()=> completeSlide(praise), FIG_TB_DONE_MS);
+    };
+    // [vo] page 5 (vo_t13_done, the PPT's completion line, 2026-11-30): "हमारा चित्रलेख तैयार है!" — the finished table lit round its
+    // edge (page 6's light) and every face in it pulsing once as it is said; the line over, the light goes and the page moves on
+    const completed = ()=>{
+      if(!live()) return;
+      wrap.classList.remove("t13-drel"); wrap.classList.add("t13-done");
+      faces.forEach(f =>{ f.classList.remove("pulse"); void f.offsetWidth; f.classList.add("pulse"); });
+      say("done", [], ()=> slideLater(()=>{ if(!live()) return; wrap.classList.add("t13-drel");
+        slideLater(()=> completeSlide(praise), FIG_TB_DONE_MS); }, 300));
     };
     if(praise){
       slideLater(()=> say("praise", [{ at: P.at.praise1, fn: ()=> toys.forEach(b =>{ b.classList.remove("ph", "rel", "pulse", "glow", "unglow"); restart(b, "cpulse"); }) },
@@ -9309,13 +9337,13 @@ const FIG_PC_PAGES = {
          // word onsets, s into each clip (vo_t14_recipe.py)
          at: { rows: 1.03,                 // vo_t14_hint (5.98 s): "किस (पंक्ति)" — the rows pulse from here
                faces: 1.482, pic: 3.723, hand: 5.687,   // vo_t14_show (7.87 s): "आठ चेहरे", "(इसलिए) कारें सबसे", "कारों के चित्र"
-               unlight: 2.545 } },      // vo_t14_correct (4.29 s): the 2nd "कारें" (after "शाबाश! आठ कारें हैं।")
+               unlight: 3.38 } },      // vo_t14_correct (5.57 s): the 2nd "कारें" (after "शाबाश! आठ कारें हैं।")
   T15: { image_id: "scn_toys_pair", right: "teddy", row: 2, ready: false,
          nt: true,   // 1337:995 (style [fig-t15n])
          // word onsets, s into each clip (vo_t15_recipe.py)
-         at: { rows: 1.03,                 // vo_t15_hint (5.85 s): "किस (पंक्ति)"
-               faces: 1.497, pic: 3.033, hand: 4.823,   // vo_t15_show (6.95 s): "चार चेहरे", the 2nd "टेडी" (टेडी सबसे कम), the 3rd "टेडी" (टेडी के चित्र)
-               unlight: 2.42 } } };     // vo_t15_correct (3.90 s): the 2nd "टेडी" (after "शाबाश! चार टेडी हैं।")
+         at: { rows: 1.36,                 // vo_t15_hint (5.90 s): "किस (पंक्ति)"
+               faces: 1.68, pic: 3.19, hand: 5.01,   // vo_t15_show (7.06 s): "चार चेहरे", the 2nd "टेडी" (टेडी सबसे कम), the 3rd "टेडी" (टेडी के चित्र)
+               unlight: 2.85 } } };     // vo_t15_correct (4.46 s): the 2nd "टेडी" (after "शाबाश! चार टेडी हैं।")
 // [fig-g1] page 8 (G1, Figma 1053:548): the same frame, a guided page; word cards कम / अधिक / बराबर (अधिक right); its 2nd-wrong help
 // pairs the car and ball rows' faces (cmp)
 // [fig-g1n] page 8 itself (2026-11-29, style [fig-g1n]): on Figma 1316:846 — page 7's screen (style [fig-t15n]), its own question
@@ -9324,8 +9352,8 @@ FIG_PC_PAGES.G1 = { image_id: "scn_toys_full", right: "more", row: 0, ready: fal
   nt: true,   // 1316:846 (styles [fig-t15n] / [fig-g1n])
   opts: [{ k: "less", word: "कम", pic: false }, { k: "more", word: "अधिक", pic: false }, { k: "equal", word: "बराबर", pic: false }],
   // word onsets, s into each clip (vo_g1_recipe.py)
-  at: { rows: 0.235, pairs: 1.896,        // vo_g1_hint (5.88 s): "दोनों (पंक्तियों)" — both rows lit; "मिलाकर" — the pairs, one at a time
-        extra: 1.51, hand: 5.435,         // vo_g1_show (7.00 s): "चेहरे ज़्यादा" — the two extra faces; the 2nd "अधिक" (अधिक पर टैप) — the hand
+  at: { rows: 0.31, pairs: 1.86,        // vo_g1_hint (5.38 s): "दोनों (पंक्तियों)" — both rows lit; "मिलाकर" — the pairs, one at a time
+        extra: 1.97, hand: 6.16,         // vo_g1_show (7.78 s): "चेहरे ज़्यादा" — the two extra faces; the 2nd "अधिक" (अधिक पर टैप) — the hand
         unlight: 3.742 } };                    // vo_g1_correct (5.90 s): the 2nd "कारें" (after "… छह गेंदें हैं।")
 const FIG_PC_PAIR_GAP_MS = 380;    // G1's 2nd wrong: one pair → the next
 const FIG_PC_CMP_HOLD_MS = 1500;   // … the line over → the lights and the lines fade (before the next tap)
@@ -9724,7 +9752,7 @@ function figPictoRun(wrap, slide){
 const FIG_G3 = { id: "G3", image_id: "scn_sweet_table", opts: [2, 3, 4, 5], right: 3, row: "ld", filled: {}, kid: "fig_g3_kid_", numPx: 40,
   nc: true,   // [fig-g3n] the revised 1047:274's cards (2026-11-29; pages 10–13)
   // word onsets, s into each clip (vo_g3_recipe.py)
-  at: {"glow": 0.12, "count": 1.625, "hand": 3.56} };
+  at: {"glow": 0.12, "count": 1.625, "hand": 3.73} };
 const FIG_G3_KIDS = [[144, 472, 159, 374], [776, 215, 123, 302], [1006, 478, 157, 299]];   // left → right: x, y, w, h in the picture's px
 FIG_G3.kids = FIG_G3_KIDS;
 /* [fig-g4] PAGE 11 (G4) = the Figma frame 1114:355: page 10's page and flow, for काजू कतली — the laddoo row's 3 written in, the cards
@@ -9735,7 +9763,7 @@ const FIG_G4 = { id: "G4", image_id: "scn_sweet_table", opts: [4, 2, 3, 5], righ
   nc: true,   // [fig-g3n] the revised 1114:355's cards (2026-11-29: page 10's new ones)
   kids: [[565, 641, 191, 272], [915, 232, 167, 282], [1481, 319, 176, 350]],   // left → right: x, y, w, h in the picture's px
   // word onsets, s into each clip (vo_g3_recipe.py / vo_g4_recipe.py)
-  at: {"glow": 0.12, "count": 1.625, "hand": 3.92} };
+  at: {"glow": 0.12, "count": 1.625, "hand": 4.08} };
 /* [fig-g5] PAGE 12 (G5) = the Figma frame 1114:408: the same page and flow for जलेबी — the laddoo and kaju katli rows' 3s written in,
    the cards 3 / 5 / 2 / 4 (4 is the right one), the jalebi row's box the one the 4 flies into, its own four children glowing (the girl
    in yellow on the mat, the girl in the orange dress, the boy in blue on the bench, the boy in red on the stool); the lines vo_g5_ask
@@ -10015,7 +10043,7 @@ const FIG_G7 = { id: "G7", image_id: "scn_sweet_most", right: "jl", filled: { ld
          { k: "gj", word: "गुलाब जामुन", img: "fig_g3_jamun",  pic: [2, 20, 72, 72],   w: [155.5, 56, 35] }],
   icon: "fig_g3_jalebi",                 // the answer row's picture in the table
   // word onsets, s into each clip (vo_g7_recipe.py)
-  at: { sabse: 0.928, char: 0.14, icon: 3.456, hand: 5.229 } };
+  at: { sabse: 1.26, char: 0.34, icon: 3.88, hand: 5.85 } };
 /* [fig-g8] PAGE 15 (G8) = the Figma frame 1057:967: page 14's page and flow for "सबसे कम" — the same table and cards, but it opens with
    the table already at the middle (title bar and table in together; no picture, no move); the answer is गुलाब जामुन (2): on the 3rd wrong
    tap its 2 lights up on "दो", its picture in the table on "(बच्चे) गुलाब जामुन", the hand on "गुलाब जामुन पर टैप"; on the right tap
@@ -10024,7 +10052,7 @@ const FIG_G7 = { id: "G7", image_id: "scn_sweet_most", right: "jl", filled: { ld
 const FIG_G8 = { id: "G8", image_id: "scn_sweet_least", right: "gj", filled: FIG_G7.filled, opts: FIG_G7.opts,
   icon: "fig_g3_jamun", mid: true,
   // word onsets, s into each clip (vo_g8_recipe.py)
-  at: { sabse: 0.942, char: 0.15, icon: 3.295, hand: 5.535 } };
+  at: { sabse: 1.11, char: 0.15, icon: 3.295, hand: 5.535 } };
 /* [fig-g9] PAGE 16 (G9) = the Figma frame 1057:1025: page 15's page and flow for "लड्डू के मुकाबले जलेबी …" — the same table, at the
    middle from the start, and the word cards कम / अधिक / बराबर; the answer is अधिक (jalebi 4 > laddoo 3). 2nd wrong: from "संख्याएँ"
    the four number boxes pulse one after another (as pages 14–15); 3rd wrong: कम and बराबर switch off, on "चार" the jalebi row's 4
@@ -10039,7 +10067,7 @@ const FIG_G9 = { id: "G9", image_id: "scn_sweet_compare", right: "ad", row: "jl"
          { k: "bb", word: "बराबर", w: [137.5, 56.98, 45] }],
   icon: "fig_g3_jalebi", mid: true,
   // word onsets, s into each clip (vo_g9_recipe.py): the pulses from "संख्याएँ"; चार, its end; the 2nd अधिक
-  at: { sabse: 2.477, char: 0.135, icon: 0.495, hand: 2.344 } };
+  at: { sabse: 2.6, char: 0.29, icon: 0.74, hand: 2.91 } };
 /* [fig-g10] PAGE 17 (G10) = the Figma frame 1058:1089: page 16's page for "लड्डू … काजू कतली … कम, अधिक या बराबर?" — the same table,
    at the middle from the start, the same word cards; the answer is बराबर (3 = 3). 2nd wrong: on "दोनों मिठाइयों" the laddoo and kaju
    katli rows light up, from "संख्याएँ" the 3 in each row pulses, one after the other; the line over, the lights fade (all cards stay
@@ -10054,7 +10082,7 @@ const FIG_G10 = { id: "G10", image_id: "scn_sweet_equal", right: "bb", rows: ["l
          { k: "bb", word: "बराबर", w: [137.5, 56.98, 45] }],
   icon: null, mid: true, stay: true,
   // word onsets, s into each clip (vo_g10_recipe.py): "दोनों (मिठाइयों)", "संख्याएँ"; the first "तीन", the 2nd "बराबर"
-  at: { rows: 0.235, sabse: 2.427, char: 0.135, hand: 7.066 } };
+  at: { rows: 0.35, sabse: 2.22, char: 0.32, hand: 6.13 } };
 const FIG_G10_ROWS_MS = 1500;   // the right tap: how long the two rows stay lit
 const FIG_G7_MOVE_AT_MS  = 1200;   // all in (t12In, .6 s) and a beat → the picture out, the table to the middle …
 const FIG_G7_MOVE_MS     = 1500;   // … that move (page 1's table: figAqTblIn's length) …
@@ -10068,7 +10096,7 @@ function figSMP(slide){   // page 14's or page 15's values
 function figSweetMost(slide){ return !!figSMP(slide); }   // pages 14–17
 const FIG_G7_SOUNDS = ["vo_g7_ask", "vo_g7_hint", "vo_g7_show", "vo_g7_correct",
                        "vo_g8_ask", "vo_g8_retry", "vo_g8_hint", "vo_g8_show", "vo_g8_correct",
-                       "vo_g9_ask", "vo_g9_hint", "vo_g9_show", "vo_g9_correct",
+                       "vo_g9_ask", "vo_g9_retry", "vo_g9_hint", "vo_g9_show", "vo_g9_correct",
                        "vo_g10_ask", "vo_g10_retry", "vo_g10_hint", "vo_g10_show", "vo_g10_correct"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_G7_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
@@ -10294,7 +10322,7 @@ const FIG_G11 = { id: "G11", image_id: "scn_sweet_count", opts: [10, 12, 13], ri
           ["fig_g5_kid_3", 844, 460, 155, 321], ["fig_g4_kid_2", 915, 232, 167, 282], ["fig_g3_kid_3", 1006, 478, 157, 299],
           ["fig_g6_kid_2", 1145, 473, 156, 305], ["fig_g5_kid_4", 1307, 366, 201, 330], ["fig_g4_kid_3", 1481, 319, 176, 350]],
   // word onsets, s into each clip (vo_g11_recipe.py): एक … बारह (vo_g11_hint); the 2nd "बारह" (vo_g11_show)
-  at: { n: [1.999, 2.899, 3.799, 4.699, 5.599, 6.499, 7.399, 8.299, 9.199, 10.099, 10.999, 11.899], hand: 2.58 } };
+  at: { n: [2.5, 3.53, 4.77, 6.02, 7.34, 8.62, 9.89, 11.18, 12.39, 13.68, 15.02, 16.41], hand: 3.11 } };
 const FIG_G11_ALL_MS = 1800;   // the right tap: how long all twelve children stay lit
 function figSweetCount(slide){   // page 18
   return !!(slide && slide.type === "STORY_SCENE" && slide.data && slide.id === FIG_G11.id && slide.data.image_id === FIG_G11.image_id);
@@ -10517,7 +10545,7 @@ const FIG_P1 = { id: "P1", image_id: "scn_beach_pier",
   // 6 frames, so a frame every 88.8 ms); after the 12th step it walks on to frame 74 (= 2: both feet down) and stops
   steps: { t0: 0.08, dt: 0.5327, f0: 4, per: 6, stop: 74, ease: 0.5 },
   // the line's word onsets, s into vo_p1_intro (vo_p1_recipe.py); a word comes in 40 ms before it is heard
-  at: { aao: 0.10, doston: 0.51, machhli: 1.325, pakden: 1.915 }, lead: 0.04,
+  at: { aao: 0.3, doston: 0.58, machhli: 0.92, pakden: 1.62 }, lead: 0.04,
   // the page's beats (s): the walk after the page is in, the turn after the walk, the cloud, the line, the shell after the line
   beat: { walk: 0.45, turn: 0.08, cloud: 0.12, say: 0.38, shell: 0.35, ready: 0.32 },
   // after the tap (s): the zoom to the middle (0.1 + 1.2 s, the reference letter page's zoom), a beat on 1161:113's screen, the opening;
@@ -10973,7 +11001,7 @@ const FIG_P2 = { id: "P2", image_id: "scn_fishing_game",
   // the ocean loop's swell, 10 per s on its own clock (a = calm … z = a wave breaking)
   swell: "rqqrqrtsrrqppsvxxzwronkihhiijiifgehfiiiggecglpvwuqpkggheddcacacdggijmlljihlorsvxxzzzzzvsoppprqvxzzxspprusromlprrtuqnlihimotsrnlmlllpnqqqnnkjjkjihgeecbbaabcegffgdehhhnrsvxtokigiklmlkmmljmjjkkijklopoomifebdcedebeehhhklnrvvvussrtrspqnnnnlmmoonlieebabbaadcdcbaaadfeeddefeecaaaaaaaaacgikkljjhhhihgeghhgfcaadgjlnnomnruxzyvtqptromjdccejmmnnkklmkhdcaadeccbaehlmrrrsuuvuwvsooljhihkknpspsrprvzzzzzzzzzyusqonoprsvtrqqpqrpnmlkkhfcaaaaabfgiiddfggijlkmkhdbaaaaaaaaaabfiijhhhikomopoknonnoiecacgikmlkmoponnjhhhffkllllgecdehlqsqooopsutststsspnlmlmmqtvyzxxwuvspnlfeeeefffdcbaabcdffgfhhhgffecdfgjmnoponmjhfdfggeecdegfgghilosuxyvvsrqqmmkkkmnpqqssruzzzzzyyyywus",
   // the lines' word onsets (s into each clip: vo_p2_recipe.py); the hand's finger touches on "टैप"
-  vo: { intro: { tap: 3.214, phir: 5.494 }, demo: { tap: 2.426 }, tap: { tap: 0.720 } },
+  vo: { intro: { tap: 3.4, phir: 5.31 }, demo: { tap: 2.41 }, tap: { tap: 0.96 } },
   // beats (s): the line after the page is in; the board after the line; the cast after the board; the fish after the cast; ...
   beat: { say: 0.6, board: 0.25, cast: 0.75, fish: 0.35, nudge: 2.0, idle: 7.0, end: 0.45 },
   blink: { first: 3.0, every: 11 },     // the bird blinks 3 s after the page is in, then every 11 s
@@ -11076,7 +11104,7 @@ const FIG_P9 = Object.assign({}, FIG_P2, { id: "P9", image_id: "scn_sea_creature
                    mouth: [23.52, -14.26] },
           shark: FIG_P2.fish.shark },
   // its lines' word onsets (s): page 20's tutorial line; its own tap line's "टैप" (vo_p9_recipe.py)
-  vo: { demo: { tap: 2.426 }, tap: { tap: 0.720 } } });
+  vo: { demo: { tap: 2.41 }, tap: { tap: 0.89 } } });
 const FIG_FISH = [FIG_P2, FIG_P9];
 function figFishCfg(slide){   // page 20 / page 27: the page's game (null: not one of them)
   if(!(slide && slide.type === "STORY_SCENE" && slide.data)) return null;
@@ -12172,7 +12200,7 @@ const FIG_P3 = { id: "P3", image_id: "scn_fish_total",
   opts: [{ k: 14, text: "14", top: 573, size: 64, cx: 304.5 }, { k: 15, text: "15", top: 573, size: 64, cx: 640.5 },
          { k: 16, text: "16", top: 573, size: 64, cx: 970.5 }], right: 15,
   // the hint line's words (s into vo_p3_hint, from its recipe): the rows light, the total shows / changes on them
-  vo: { hint: { char: 0.06, do: 0.666, chhah1: 1.484, teen: 2.882, nau1: 3.713, chhah3: 4.932, pandrah: 5.82 } },
+  vo: { hint: { char: 0.32, do: 1.06, chhah1: 2.05, teen: 3.79, nau1: 4.5, chhah3: 6.3, pandrah: 6.89 } },
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
 /* ---------- [fig-p4] PAGE 22 (P4) = the Figma frame 1217:359 (page 21's board: how many red fish?) (style [fig-p3] + [fig-p4]) ----------
    [fig-p4n] since 2026-11-29 on Figma 1358:1217 — page 21's new frame (1347:1095) pixel for pixel but for its title ("कितनी लाल मछलियाँ
@@ -12202,7 +12230,7 @@ const FIG_P4 = { id: "P4", image_id: "scn_fish_total", cls: "fig-sea fig-p3n fig
          { k: 4, text: "4", top: 573, size: 64, cx: 970.5 }], right: 4,
   row: 0,   // the row the question is about (red)
   // the hint line's words (s into vo_p4_hint, from its recipe): the red row lights on its colour's word (लाल); the numbers 1–4 come on n[0..3]
-  vo: { hint: { word: 0.06, n: [0.427, 0.891, 1.355, 1.819] } },   // n: even steps from मछलियों (0.427) to देखिए (1.819)
+  vo: { hint: { word: 0.33, n: [0.72, 1.12, 1.52, 1.92] } },   // n: even steps from मछलियों (0.72) to देखिए (1.92)
   hold: 5.0,   // s the finished hint (all four numbers) stays before it goes
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
 /* ---------- [fig-p5] PAGE 23 (P5) = the Figma frame 1217:402 (page 21's board: how many green fish?) (style [fig-p3] + [fig-p5]) ----------
@@ -12280,7 +12308,7 @@ const FIG_P7 = { id: "P7", image_id: "scn_fish_total", cls: "fig-sea fig-p3n fig
   row: 1,   // the green row (the fewest: 2)
   emph: { lightAll: true, labels: true, dimOthers: true },
   // the hint line's words (s into vo_p7_hint, from its recipe): rows[i] = row i lit + numbered (सबसे, छोटी, संख्या, देखिए); pulse = उसके
-  vo: { hint: { rows: [0.06, 0.45, 0.85, 1.30], pulse: 2.30 } },
+  vo: { hint: { rows: [0.47, 0.99, 1.38, 1.82], pulse: 2.68 } },
   hold: 5.0,   // s the emphasised hint stays (from उसके) before it goes
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
 /* ---------- [fig-p8] PAGE 26 (P8) = the Figma frame 1217:551 (page 21's board: orange against yellow) (style [fig-p3] + [fig-p8]) ----------
@@ -12305,7 +12333,7 @@ const FIG_P8 = { id: "P8", image_id: "scn_fish_total", cls: "fig-sea fig-p3n fig
   opts: [{ k: "kam", text: "कम", top: 586, size: 45, cx: 303.5 }, { k: "adhik", text: "अधिक", top: 586, size: 45, cx: 640.5 },
          { k: "barabar", text: "बराबर", top: 586, size: 45, cx: 976.5 }], right: "adhik",   // (1 px over the boxes' 587: the ink where Figma's is)
   // the hint line's words (s into vo_p8_hint, from its recipe): the orange row (3) on छह, the yellow row (2) on तीन
-  vo: { hint: { steps: [{ at: 0.06, row: 3 }, { at: 1.20, row: 2 }] } },
+  vo: { hint: { steps: [{ at: 0.33, row: 3 }, { at: 1.58, row: 2 }] } },
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
 /* ---------- [fig-sea] PAGES 28–30 (P10–P12) = the Figma frames 1223:635, 1223:688, 1223:790 (page 27's catch on the board) (style [fig-p3] +
    [fig-sea]) ----------
@@ -12384,7 +12412,7 @@ const FIG_P11 = { id: "P11", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fi
          { k: 4, text: "4", top: 573, size: 64, cx: 973.5 }], right: 2,
   row: 3,   // the jellyfish row
   // the hint line's words (s into vo_p11_hint): the row on जेलीफ़िश; 1 and 2 from की at page 22's pace
-  vo: { hint: { word: 0.06, n: [0.71, 1.17] } },
+  vo: { hint: { word: 0.3, n: [0.96, 1.36] } },
   hold: 5.0,   // s the finished hint (both numbers) stays before it goes
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
 const FIG_P12 = { id: "P12", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p12", sea: true, hintKind: "steps",
@@ -12419,7 +12447,7 @@ const FIG_P13 = { id: "P13", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fi
   cards: FIG_P12.cards,
   opts: FIG_P12.opts, right: "barabar",
   // the hint line's words (s into vo_p13_hint, from its recipe): the seahorse row (1) on the first चार, the starfish row (2) on the second
-  vo: { hint: { steps: [{ at: 0.06, row: 1 }, { at: 1.677, row: 2 }] } },
+  vo: { hint: { steps: [{ at: 0.35, row: 1 }, { at: 2.15, row: 2 }] } },
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
 /* ---------- [fig-p14] PAGE 32 (P14) = the Figma frame 1223:878 — pixel for pixel page 28's frame (1223:635): page 28's board and its four
    picture cards (the right one: जेलीफ़िश), run by the same code with this config; it follows page 31 straight on (the lake waves run on),
@@ -12467,7 +12495,7 @@ window.addEventListener("load", ()=> setTimeout(()=>{
 /* [fig-sea] warm pages 28–32's pictures and lines while the pages before them play */
 const FIG_SEA_IMGS = ["fig_p3n_bg", "fig_p3n_card", "fig_p10_crab", "fig_p10_horse", "fig_p10_star", "fig_p10_jelly"].map(n => "assets/Images/" + n + ".webp");   // ([fig-p10n] page 21's board now)
 const FIG_SEA_VO = ["vo_p10_ask", "vo_p10_hint", "vo_p10_correct", "vo_p11_ask", "vo_p11_hint", "vo_p11_correct", "vo_p12_ask", "vo_p12_hint",
-  "vo_p12_correct", "vo_p13_ask", "vo_p13_hint", "vo_p13_correct", "vo_p14_ask", "vo_p14_hint", "vo_p14_correct"].map(n => "assets/Audio/" + n + ".mp3");
+  "vo_p12_correct", "vo_p13_ask", "vo_p13_hint", "vo_p13_correct", "vo_p14_ask", "vo_p14_hint", "vo_p14_correct", "vo_game_done"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_SEA_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
   FIG_SEA_VO.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
@@ -12758,7 +12786,9 @@ function figTotalRun(wrap, slide){
     // [fig-p9] page 26 goes on page 20's sea wave (the same wave on the same sound): the lake waves fade as it comes up, and page 27 is put
     // in its place while the water covers everything
     const go = ()=>{ if(!P.waveOut){ completeSlide(praise); return; } bedOut(900); figWave(()=>{ if(live()) completeSlide(praise); }); };
-    const done = ()=>{ if(live()) slideLater(()=>{ if(!live() || leaving) return; leaving = true; go(); }, FIG_TB_DONE_MS); };
+    const done0 = ()=>{ if(live()) slideLater(()=>{ if(!live() || leaving) return; leaving = true; go(); }, FIG_TB_DONE_MS); };
+    // [vo] page 32 (the game's last question, 2026-11-30): "शाबाश! खेल पूरा हुआ!" (vo_game_done) before the celebration
+    const done = ()=>{ if(!live()) return; if(audioFor(slide, "done")) slideLater(()=> say("done", [], done0), 300); else done0(); };
     if(praise) slideLater(()=> say(audioFor(slide, "praise") ? "praise" : (Math.random() < 0.5 ? "praise_a" : "praise_b"), [], ()=> slideLater(done, 500)),
       FIG_TB_PRAISE_MS);   // ([fig-sea] pages 28–30: the page's own line)
     else slideLater(done, FIG_G7_SOLO_DONE_MS);
@@ -12965,9 +12995,9 @@ const PG_LOAD_CAP_MS = 2500;
    slow-motion. Anchors measured from the audio (ms). */
 const PG_SYNC = {
   tutorial: { ref: [3100, 4160, 4322], own: [3860, 5360, 6247] },
-  guided:   { ref: [1355, 2660, 2782], own: [5540, 7240, 8142] },
+  guided:   { ref: [1355, 2660, 2782], own: [3850, 5110, 5496] },
   practice: { ref: [ 935, 1760, 1874], own: [1420, 2580, 3452] } };
-const PHASE_GATE_TITLE_AT = { tutorial: 3860, guided: 5540, practice: 1420 };   // title phrase onset in THIS lesson's line
+const PHASE_GATE_TITLE_AT = { tutorial: 3860, guided: 3850, practice: 1420 };   // title phrase onset in THIS lesson's line
 function pgScale(phase){ const s = PG_SYNC[phase], d = voEl.duration;
   return (s && isFinite(d) && d > 0) ? (d * 1000) / s.own[2] : 1; }
 function pgWarp(phase, v){
