@@ -2339,27 +2339,48 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
   to{transform:scale(1);filter:drop-shadow(0 0 0 var(--g0)) drop-shadow(0 0 0 var(--g5));}}
 /* ===== [fig-t14n] PAGE 6 (T14) on the Figma frames 1316:584 → 1316:481 (2026-11-29; .t14-v2 is page 6's alone — page 7 and
    page 8 keep the [fig-t14] frame above). Frame px, as [fig-t12].
-   A. "चित्रलेख तैयार है!" (vo_t14_ready up to its pause): only 1316:584 — the card of pages 1–3 (its border, its grid and the
-      standing Swiftie, drawn exactly as theirs), the finished table (page 3's, all three rows filled) at 410,204 under its title
-      (Bold 40 centred at 640,166; its white divider at x 552), the key "😊 = 1 खिलौना" under it (page 3's: the smiley 95x63 at
-      481,523; "=" Bold 35 and "1  खिलौना" SemiBold 35 centred at 601 / 699.5, 555) — all in together (the card fades in);
-   B. "अब इसे देखकर …" (the same clip, from "अब" at 2.06 s): the screen turns slowly into 1316:481 — the card, its grid, the Swiftie
-      and the key fade away, the title bar comes down, the table glides to 410,212 and its title to 640,177.5 (Bold 38), the 2nd
-      heading to 294.5; the background from the card pages' #F6FBFF to #F2F7FA;
+   A. 1316:584 — the card of pages 1–3 (its border and its grid, drawn exactly as theirs), the finished table (page 3's, all three
+      rows filled) at 410,204 under its title (Bold 40 centred at 640,166; its white divider at x 552), the key "😊 = 1 खिलौना"
+      under it (page 3's: the smiley 95x63 at 481,523; "=" Bold 35 and "1  खिलौना" SemiBold 35 centred at 601 / 699.5, 555) — all
+      in together (the card fades in); [fig-t14b] (2026-11-29) in place of the standing Swiftie, the reference's page 16 (L2) bird:
+      it glides in, says the whole of vo_t14_ready ("चित्रलेख तैयार है! अब इसे देखकर …") on this screen — as it first points, the
+      table gives a very slight pop and holds it, lit very slightly round its edge — then the table lets go and it glides out;
+   B. the bird gone: the screen turns slowly into 1316:481 — the card, its grid and the key fade away, the title bar comes down,
+      the table glides to 410,212 and its title to 640,177.5 (Bold 38), the 2nd heading to 294.5; the background from the card
+      pages' #F6FBFF to #F2F7FA;
    C. the question; then the picture cards pop in as before (page 4's pops and sounds) at 1316:481's places: 275x114 lips at
       167 / 502 / 837, 547 (a 0 2px 2px shadow), 109-high faces; the pictures 146x73 at 0,20 / 106x70 at 22,22 / 82x82 at 39,14;
       the words SemiBold 45 centred at 183.5 / 186.5 / 186.5, 60 / 60 / 61 (1316:531's first line). Every help as before, its
       glows scaled with the smaller faces and pictures. */
-/* A. the card pages' background, the card (pages 1–3's: a 12 stage-px border, its grid where theirs is) and the standing Swiftie
-   (pages 1–3's: 190 stage px at 76,472) */
+/* A. the card pages' background and the card (pages 1–3's: a 12 stage-px border, its grid where theirs is) */
 .fig-t14 .t14-bgA{left:-80px;top:-80px;width:1440px;height:880px;background:#F6FBFF;pointer-events:none;}
 .fig-t14 .t14-card{left:96px;top:106px;width:1088px;height:508px;box-sizing:border-box;border:calc(12px / var(--fig-s)) solid #5A8FEE;
   border-radius:64px;background:#F2F7FA;box-shadow:0 8px 8.8px rgba(0,0,0,.25);overflow:hidden;opacity:0;pointer-events:none;}
 .t14-card .fig-grid.g1{left:calc(-175px - 12px / var(--fig-s));top:calc(-21.968px - 12px / var(--fig-s));}     /* 1316:762 (= page 1's) */
 .t14-card .fig-grid.g2{left:calc(541.968px - 12px / var(--fig-s));top:calc(-22px - 12px / var(--fig-s));}      /* 1316:763 */
-.fig-t14 .t14-sw{left:calc(76px / var(--fig-s));top:calc(472px / var(--fig-s));width:calc(190px / var(--fig-s));height:calc(190px / var(--fig-s));
-  object-fit:cover;max-width:none;opacity:0;pointer-events:none;}
-.fig-t14.t14-v2.tb-go .t14-card, .fig-t14.t14-v2.tb-go .t14-sw{animation:t14AIn .6s ease-out both;}
+.fig-t14.t14-v2.tb-go .t14-card{animation:t14AIn .6s ease-out both;}
+/* [fig-t14b] the bird (the reference's page 16, L2 — hi02h12l01s01's STAMP_DEMO bird, its moves as its own): its GIF as a sheet of
+   its 36 frames (6 a row, 220x252 each: the reference's img_stamp8_bird) at the reference's place in the frame (its feet = its
+   shadow's centre 107.5,693.5; its cell at 11.975,451.76). .t14-bird = its feet; .t14-bmove = the glide (translate, opacity),
+   .t14-btilt = the lean and the blur (rotate, filter) about its feet; the clip shows one cell of the sheet; the speed lines behind
+   it and the dust from its feet as the reference's (the lines in the card's blue: the reference's white does not show on this
+   page's pale ground; its shadow the page's soft blue-grey, for the reference's orange on its wooden table) */
+.fig-t14.t14-v2 .t14-bird{left:107.5px;top:693.5px;width:0;height:0;pointer-events:none;}
+.t14-bird .t14-bmove, .t14-bird .t14-btilt{position:absolute;left:0;top:0;width:0;height:0;}
+.t14-bird .t14-btilt{will-change:rotate,filter;}
+.t14-bird .t14-bmove{opacity:.005;will-change:translate,opacity;}   /* painted (so decoded) from the first frame, unseen */
+.t14-bird .t14-bshd{position:absolute;left:-68.5px;top:-11.5px;width:137px;height:23px;border-radius:50%;background:#1D3F7A;opacity:.14;}
+.t14-bird .t14-bclip{position:absolute;left:-95.525px;top:-241.74px;width:220px;height:252px;overflow:hidden;}
+.t14-bird .t14-bsheet{position:absolute;left:0;top:0;width:1320px;height:1512px;max-width:none;}
+.t14-bird .t14-blines{position:absolute;bottom:40px;right:60px;width:120px;height:150px;opacity:0;transform-origin:100% 50%;will-change:opacity,scale;}
+.t14-bird .t14-blines.out{right:auto;left:60px;transform-origin:0 50%;}
+.t14-bird .t14-blines b{position:absolute;right:0;height:4px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(90,143,238,.95));}
+.t14-bird .t14-blines.out b{right:auto;left:0;background:linear-gradient(270deg,transparent,rgba(90,143,238,.95));}
+.t14-bird .t14-blines b:nth-child(1){top:18px;width:100%;}
+.t14-bird .t14-blines b:nth-child(2){top:70px;width:76%;}
+.t14-bird .t14-blines b:nth-child(3){top:122px;width:88%;}
+.fig-t14 .t14-dust{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(236,214,178,.95),rgba(214,186,146,.6) 60%,transparent 72%);}
 @keyframes t14AIn{from{opacity:0;}to{opacity:1;}}
 .fig-t14.t14-v2.tb-go .t12-bar{animation:none;opacity:0;}   /* the title bar waits for the turn */
 /* the table, its title and divider (page 3's, in with the key: t12In about the table's centre), the key */
@@ -2374,11 +2395,24 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .fig-t14.t14-v2 .t12-key .k-sm{width:95px;height:63px;}
 .fig-t14.t14-v2 .t12-key .k-eq{left:601px;top:555px;font-size:35px;}       /* 1316:827 */
 .fig-t14.t14-v2 .t12-key .k-one{left:699.5px;top:555px;font-size:35px;}    /* 1316:828 */
-/* B. the turn (1.4 s): the card, its grid, the Swiftie and the key fade away; the title bar comes down; the table, its divider and its
-   title glide to 1316:481's places (1316:554 / 582 / 583), its 2nd heading to 1316:564's */
+/* [fig-t14b] as the bird first points at it: the whole table (its header's divider with it, about the same point: the table's
+   centre 640,354) gives a very slight pop and holds it, a very slight warm light round its edge; it lets go as the bird leaves */
+.fig-t14.t14-v2 .t11-tw .fig-vl.t11-hdv{transform-origin:88px 150px;}
+.fig-t14.t14-v2.t14-tpop .t11-tw .t11-tbl.t11-n{animation:t14TblPop .6s cubic-bezier(.2,.8,.3,1) both;}
+.fig-t14.t14-v2.t14-tpop .t11-tw .fig-vl.t11-hdv{animation:t14HdvPop .6s cubic-bezier(.2,.8,.3,1) both;}
+.fig-t14.t14-v2.t14-tpop.t14-trel .t11-tw .t11-tbl.t11-n{animation:t14TblRel .5s ease-in-out both;}
+.fig-t14.t14-v2.t14-tpop.t14-trel .t11-tw .fig-vl.t11-hdv{animation:t14HdvRel .5s ease-in-out both;}
+@keyframes t14TblPop{0%{scale:1;box-shadow:0 3px 0 0 rgba(0,0,0,.3),0 0 0 0 rgba(255,206,64,0),0 0 0 0 rgba(255,190,30,0);}
+  55%{scale:1.03;box-shadow:0 3px 0 0 rgba(0,0,0,.3),0 0 0 3px rgba(255,206,64,.6),0 0 20px 5px rgba(255,190,30,.42);}
+  100%{scale:1.02;box-shadow:0 3px 0 0 rgba(0,0,0,.3),0 0 0 2px rgba(255,206,64,.5),0 0 14px 3px rgba(255,190,30,.32);}}
+@keyframes t14TblRel{from{scale:1.02;box-shadow:0 3px 0 0 rgba(0,0,0,.3),0 0 0 2px rgba(255,206,64,.5),0 0 14px 3px rgba(255,190,30,.32);}
+  to{scale:1;box-shadow:0 3px 0 0 rgba(0,0,0,.3),0 0 0 0 rgba(255,206,64,0),0 0 0 0 rgba(255,190,30,0);}}
+@keyframes t14HdvPop{0%{scale:1;}55%{scale:1.03;}100%{scale:1.02;}}
+@keyframes t14HdvRel{from{scale:1.02;}to{scale:1;}}
+/* B. the turn (1.4 s, once the bird has gone): the card, its grid and the key fade away; the title bar comes down; the table, its
+   divider and its title glide to 1316:481's places (1316:554 / 582 / 583), its 2nd heading to 1316:564's */
 .fig-t14.t14-v2.t14-b .t14-bgA{animation:t14Fade 1.4s cubic-bezier(.45,0,.25,1) both;}
 .fig-t14.t14-v2.t14-b .t14-card{animation:t14CardOut 1.3s cubic-bezier(.45,0,.25,1) both;}
-.fig-t14.t14-v2.t14-b .t14-sw{animation:t14SwOut 1s cubic-bezier(.45,0,.25,1) both;}
 .fig-t14.t14-v2.t14-b .t12-key{animation:t14KeyOut .9s cubic-bezier(.45,0,.25,1) both;}
 .fig-t14.t14-v2.t14-b .t12-key .k-smw{pointer-events:none;}
 .fig-t14.t14-v2.t14-b .t12-bar{animation:t14BarIn 1.2s cubic-bezier(.22,.61,.36,1) .3s both;}
@@ -2387,7 +2421,6 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .fig-t14.t14-v2.t14-b .t11-tbl.t11-n .th.b{left:294.5px;}
 @keyframes t14Fade{from{opacity:1;}to{opacity:0;}}
 @keyframes t14CardOut{from{opacity:1;transform:none;}to{opacity:0;transform:scale(1.02);}}
-@keyframes t14SwOut{from{opacity:1;transform:none;}to{opacity:0;transform:translateY(40px);}}
 @keyframes t14KeyOut{from{opacity:1;transform:none;}to{opacity:0;transform:scale(.9);}}
 @keyframes t14BarIn{from{opacity:0;transform:translateY(-24px);}to{opacity:1;transform:none;}}
 /* C. the options at 1316:481's places (1316:517–531) */
@@ -9156,17 +9189,17 @@ function figBallsRun(wrap, slide){
    time, lit, the lights fading after the line; 3rd the car row's eight faces lit, then the car on its card, the other cards
    off, the hand on the car card; the right tap → page 4's tap, sound and confetti, the car row lit briefly (nothing in the
    table changes), "शाबाश! …" if before the 3rd wrong; then on by itself ================= */
-// [fig-t14n] page 6 itself (2026-11-29, style [fig-t14n]): "चित्रलेख तैयार है!" on the card of pages 1–3 (Figma 1316:584: the
-// finished table — page 3's, all three rows filled — under its title, the key under it, the standing Swiftie); from "अब इसे
-// देखकर …" (the same clip, after its pause) the screen turns slowly into 1316:481 (the title bar comes, the card, the Swiftie and
-// the key go, the table and its title glide to their places); then the question and the cards, as above, at 1316:481's places
+// [fig-t14n] page 6 itself (2026-11-29, style [fig-t14n]): the card of pages 1–3 (Figma 1316:584: the finished table — page 3's,
+// all three rows filled — under its title, the key under it); [fig-t14b] the reference's page 16 (L2) bird glides in on its whoosh
+// and says "चित्रलेख तैयार है! अब इसे देखकर …" there (the table pops very slightly and holds as it first points), then glides out
+// the way it came; then the screen turns slowly into 1316:481 (the title bar comes, the card and the key go, the table and its
+// title glide to their places); then the question and the cards, as above, at 1316:481's places
 // [fig-t15] page 7 (T15, Figma 1111:298): the same frame, "सबसे कम कौन-से खिलौने हैं?" — the teddies; no "चित्रलेख तैयार है" first
 const FIG_PC_PAGES = {
   T14: { image_id: "scn_toys_full", right: "car", row: 0, ready: true,
          v2: true,   // 1316:584 → 1316:481 (style [fig-t14n])
          // word onsets, s into each clip (vo_t14_recipe.py)
-         at: { ab: 2.06,                   // vo_t14_ready (5.52 s): "अब" (after "चित्रलेख तैयार है!" and its pause) — the screen turns
-               rows: 1.03,                 // vo_t14_hint (5.98 s): "किस (पंक्ति)" — the rows pulse from here
+         at: { rows: 1.03,                 // vo_t14_hint (5.98 s): "किस (पंक्ति)" — the rows pulse from here
                faces: 1.482, pic: 3.723, hand: 5.687,   // vo_t14_show (7.87 s): "आठ चेहरे", "(इसलिए) कारें सबसे", "कारों के चित्र"
                unlight: 2.545 } },      // vo_t14_correct (4.29 s): the 2nd "कारें" (after "शाबाश! आठ कारें हैं।")
   T15: { image_id: "scn_toys_pair", right: "teddy", row: 2, ready: false,
@@ -9199,14 +9232,27 @@ const FIG_PC_READY_GAP_MS = 350;    // "चित्रलेख तैयार
 const FIG_PC_ROW_GAP_MS   = 900;    // the 2nd wrong: a row's two pulses → the next row
 const FIG_PC_HOLD_MS      = 1600;   // the right tap after the 3rd wrong (no line): the answer's row lit this long …
 const FIG_PC_DONE_AT_MS   = 2200;   // … and on from here (+ FIG_TB_DONE_MS, once the confetti has landed)
-const FIG_PC_IMGS = ["fig_t14_car", "fig_t14_ball", "fig_t14_teddy", "fig_t14_smiley"].map(n => "assets/Images/" + n + ".webp")
+// [fig-t14b] page 6's bird: the reference's page 16 (L2) bird (hi02h12l01s01's STAMP_DEMO: its data.layout.bird and data.pace) —
+// its sheet (36 frames, 6 a row, 220x252 each), its feet in the frame, its moves' tempo, its whoosh, its beats
+const FIG_T14_BIRD = { sheet: "assets/Images/fig_t14_bird.webp", n: 36, cols: 6, cell: [220, 252], foot: [107.5, 693.5],
+  at: 400,             // the page in → it glides in (pace.bird_at)
+  tempo: 2.2,          // its glide: 680 x 2.2 ms (pace.bird_tempo)
+  whoosh: "sfx_stamp_whoosh", whooshVol: 0.75, whooshMs: 556,   // its whoosh: in, as it appears; out, ending as it is gone
+  voGap: 200,          // landed → the line (pace.vo_gap)
+  loops: 3,            // its frames' loops over the line (pace.bird_loops): it ends on its first frame, the pose it came in with
+  point: [3, 21],      // its pointing frames: the table pops as it first points
+  readyMs: 5520,       // vo_t14_ready's length (the frames' clock if the clip's own is not there)
+  exitGap: 300,        // the line over → it glides out (pace.exit_gap)
+  turnGap: 250 };      // gone → the screen turns (pace.cam_gap)
+const FIG_T14_TURN_MS = 1500;   // the turn (the title bar in by 1.5 s) → the question (+ FIG_PC_READY_GAP_MS)
+const FIG_PC_IMGS = ["fig_t14_car", "fig_t14_ball", "fig_t14_teddy", "fig_t14_smiley", "fig_t14_bird"].map(n => "assets/Images/" + n + ".webp")
   .concat([7, 12, 11].map(n => "assets/UI/fig_t14_line" + n + ".svg"));
 const FIG_PC_SOUNDS = ["vo_t14_ready", "vo_t14_ask", "vo_t14_retry", "vo_t14_hint", "vo_t14_show", "vo_t14_correct",
                        "vo_t15_ask", "vo_t15_retry", "vo_t15_hint", "vo_t15_show", "vo_t15_correct",
                        "vo_g1_ask", "vo_g1_retry", "vo_g1_hint", "vo_g1_show", "vo_g1_correct"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_PC_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_PC_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  FIG_PC_SOUNDS.concat([SFX_DIR + FIG_T14_BIRD.whoosh + ".ogg"]).forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
 }, 1300));
 function figPictoHTML(d, P){
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -9238,15 +9284,17 @@ function figPictoHTML(d, P){
     '<div class="fig-q-hand" aria-hidden="true"><div class="qh"><span class="nh-tapfx"><i class="fx-ro"></i><i class="fx-ri"></i><i class="fx-sp"></i></span>' +
       '<img class="nh-img" src="assets/UI/nudge_hand_new.svg" alt="" draggable="false"></div></div>';
   if(v2){
-    // page 6: the card pages' background, the card (pages 1–3's, its grid) and the standing Swiftie — gone when the screen turns;
+    // page 6: the card pages' background and the card (pages 1–3's, its grid) — gone when the screen turns; [fig-t14b] the bird
+    // (the reference's page 16 bird: its feet, its glide, its lean, its shadow, its speed lines, its sheet in its clip);
     // the title bar (in when it turns); page 3's table, all three rows filled (1316:568–581 / 841–844: the car row's 8, then its
     // first 6 and first 4 one and two rows down), with its title, its divider and the car row's light; the key (gone when it turns)
     const tops = [94, 169, 243];
     const smsN = [FIG_TN_SMS, FIG_TN_SMS.filter(m => m[0] < 360), FIG_TN_SMS.filter(m => m[0] < 290)].map((r, i)=>
       r.map(m => im("sm r" + i, "fig_t11_smiley", "left:" + m[0] + "px;top:" + tops[i] + "px;width:" + m[1] + "px")).join("")).join("");
     const grid = c => '<img class="fig-grid ' + c + '" src="assets/UI/story_grid.svg" width="718.497" height="718.497" alt="" draggable="false">';
-    return '<div class="t14-bgA"></div><div class="t14-card">' + grid("g1") + grid("g2") + "</div>" +
-      '<img class="t14-sw" src="assets/UI/title_swiftie_hello.webp" alt="Swiftee" draggable="false">' +
+    const bird6 = '<div class="t14-bird" aria-hidden="true"><div class="t14-bmove"><i class="t14-bshd"></i><i class="t14-blines"><b></b><b></b><b></b></i>' +
+      '<div class="t14-btilt"><div class="t14-bclip"><img class="t14-bsheet" src="' + FIG_T14_BIRD.sheet + '" alt="" draggable="false"></div></div></div></div>';
+    return '<div class="t14-bgA"></div><div class="t14-card">' + grid("g1") + grid("g2") + "</div>" + bird6 +
       bar + figTblNHTML(smsN, { cls: "t14-n", band: true, label: esc(d.alt_hi) }) + key + tail;
   }
   return (
@@ -9338,10 +9386,69 @@ function figPictoRun(wrap, slide){
   state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) say(LINE[level], [], null); };
   // 1. "चित्रलेख तैयार है! …", then the question; then the cards pop in
   const ask = ()=>{ if(!live()) return; say("ask", [], ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };
-  // page 6: from "अब इसे देखकर …" (after "चित्रलेख तैयार है!" and its pause) the card's screen turns into the title bar's (style
-  // [fig-t14n] B: the card, the Swiftie and the key go, the title bar comes, the table and its title glide to their places)
+  // page 6: once its bird has gone, the card's screen turns into the title bar's (style [fig-t14n] B: the card and the key go, the
+  // title bar comes, the table and its title glide to their places)
   const turn = ()=>{ if(live()) wrap.classList.add("t14-b"); };
-  const ready = ()=>{ if(!live()) return; say("ready", P.v2 ? [{ at: P.at.ab, fn: turn }] : [], ()=> slideLater(ask, FIG_PC_READY_GAP_MS)); };
+  const ready = ()=>{ if(!live()) return; if(P.v2){ birdTalk(); return; } say("ready", [], ()=> slideLater(ask, FIG_PC_READY_GAP_MS)); };
+  // [fig-t14b] page 6's bird — the reference's page 16 (L2) bird, its moves and its whoosh (hi02h12l01s01's STAMP_DEMO zoomBird /
+  // dust / birdTalk): 1. it glides in from the left on its whoosh; 2. "चित्रलेख तैयार है! अब इसे देखकर …" with its GIF frame by
+  // frame on the clip's own clock (3 loops over the clip: it ends on its first frame) — as it first points (frame 3), the table
+  // pops very slightly and holds, lit very slightly round its edge; 3. the line over, a beat, the table lets go and the bird glides
+  // out the way it came (its moves backwards, its whoosh ending as it is gone); 4. a beat, the turn; the question after it
+  const B6 = FIG_T14_BIRD, bird6 = P.v2 ? wrap.querySelector(".t14-bird") : null;
+  const bMove = bird6 && bird6.querySelector(".t14-bmove"), bTilt = bird6 && bird6.querySelector(".t14-btilt"),
+        bLines = bird6 && bird6.querySelector(".t14-blines"), bSheet = bird6 && bird6.querySelector(".t14-bsheet");
+  // (the GPU's first blurs paid now, unseen, not on its entrance: its lean-blur runs once while it is still at .005 — the reference's)
+  if(bTilt) bTilt.animate([{ filter: "blur(2px)" }, { filter: "blur(1px)", offset: .5 }, { filter: "blur(0px)" }], { duration: 300 });
+  const ZM = 680 * B6.tempo;
+  // in: it fades in 200 px out to the left over the first 15 %, glides in with a 6 px overshoot, leaning into it with a 2 px blur,
+  // three speed lines behind it, the dust its feet kick up 400·T ms in, on its whoosh; out: the same moves played backwards
+  const zoomBird = (out, then)=>{
+    if(!bMove){ if(then) then(); return; }
+    if(out) slideLater(()=> playSfxFile(B6.whoosh, B6.whooshVol), Math.max(0, ZM - B6.whooshMs)); else playSfxFile(B6.whoosh, B6.whooshVol);
+    const o = x => Object.assign({ duration: ZM, direction: out ? "reverse" : "normal" }, x);
+    bMove.animate([{ translate: "-200px 0", opacity: 0 }, { translate: "-160px 0", opacity: 1, offset: .15 },
+      { translate: "6px 0", opacity: 1, offset: .75, easing: "ease-in-out" }, { translate: "0 0", opacity: 1 }], o({ easing: "cubic-bezier(.12,.62,.3,1)", fill: "both" }));
+    bTilt.animate([{ rotate: "5deg", filter: "blur(2px)" }, { rotate: "4deg", filter: "blur(1px)", offset: .45 },
+      { rotate: "-3deg", filter: "blur(0px)", offset: .7 }, { rotate: "0deg", filter: "blur(0px)" }], o({ easing: "ease-out" }));
+    bLines.classList.toggle("out", out);
+    bLines.animate([{ opacity: 0, scale: ".3 1" }, { opacity: .5, scale: "1 1", offset: .3 }, { opacity: 0, scale: "1.2 1", offset: .65 }, { opacity: 0 }], o({ easing: "ease-out" }));
+    slideLater(()=> dust(out), out ? ZM - 400 * B6.tempo : 400 * B6.tempo);
+    if(then) slideLater(then, ZM);
+  };
+  const dust = out =>{   // seven puffs from its feet, kicked back against the way it goes
+    if(!live()) return;
+    const s = out ? -1 : 1, F = B6.foot;
+    for(let i = 0; i < 7; i++){
+      const e = document.createElement("i"); e.className = "t14-dust";
+      e.style.left = (F[0] - s * 26 + (Math.random() - .5) * 24).toFixed(1) + "px"; e.style.top = (F[1] - 6) + "px";
+      wrap.insertBefore(e, bird6.nextSibling);
+      const dx = -s * (14 + Math.random() * 44), dy = -(6 + Math.random() * 22);
+      e.animate([{ translate: "0 0", scale: ".4", opacity: .85 }, { translate: dx.toFixed(1) + "px " + dy.toFixed(1) + "px", scale: (1.2 + Math.random() * .8).toFixed(2), opacity: 0 }],
+                { duration: 520 + Math.random() * 260, easing: "cubic-bezier(.2,.8,.4,1)", fill: "both" }).onfinish = ()=> e.remove();
+    }
+  };
+  let bf = -1, popped = false;
+  const birdFrame = i =>{ if(!bSheet || i === bf) return; bf = i;
+    bSheet.style.transform = "translate(" + (-(i % B6.cols) * B6.cell[0]) + "px," + (-Math.floor(i / B6.cols) * B6.cell[1]) + "px)"; };
+  const birdTalk = ()=>{
+    const src = audioFor(slide, "ready"), t0 = performance.now();
+    let done = false;
+    say("ready", [], ()=>{ done = true; birdFrame(0);
+      slideLater(()=>{ if(popped) wrap.classList.add("t14-trel");
+        zoomBird(true, ()=> slideLater(()=>{ turn(); slideLater(ask, FIG_T14_TURN_MS + FIG_PC_READY_GAP_MS); }, B6.turnGap)); }, B6.exitGap); });
+    const tick = ()=>{
+      if(done || !live()) return;
+      const own = currentAudio === voEl && voEl.getAttribute("data-asset") === src;
+      const t = own ? voEl.currentTime : (performance.now() - t0) / 1000;
+      const dur = own && isFinite(voEl.duration) && voEl.duration > 0 ? voEl.duration : B6.readyMs / 1000;
+      const f = Math.floor(Math.min(t / dur, 0.9999) * B6.loops * B6.n) % B6.n;
+      birdFrame(f);
+      if(!popped && f >= B6.point[0] && f <= B6.point[1]){ popped = true; wrap.classList.add("t14-tpop"); }   // it points: the table pops and holds
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
   // 2. the cards pop in one by one, each with its pop (pages 1 and 4's showOpt); then taps are taken
   const showOpt = i =>{
     if(!live()) return;
@@ -9463,13 +9570,16 @@ function figPictoRun(wrap, slide){
     if(entered || !live()) return; entered = true;
     wrap.classList.add("tb-go");
     faceClock();
+    if(P.v2){ slideLater(()=> zoomBird(false, ()=> slideLater(ready, B6.voGap)), B6.at); return; }   // page 6: its bird glides in, then the line
     slideLater(P.ready ? ready : ask, FIG_TB_SAY_MS);   // page 7: straight to its question
   };
   const pics = Array.from(wrap.querySelectorAll("img"));
   Promise.all(pics.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(()=>{}))).then(()=> slideLater(enter, FIG_CB_ENTRY_DELAY_MS));
   slideLater(enter, 1500);
-  // watchdog: if a clip stalls before the cards are out, show them anyway (page 6: on the turned screen)
-  slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")){ if(P.v2) turn(); showOpt(0); } }, 30000);
+  // watchdog: if a clip stalls before the cards are out, show them anyway (page 6: its bird away, on the turned screen; its bird's
+  // entrance and exit make its way to the cards ~4 s longer)
+  slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")){
+    if(P.v2){ if(bird6) bird6.style.visibility = "hidden"; wrap.classList.remove("t14-tpop"); turn(); } showOpt(0); } }, P.v2 ? 40000 : 30000);
 }
 
 /* ---------- [fig-g3] PAGE 10 (G3) = the Figma frame 1047:274 (style [fig-g3]) — pages 4–8's whole-stage frame ----------
