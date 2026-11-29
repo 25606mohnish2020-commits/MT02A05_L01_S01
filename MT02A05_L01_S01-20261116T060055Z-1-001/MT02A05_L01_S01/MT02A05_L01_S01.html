@@ -2423,24 +2423,24 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 @keyframes t14CardOut{from{opacity:1;transform:none;}to{opacity:0;transform:scale(1.02);}}
 @keyframes t14KeyOut{from{opacity:1;transform:none;}to{opacity:0;transform:scale(.9);}}
 @keyframes t14BarIn{from{opacity:0;transform:translateY(-24px);}to{opacity:1;transform:none;}}
-/* C. the options at 1316:481's places (1316:517–531) */
-.fig-t14.t14-v2 .t14-opt{height:114px;}
-.fig-t14.t14-v2 .t14-opt .lip{height:114px;box-shadow:0 2px 2px rgba(0,0,0,.25);}
-.fig-t14.t14-v2 .t14-opt .face{height:109px;}
-.fig-t14.t14-v2 .t14-opt.o-car .pic{left:0;top:20px;width:146px;height:73px;--gk:.924;}      /* 1316:526 (158 → 146 px) */
-.fig-t14.t14-v2 .t14-opt.o-ball .pic{left:22px;top:22px;width:106px;height:70px;--gk:.855;}  /* 1316:529 (124 → 106 px) */
-.fig-t14.t14-v2 .t14-opt.o-teddy .pic{left:39px;top:14px;width:82px;height:82px;--gk:.891;}  /* 1316:530 (92 → 82 px) */
-.fig-t14.t14-v2 .t14-opt .word{top:60px;font-size:45px;}
-.fig-t14.t14-v2 .t14-opt.o-car .word{left:183.5px;}               /* 1316:527 */
-.fig-t14.t14-v2 .t14-opt.o-ball .word{left:186.5px;}              /* 1316:528 */
-.fig-t14.t14-v2 .t14-opt.o-teddy .word{left:186.5px;top:61px;}    /* 1316:531 */
-.fig-t12.fig-t14.t14-v2 .fig-q-hand{top:calc(661px - 56px / var(--fig-s));}   /* the car card's foot (547 + 114) */
+/* C. the options at 1316:481's places (1316:517–531; page 7's 1337:995 has them at the same places: 1337:1005–1017) */
+.fig-t14.t14-v2 .t14-opt, .fig-t14.t15-n .t14-opt{height:114px;}
+.fig-t14.t14-v2 .t14-opt .lip, .fig-t14.t15-n .t14-opt .lip{height:114px;box-shadow:0 2px 2px rgba(0,0,0,.25);}
+.fig-t14.t14-v2 .t14-opt .face, .fig-t14.t15-n .t14-opt .face{height:109px;}
+.fig-t14.t14-v2 .t14-opt.o-car .pic, .fig-t14.t15-n .t14-opt.o-car .pic{left:0;top:20px;width:146px;height:73px;--gk:.924;}        /* 1316:526 (158 → 146 px) */
+.fig-t14.t14-v2 .t14-opt.o-ball .pic, .fig-t14.t15-n .t14-opt.o-ball .pic{left:22px;top:22px;width:106px;height:70px;--gk:.855;}  /* 1316:529 (124 → 106 px) */
+.fig-t14.t14-v2 .t14-opt.o-teddy .pic, .fig-t14.t15-n .t14-opt.o-teddy .pic{left:39px;top:14px;width:82px;height:82px;--gk:.891;}  /* 1316:530 (92 → 82 px) */
+.fig-t14.t14-v2 .t14-opt .word, .fig-t14.t15-n .t14-opt .word{top:60px;font-size:45px;}
+.fig-t14.t14-v2 .t14-opt.o-car .word, .fig-t14.t15-n .t14-opt.o-car .word{left:183.5px;}                 /* 1316:527 */
+.fig-t14.t14-v2 .t14-opt.o-ball .word, .fig-t14.t15-n .t14-opt.o-ball .word{left:186.5px;}               /* 1316:528 */
+.fig-t14.t14-v2 .t14-opt.o-teddy .word, .fig-t14.t15-n .t14-opt.o-teddy .word{left:186.5px;top:61px;}    /* 1316:531 */
+.fig-t12.fig-t14.t14-v2 .fig-q-hand, .fig-t12.fig-t14.t15-n .fig-q-hand{top:calc(661px - 56px / var(--fig-s));}   /* the card's foot (547 + 114) */
 /* the table's lights (page 3's table: .t14-n): the car row's light under its lines; each row's own colour; the same pulse, glow and
    pop and hold as above, their reach scaled with each (--gk: the faces 62 → 48 px wide x .77; the row pictures 132 / 95 / 72 → 88 /
    71 / 52 px), the row pictures over their own shadow (--gb) */
 .t14-n .band{left:0;top:73.5px;width:454px;height:72px;background:rgba(214,255,150,.6);opacity:0;transition:opacity .35s ease;}
 .t14-n .band.on{opacity:1;}
-.t14-n .sm, .t14-n .ic, .fig-t14.t14-v2 .t14-opt .pic{--gb:drop-shadow(0 0 0 rgba(0,0,0,0));}
+.t14-n .sm, .t14-n .ic, .fig-t14.t14-v2 .t14-opt .pic, .fig-t14.t15-n .t14-opt .pic{--gb:drop-shadow(0 0 0 rgba(0,0,0,0));}
 .t14-n .sm{--gk:.77;}
 .t14-n .ic{--gb:drop-shadow(0 2px 4px rgba(0,0,0,.25));}
 .t14-n .ic-car{--gk:.667;}
@@ -2452,8 +2452,8 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .t14-n .r2, .t14-n .ic-teddy{--g0:rgba(242,226,255,0);--g5:rgba(176,112,232,0);--g1:rgba(242,226,255,1);--g2:rgba(176,112,232,.9);--g3:rgba(242,226,255,.95);--g4:rgba(176,112,232,.6);}
 .t14-n .sm.rp{z-index:1;animation:t12BallPulse .45s ease-in-out 2 both,t14nGlowIn .45s ease-out both;}
 .t14-n .sm.fade{animation:t14nGlowOut .6s ease-out both;}
-.t14-n .sm.ph, .t14-n .ic.ph, .fig-t14.t14-v2 .t14-opt .pic.ph{z-index:1;animation:t14nPh .5s cubic-bezier(.2,.8,.3,1) both;}
-.t14-n .sm.ph.rel, .t14-n .ic.ph.rel, .fig-t14.t14-v2 .t14-opt .pic.ph.rel{animation:t14nRel .4s ease-in-out both;}
+.t14-n .sm.ph, .t14-n .ic.ph, .fig-t14.t14-v2 .t14-opt .pic.ph, .fig-t14.t15-n .t14-opt .pic.ph{z-index:1;animation:t14nPh .5s cubic-bezier(.2,.8,.3,1) both;}
+.t14-n .sm.ph.rel, .t14-n .ic.ph.rel, .fig-t14.t14-v2 .t14-opt .pic.ph.rel, .fig-t14.t15-n .t14-opt .pic.ph.rel{animation:t14nRel .4s ease-in-out both;}
 @keyframes t14nGlowIn{from{filter:var(--gb) drop-shadow(0 0 0 var(--g0)) drop-shadow(0 0 0 var(--g5));}
   to{filter:var(--gb) drop-shadow(0 0 calc(3px * var(--gk, 1)) var(--g3)) drop-shadow(0 0 calc(8px * var(--gk, 1)) var(--g4));}}
 @keyframes t14nGlowOut{from{filter:var(--gb) drop-shadow(0 0 calc(3px * var(--gk, 1)) var(--g3)) drop-shadow(0 0 calc(8px * var(--gk, 1)) var(--g4));}
@@ -2463,6 +2463,19 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
   100%{transform:scale(1.14);filter:var(--gb) drop-shadow(0 0 calc(3px * var(--gk, 1)) var(--g3)) drop-shadow(0 0 calc(8px * var(--gk, 1)) var(--g4));}}
 @keyframes t14nRel{from{transform:scale(1.14);filter:var(--gb) drop-shadow(0 0 calc(3px * var(--gk, 1)) var(--g3)) drop-shadow(0 0 calc(8px * var(--gk, 1)) var(--g4));}
   to{transform:scale(1);filter:var(--gb) drop-shadow(0 0 0 var(--g0)) drop-shadow(0 0 0 var(--g5));}}
+/* ===== [fig-t15n] PAGE 7 (T15) on the Figma frame 1337:995 (2026-11-29; .t15-n is page 7's alone — page 8 keeps the [fig-t14]
+   frame): page 6's turned screen (1316:481) with page 7's question in the title bar, no key — the title bar, page 3's table (all
+   three rows filled: 1337:1018, at 410,212) with its title (1337:1051: Bold 38 centred at 640,177.5) and its white divider
+   (1337:1050, x 552), the picture cards at 1316:481's places (the rules under C above). Page 7's moves as before: the title bar
+   and the table come in together (the table and its title as one, t12In about the table's centre), the question, the cards'
+   pops, the help (the rows' pulses; the teddy row's faces, then the teddy on its card, the hand on its card), the right tap
+   (the teddy row lit in the teddy's light purple, its picture and faces popping and holding) — the lights at page 6's reach */
+.fig-t14.t15-n .t11-tw{transform-origin:640px 362px;}
+.fig-t14.t15-n .t11-tw .t11-tbl.t11-n{left:410px;top:212px;}                                   /* 1337:1018 */
+.fig-t14.t15-n .t11-tw .fig-vl.t11-hdv{left:552px;top:212px;}                                  /* 1337:1050 */
+.fig-t14.t15-n .t11-tw .t11-title{left:640px;top:177.5px;}                                     /* 1337:1051 */
+.fig-t14.t15-n .t11-tbl.t11-n .th.b{left:294.5px;}                                             /* 1337:1028 */
+.pc-teddy .t14-n .band{top:223.5px;height:70.5px;background:rgba(232,210,255,.7);}             /* the teddy row (under its lines), in the teddy's light purple */
 
 /* ================= [fig-g1] page 8 (G1): the same pictograph frame — Figma 1053:548: "चित्रलेख में कारें, गेंदों से अधिक हैं, कम
    हैं या बराबर हैं?" — word cards कम / अधिक / बराबर; its help pairs the car and ball rows' faces. G1 is a guided page: the
@@ -7246,7 +7259,7 @@ const SlideModules = {
       else if(figCupboard(slide)){ wrap.className = "fig-in"; wrap.innerHTML = figCupboardHTML(d); }   // [fig-t10]
       else if(figToys(slide)){ wrap.className = "fig-in"; wrap.innerHTML = figToysHTML(d); }   // [fig-t11]
       else if(figBalls(slide)){ wrap.className = "fig-t12 toy-" + figBallsPage(slide).toy + (figBallsPage(slide).cls ? " " + figBallsPage(slide).cls : ""); wrap.innerHTML = figBallsHTML(d, figBallsPage(slide)); }   // [fig-t12]
-      else if(figPicto(slide)){ wrap.className = "fig-t12 fig-t14 pc-" + figPictoPage(slide).right + (figPictoPage(slide).v2 ? " t14-v2" : ""); wrap.innerHTML = figPictoHTML(d, figPictoPage(slide)); }   // [fig-t14] pages 6–7
+      else if(figPicto(slide)){ wrap.className = "fig-t12 fig-t14 pc-" + figPictoPage(slide).right + (figPictoPage(slide).v2 ? " t14-v2" : "") + (figPictoPage(slide).nt ? " t15-n" : ""); wrap.innerHTML = figPictoHTML(d, figPictoPage(slide)); }   // [fig-t14] pages 6–7
       else if(figSweets(slide)){ wrap.className = "fig-in"; wrap.innerHTML = figSweetsHTML(d); }   // [fig-g2] page 9
       else if(figSweetQ(slide)){ wrap.className = "fig-t12 fig-g3" + (slide.id !== "G3" ? " fig-" + slide.id.toLowerCase() : ""); wrap.innerHTML = figSweetQHTML(d, figSQ(slide)); }   // [fig-g3] page 10; [fig-g4] page 11; [fig-g5] page 12; [fig-g6] page 13
       else if(figSweetCount(slide)){ wrap.className = "fig-t12 fig-g3 fig-g11"; wrap.innerHTML = figSweetCountHTML(d, FIG_G11); }   // [fig-g11] page 18
@@ -9195,6 +9208,8 @@ function figBallsRun(wrap, slide){
 // the way it came; then the screen turns slowly into 1316:481 (the title bar comes, the card and the key go, the table and its
 // title glide to their places); then the question and the cards, as above, at 1316:481's places
 // [fig-t15] page 7 (T15, Figma 1111:298): the same frame, "सबसे कम कौन-से खिलौने हैं?" — the teddies; no "चित्रलेख तैयार है" first
+// [fig-t15n] page 7 itself (2026-11-29, style [fig-t15n]): on Figma 1337:995 — page 6's turned screen (1316:481: page 3's table at
+// 410,212 under its title, the picture cards at their places), its own question, no key; its moves and its help as before
 const FIG_PC_PAGES = {
   T14: { image_id: "scn_toys_full", right: "car", row: 0, ready: true,
          v2: true,   // 1316:584 → 1316:481 (style [fig-t14n])
@@ -9203,6 +9218,7 @@ const FIG_PC_PAGES = {
                faces: 1.482, pic: 3.723, hand: 5.687,   // vo_t14_show (7.87 s): "आठ चेहरे", "(इसलिए) कारें सबसे", "कारों के चित्र"
                unlight: 2.545 } },      // vo_t14_correct (4.29 s): the 2nd "कारें" (after "शाबाश! आठ कारें हैं।")
   T15: { image_id: "scn_toys_pair", right: "teddy", row: 2, ready: false,
+         nt: true,   // 1337:995 (style [fig-t15n])
          // word onsets, s into each clip (vo_t15_recipe.py)
          at: { rows: 1.03,                 // vo_t15_hint (5.85 s): "किस (पंक्ति)"
                faces: 1.497, pic: 3.033, hand: 4.823,   // vo_t15_show (6.95 s): "चार चेहरे", the 2nd "टेडी" (टेडी सबसे कम), the 3rd "टेडी" (टेडी के चित्र)
@@ -9283,6 +9299,14 @@ function figPictoHTML(d, P){
   const tail = ((P && P.opts) || FIG_PC_OPTS).map(opt).join("") +
     '<div class="fig-q-hand" aria-hidden="true"><div class="qh"><span class="nh-tapfx"><i class="fx-ro"></i><i class="fx-ri"></i><i class="fx-sp"></i></span>' +
       '<img class="nh-img" src="assets/UI/nudge_hand_new.svg" alt="" draggable="false"></div></div>';
+  if(P && P.nt){
+    // [fig-t15n] page 7 (1337:995): the title bar; page 3's table, all three rows filled (1337:1032–1049: as page 6's), with its
+    // title, its divider and the teddy row's light; no key; the cards
+    const tops = [94, 169, 243];
+    const smsN = [FIG_TN_SMS, FIG_TN_SMS.filter(m => m[0] < 360), FIG_TN_SMS.filter(m => m[0] < 290)].map((r, i)=>
+      r.map(m => im("sm r" + i, "fig_t11_smiley", "left:" + m[0] + "px;top:" + tops[i] + "px;width:" + m[1] + "px")).join("")).join("");
+    return bar + figTblNHTML(smsN, { cls: "t14-n", band: true, label: esc(d.alt_hi) }) + tail;
+  }
   if(v2){
     // page 6: the card pages' background and the card (pages 1–3's, its grid) — gone when the screen turns; [fig-t14b] the bird
     // (the reference's page 16 bird: its feet, its glide, its lean, its shadow, its speed lines, its sheet in its clip);
