@@ -1848,26 +1848,29 @@ body.vo-speaking .tut-card.fig-aq .tut-audio{filter:none;}
 .fig-in.cb-open .cb-pic{animation:cbOpenIn 1.25s linear both;}
 @keyframes cbOpenIn{0%,55%{opacity:0;}100%{opacity:1;}}
 
-/* ===== [fig-t11] PAGE 3 (T11) = the Figma frame "2 T0B IF" 1096:42 (the open cupboard + the smiley table) =====
+/* ===== [fig-t11] PAGE 3 (T11) = the Figma frame "3 T11" 1314:2 (the open cupboard + the smiley table under its title) =====
+   (rebuilt 2026-11-29 from 1314:2, which replaced 1096:42: the same elements at new sizes and places, the table now with a
+   navy header row "खिलौने | खिलौनों की संख्या" and the title "अलमारी में रखे खिलौने" over it. Every animation is as before;
+   its pivots, glows and distances moved and scaled with its element.)
    The same card, grid, standing Swiftie and 🔊 chip as pages 1 and 2. Everything in .fig-in px (the frame's card padding
-   box): the open cupboard (1096:223 "image 301" = page 2's open picture, 625x443 at 44,15) with its toys (cars 1096:251–258,
-   their shadows 259–266, teddies + shadows 1096:267, balls 1096:285–290 + shadows 279–284: the balls sit on the frame's root,
-   frame px − 108,118), the table (1096:224: 425x228 at 630,128) and its key "😊 = 1 खिलौना" (1096:291 smiley at 652,34,
-   "=" 1096:276 and "1  खिलौना" 1096:277 centred at 772.5 / 900.5, 70). The cupboard and its toys are one unit (.fig-tc, the
-   toys at their place − 44,15) so they land together. */
+   box): the open cupboard (1314:183 "image 301" = page 2's open picture, 533x378 at 31,63.5) with its toys (cars 1314:201–208,
+   their shadows 209–216, teddies 222–225 + shadows 218–221, balls 235–239 + 1319:904 + shadows 1314:229–234: all on the card,
+   here at their place − 31,63.5), the table (1314:184: 460x300 at 553,91) under its title (1314:250, centred at 783,53) and
+   the key "😊 = 1 खिलौना" (1314:241 smiley at 624,410, "=" 1314:226 and "1  खिलौना" 1314:227 centred at 744 / 842.5, 442).
+   The cupboard and its toys are one unit (.fig-tc) so they land together. */
 @font-face{font-family:'Fig Baloo 2 T11';font-style:normal;font-weight:600;font-display:block;
   src:url(data:font/woff2;base64,d09GMgABAAAAAAg8ABAAAAAAEOAAAAffAAGzMwAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbglYchRAGYD9TVEFUKgBkEQgKkACMYQE2AiQDSAsoAAQgBYNCByAMBxsDDlFUkiITfFVgG9OGOhQFjxhHCfbuzJkLudDL8H95P7vtQMSCoCW1GH5r2GGzIR4+7J733N0P2RWpgCpTukvm/fx71p+bpNkmtVIqFWY6kjoLq7uP1if99aZu/moOWgMo4jyjfE3DCIZA9/QNneuOB5iNAxuO1z7hOz2wJcVX2DdQRQOE2/9rQAAurGNrav/+hq5AckRGFISp8DPmC3glugKrAToAcijMHKBltlOAwk2Y1m0cP+HUttzEU0zCk5cLwavD0ql9EAHkASCBofAhIlIIAnLJakN06dZnCMeUqcsa0QIxcYs5E5fM40CAF0lLbDyC/XDAjRHOnrpoHiEQQCBQuAhCSkYOCAZUKBM7JA4ByxDfOStIzTjt/DiKBg14QORBhPTMhJLSQ6EDlHWBCRAiY4JscjAPPzGKqG+LKcC4EEAL5TAkCOnkrU0DgeRRuZK1AVoPJ8YByBr6MPg6PCALKHeXPec74eVHl/NAfTsOqoAGmR/vZa18a1twZaj2XSatbdLMvCnz5s9V9ZcMVTXMmT95jpHSpXMX6fiaxKLvDRijqcUz500zsnhxg4amfibBZKlHLDCvW6Jjt2XNPpC0PYETQgGgfAlaJuL6cM1NESRsSrqYsc0RB513113v+MF/sECsis1xUDZzPX7O+gs7BqM3SQMbSl0QOcCUvQbyIaSKH8G80h8bwkHFLYjxcsglJHtjISS4PKTe5dMIoLgbxoE8heKpMEqM62NOKEBOv6/sBjCApCBfmzF9MlfGcSnZgDB9PhTiifkh6l1grYK4IAE51QWI5FIywseQbO2zQO/ZYxw2imiIrw431rX3kG6eVyFnnyzN/v+HLKWSPEAA4qNkFFABH2KmgyJa2IFGy6fPWBLAurBIAxmu2AN9kRVIpYM2TwFidawVHKhhTiXloliqjGrKrCDz8d0/6O/v7fs+6Q2gBg5hLt+76xQG1VCT5AgorQAUQxkfJWzmNNMwA0N9lqdbCtq0tWo+yZAk12oQUJoJ5lAeU4HFozCewSogLIE+vnI8SePVwTsR9nt5x08wChs7muzRuHXmjHd5yLtYgMt0OJRfKv0wL4g6Wmqlsk7A+LzDaO8dn0BfdbnxydfVB8Bzmvy+6blINl28JVa/B3jb8T3PlBxU3bd/PIm6mf7fJuvuwGH5rTQ59gqPaZlFxxXuHh5hPTpFWR4lKXANCiBxj6Ep016x5j0Z+m/Qpc2WnjzsAb3+deziHnCdJr8vBHi+NbsLOZp2LVleunXUZ/R8RDcMYFQpt/6t+voDQI/p8+8beusHOqGgS223M1cPfaeNGvFSCeGLVexXXTtsuuo+TH2NBwGLsuz9cBICR6kYlR6M+qt8gyXCWPXYZ28OFmCEkinAMChFM2hh9tQtd4DLtvVIwx7bKULfHXzfelVcbVkc+dXd8F8wPbgjsdb/6WJxX8WusN4UYbZrd3DXfVXISjGweeiOC3vTn24vrrznrpM5vamS2WBBM3/VbBNptytGZrCZ/IljInqrEkY5b1svyEXC56orI5D3yFXtVp5sBHYXXBC+XNT6C/X9v43tVRi1RpolppClfDXXOa8oPPB5KfGdsze8VIDd5Df/4PmI+dZl+O+WvXBtQR8LtDrCtZGIt6LG7HJdq+bvzzka4/6f33i2MKmk6qo/a/NRqQb9htTeAyL1C91n31rVjKTTdjHYO0cw8mGhDlXgkcNCKRQO3FR3463m5K11fOtTaw+I7W9EQA7r7rPeWPPOB7TsdeHgNzUVKgmK8/+pUqnO+Ia9K16dGhwMRuNN1ju0z9z8kJD9SpcODvXHM+zzH/586xEZIVr3iGRECDlq3bGBqe0Zmvq7E4i9wmx/hHqtHyYy3ZtC/d1nHAvJ26SqAYN9JrHZVN7Umo3IS8c37nyv8JyNjrl+vdOTc78NrDdk/IgsTeqR2dHura9YF5qzdqQqrlP/Xb78gKtROZGAsdade7Tsu6HQk9X6ToLm/H+qVqzVvW7rSFSlB4f9sXid5Y6vDjTd6nKjqPemm/mskEmynX2BZOVkLD6cq0qMD0Qi7v/KZOWS1jNuv29OIwVoFy71iPuj9UWfmeu99hmauseyP7pQHBApvi+8vqHFjZa+6cVCTHb22MbtX5RMN/adZqHEuY3zT1hPx4+vzIuklybWnUnebh4triczJeeOL8mmvhL7ZtkuvdimodHrFftsU17Zzq1C+aPs6uX0M7Z1tdPigulrveSGrRu3f1GMQ3bAyMslMjsuiDeyZcPVgFZdUBiQp89ze/I4JUPN0aEE5Z95epXMbwKIe43PbB7Re3z+Nv/mSNPf4acz6w0/n67vMy0rIH6RpTiQDQYQ4KNqylGdlELbt/0pO3/B5LBRXieWEfhcHpdJBpnGFO18aavML0nL3D82CnrH4Nl9aREnART2N8jrAbn4UBb8sJzWwaEsOYGjhNkI48psjNCT2bio13sS1GwOrf+zSMYoViRAnmjyRJESRweVilZttc68WXM2YLBCwlIYXeZMY1QYt6SoSMKMNjNctFCgyRIXbOyvN6donfUYLod4g1UUpwVbnlnzxN/caELApKJlQdUWddlq1bQg28QsN7emk4qXzQMoWqacA561MXj7ceuEBSSEhGRUa9SlRsZx335HoEcqe6Z5RSuYsjPmoFexa21TrLhGcZkTNFLzcWSaNdkBAAA=) format("woff2");}   /* Baloo 2 SemiBold, "1 खिलौना" only */
-.fig-in .fig-tc{position:absolute;left:44px;top:15px;width:625px;height:443px;opacity:0;transform-origin:50% 100%;}
+.fig-in .fig-tc{position:absolute;left:31px;top:63.5px;width:533px;height:378px;opacity:0;transform-origin:50% 100%;}
 .fig-in.tc-go .fig-tc{animation:figAqDrop .7s cubic-bezier(.3,1.3,.55,1) forwards;}   /* = the aquarium's / page 2's landing */
 .fig-tc > *{position:absolute;display:block;max-width:none;}
-.fig-tc .tc-pic{left:0;top:0;width:625px;height:443px;object-fit:cover;}
+.fig-tc .tc-pic{left:0;top:0;width:533px;height:378px;object-fit:cover;}
 .fig-tc .toy{object-fit:cover;}
-.fig-tc .car{top:99px;width:94px;height:47px;}       /* 1096:251–258 (each one's left is set on it) */
-.fig-tc .sh-c{top:142px;height:3px;}                 /* 1096:259–266 */
-.fig-tc .ball{top:207px;height:47px;}                /* 1096:285–290 */
-.fig-tc .sh-b{top:250px;width:24px;height:2px;}      /* 1096:279–284 */
-.fig-tc .teddy{top:312px;width:62px;height:62px;}    /* 1096:272–275 (group 1096:267: its children at their metadata place, card − 12) */
-.fig-tc .sh-t{top:368px;height:6px;}                 /* 1096:268–271 */
+.fig-tc .car{top:83px;height:41px;}                  /* 1314:201–208 (each one's left and width are set on it) */
+.fig-tc .sh-c{top:120px;height:3px;}                 /* 1314:209–216 (lefts and widths set on each) */
+.fig-tc .ball{top:176px;height:40px;}                /* 1314:235–239, 1319:904 (lefts and widths set on each; 1314:238 41 high, 1319:904 .5 lower) */
+.fig-tc .sh-b{top:213px;height:1px;}                 /* 1314:229–234 */
+.fig-tc .teddy{top:267px;width:53px;height:52px;}    /* 1314:222–225 */
+.fig-tc .sh-t{top:314px;height:5px;}                 /* 1314:218–221 */
 /* the table (1096:224), children in its padding-box px */
 .t11-tbl{position:absolute;left:630px;top:128px;width:425px;height:228px;box-sizing:border-box;border:3px solid #002F76;
   border-radius:20px;overflow:hidden;box-shadow:0 3px 0 0 rgba(0,0,0,.3);}
@@ -1887,14 +1890,48 @@ body.vo-speaking .tut-card.fig-aq .tut-audio{filter:none;}
 .t11-tbl .ic-ball{left:33px;top:87px;width:76.5px;height:51px;}                                               /* 1096:231 */
 .t11-tbl .ic-car{left:25px;top:14px;width:94px;height:47px;}                                                  /* 1096:232 */
 .t11-tbl .sm{top:21.05px;width:49.82px;height:33.92px;object-fit:cover;}   /* 1096:235–250 (47x32) made 6% larger, the gaps between them kept (2.53px), the row centred in its cell; lefts set on each */
-/* the key (1096:291 / 276 / 277) */
-.t11-key{position:absolute;left:0;top:0;width:1064px;height:484px;pointer-events:none;opacity:0;transform-origin:826px 70px;}
-.t11-key .k-pop{position:absolute;left:0;top:0;width:1064px;height:484px;transform-origin:830px 70px;}   /* the key as one, for its pop and hold */
+/* (the rules above are the table pages 4 and 5 still use; page 3's table is the frame 1314:2's, below)
+   page 3's table (1314:184, .t11-tbl.t11-n: children in its padding-box px) and its title (1314:250) go as one (.t11-tw),
+   with the header's white divider (1314:246: over the table's top edge too) */
+@font-face{font-family:'Fig Baloo 2 T11H';font-style:normal;font-weight:600;font-display:block;
+  src:url(data:font/woff2;base64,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) format("woff2");}   /* Baloo 2 SemiBold, the header words only */
+.t11-tw{position:absolute;left:0;top:0;width:1064px;height:484px;}
+.t11-title{position:absolute;left:783px;top:53px;width:342px;transform:translate(-50%,-50%);display:flex;flex-direction:column;
+  justify-content:center;line-height:0;text-align:center;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:40px;color:#002F76;}
+.t11-title p{margin:0;line-height:normal;}
+.t11-tbl.t11-n{left:553px;top:91px;width:460px;height:300px;}
+.t11-tbl.t11-n .c-cream{left:-9px;top:-12px;width:148px;height:400px;}                                        /* 1314:185 */
+.t11-tbl.t11-n .c-white{left:139px;top:-54px;width:324px;height:456px;}                                       /* 1314:186 */
+.t11-tbl.t11-n .c-hd{top:-28px;height:100px;background:#002F76;}
+.t11-tbl.t11-n .c-hd.a{left:-16px;width:155px;}                                                                /* 1314:244 */
+.t11-tbl.t11-n .c-hd.b{left:139px;width:324px;}                                                                /* 1314:245 */
+.t11-tbl.t11-n .fig-hl.h7, .t11-tbl.t11-n .fig-hl.h14{left:-13.88px;width:470.879px;height:0;}
+.t11-tbl.t11-n .fig-hl.h7{top:147px;}                                                                          /* 1314:187 */
+.t11-tbl.t11-n .fig-hl.h14{top:72px;}                                                                          /* 1314:243 */
+.t11-tbl.t11-n .fig-hl.h12{left:-15px;top:222px;width:472px;height:0;}                                         /* 1314:188 */
+.t11-tbl.t11-n .fig-hl > div{transform:rotate(-90deg);}
+.t11-tbl.t11-n .fig-hl.h7 > div > div, .t11-tbl.t11-n .fig-hl.h14 > div > div{height:470.879px;}
+.t11-tbl.t11-n .fig-hl.h12 > div > div{height:472px;}
+.t11-tbl.t11-n .fig-vl.v11{left:139px;top:73px;height:252px;}                                                  /* 1314:189 */
+.t11-tbl.t11-n .th{top:38px;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;line-height:0;
+  text-align:center;white-space:nowrap;font-family:'Fig Baloo 2 T11H','Baloo 2',var(--font-hi);font-weight:600;font-size:30px;color:#FFFFFF;}
+.t11-tbl.t11-n .th p{margin:0;line-height:normal;}
+.t11-tbl.t11-n .th.a{left:64.5px;width:199px;}                                                                 /* 1314:247 */
+.t11-tbl.t11-n .th.b{left:300.5px;width:201px;}                                                                /* 1314:248 */
+.t11-tbl.t11-n .ic{filter:drop-shadow(0 2px 4px rgba(0,0,0,.25));}   /* the frame's shadow on the row pictures (it follows their outline) */
+.t11-tbl.t11-n .ic-teddy{left:39px;top:233px;width:52px;height:52px;}                                         /* 1314:190 */
+.t11-tbl.t11-n .ic-ball{left:29px;top:161px;width:71px;height:47px;}                                          /* 1314:191 */
+.t11-tbl.t11-n .ic-car{left:21px;top:90px;width:88px;height:44px;}                                            /* 1314:192 */
+.t11-tbl.t11-n .sm{top:94px;height:32px;}   /* 1314:193–200 (48/49x32): each one's left and width are set on it */
+.t11-tw .fig-vl.t11-hdv{left:695px;top:91px;height:76px;}                                                     /* 1314:246 */
+/* the key (1314:241 / 226 / 227) */
+.t11-key{position:absolute;left:0;top:0;width:1064px;height:484px;pointer-events:none;opacity:0;transform-origin:783px 442px;}
+.t11-key .k-pop{position:absolute;left:0;top:0;width:1064px;height:484px;transform-origin:786.7px 442px;}   /* the key as one, for its pop and hold */
 .t11-key .k-pop > *{position:absolute;}
-.t11-key .k-smw{left:652px;top:34px;width:106px;height:71px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));}   /* the smiley + its eyelids */
+.t11-key .k-smw{left:624px;top:410px;width:95px;height:63px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));}   /* the smiley + its eyelids */
 .fig-in.tc-key .t11-key .k-smw{pointer-events:auto;cursor:pointer;}   /* once the key is in, a tap on the smiley makes it blink or wink */
 .t11-key .k-smw > img{position:absolute;display:block;max-width:none;}
-.t11-key .k-sm{left:0;top:0;width:106px;height:71px;object-fit:cover;}
+.t11-key .k-sm{left:0;top:0;width:95px;height:63px;object-fit:cover;}
 /* its eyelids (cut from the smiley's own picture: each eye filled with the face's colour + a closed-eye line in the eyebrows'
    brown — build_t11_lids.py), hidden at rest. .blink: both lids come down and go up (.34 s: the lid sliding down over the
    eye, a beat closed, back up); .wink: the right one closes (a happy '⌒') for about half a second while the smiley tilts a
@@ -1906,14 +1943,17 @@ body.vo-speaking .tut-card.fig-aq .tut-audio{filter:none;}
 @keyframes t11WinkTilt{0%,100%{transform:none;}20%,72%{transform:rotate(6deg) scale(1.05);}}
 .t11-key .k-smw.wink .k-lid.w{animation:t11WinkLid 1s ease-in-out;}
 @keyframes t11WinkLid{0%{opacity:1;clip-path:inset(0 0 100% 0);}16%,74%{opacity:1;clip-path:inset(0 0 0 0);}100%{opacity:1;clip-path:inset(0 0 100% 0);}}
-.t11-key .kt{top:70px;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;line-height:0;text-align:center;}
+.t11-key .kt{top:442px;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;line-height:0;text-align:center;}
 .t11-key .kt p{margin:0;line-height:normal;transform-origin:50% 60%;}
-.t11-key .k-eq{left:772.5px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:55px;color:#012F76;}
-.t11-key .k-one{left:900.5px;width:199px;white-space:pre-wrap;font-family:'Fig Baloo 2 T11','Baloo 2',var(--font-hi);font-weight:600;font-size:50px;color:#002F76;}
+.t11-key .k-eq{left:744px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:35px;color:#012F76;}
+.t11-key .k-one{left:842.5px;width:199px;white-space:pre-wrap;font-family:'Fig Baloo 2 T11','Baloo 2',var(--font-hi);font-weight:600;font-size:35px;color:#002F76;}
 /* the beats (figToysRun). 0. the cupboard lands (.tc-go, page 2's landing + thump); 1. the table glides in from the right
-   exactly as page 1's table (.tc-tbl: figAqTblIn), its smiley cells empty */
+   exactly as page 1's table (.tc-tbl: figAqTblIn), its smiley cells empty — with its title and header divider, as one */
 .fig-in .t11-tbl{opacity:0;}
 .fig-in.tc-tbl .t11-tbl{animation:figAqTblIn 1.5s cubic-bezier(.22,.61,.36,1) both;}
+.fig-in .t11-tw{opacity:0;}
+.fig-in.tc-tbl .t11-tw{animation:figAqTblIn 1.5s cubic-bezier(.22,.61,.36,1) both;}
+.fig-in .t11-tw .t11-tbl, .fig-in.tc-tbl .t11-tw .t11-tbl{opacity:1;animation:none;}   /* (it goes with .t11-tw) */
 /* the smileys: hidden; .peek = the car row's first smiley very slowly appearing and disappearing (2.4 s cycles, on and on,
    until "एक खिलौना" — figToysRun then fades it out from wherever it is); .in = popped in as the table's fish were on page 1
    (figFishPop); .pulse = one brief pulse, all eight together */
@@ -1925,41 +1965,45 @@ body.vo-speaking .tut-card.fig-aq .tut-audio{filter:none;}
 @keyframes t11Pulse{0%,100%{transform:scale(1);}45%{transform:scale(1.3);}}
 /* a car in the cupboard lit: page 1's counted-fish highlight (aqHit: a little lift and a glow, kept softly) — its glow in a
    light green matching the cars' own green (their body ~ rgb(116,187,14)): rgb(214,255,150) close in, rgb(130,210,30)
-   further out, at aqHit's strengths; .pulse = one brief pulse keeping that glow; .unhit = the glow fades away */
+   further out, at aqHit's strengths; .pulse = one brief pulse keeping that glow; .unhit = the glow fades away. (1314:2: the
+   glow's reach scaled with the cars, 94 → 81 px wide: 6 / 14 px → 5.2 / 12 px, held 3 / 8 px → 2.6 / 6.9 px) */
 .fig-tc .car.hit{z-index:1;animation:t11CarHit .6s cubic-bezier(.3,1.3,.5,1) both;}
 @keyframes t11CarHit{
   0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(214,255,150,0)) drop-shadow(0 0 0 rgba(130,210,30,0));}
-  35%{transform:scale(1.18);filter:drop-shadow(0 0 6px rgba(214,255,150,1)) drop-shadow(0 0 14px rgba(130,210,30,.9));}
-  100%{transform:scale(1);filter:drop-shadow(0 0 3px rgba(214,255,150,.95)) drop-shadow(0 0 8px rgba(130,210,30,.6));}}   /* = aqHit, green */
+  35%{transform:scale(1.18);filter:drop-shadow(0 0 5.2px rgba(214,255,150,1)) drop-shadow(0 0 12px rgba(130,210,30,.9));}
+  100%{transform:scale(1);filter:drop-shadow(0 0 2.6px rgba(214,255,150,.95)) drop-shadow(0 0 6.9px rgba(130,210,30,.6));}}   /* = aqHit, green */
 .fig-tc .car.hit.pulse{animation:t11CarPulse .5s ease-in-out both;}
-@keyframes t11CarPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 3px rgba(214,255,150,.95)) drop-shadow(0 0 8px rgba(130,210,30,.6));}
-  45%{transform:scale(1.18);filter:drop-shadow(0 0 6px rgba(214,255,150,1)) drop-shadow(0 0 14px rgba(130,210,30,.9));}}
+@keyframes t11CarPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2.6px rgba(214,255,150,.95)) drop-shadow(0 0 6.9px rgba(130,210,30,.6));}
+  45%{transform:scale(1.18);filter:drop-shadow(0 0 5.2px rgba(214,255,150,1)) drop-shadow(0 0 12px rgba(130,210,30,.9));}}
 .fig-tc .car.unhit{animation:t11Unhit .4s ease-out both;}
-@keyframes t11Unhit{from{filter:drop-shadow(0 0 3px rgba(214,255,150,.95)) drop-shadow(0 0 8px rgba(130,210,30,.6));}
+@keyframes t11Unhit{from{filter:drop-shadow(0 0 2.6px rgba(214,255,150,.95)) drop-shadow(0 0 6.9px rgba(130,210,30,.6));}
   to{filter:drop-shadow(0 0 0 rgba(214,255,150,0)) drop-shadow(0 0 0 rgba(130,210,30,0));}}
-/* the table's car (the row's picture) lit: pop and hold (page 1's table-fish pop and hold) with the same light green glow; .rel lets go */
+/* the table's car (the row's picture) lit: pop and hold (page 1's table-fish pop and hold) with the same light green glow; .rel lets go.
+   (1314:2: the glow's reach scaled with the picture, 94 → 88 px wide: 6 / 14 px → 5.6 / 13.1 px, held 3 / 8 px → 2.8 / 7.5 px;
+   the frame's own shadow under it stays throughout) */
 .t11-tbl .ic-car.hl{animation:t11IconHl .5s cubic-bezier(.2,.8,.3,1) both;}
-@keyframes t11IconHl{0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(214,255,150,0)) drop-shadow(0 0 0 rgba(130,210,30,0));}
-  55%{transform:scale(1.22);filter:drop-shadow(0 0 6px rgba(214,255,150,1)) drop-shadow(0 0 14px rgba(130,210,30,.9));}
-  100%{transform:scale(1.14);filter:drop-shadow(0 0 3px rgba(214,255,150,.95)) drop-shadow(0 0 8px rgba(130,210,30,.6));}}
+@keyframes t11IconHl{0%{transform:scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 0 rgba(214,255,150,0)) drop-shadow(0 0 0 rgba(130,210,30,0));}
+  55%{transform:scale(1.22);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 5.6px rgba(214,255,150,1)) drop-shadow(0 0 13.1px rgba(130,210,30,.9));}
+  100%{transform:scale(1.14);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 2.8px rgba(214,255,150,.95)) drop-shadow(0 0 7.5px rgba(130,210,30,.6));}}
 .t11-tbl .ic-car.hl.rel{animation:t11IconRel .4s ease-in-out both;}
-@keyframes t11IconRel{from{transform:scale(1.14);filter:drop-shadow(0 0 3px rgba(214,255,150,.95)) drop-shadow(0 0 8px rgba(130,210,30,.6));}
-  to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(214,255,150,0)) drop-shadow(0 0 0 rgba(130,210,30,0));}}
+@keyframes t11IconRel{from{transform:scale(1.14);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 2.8px rgba(214,255,150,.95)) drop-shadow(0 0 7.5px rgba(130,210,30,.6));}
+  to{transform:scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 0 rgba(214,255,150,0)) drop-shadow(0 0 0 rgba(130,210,30,0));}}
 /* the count's number circles over the cupboard's cars: a small white circle with the table's navy ring and number (Baloo 2
-   Bold), centred over each car in the free space under the cupboard's top board (unit y 67–91); hidden, then popped in on
-   its spoken number (.in: the smileys' pop, figFishPop) — they stay to the page's end */
-.fig-tc .tc-num{top:67px;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:2.5px solid #002F76;
-  display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:16px;line-height:1;
+   Bold), centred over each car in the free space under the cupboard's top board; hidden, then popped in on its spoken
+   number (.in: the smileys' pop, figFishPop) — they stay to the page's end. (1314:2: the cupboard 625 → 533 px wide, so
+   the circles and that space with it, x .853: unit y 67–91 → 57.17–77.65, 24 → 20.48 px, ring 2.5 → 2.13, number 16 → 13.65) */
+.fig-tc .tc-num{top:57.17px;width:20.48px;height:20.48px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:2.13px solid #002F76;
+  display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:13.65px;line-height:1;
   color:#002F76;z-index:2;opacity:0;transform:scale(.3);}
-.fig-tc .tc-num span{display:block;transform:translateY(1px);}
+.fig-tc .tc-num span{display:block;transform:translateY(.85px);}
 .fig-tc .tc-num.in{opacity:1;transform:none;animation:figFishPop .5s cubic-bezier(.2,.7,.3,1) both;}
 /* 2. the key rises in whole, as page 1's question line does (figQTextIn, with its text pop); on its line the smiley, "=" and
    "1 खिलौना" pop and hold together, as one (page 1's pop and hold: figYPopHold, so their spacing never changes); on
    "एक खिलौना" "1 खिलौना" turns T0B's orange with T0B's word pop (1 → 1.1 → 1, .28 s, from 50% 60%); then the key lets go
    (figYRelease) and "1 खिलौना" eases back to its navy over the same .4 s */
 .fig-in.tc-key .t11-key{animation:t11KeyIn .6s cubic-bezier(.2,.8,.3,1) both;}
-@keyframes t11KeyIn{0%{opacity:0;transform:translateY(20px) scale(.94);}60%{opacity:1;transform:translateY(-3px) scale(1.01);}
-  100%{opacity:1;transform:none;}}   /* = figQTextIn */
+@keyframes t11KeyIn{0%{opacity:0;transform:translateY(18.3px) scale(.94);}60%{opacity:1;transform:translateY(-2.74px) scale(1.01);}
+  100%{opacity:1;transform:none;}}   /* = figQTextIn (its rise scaled with the key, 1314:2: x .914) */
 .t11-key .k-pop.ph{animation:figYPopHold .5s cubic-bezier(.2,.8,.3,1) both;}
 .t11-key .k-one p.hot{color:#E86A00;animation:t11WordPop .28s ease-out both;}
 @keyframes t11WordPop{0%,100%{transform:scale(1);}45%{transform:scale(1.1);}}   /* = figNumHot on an unscaled word */
@@ -8258,11 +8302,12 @@ function figCupboardRun(wrap, slide){
   slideLater(arm, 30000);   // watchdog: आगे always opens in the end
 }
 
-/* ---------- [fig-t11] PAGE 3 (T11) = the Figma frame "2 T0B IF" 1096:42 (the open cupboard + the smiley table) ----------
+/* ---------- [fig-t11] PAGE 3 (T11) = the Figma frame "3 T11" 1314:2 (the open cupboard + the smiley table under its title) ----------
    On page 1's card (.fig-aq: its grid, its standing Swiftie and its 🔊 chip in the same places; style [fig-t11]):
      0. once its pictures are decoded, the OPEN cupboard with its toys lands exactly as page 2's cupboard does (figAqDrop)
         with the same wooden-floor thump on its touch-down;
-     1. the table glides in from the right exactly as page 1's table does (figAqTblIn), no smiley in it;
+     1. the table glides in from the right exactly as page 1's table does (figAqTblIn), with its title and header, as one,
+        no smiley in it;
      2. "हम हर खिलौने के लिए एक स्माइली बनाएँगे।" (vo_t11_smiley_intro): on "एक स्माइली" the car row's leftmost smiley starts
         slowly appearing and disappearing (1 s cycles) while the leftmost car in the cupboard is lit (light green), and keeps on
         until "एक खिलौना" in the next line; then both go;
@@ -8285,7 +8330,7 @@ function figToys(slide){
 const FIG_TS_IMGS = ["fig_t10_cb_open", "fig_t10_toy_car", "fig_t10_toy_ball", "fig_t10_toy_teddy", "fig_t11_smiley", "fig_t11_smiley_big",
   "fig_t11_tbl_car", "fig_t11_tbl_ball", "fig_t11_tbl_teddy", "fig_t11_sm_blink_l", "fig_t11_sm_blink_r", "fig_t11_sm_wink_r"]
   .map(n => "assets/Images/" + n + ".webp")
-  .concat([3771, 3772, 3773, 3779, 3785].map(n => "assets/UI/fig_t11_sh_" + n + ".svg"), [7, 12, 11].map(n => "assets/UI/fig_t11_line" + n + ".svg"));
+  .concat([3771, 3772, 3773, 3779, 3785].map(n => "assets/UI/fig_t11_sh_" + n + ".svg"), [7, 12, 11, 18].map(n => "assets/UI/fig_t11_line" + n + ".svg"));
 const FIG_TS_SOUNDS = ["vo_t11_smiley_intro", "vo_t11_meaning", "vo_t11_car_row", "vo_t11_count8", "vo_t11_conclude"]
   .map(n => "assets/Audio/" + n + ".mp3");
 const FIG_TS_TBL_AT_MS = 850;    // the landing (.7 s) and a beat → the table glides in (page 1's figAqTblIn, FIG_AQ_TBL_MS)
@@ -8312,38 +8357,49 @@ function figToysHTML(d){
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const grid = c => '<img class="fig-grid ' + c + '" src="assets/UI/story_grid.svg" width="718.497" height="718.497" alt="" draggable="false">';
   const hl = (c, n) => '<div class="fig-hl ' + c + '"><div><div><div><img src="assets/UI/fig_t11_line' + n + '.svg" alt="" draggable="false"></div></div></div></div>';
+  const vl = (c, n) => '<div class="fig-vl ' + c + '"><div><img src="assets/UI/fig_t11_line' + n + '.svg" alt="" draggable="false"></div></div>';
   const im = (c, n, st) => '<img class="' + c + '" src="assets/Images/' + n + '.webp" alt="" draggable="false"' + (st ? ' style="' + st + '"' : "") + ">";
   const sh = (c, n, x, w) => '<img class="sh ' + c + '" src="assets/UI/fig_t11_sh_' + n + '.svg" style="left:' + x + 'px' + (w ? ";width:" + w + "px" : "") + '" alt="" draggable="false">';
-  // the toys in the unit's px (.fig-in − 44,15), in the frame's own paint order (cars 1, 5, 2, 6, 3, 7, 4, 8; the balls right → left)
+  // the toys in the unit's px (.fig-in − 31,63.5), in the frame's own paint order (cars 1, 5, 2, 6, 3, 7, 4, 8; the balls right → left)
+  const CARS = [[72, 81], [248, 81], [116, 82], [291, 81], [159, 82], [335, 81], [204, 82], [379, 81]];   // [left, width]
   let toys = "";
-  [85, 289, 136, 340, 187, 391, 239, 443].forEach(x => toys += im("toy car", "fig_t10_toy_car", "left:" + x + "px"));
-  [[115, 37, 3771], [319, 37, 3771], [165, 38, 3772], [369, 38, 3772], [215, 38, 3772], [419, 38, 3772], [266, 37, 3771], [470, 37, 3771]]
+  CARS.forEach(c => toys += im("toy car", "fig_t10_toy_car", "left:" + c[0] + "px;width:" + c[1] + "px"));
+  [[98, 32, 3771], [273, 32, 3771], [141, 33, 3772], [315, 34, 3772], [184, 33, 3772], [359, 32, 3771], [227, 33, 3772], [402, 33, 3772]]
     .forEach(s => toys += sh("sh-c", s[2], s[0], s[1]));
-  [[173, 44, 3773], [252, 43, 3779], [330, 43, 3779], [408, 44, 3773]].forEach(s => toys += sh("sh-t", s[2], s[0], s[1]));
-  [164, 242, 321, 399].forEach(x => toys += im("toy teddy", "fig_t10_toy_teddy", "left:" + x + "px"));
-  [386, 441, 331, 276, 221, 165].forEach(x => toys += sh("sh-b", 3785, x));
-  [[417, 71], [362, 71], [308, 70], [252, 71], [198, 70], [142, 71]].forEach(b => toys += im("toy ball", "fig_t10_toy_ball", "left:" + b[0] + "px;width:" + b[1] + "px"));
-  // the count's number circles 1–8, each centred over its car (car left + 47 − 12)
-  [85, 136, 187, 239, 289, 340, 391, 443].forEach((x, i) => toys += '<div class="tc-num" style="left:' + (x + 35) + 'px" aria-hidden="true"><span>' + (i + 1) + "</span></div>");
-  // the table's smileys (1096:235–250), in the frame's paint order — 6% larger than the frame's, the same gaps, centred in the cell
-  const sms = [151.34, 277.93, 182.99, 309.58, 214.64, 341.23, 246.28, 372.88].map(x => im("sm", "fig_t11_smiley", "left:" + x + "px")).join("");
+  [[148, 37, 3773], [216, 36, 3779], [283, 36, 3779], [350, 37, 3773]].forEach(s => toys += sh("sh-t", s[2], s[0], s[1]));
+  [140, 207, 274, 341].forEach(x => toys += im("toy teddy", "fig_t10_toy_teddy", "left:" + x + "px"));
+  [[331, 20], [377, 21], [284, 20], [236, 21], [190, 20], [141, 20]].forEach(s => toys += sh("sh-b", 3785, s[0], s[1]));
+  [[357, 60], [310, 60], [264, 60], [216, 60, ";height:41px"], [170, 59], [124, 59, ";top:176.5px"]]
+    .forEach(b => toys += im("toy ball", "fig_t10_toy_ball", "left:" + b[0] + "px;width:" + b[1] + "px" + (b[2] || "")));
+  // the count's number circles 1–8, each centred over its car (car left + half its width − half the circle's 20.48)
+  CARS.slice().sort((a, b)=> a[0] - b[0]).forEach((c, i) => toys += '<div class="tc-num" style="left:' + (c[0] + c[1] / 2 - 10.24).toFixed(2) +
+    'px" aria-hidden="true"><span>' + (i + 1) + "</span></div>");
+  // the table's smileys (1314:193–200), in the frame's paint order: [left, width]
+  const sms = [[152, 48], [295, 48], [188, 48], [331, 48], [223, 49], [366, 49], [259, 49], [402, 48]]
+    .map(m => im("sm", "fig_t11_smiley", "left:" + m[0] + "px;width:" + m[1] + "px")).join("");
   return '<div class="fig-clip">' + grid("g1") + grid("g2") + "</div>" +
     // the open cupboard and its toys, in the card's clip for its landing
     '<div class="fig-clip fig-aq-clip"><div class="fig-aq-cin"><div class="fig-tc" role="img" aria-label="' + esc(d.alt_hi) + '">' +
       im("tc-pic", "fig_t10_cb_open") + toys +
     "</div></div></div>" +
     '<img class="fig-swiftie" src="assets/UI/title_swiftie_hello.webp" alt="Swiftee" draggable="false">' +
-    // the table, in the card's clip for its glide in from the right
-    '<div class="fig-clip fig-aq-clip"><div class="fig-aq-cin"><div class="t11-tbl" aria-hidden="true">' +
-      '<div class="c-cream"></div><div class="c-white"></div>' + hl("a", 7) + hl("b", 12) + hl("c", 11) +
-      im("ic ic-teddy", "fig_t11_tbl_teddy") + im("ic ic-ball", "fig_t11_tbl_ball") + im("ic ic-car", "fig_t11_tbl_car") + sms +   // (the frame's own exports for 1096:230–232)
+    // the table with its title and header divider (1314:184 / 250 / 246), in the card's clip for its glide in from the right;
+    // the frame's paint order (its texts' trailing spaces dropped, as the table headings' on page 1)
+    '<div class="fig-clip fig-aq-clip"><div class="fig-aq-cin"><div class="t11-tw" aria-hidden="true">' +
+      '<div class="t11-title"><p>अलमारी में रखे खिलौने</p></div>' +
+      '<div class="t11-tbl t11-n">' +
+        '<div class="c-cream"></div><div class="c-white"></div>' + hl("h7", 7) + hl("h12", 12) +
+        '<div class="c-hd a"></div><div class="c-hd b"></div>' + vl("v11", 11) + hl("h14", 7) +
+        '<div class="th a"><p>खिलौने</p></div><div class="th b"><p>खिलौनों की संख्या</p></div>' +   // (the frame spells it "खिलोनों")
+        im("ic ic-teddy", "fig_t11_tbl_teddy") + im("ic ic-ball", "fig_t11_tbl_ball") + im("ic ic-car", "fig_t11_tbl_car") + sms +   // (the same art as 1314:190–192)
+      "</div>" + vl("t11-hdv", 18) +
     "</div></div></div>" +
     // the key: 😊 = 1 खिलौना (the frame's "1  खिलौना " — its trailing space dropped, as the table headings' on page 1)
     '<div class="t11-key" aria-hidden="true"><div class="k-pop"><div class="k-smw">' + im("k-sm", "fig_t11_smiley_big") +
-      // its eyelids, at their places in the 106x71 box (build_t11_lids.py)
-      im("k-lid b", "fig_t11_sm_blink_l", "left:34.071px;top:27.388px;width:14.561px;height:15.947px") +
-      im("k-lid b", "fig_t11_sm_blink_r", "left:55.912px;top:27.526px;width:14.838px;height:15.947px") +
-      im("k-lid w", "fig_t11_sm_wink_r", "left:55.912px;top:27.526px;width:14.838px;height:15.947px") + "</div>" +
+      // its eyelids, at their places in the 95x63 box (build_t11_lids.py's, from the 106x71 box: the same picture, cover-fitted)
+      im("k-lid b", "fig_t11_sm_blink_l", "left:30.615px;top:24.264px;width:12.989px;height:14.225px") +
+      im("k-lid b", "fig_t11_sm_blink_r", "left:50.098px;top:24.387px;width:13.236px;height:14.225px") +
+      im("k-lid w", "fig_t11_sm_wink_r", "left:50.098px;top:24.387px;width:13.236px;height:14.225px") + "</div>" +
       '<div class="kt k-eq"><p>=</p></div><div class="kt k-one"><p>1  खिलौना</p></div></div></div>';
 }
 /* warm page 3's pictures and lines too, while pages 1 and 2 play */
