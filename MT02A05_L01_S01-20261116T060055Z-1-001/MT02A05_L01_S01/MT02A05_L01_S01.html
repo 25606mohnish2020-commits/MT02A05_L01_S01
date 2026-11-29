@@ -2600,7 +2600,8 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .fig-t12.fig-g3 .fig-q-hand{left:calc(545px - 48px / var(--fig-s));top:calc(668px - 56px / var(--fig-s));}
 /* 0. all at once: the title bar, the picture and the empty table */
 .fig-t12.fig-g3.tb-go .g3-card, .fig-t12.fig-g3.tb-go .g3-pic, .fig-t12.fig-g3.tb-go .g3-tbl{animation:t12In .6s cubic-bezier(.2,.8,.3,1) both;}
-/* [fig-g3n] page 10's cards on the revised 1047:274 (2026-11-29; .g3-n is page 10's alone — pages 11–13 keep the cards above): 2 / 3 /
+/* [fig-g3n] page 10's cards on the revised 1047:274 (2026-11-29; .g3-n: pages 10–13 — the revised 1114:355 / 1114:408 / 1114:462
+   have the same cards, 1342:1066 / 1342:1068 / 1342:1081): 2 / 3 /
    4 / 5 (1342:1067: 1047:353–359, 1053:600–606) 131.363 wide, the lip 115.18 high (its 0 4px 2px shadow, as before), the face
    110.421, at x 248.508 / 466.031 / 683.563 / 901.086, y 545.91; each number Bold 64 centred 65.2 / 65.68 / 65.15 / 65.62 across
    and 58.44 down its card. Their pops, the wrong tap's wiggle, the greying, the right tap's press and colours, the 3 that flies
@@ -2628,12 +2629,16 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .fig-t12.fig-g4 .g3-tbl .box .n span, .fig-t12.fig-g5 .g3-tbl .box .n span, .fig-t12.fig-g6 .g3-tbl .box .n span{transform:none;}   /* 1114:407 sits centred in its box (page 10's 40px 3 sat 3px low) */
 /* the hand on 3 — now the third card (the same spot on its card as page 10's) */
 .fig-t12.fig-g4 .fig-q-hand{left:calc(742px - 48px / var(--fig-s));}
+/* [fig-g3n] on the revised 1114:355's cards (.g3-n): the third card's middle, at its foot (683.563 + 65.681; the foot as page 10's) */
+.fig-t12.fig-g4.g3-n .fig-q-hand{left:calc(749.244px - 48px / var(--fig-s));}
 
 /* ================= [fig-g5] page 12 (G5): "कितने बच्चे जलेबी खा रहे हैं?" — Figma 1114:408 (FLN-by-MJ): page 10's frame and moves
    ([fig-g3]) with the laddoo and kaju katli rows' 3s written in (1114:459, 1114:461 — Baloo 2 Bold 44px, as page 11's), the cards
    3 / 5 / 2 / 4 and the jalebi row the one to fill; the four jalebi children (fig_g5_kid_1–4) glow and pulse ================= */
 /* the hand on 4 — the fourth card (the same spot on its card as page 10's) */
 .fig-t12.fig-g5 .fig-q-hand{left:calc(939px - 48px / var(--fig-s));}
+/* [fig-g3n] on the revised 1114:408's cards (.g3-n): the fourth card's middle, at its foot (901.086 + 65.681; the foot as page 10's) */
+.fig-t12.fig-g5.g3-n .fig-q-hand{left:calc(966.767px - 48px / var(--fig-s));}
 .fig-t12.fig-g5 .g3-tbl .box.kk .n span, .fig-t12.fig-g6 .g3-tbl .box.kk .n span{transform:translateX(1px);}   /* 1114:461 sits 1px right of the laddoo row's 3 */
 
 /* ================= [fig-g6] page 13 (G6): "कितने बच्चे गुलाब जामुन खा रहे हैं?" — Figma 1114:462 (FLN-by-MJ): page 10's frame and moves
@@ -2641,6 +2646,8 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
    cards 2 / 3 / 1 / 4 and the gulab jamun row the one to fill; the two gulab jamun children (fig_g6_kid_1–2) glow and pulse ================= */
 /* the hand on 2 — the first card (the same spot on its card as page 10's) */
 .fig-t12.fig-g6 .fig-q-hand{left:calc(348px - 48px / var(--fig-s));}
+/* [fig-g3n] on the revised 1114:462's cards (.g3-n): the first card's middle, at its foot (248.508 + 65.681; the foot as page 10's) */
+.fig-t12.fig-g6.g3-n .fig-q-hand{left:calc(314.189px - 48px / var(--fig-s));}
 .fig-t12.fig-g6 .g3-tbl .box.jl .n span{transform:translate(-1px,1px);}   /* 1114:516 ("4", no trailing space) sits 1px left, 1px low */
 
 /* ================= [fig-g7] page 14 (G7): "सबसे ज़्यादा बच्चे कौन-सी मिठाई खा रहे हैं?" — Figma 1056:894 (FLN-by-MJ). It opens as
@@ -9661,7 +9668,7 @@ function figPictoRun(wrap, slide){
         wrong tap, "शाबाश! तीन बच्चे लड्डू खा रहे हैं।" (vo_g3_correct) follows; then the page moves on (after the confetti has
         landed). The title bar's chip says the page's current instruction again whenever the page is free. */
 const FIG_G3 = { id: "G3", image_id: "scn_sweet_table", opts: [2, 3, 4, 5], right: 3, row: "ld", filled: {}, kid: "fig_g3_kid_", numPx: 40,
-  nc: true,   // [fig-g3n] the revised 1047:274's cards (2026-11-29; page 10 only)
+  nc: true,   // [fig-g3n] the revised 1047:274's cards (2026-11-29; pages 10–13)
   // word onsets, s into each clip (vo_g3_recipe.py)
   at: {"glow": 0.12, "count": 1.625, "hand": 3.56} };
 const FIG_G3_KIDS = [[144, 472, 159, 374], [776, 215, 123, 302], [1006, 478, 157, 299]];   // left → right: x, y, w, h in the picture's px
@@ -9671,6 +9678,7 @@ FIG_G3.kids = FIG_G3_KIDS;
    (the boy on the mat, the girl in pink and purple, the girl in the blue dress); the lines vo_g4_ask (also the 1st wrong's) /
    vo_g3_hint (word for word the same) / vo_g4_show / vo_g4_correct */
 const FIG_G4 = { id: "G4", image_id: "scn_sweet_table", opts: [4, 2, 3, 5], right: 3, row: "kk", filled: { ld: 3 }, kid: "fig_g4_kid_", numPx: 44,
+  nc: true,   // [fig-g3n] the revised 1114:355's cards (2026-11-29: page 10's new ones)
   kids: [[565, 641, 191, 272], [915, 232, 167, 282], [1481, 319, 176, 350]],   // left → right: x, y, w, h in the picture's px
   // word onsets, s into each clip (vo_g3_recipe.py / vo_g4_recipe.py)
   at: {"glow": 0.12, "count": 1.625, "hand": 3.92} };
@@ -9679,6 +9687,7 @@ const FIG_G4 = { id: "G4", image_id: "scn_sweet_table", opts: [4, 2, 3, 5], righ
    in yellow on the mat, the girl in the orange dress, the boy in blue on the bench, the boy in red on the stool); the lines vo_g5_ask
    (also the 1st wrong's) / vo_g3_hint (word for word the same) / vo_g5_show / vo_g5_correct */
 const FIG_G5 = { id: "G5", image_id: "scn_sweet_table", opts: [3, 5, 2, 4], right: 4, row: "jl", filled: { ld: 3, kk: 3 }, kid: "fig_g5_kid_", numPx: 44,
+  nc: true,   // [fig-g3n] the revised 1114:408's cards (2026-11-29: page 10's new ones)
   kids: [[303, 644, 202, 269], [581, 241, 208, 298], [844, 460, 155, 321], [1307, 366, 201, 330]],   // left → right: x, y, w, h in the picture's px
   // word onsets, s into each clip (vo_g3_recipe.py / vo_g5_recipe.py)
   at: {"glow": 0.12, "count": 1.625, "hand": 3.645} };
@@ -9687,6 +9696,7 @@ const FIG_G5 = { id: "G5", image_id: "scn_sweet_table", opts: [3, 5, 2, 4], righ
    children glowing (the girl in the purple polka-dot dress, the boy in the purple shirt on the bench); the lines vo_g6_ask (also the
    1st wrong's) / vo_g3_hint (word for word the same) / vo_g6_show / vo_g6_correct */
 const FIG_G6 = { id: "G6", image_id: "scn_sweet_table", opts: [2, 3, 1, 4], right: 2, row: "gj", filled: { ld: 3, kk: 3, jl: 4 }, kid: "fig_g6_kid_", numPx: 44,
+  nc: true,   // [fig-g3n] the revised 1114:462's cards (2026-11-29: page 10's new ones)
   kids: [[450, 477, 183, 334], [1145, 473, 156, 305]],   // left → right: x, y, w, h in the picture's px
   // word onsets, s into each clip (vo_g3_recipe.py / vo_g6_recipe.py)
   at: {"glow": 0.12, "count": 1.625, "hand": 4.03} };
