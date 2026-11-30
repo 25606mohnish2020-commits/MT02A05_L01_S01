@@ -1735,6 +1735,7 @@ body.vo-speaking .tut-card.fig-aq .tut-audio{filter:none;}
    lower part, under its label). It sits outside the card's clip, as the reference's hand sits on the stage. */
 .fig-q-hand{position:absolute;left:calc(385px - 48px / var(--fig-s));top:calc(453px - 56px / var(--fig-s));display:none;pointer-events:none;}
 .fig-q-hand.show{display:block;}
+.fig-q-hand.fig-aq-hand{left:0;top:0;z-index:7;}   /* [t1-nudge] on a purple fish: its place is set by the run (the fingertip on the fish) */
 .fig-q-hand .qh{position:absolute;left:0;top:0;width:86px;height:108px;transform:scale(calc(1 / var(--fig-s)));transform-origin:0 0;
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));overflow:visible;}
 .fig-q-hand .nh-img{display:block;width:100%;height:100%;object-fit:contain;animation:nhTapNew 1.3s ease-in-out infinite;}
@@ -1782,7 +1783,9 @@ body.vo-speaking .tut-card.fig-aq .tut-audio{filter:none;}
 .fig-in.aq-go .fig-aq-table.t2{animation:none;}
 .fig-in.aq-go.tb2 .fig-aq-table.t2{animation:figAqTblIn 1.5s cubic-bezier(.22,.61,.36,1) both;}
 .fig-aq-table .c-k{left:-14px;top:347px;width:312px;height:104px;background:#FFF1B6;}                                   /* 1011:676 */
-.fig-aq-table .t-head.t-head-k{top:393.5px;left:80.5px;color:#002F76;font-family:'Fig Baloo 2 K','Baloo 2',var(--font-hi);}   /* 1012:678 */
+.fig-aq-table .t-head.t-head-k{top:393.5px;left:80.5px;color:#002F76;font-family:'Fig Baloo 2 K','Baloo 2',var(--font-hi);font-size:34px;}   /* 1012:678 */
+/* (2026-11-30) कुल a size up — 34px (the headings' 27px read small as a row's label among the fish): centred where it was, in line with the
+   fish above it, its letters level with the 9 beside it */
 .fig-aq-table .fig-hl.v10{left:-14px;top:346px;width:311.532px;height:1.003px;}                                         /* 1011:675 */
 .fig-aq-table .fig-hl.v10 > div{transform:rotate(-89.79deg) skewX(.03deg);}
 .fig-aq-table .fig-hl.v10 > div > div{height:311.534px;}
@@ -3219,6 +3222,44 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .fig-p3 .p3-eye img{position:absolute;left:0;top:0;width:100%;height:100%;}
 .fig-p3 .p3-eye .ee{will-change:transform;}
 
+/* [vo-on] (2026-11-30) every speaker's waves move only while a line of the voice is sounding (never with a sound effect, never in the
+   gaps); [spk-ready] a speaker held until its page's lines have been heard once wears its own off look and takes no tap */
+.t12-chip .wv1,.t12-chip .wv2,.tut-audio .wv1,.tut-audio .wv2,.audio-chip .wv1,.audio-chip .wv2,.sg-vo .wv1,.sg-vo .wv2{animation:none !important;}
+body.vo-on .t12-chip .wv1,body.vo-on .tut-audio .wv1,body.vo-on .audio-chip .wv1,body.vo-on .sg-vo .wv1{animation:wv1 1.2s steps(1) infinite !important;}
+body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2,body.vo-on .sg-vo .wv2{animation:wv2 1.2s steps(1) infinite !important;}
+.t12-chip.spk-hold{pointer-events:none !important;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
+.tut-audio.spk-hold{pointer-events:none !important;cursor:default;}
+.tut-card.fig-aq .tut-audio.spk-hold{opacity:.58;}
+.sg-vo.spk-hold{pointer-events:none !important;cursor:default;filter:grayscale(1) opacity(.5);}
+/* [gate-h04] (2026-11-30) the transition screens = the reference HI02H04_L03_S01's ([L02-GATE-REF]), rule for rule: the frosted screen at a
+   10 px blur; the bird bottom-anchored, centred, square, 52.8 % of the screen's height (never over 624 px or wider than 92 % of it),
+   lifted in over .3 s from 28 % below; on the first screen it sinks back down (.34 s) before the screen clears; the headline (its look
+   unchanged: 96 px #CD0FD5, a 10 px white stroke, 271 px from the top) hidden until its words, then written left to right over .9 s, in
+   front of the bird */
+.phase-gate.show{background:rgba(57,55,55,.6) !important;backdrop-filter:blur(10px) !important;-webkit-backdrop-filter:blur(10px) !important;}
+.phase-gate .pg-title,.phase-gate #phaseGateTitle{visibility:hidden !important;opacity:1 !important;}
+.phase-gate.pg-say .pg-title,.phase-gate.pg-say #phaseGateTitle{visibility:visible !important;}
+.phase-gate.pg-ref #phaseGateImg{position:fixed !important;left:50% !important;bottom:0 !important;top:auto !important;margin:0 !important;transform:translateX(-50%);
+  height:min(52.8vh,624px,92vw) !important;width:min(52.8vh,624px,92vw) !important;object-fit:contain !important;z-index:1;display:block;}
+@supports (height: 1svh){ .phase-gate.pg-ref #phaseGateImg{height:min(52.8svh,624px,92vw) !important;width:min(52.8svh,624px,92vw) !important;} }
+.phase-gate.pg-ref #phaseGateCv{display:none !important;}
+.phase-gate.pg-ref .pg-title,.phase-gate.pg-ref #phaseGateTitle{z-index:3 !important;}
+.phase-gate.pg-ref.pg-up #phaseGateImg{animation:pgUpIn .3s ease-out both !important;}
+@keyframes pgUpIn{from{transform:translate(-50%,28%);}to{transform:translate(-50%,0);}}
+.phase-gate.pg-ref.pg-talk.pg-sink #phaseGateImg{animation:pgPeekDown .34s ease-in both !important;}
+@keyframes pgPeekDown{from{transform:translate(-50%,0);}to{transform:translate(-50%,100%);}}
+.phase-gate.pg-ref .pg-title.pg-pop,.phase-gate.pg-ref #phaseGateTitle.pg-pop{animation:pgWipe .9s cubic-bezier(.25,.6,.3,1) both !important;}
+/* [cel-h04] (2026-11-30) the celebration = the reference's ([L02-CEL-MTG204]): the sprite's box (the reference's 300 x 358 at the
+   1280 x 720 screen, here in the stage's own px: / .96) with the art 420 (/ .96) tall at its bottom, the jump's head-room above; the
+   arrow 22 px under it, greyed and dead till the line has ended, then a scale-only pulse */
+.end-screen .cel-sprite{position:relative;height:372.9px;width:312.5px;background:none;aspect-ratio:auto;z-index:2;animation:endPop .55s cubic-bezier(.34,1.5,.6,1);}
+.end-screen .cel-sprite .cel-art{position:absolute;left:50%;bottom:0;height:437.5px;transform:translateX(-50%);
+  background-repeat:no-repeat;background-size:600% 600%;filter:drop-shadow(0 12px 22px rgba(0,47,118,.22));}
+.end-screen .cel-sprite .cel-prepaint{opacity:.01;pointer-events:none;filter:none;}
+#endBtn.cel-wait{pointer-events:none;filter:grayscale(1);opacity:.55;animation:none !important;}
+@keyframes celArrowPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+#endBtn.cel-ready{animation:celArrowPulse 1.3s ease-in-out infinite;}
+@media (prefers-reduced-motion:reduce){ #endBtn.cel-ready{animation:none;} }
 </style>
 </head>
 <body class="is-start">
@@ -4530,6 +4571,49 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 <!-- ============ ENGINE ============ -->
 <!-- engine (app.js, 2026.07.16i-r4-unified + reference parity patches) — inlined so this file is self-contained -->
 <script>
+/* [tab-pause] (2026-11-30) another tab opened (or the browser put away): the lesson stops exactly where it is — every timer it has set,
+   every sound (the voice, the music, the effects, the beds), every animation (CSS and scripted) and the tones — and goes on from that very
+   point when its tab is shown again. Timers are kept here so they can be held; the browser already holds animation frames. */
+(function(){
+  const W = window, nST = W.setTimeout.bind(W), nCT = W.clearTimeout.bind(W);
+  const T = new Map(); let seq = 0, held = false;
+  const arm = (id, r, ms)=>{ r.due = performance.now() + ms;
+    r.nid = nST(()=>{ r.nid = 0;
+      if(r.iv) arm(id, r, r.iv); else T.delete(id);
+      try{ r.fn.apply(W, r.a); }catch(e){ nST(()=>{ throw e; }, 0); } }, ms); };
+  const make = (fn, ms, a, iv)=>{ if(typeof fn !== "function") return iv ? null : nST(fn, ms);
+    const id = 0x40000000 + (++seq), r = { fn, a, iv, nid: 0, due: 0, left: 0 }; T.set(id, r);
+    ms = Math.max(0, +ms || 0); if(held) r.left = iv || ms; else arm(id, r, iv || ms); return id; };
+  W.setTimeout = function(fn, ms, ...a){ return make(fn, ms, a, 0); };
+  W.setInterval = function(fn, ms, ...a){ return make(fn, ms, a, Math.max(4, +ms || 0)); };
+  W.clearTimeout = W.clearInterval = function(id){ const r = T.get(id); if(r){ if(r.nid) nCT(r.nid); T.delete(id); return; } nCT(id); };
+  // every sound the lesson starts is known here, so it can be held and resumed
+  const live = new Set(), wait = new Set(), mp = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function(){
+    const m = this; live.add(m);
+    if(!m.__tp){ m.__tp = 1; m.addEventListener("ended", ()=>{ live.delete(m); wait.delete(m); }); }
+    if(held){ wait.add(m); return Promise.resolve(); }   // started while away: it sounds when the tab is back
+    return mp.apply(m, arguments);
+  };
+  let anims = [];
+  const hold = ()=>{
+    if(held) return; held = true;
+    const now = performance.now();
+    T.forEach(r =>{ if(r.nid){ nCT(r.nid); r.nid = 0; r.left = Math.max(0, r.due - now); } });
+    live.forEach(m =>{ if(!m.paused && !m.ended){ try{ m.pause(); }catch(e){} wait.add(m); } });
+    try{ anims = document.getAnimations().filter(a => a.playState === "running"); anims.forEach(a =>{ try{ a.pause(); }catch(e){} }); }catch(e){ anims = []; }
+    try{ if(typeof _juiceAC !== "undefined" && _juiceAC && _juiceAC.state === "running") _juiceAC.suspend(); }catch(e){}
+  };
+  const resume = ()=>{
+    if(!held) return; held = false;
+    try{ if(typeof _juiceAC !== "undefined" && _juiceAC && _juiceAC.state === "suspended") _juiceAC.resume(); }catch(e){}
+    anims.forEach(a =>{ try{ if(a.playState === "paused") a.play(); }catch(e){} }); anims = [];
+    wait.forEach(m =>{ try{ const p = mp.call(m); if(p && p.catch) p.catch(()=>{}); }catch(e){} }); wait.clear();
+    T.forEach((r, id)=>{ if(!r.nid) arm(id, r, r.left); });
+  };
+  document.addEventListener("visibilitychange", ()=>{ if(document.hidden) hold(); else resume(); });
+  W.__tabPause = { get held(){ return held; }, hold, resume, timers: ()=> T.size };   // (QA)
+})();
 const CARD = JSON.parse(document.getElementById('cardData').textContent);
   const AUDIO_EXT = (CARD.assets && CARD.assets.audio_ext) || "mp3";  // .ogg (maths) / .ogg (Hindi FLN)
   const IMG_EXT   = (CARD.assets && CARD.assets.img_ext)   || "png";  // .webp (working) / .webp (delivered/FLN) — twin of AUDIO_EXT (fixes A3)
@@ -4682,6 +4766,58 @@ function setPlaying(on){
 }
 /* one shared voice element (reference): once a gesture unlocks it, later clips play without one */
 const voEl = new Audio(); voEl.preload = "auto";
+/* [vo-on] (2026-11-30) body.vo-on exactly while a line of the voice is sounding (not a sound effect, not the gaps between lines): the
+   speakers' waves move only then */
+["playing", "pause", "ended", "emptied", "abort", "error"].forEach(t => voEl.addEventListener(t, ()=>{
+  document.body.classList.toggle("vo-on", t === "playing" && isVoClip(srcOf(voEl)) && !voEl.paused); }));
+/* [vo-lock] (2026-11-30) while a line of the voice is sounding nothing on the screen takes a tap (the dev navigator excepted); every touch
+   is still noted (_lastInputT) for the 7 s stillness rules */
+let _lastInputT = 0;
+function voSounding(){ return isPlaying && currentAudio === voEl && isVoClip(srcOf(voEl)); }
+["pointerdown", "pointerup", "mousedown", "mouseup", "click", "dblclick", "touchstart", "touchend", "contextmenu"].forEach(type =>
+  window.addEventListener(type, e =>{
+    if(type === "pointerdown" || type === "touchstart") _lastInputT = performance.now();
+    if(!voSounding()) return;
+    const t = e.target; if(t && t.closest && t.closest(".dev-nav, #devNav, #dlResults")) return;
+    e.stopImmediatePropagation(); if(e.cancelable) e.preventDefault();
+  }, { capture: true, passive: false }));
+/* [idle-ask] (2026-11-30) an MCQ page waiting for its answer: 7 s of complete stillness from the child (no tap anywhere, no line
+   sounding) and its question is said again; the 7 s count afresh from that line's end and from any tap */
+const IDLE_ASK_MS = 7000;
+function idleAsk(live, isOpen, ask){
+  let idle = 0, prev = performance.now(), seen = _lastInputT;
+  const tick = ()=>{
+    if(!live()) return;
+    const now = performance.now(), dt = Math.min(300, now - prev); prev = now;
+    if(_lastInputT !== seen){ seen = _lastInputT; idle = 0; }
+    if(!isOpen() || isPlaying) idle = 0; else idle += dt;
+    if(idle >= IDLE_ASK_MS){ idle = 0; ask(); }
+    setTimeout(tick, 200);
+  };
+  setTimeout(tick, 200);
+}
+/* [spk-ready] (2026-11-30) a page's speaker takes taps only once the page's own lines have been heard once: from its first frame it is held
+   off (its own dim look, no taps) until a line has ended and the page itself has let the speaker go (its busy / playing look off, no line
+   sounding); from then on the page's own rules decide, as before. The cover's speaker likewise until the welcome has been heard. */
+let _spkHoldTok = 0;
+function spkHoldArm(){
+  const tok = ++_spkHoldTok;
+  const chips = ()=> Array.from(document.querySelectorAll("#slideHost .t12-chip, #slideHost .tut-audio"));
+  const cs0 = chips(); cs0.forEach(c => c.classList.add("spk-hold"));
+  if(!cs0.length) return;
+  let heard = false, mo = null;
+  const free = c => !c.classList.contains("busy") && !c.classList.contains("playing");
+  const stop = ()=>{ voEl.removeEventListener("ended", onEnd); voEl.removeEventListener("error", onEnd); if(mo){ mo.disconnect(); mo = null; } };
+  const check = ()=>{
+    if(tok !== _spkHoldTok){ stop(); return; }
+    if(!heard || isPlaying) return;
+    const cs = chips(); if(cs.length && cs.every(free)){ cs.forEach(c => c.classList.remove("spk-hold")); stop(); }
+  };
+  function onEnd(){ if(tok === _spkHoldTok && isVoClip(srcOf(voEl))){ heard = true; setTimeout(check, 0); } }
+  voEl.addEventListener("ended", onEnd); voEl.addEventListener("error", onEnd);
+  mo = new MutationObserver(check); cs0.forEach(c => mo.observe(c, { attributes: true, attributeFilter: ["class"] }));
+  (function tick(){ if(!mo) return; check(); if(mo) setTimeout(tick, 250); })();
+}
 let _playTok = 0;
 function stopAudio(){
   _playTok++;
@@ -7529,43 +7665,39 @@ const SlideModules = {
   },
 
   CELEBRATION: {
-    /* [parity] reference celebration: sunburst + drifting stars, gold star burst, Swiftie stands still,
-       then jumps/cheers as the celebration chime ends and the closing line plays; → button after it. */
+    /* the celebration: the sunburst and its drifting stars, the gold star burst, Swiftie's sprite, the → arrow — since 2026-11-30
+       the reference HI02H04_L03_S01's ([cel-h04] below) */
     mount(host, slide){
+      // [cel-h04] (2026-11-30, user request: "the exact same celebration screen ... as of this reference file") the reference
+      // HI02H04_L03_S01's celebration (its engine CELEBRATION mount + [L02-CEL-MTG204]), value for value: its sound (sfx_confetti,
+      // full) and its gold star burst at once, the music faded out (its bed stops on this page); the arrow shows at once, greyed and
+      // dead till the line has ended, then pulses; Swiftie on three sheets and one clock — jumps and lands (the शाबाश sheet) in silence
+      // but for the sound, then says this lesson's line (vo_well_done) lip-synced on the talk sheet, then idles. After page 32 it comes
+      // at once; under page 27's old sea wave it would wait for the water (figWaveAfter).
       state.ownsAudio = true;
       const et = $("endTitle"); if(et) et.textContent = "";
       const st = $("endSubtitle"); if(st) st.textContent = "";
       const es = $("endScreen"); es.classList.add("show");
       document.body.classList.add("is-end");
       const em = es.querySelector(".end-mascot");
-      const setSw = u =>{ try{ if(!em) return; em.removeAttribute("data-src"); em.removeAttribute("src"); void em.offsetWidth; em.setAttribute("src", u); }catch(e){} };
-      setSw(Assets.url("assets/last_swifty_still.webp"));
-      let spoke = false;
-      const speak = ()=>{
-        if(spoke || !$("endScreen").classList.contains("show")) return; spoke = true;
-        setSw(Assets.fresh("assets/last_swifty_end.webp"));
-        play(audioFor(slide, "prompt") || null, ()=>{ if(state.endBtnPending){ $("endBtn").classList.add("show"); state.endBtnPending = false; } });
-      };
-      // [fig-p9] after page 27 the sea wave brings this page: its chime, its stars and its line once the water has drained away (Swiftie
-      // pops in then); at once when it comes any other way
-      const waved = figWaveBusy();
-      if(waved && em) em.style.visibility = "hidden";
+      if(em) em.style.display = "none";   // the sprite stands in its place
       figWaveAfter(()=>{
         if(!$("endScreen").classList.contains("show")) return;
-        if(waved && em){ em.style.visibility = ""; em.style.animation = "none"; void em.offsetWidth; em.style.animation = ""; }
-        setTimeout(speak, 1800);
-        { const a = playSfxFile("sfx_celebrate", 0.7); if(a) a.onended = ()=>{ a.onended = null; speak(); }; }
+        try{ const a = new Audio("assets/Audio/sfx_confetti.wav"); a.volume = 1; a.play().catch(()=>{}); }catch(e){}   // the reference's stdSfx
+        if(BGM.el){ const el = BGM.el; BGM.el = null; figAqFade(el, 0, 600, ()=>{ try{ el.pause(); }catch(e){} }); }   // the bed out (.6 s)
         const c = $("confetti"); c.innerHTML = "";
         starBurst();
+        celRunSprite(slide);
       });
       const masteryScore = state.masteryAttempts ? (state.masteryHits/state.masteryAttempts) : 0;
       SwiftPAL.emit("mastery_score", { value: masteryScore, hits: state.masteryHits, attempts: state.masteryAttempts });
       SwiftPAL.emit("lesson_completed", { skill_code: CARD.skill_code, total_signals: SwiftPAL.signals.length });
       runValidator();
       setNavActive(false);
-      // the → button appears only AFTER the closing line finishes (see speak())
-      const eb = $("endBtn"); eb.classList.remove("show");
-      state.endBtnPending = true;
+      document.querySelectorAll(".fx-confetti").forEach(w => w.remove());   // no confetti may bleed onto this page
+      const eb = $("endBtn"); eb.classList.add("show");
+      state.endBtnPending = false;
+      celArrowAfterVO();
       // dev-only: a small "download results" button (teacher/QA), never in child flow
       if(new URLSearchParams(location.search).has("dev") && !$("dlResults")){
         const dl = document.createElement("button"); dl.id = "dlResults"; dl.textContent = "⬇ results JSON";
@@ -7598,6 +7730,96 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
 /* ---------- 13. CONTROLLER ---------- */
 /* [parity] celebration gold star burst (reference animation-kit tuning) */
 function starBurst(){ FLNMotion.starBurst.fire({ host: "#confetti" }); }
+/* [cel-h04] (2026-11-30) the reference's celebration Swiftie ([L02-CEL-MTG204], itself MTG2A04_L01_S01's): three sheets of 6 x 6 frames
+   (329 x 440 each, the same size and alignment): शाबाश (the jump: frames 0-29 at 45 ms, the landing 30-35), talk (its mouth-open frames
+   listed) and idle (its mouth-shut frames looped). The line's mouth: one char per 25 ms of vo_well_done, 1 = open — this lesson's own line
+   measured with the rule that gives the reference's own string from its clip exactly (a frame voiced, > the clip's 5th percentile + 35 dB,
+   and within 4 dB of the loudest frame ±100 ms around it; one-frame gaps closed and one-frame blips dropped). */
+const CEL_ANIM = { cols: 6, fw: 329, fh: 440, step_ms: 25,
+  bits: "00000000000000000111111100000111111111111111110000000000000000000001111111110000111100110000001111000011000000000000000000000000111111111100000111111111000011111000000000011100000000000000011111001100000000111100111100000000111000000011111111000000000000000",
+  shabaash: { src: "assets/UI/cel_shabaash.webp", pre: [0, 1, 2, 3, 4, 5], word: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], post: [30, 31, 32, 33, 34, 35] },
+  talk: { src: "assets/UI/cel_talk.webp", open: [0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 15, 16, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 31, 32] },
+  idle: { src: "assets/UI/cel_idle.webp", loop: [0, 1, 2, 3, 4, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35] } };
+let _celGen = 0;
+/* the arrow waits (greyed, no taps) until the celebration line has ended, then pulses */
+function celArrowAfterVO(){
+  const eb = document.getElementById("endBtn"); if(!eb) return;
+  eb.classList.remove("hint-glow", "cel-ready"); eb.classList.add("cel-wait");
+  const t0 = performance.now(); let heard = false;
+  (function tick(){
+    if(!eb.isConnected) return;
+    if(isPlaying) heard = true;
+    if((heard && !isPlaying) || performance.now() - t0 > 15000){ eb.classList.remove("cel-wait"); eb.classList.add("cel-ready"); return; }
+    requestAnimationFrame(tick);
+  })();
+}
+function celRunSprite(slide){
+  const A = CEL_ANIM, im = document.querySelector("#endScreen .end-mascot");
+  if(!im) return;
+  const gen = ++_celGen;
+  let sp = document.getElementById("celSprite");
+  if(!sp){ sp = document.createElement("div"); sp.id = "celSprite"; sp.className = "cel-sprite"; sp.innerHTML = '<div class="cel-art"></div>';
+    im.parentNode.insertBefore(sp, im); }
+  im.style.display = "none";
+  const art = sp.querySelector(".cel-art");
+  // paint the talk and idle sheets once, invisibly, while the screen opens (decoded and uploaded now, not at the switch)
+  [A.talk, A.idle].forEach(sh =>{
+    const pp = document.createElement("div"); pp.className = "cel-art cel-prepaint";
+    pp.style.aspectRatio = A.fw + " / " + A.fh; pp.style.backgroundImage = 'url("' + sh.src + '")';
+    sp.appendChild(pp);
+    requestAnimationFrame(()=> requestAnimationFrame(()=> setTimeout(()=> pp.remove(), 120)));
+  });
+  art.style.aspectRatio = A.fw + " / " + A.fh;
+  let curSrc = "";
+  const show = (sheet, i)=>{
+    if(sheet.src !== curSrc){ art.style.backgroundImage = 'url("' + sheet.src + '")'; curSrc = sheet.src; }
+    const c = i % A.cols, r = Math.floor(i / A.cols);
+    art.style.backgroundPosition = (c * 100 / (A.cols - 1)) + "% " + (r * 100 / (A.cols - 1)) + "%";
+    sp.dataset.sheet = sheet === A.shabaash ? "shabaash" : (sheet === A.idle ? "idle" : "talk"); sp.dataset.f = i;
+  };
+  const S = A.shabaash, T = A.talk, I = A.idle, OPEN = new Set(T.open), bits = A.bits, step = A.step_ms;
+  const loud = t => bits.charAt(Math.floor(t / step)) === "1", lenMs = bits.length * step;
+  const JUMP = S.pre.concat(S.word), LAND = S.post, FMS = 45;
+  const src = audioFor(slide, "prompt");
+  show(S, JUMP[0]);
+  let m0 = 0, lastF = 0, smooth = 0, phase = "jump", tj = 0, t0 = 0, waitStart = 0, done = false, cursor = 0, curOpen = null, lastStep = 0;
+  const idle = ()=>{ let j = 0; (function tick(){ if(gen !== _celGen || !sp.isConnected) return; show(I, I.loop[j % I.loop.length]); j++; setTimeout(tick, 110); })(); };
+  const voT = ()=> (currentAudio === voEl && srcOf(voEl) === src) ? voEl.currentTime * 1000 : null;   // the line's own clock
+  (function frame(){
+    if(gen !== _celGen || !sp.isConnected || done) return;
+    if(CARD.slides[state.idx] !== slide){ done = true; return; }
+    const now = performance.now();
+    // the jump's clock starts once the opening work has settled (three smooth paints in a row; never more than .7 s)
+    if(!tj){
+      if(!m0){ m0 = now; lastF = now; }
+      smooth = (now - lastF < 40) ? smooth + 1 : 0; lastF = now;
+      if(smooth >= 3 || now - m0 > 700) tj = now; else { requestAnimationFrame(frame); return; }
+    }
+    if(phase === "jump" || phase === "land"){
+      const list = phase === "jump" ? JUMP : LAND, k = Math.floor((now - tj) / FMS);
+      if(k < list.length){ show(S, list[k]); requestAnimationFrame(frame); return; }
+      if(phase === "jump"){ phase = "land"; tj = now; show(S, LAND[0]); requestAnimationFrame(frame); return; }
+      phase = "wait"; waitStart = now;
+      if(!src){ done = true; idle(); return; }
+      play(src, ()=>{});                             // the line starts as she lands
+    }
+    if(phase === "wait"){
+      if(isPlaying && voT() > 0){ phase = "talk"; t0 = now; }
+      else if(now - waitStart > 1800){ done = true; idle(); return; }   // the line never started
+      else { requestAnimationFrame(frame); return; }
+    }
+    const vt = voT(), t = vt != null ? vt : now - t0;
+    if(!isPlaying || t > lenMs + 400){ done = true; idle(); return; }
+    const want = loud(t + 16);                       // one paint ahead
+    if(want !== curOpen || now - lastStep > 80){     // step the talk sheet: at once when the mouth must change, else every 80 ms
+      let k = 1;
+      while(k < 36 && OPEN.has((cursor + k) % 36) !== want) k++;
+      cursor = (cursor + k) % 36;
+      show(T, cursor); curOpen = want; lastStep = now;
+    }
+    requestAnimationFrame(frame);
+  })();
+}
 function clearHost(){
   document.body.classList.remove("is-end");   // r4: clear immersive end state when leaving celebration
   /* [dev nav] (reference [28g]) leaving the celebration also takes the end-screen layer down, so a page
@@ -7731,8 +7953,17 @@ function figAquariumHTML(d){
     '</div></div>' +
     // the question's tapping hand: the reference's #nudgeHand (its ripples and sparks behind, its hand over them), on top of all
     '<div class="fig-q-hand" aria-hidden="true"><div class="qh"><span class="nh-tapfx"><i class="fx-ro"></i><i class="fx-ri"></i><i class="fx-sp"></i></span>' +
+      '<img class="nh-img" src="assets/UI/nudge_hand_new.svg" alt="" draggable="false"></div></div>' +
+    // [t1-nudge] (2026-11-30) the same tapping hand, for the purple fish (placed on a fish by the run)
+    '<div class="fig-q-hand fig-aq-hand" aria-hidden="true"><div class="qh"><span class="nh-tapfx"><i class="fx-ro"></i><i class="fx-ri"></i><i class="fx-sp"></i></span>' +
       '<img class="nh-img" src="assets/UI/nudge_hand_new.svg" alt="" draggable="false"></div></div>';
 }
+/* [gate-h04] [cel-h04] (2026-11-30) the transition bird and the celebration's three sheets decoded while the lesson plays */
+window.addEventListener("load", ()=> setTimeout(()=>{
+  ["assets/UI/peeking_talk_up.webp", "assets/UI/cel_shabaash.webp", "assets/UI/cel_talk.webp", "assets/UI/cel_idle.webp"].forEach(u =>{
+    try{ const i = new Image(); i.decoding = "async"; i.src = u; if(i.decode) i.decode().catch(()=>{}); (window.__warm = window.__warm || []).push(i); }catch(e){} });
+  try{ const a = new Audio(); a.preload = "auto"; a.src = "assets/Audio/sfx_confetti.wav"; }catch(e){}
+}, 2000));
 /* warm page 1's pictures while the cover is up, so the page opens complete */
 window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_AQ_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
@@ -7957,6 +8188,7 @@ const FIG_AQ_DO_AT       = 1.79;   // s into vo_t1_pink_conclude where the first
 const FIG_AQ_PURPLE = [5, 6, 7, 8];   // the aquarium's purple fish (FIG_AQ_LAYERS.fish, the bottom row), left → right
 const FIG_AQ_PURPLE_MS   = 300;    // the pink fish released → "अब आपकी बारी! …"
 const FIG_AQ_TAP_OPEN_MS = 9000;   // the purple fish take taps once that line is over — or, if it stalls, after this long
+const FIG_AQ_IDLE_MS = 7000;   // [t1-nudge] after a tap, this long of complete stillness → the hand on the next fish still to count
 const FIG_AQ_TAP_STEP_MS = 5000;   // a tapped fish's count never waits longer than this on its number's clip
 const FIG_AQ_CHAR_AT     = 1.56;   // s into vo_t1_purple_conclude where the first "चार" starts (its च, after "शाबाश!")
 const FIG_AQ_END_WATCH_MS = 20000; // after the 4th tap: if the last line stalls, show the 4 and move on anyway
@@ -8022,6 +8254,20 @@ function figAquariumRun(wrap, slide){
   let run = 0, busy = false, advanced = false, aqGone = false;   // aqGone: the aquarium has left (its life and sound stopped)
   let onFishTap = null, tapReplay = null;   // the child's turn (the purple fish): set by the run that is waiting for taps
   wrap.addEventListener("click", e =>{ if(onFishTap) onFishTap(e); });
+  // [t1-nudge] (2026-11-30) the purple fish take a tap as the finger touches (a click needs the finger lifted on the same spot — a moving
+  // fish, a small slide of the finger, and it was lost); the same tapping hand as the first question's, its fingertip on a fish's middle
+  let onFishDown = null;
+  wrap.addEventListener("pointerdown", e =>{ if(onFishDown) onFishDown(e); });
+  const aqHand = wrap.querySelector(".fig-aq-hand");
+  const aqHandOff = ()=>{ if(aqHand) aqHand.classList.remove("show"); };
+  const aqHandOn = f =>{
+    if(!aqHand || !f) return;
+    const w = wrap.getBoundingClientRect(), k = (w.width / wrap.offsetWidth) || 1, r = f.getBoundingClientRect();
+    const fs = parseFloat(getComputedStyle(wrap).getPropertyValue("--fig-s")) || 1;
+    const x = (r.left + r.width / 2 - w.left) / k, y = (r.top + r.height / 2 - w.top) / k;
+    aqHand.style.left = (x - 34.2 / fs).toFixed(1) + "px"; aqHand.style.top = (y - 15.8 / fs).toFixed(1) + "px";
+    aqHand.classList.remove("show"); void aqHand.offsetWidth; aqHand.classList.add("show");   // its tap starts from its first beat
+  };
   const advance = ()=>{ if(advanced || seq !== state.mountSeq) return; advanced = true; completeSlide(true); };
   const restart = (el, c)=>{ if(!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
   const go = ()=>{
@@ -8038,7 +8284,7 @@ function figAquariumRun(wrap, slide){
     if(numP){ numP.textContent = ""; numP.classList.remove("pop", "yt", "hot", "calm", "rel"); numP.parentNode.classList.remove("blink"); }
     if(cellU) cellU.classList.remove("cue");
     if(numU){ numU.textContent = ""; numU.classList.remove("pop", "yt", "hot", "calm", "rel"); numU.parentNode.classList.remove("blink"); }
-    onFishTap = null; tapReplay = null;
+    onFishTap = null; tapReplay = null; onFishDown = null; aqHandOff();
     wrap.classList.remove("aq-tapping"); aqFish.forEach(f => f.classList.remove("aq-tap"));
     let purpleReached = false, mostReached = false, leastReached = false, totalReached = false;
     // the question gone again (the first question's line back), and the aquarium back (it lands again) with its life and
@@ -8159,9 +8405,11 @@ function figAquariumRun(wrap, slide){
     });
     // the child's turn: "अब आपकी बारी! बैंगनी मछलियों पर एक-एक बार टैप करके गिनिए।"; once it is over the four purple fish
     // take taps, each one once, and each tap counts that fish as the yellow and pink ones were counted (1 → 2 → 3 → 4 in
-    // the purple row, in the order they are tapped; taps made while a fish is being counted wait their turn)
-    let tapOpen = false, tapBusy = false, tapCount = 0;
-    const tapQueue = [];
+    // the purple row, in the order they are tapped). [t1-nudge] (2026-11-30) the line over, the tapping hand shows on the first
+    // fish till the child's first tap; a tap counts its fish at once (taken as the finger touches; while a number is being said
+    // no tap is taken — the lesson's rule for every line); after a tap, 7 s of complete stillness bring the hand back on the
+    // next fish still to count, till the next tap
+    let tapOpen = false, tapBusy = 0, tapCount = 0, tapDone = 0, tappedOnce = false;
     const purpleTurn = ()=>{
       if(!live()) return;
       purpleReached = true;
@@ -8170,40 +8418,57 @@ function figAquariumRun(wrap, slide){
       slideLater(()=>{ if(live()) openTaps(); }, FIG_AQ_TAP_OPEN_MS);   // never wait on a stalled clip
     };
     const chipFree = ()=>{ if(chip && live() && tapOpen && !tapBusy && !isPlaying) chip.classList.remove("playing"); };
+    const nextFish = ()=> FIG_AQ_PURPLE.map(k => aqFish[k]).find(f => f && f.classList.contains("aq-tap")) || null;   // left → right
     const openTaps = ()=>{
       if(tapOpen || !live()) return;
       tapOpen = true;
       FIG_AQ_PURPLE.forEach(k =>{ if(aqFish[k]) aqFish[k].classList.add("aq-tap"); });
       wrap.classList.add("aq-tapping");
-      onFishTap = e =>{
+      onFishDown = e =>{
         if(!tapOpen || !live()) return;
         const f = e.target && e.target.closest ? e.target.closest(".aq-fish.aq-tap") : null;
         if(!f) return;
         f.classList.remove("aq-tap");   // each purple fish is counted once
-        tapQueue.push(f);
-        tapNext();
+        tappedOnce = true; aqHandOff();
+        countTap(f);
       };
       // while the page waits for a tap, the 🔊 chip says the turn's line again (it never restarts the page mid-turn)
       tapReplay = ()=>{ if(!tapBusy && live()) play(audioFor(slide, "purple_prompt"), ()=>{ if(live()) chipFree(); }); };
       chipFree();
+      aqHandOn(nextFish());   // [t1-nudge] the line is over: the hand on the first fish, till the child's first tap
+      idleHand();
     };
-    const tapNext = ()=>{
-      if(tapBusy || !tapQueue.length || !live()) return;
-      tapBusy = true;
-      const f = tapQueue.shift(), n = ++tapCount;
+    // one tapped fish counted at once: lit with its bubble as its number is said, its light to the purple row, the number written
+    const countTap = f =>{
+      const n = ++tapCount; tapBusy++;
       let stepDone = false;
       const finish = ()=>{
         if(stepDone || !live()) return; stepDone = true;
-        tapBusy = false;
-        if(n >= FIG_AQ_PURPLE.length){ closeTaps(); slideLater(purpleConclude, FIG_AQ_CONCLUDE_MS); return; }
-        if(tapQueue.length) slideLater(tapNext, FIG_AQ_STEP_GAP_MS); else chipFree();
+        tapBusy--; tapDone++;
+        if(tapDone >= FIG_AQ_PURPLE.length){ closeTaps(); slideLater(purpleConclude, FIG_AQ_CONCLUDE_MS); return; }
+        chipFree();
       };
       countOne(ROW_U, f, n, finish);
       slideLater(finish, FIG_AQ_TAP_STEP_MS);   // never wait on a stalled clip
     };
+    // [t1-nudge] after a tap: 7 s of complete stillness (no tap anywhere, no fish being counted, no line sounding) → the hand on the
+    // next fish still to count (left → right), till the next tap
+    const idleHand = ()=>{
+      let idle = 0, prev = performance.now(), seen = _lastInputT;
+      const tick = ()=>{
+        if(!live() || !tapOpen) return;
+        const now = performance.now(), dt = Math.min(300, now - prev); prev = now;
+        if(_lastInputT !== seen){ seen = _lastInputT; idle = 0; }
+        if(!tappedOnce || tapBusy || isPlaying || (aqHand && aqHand.classList.contains("show"))) idle = 0; else idle += dt;
+        if(idle >= FIG_AQ_IDLE_MS){ idle = 0; aqHandOn(nextFish()); }
+        slideLater(tick, 200);
+      };
+      slideLater(tick, 200);
+    };
     const closeTaps = ()=>{
-      tapOpen = false; onFishTap = null; tapReplay = null;
+      tapOpen = false; onFishTap = null; onFishDown = null; tapReplay = null;
       wrap.classList.remove("aq-tapping"); aqFish.forEach(f => f.classList.remove("aq-tap"));
+      aqHandOff();
       busyChip();
     };
     // all four tapped: they light up together in the aquarium, and the table's purple fish and its 4 go through the yellow
@@ -8341,6 +8606,8 @@ function figAquariumRun(wrap, slide){
       };
       tapReplay = ()=>{ if(!qLock && live()) play(audioFor(slide, "least_prompt"), ()=>{ if(live()) chipFreeQ(); }); };
       chipFreeQ();
+      // [idle-ask] (2026-11-30) 7 s of complete stillness → the question again
+      idleAsk(live, ()=> qOpen && !qLock, ()=>{ if(live()) play(audioFor(slide, "least_prompt"), ()=>{ if(live()) chipFreeQ(); }); });
     };
     // the reference's playWrongSelect: .wg (its .wg-wrong) for 640 ms, then .wg-rel for 260 ms; a new one restarts it
     const wrongSelect = o =>{
@@ -9186,6 +9453,7 @@ function figBallsRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
   // 3. a wrong tap: the reference's wrong select (page 1's: its sound, one wiggle), no tap taken while its sound plays; then the
   // next help by the count of wrong taps
   const wrongSelect = o =>{
@@ -9641,6 +9909,7 @@ function figPictoRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
   // 3. a wrong tap: page 4's (its sound, one wiggle, no tap while its sound plays); then the next help
   const wrongSelect = o =>{
     const tok = o._wgTok = (o._wgTok || 0) + 1;
@@ -9776,12 +10045,13 @@ function figPictoRun(wrap, slide){
               "देखिए, तीन बच्चे लड्डू खा रहे हैं। तीन पर टैप कीजिए।" (vo_g3_show);
      3. the right tap (3): it turns the correct green; the reference's correct sound and its confetti (+ its confetti sound 250 ms
         later); a 3 lifts off the card and flies into the laddoo row's box, lands, and the filled cell glows briefly. Before a third
-        wrong tap, "शाबाश! तीन बच्चे लड्डू खा रहे हैं।" (vo_g3_correct) follows; then the page moves on (after the confetti has
-        landed). The title bar's chip says the page's current instruction again whenever the page is free. */
+        wrong tap, "शाबाश! तीन बच्चे लड्डू खा रहे हैं।" (vo_g3_correct) follows — (2026-11-30) on its "तीन" the three laddoo-eating
+        children light up and pulse (the 2nd wrong's glow), lit through the line, the glow fading a beat after it; then the page moves
+        on (after the confetti has landed). The title bar's chip says the page's current instruction again whenever the page is free. */
 const FIG_G3 = { id: "G3", image_id: "scn_sweet_table", opts: [2, 3, 4, 5], right: 3, row: "ld", filled: {}, kid: "fig_g3_kid_", numPx: 40,
   nc: true,   // [fig-g3n] the revised 1047:274's cards (2026-11-29; pages 10–13)
   // word onsets, s into each clip (vo_g3_recipe.py)
-  at: {"glow": 0.28, "count": 1.62, "hand": 3.67} };
+  at: {"glow": 0.28, "count": 1.62, "hand": 3.67, "kids": 1.71} };   // kids: "तीन" in vo_g3_correct (the end of the pause after "शाबाश!")
 const FIG_G3_KIDS = [[144, 472, 159, 374], [776, 215, 123, 302], [1006, 478, 157, 299]];   // left → right: x, y, w, h in the picture's px
 FIG_G3.kids = FIG_G3_KIDS;
 /* [fig-g4] PAGE 11 (G4) = the Figma frame 1114:355: page 10's page and flow, for काजू कतली — the laddoo row's 3 written in, the cards
@@ -9792,7 +10062,7 @@ const FIG_G4 = { id: "G4", image_id: "scn_sweet_table", opts: [4, 2, 3, 5], righ
   nc: true,   // [fig-g3n] the revised 1114:355's cards (2026-11-29: page 10's new ones)
   kids: [[565, 641, 191, 272], [915, 232, 167, 282], [1481, 319, 176, 350]],   // left → right: x, y, w, h in the picture's px
   // word onsets, s into each clip (vo_g3_recipe.py / vo_g4_recipe.py)
-  at: {"glow": 0.28, "count": 1.62, "hand": 4.02} };
+  at: {"glow": 0.28, "count": 1.62, "hand": 4.02, "kids": 1.77} };   // kids: "तीन" in vo_g4_correct
 /* [fig-g5] PAGE 12 (G5) = the Figma frame 1114:408: the same page and flow for जलेबी — the laddoo and kaju katli rows' 3s written in,
    the cards 3 / 5 / 2 / 4 (4 is the right one), the jalebi row's box the one the 4 flies into, its own four children glowing (the girl
    in yellow on the mat, the girl in the orange dress, the boy in blue on the bench, the boy in red on the stool); the lines vo_g5_ask
@@ -9801,7 +10071,7 @@ const FIG_G5 = { id: "G5", image_id: "scn_sweet_table", opts: [3, 5, 2, 4], righ
   nc: true,   // [fig-g3n] the revised 1114:408's cards (2026-11-29: page 10's new ones)
   kids: [[303, 644, 202, 269], [581, 241, 208, 298], [844, 460, 155, 321], [1307, 366, 201, 330]],   // left → right: x, y, w, h in the picture's px
   // word onsets, s into each clip (vo_g3_recipe.py / vo_g5_recipe.py)
-  at: {"glow": 0.28, "count": 1.62, "hand": 3.61} };
+  at: {"glow": 0.28, "count": 1.62, "hand": 3.61, "kids": 1.91} };   // kids: "चार" in vo_g5_correct
 /* [fig-g6] PAGE 13 (G6) = the Figma frame 1114:462: the same page and flow for गुलाब जामुन — the laddoo, kaju katli and jalebi rows'
    3 / 3 / 4 written in, the cards 2 / 3 / 1 / 4 (2 is the right one), the gulab jamun row's box the one the 2 flies into, its own two
    children glowing (the girl in the purple polka-dot dress, the boy in the purple shirt on the bench); the lines vo_g6_ask (also the
@@ -9810,7 +10080,7 @@ const FIG_G6 = { id: "G6", image_id: "scn_sweet_table", opts: [2, 3, 1, 4], righ
   nc: true,   // [fig-g3n] the revised 1114:462's cards (2026-11-29: page 10's new ones)
   kids: [[450, 477, 183, 334], [1145, 473, 156, 305]],   // left → right: x, y, w, h in the picture's px
   // word onsets, s into each clip (vo_g3_recipe.py / vo_g6_recipe.py)
-  at: {"glow": 0.28, "count": 1.62, "hand": 3.59} };
+  at: {"glow": 0.28, "count": 1.62, "hand": 3.59, "kids": 1.65} };   // kids: "दो" in vo_g6_correct
 function figSQ(slide){
   if(!slide || slide.type !== "STORY_SCENE" || !slide.data) return null;
   const P = [FIG_G3, FIG_G4, FIG_G5, FIG_G6].find(c => c.id === slide.id) || null;
@@ -9937,6 +10207,7 @@ function figSweetQRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
   // 2. a wrong tap: page 4's (its sound, one wiggle, no tap while its sound plays); then the next help
   const wrongSelect = o =>{
     const tok = o._wgTok = (o._wgTok || 0) + 1;
@@ -10021,7 +10292,11 @@ function figSweetQRun(wrap, slide){
     fadeKids();
     slideLater(()=> fly(o), FIG_G3_FLY_AT_MS);
     const finish = ()=>{ if(live()) slideLater(()=> completeSlide(praise), FIG_TB_DONE_MS); };
-    if(praise) slideLater(()=> say("praise", [], ()=> slideLater(finish, 500)), FIG_TB_PRAISE_MS);
+    // [fig-g3k] (2026-11-30) as the line names them ("तीन बच्चे …"), the answer's children light up and pulse (the 2nd wrong's glow), lit
+    // through the line; a beat after it the glow fades
+    const lightKids = ()=>{ if(!live()) return; hintTok++; kids.forEach(k =>{ k.classList.remove("out", "pp"); k.classList.add("on"); restart(k, "pp"); }); };
+    if(praise) slideLater(()=> say("praise", [{ at: P.at.kids, fn: lightKids }], ()=>{ slideLater(fadeKids, FIG_TB_UNGLOW_MS); slideLater(finish, 500); }),
+      FIG_TB_PRAISE_MS);
     else slideLater(finish, FIG_PC_DONE_AT_MS);
   };
   wrap.addEventListener("click", e =>{
@@ -10221,6 +10496,7 @@ function figSweetMostRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
   // 3. a wrong tap: pages 4–13's (its sound, one wiggle, no tap while its sound plays); then the next help
   const wrongSelect = o =>{
     const tok = o._wgTok = (o._wgTok || 0) + 1;
@@ -10448,6 +10724,7 @@ function figSweetCountRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
   // children: light one up (and pulse it), let one go (its light fades, its cut-out goes once faded)
   const kidOn = k =>{ k.classList.remove("out", "pp"); k.classList.add("on"); restart(k, "pp"); };
   const kidOff = k =>{ if(!k.classList.contains("on")) return; k.classList.add("out");
@@ -12732,6 +13009,7 @@ function figTotalRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
   // the hint's lights: on / all gone
   let hintTok = 0;
   const hlOn = i =>{ const h = hls[i]; if(!h) return; h.classList.remove("out"); restart(h, "on"); };
@@ -13037,6 +13315,7 @@ function mountSlide(idx){
     mountHost = inner;
   }
   mod.mount(mountHost, slide);
+  spkHoldArm();   // [spk-ready] its speaker waits for the page's lines to be heard once
   // game-feel: animate the slide content in on every mount
   { const _sh = $("slideHost"); _sh.classList.remove("slide-in"); void _sh.offsetWidth; _sh.classList.add("slide-in"); }
 
@@ -13178,94 +13457,95 @@ const PeekPlayer = (()=>{
   return { play, stop };
 })();
 
+/* [gate-h04] (2026-11-30, user request: "the exact same pink hindi text transition screens ... as of this reference file"
+   https://hi-02-h04-l02-s01-alpha.vercel.app/) the transition screens = that reference's (HI02H04_L03_S01, its [L02-GATE-REF], itself
+   HI02H04_L01_S01's gate beat), value for value, at this lesson's own places (the start, after page 1, before page 19 — kept, the user's
+   choice): the frosted screen (rgba(57,55,55,.6), 10 px blur); its bird (assets/UI/peeking_talk_up.webp, a fresh start each time) lifted in
+   over .3 s, already up and talking, as its line starts at once; the pink headline written left to right (.9 s) the moment the voice
+   reaches its words (this lesson's own lines: PHASE_GATE_TITLE_AT, on the line's own clock); the screen held at least 4 s, and never
+   closed before the line has ended (+ a .2 s beat if the line outran the hold); on the first screen only the bird sinks back down
+   (.34 s) before it clears; the headline fitted above the bird's crest on short screens (the reference's _fitGateTitle). */
+const GATE_H04 = { anim: "assets/UI/peeking_talk_up.webp", hold_ms: 4000, beat_ms: 200, sink_ms: 340 };
+function fitGateTitle(){
+  try{
+    const t = $("phaseGateTitle"), im = $("phaseGateImg"), g = $("phaseGate");
+    if(!t || !im || !t.textContent || !g || !g.classList.contains("show")){ window.removeEventListener("resize", fitGateTitle); return; }
+    t.style.removeProperty("top"); t.style.scale = "";
+    const ir = im.getBoundingClientRect(); if(!ir.height) return;
+    const crest = ir.top + ir.height * 0.38, GAP = 12, EDGE = 8, W = window.innerWidth;
+    const tr = t.getBoundingClientRect();
+    let sc = Math.min(1, (W - 2 * EDGE) / tr.width);
+    if(tr.top + tr.height * sc > crest - GAP){
+      const room = crest - GAP - EDGE;
+      sc = Math.min(sc, room / tr.height); sc = Math.max(0.35, sc);
+      const top = Math.max(EDGE, crest - GAP - tr.height * sc);
+      t.style.setProperty("top", top + "px", "important");
+    }
+    if(sc < 0.999){ t.style.transformOrigin = "50% 0"; t.style.scale = String(sc); }
+  }catch(e){}
+}
 function phaseBlurTransition(cb, toPhase){
   const tok = ++_gateToken;
   stopNudge(); stopAudio();
-  const gate = $("phaseGate"), img = $("phaseGateImg"), cv = $("phaseGateCv");
-  gate.classList.remove("talking");
-  const title = $("phaseGateTitle"); if(title) title.textContent = PHASE_GATE_TITLE[toPhase] || "";
+  const gate = $("phaseGate"), img = $("phaseGateImg"), title = $("phaseGateTitle"), cv = $("phaseGateCv");
+  const G = GATE_H04, GATE_MS = G.hold_ms, BEAT_MS = G.beat_ms, SINK_MS = G.sink_ms;
+  if(cv) cv.style.display = "none";
+  if(img){ img.style.display = ""; img.removeAttribute("src"); void img.offsetWidth; img.src = Assets.fresh(G.anim); }   // from its first frame
+  if(title){ title.textContent = ""; title.classList.remove("pg-pop"); title.style.removeProperty("top"); title.style.scale = ""; }
+  gate.classList.remove("pg-say", "pg-sink", "talking", "leaving");
+  gate.classList.add("pg-ref", "pg-up");                             // he lifts in over .3 s, already up and talking
+  gate.classList.toggle("pg-talk", toPhase === "tutorial");          // the first screen: he sinks on the way out
   $("stage").classList.add("blurred", "gating");
   document.body.classList.add("gating");
-  gate.classList.remove("leaving");
   gate.classList.add("show");
   SwiftPAL.emit("phase_transition", { to: toPhase });
-  const closeGate = ()=>{ gate.classList.remove("show", "leaving", "talking"); $("stage").classList.remove("blurred", "gating"); document.body.classList.remove("gating"); };
-
+  let capT = null;
+  const clearGate = ()=>{
+    gate.classList.remove("show", "pg-say", "pg-sink", "pg-up", "pg-talk");
+    clearTimeout(capT); window.removeEventListener("resize", fitGateTitle);
+    if(title){ title.textContent = ""; title.classList.remove("pg-pop"); title.style.removeProperty("top"); title.style.scale = ""; }
+  };
+  const closeGate = ()=>{ clearGate(); $("stage").classList.remove("blurred", "gating"); document.body.classList.remove("gating"); };
   const voId = PHASE_GATE_VO[toPhase];
   const voSrc = (voId && CARD.assets && CARD.assets.audio && CARD.assets.audio[voId]) || null;
-  const clip = pgClip(toPhase);
-
-  let voEndClip = -1, voEndMs = -1;
-  const lineMs = ()=> (currentAudio === voEl && srcOf(voEl) === voSrc) ? voEl.currentTime * 1000 : -1;
-  const clipClock = ms =>{
-    if(voEndClip >= 0){ if(voEndMs < 0) voEndMs = ms; return voEndClip + ms - voEndMs; }
-    const v = lineMs();
-    return v > 0 ? PG_TALK_MS + pgWarp(toPhase, v) : Math.min(ms, PG_TALK_MS);
+  const capText = PHASE_GATE_TITLE[toPhase] || "", capAt = PHASE_GATE_TITLE_AT[toPhase] || 0;
+  const openedAt = Date.now(); let lineOver = false, timeUp = false, closed = false, said = false;
+  const tearDown = ()=>{
+    clearGate();
+    $("stage").classList.remove("blurred");
+    if(cb) cb();                              // mounts the next page
+    $("stage").classList.remove("gating");
+    document.body.classList.remove("gating");
   };
-
-  let clipAt = 0;
-  const startClock = ()=>{
-    if(clipAt || tok !== _gateToken) return;
-    clipAt = Date.now();
-    setTimeout(talk, PG_TALK_MS);
-  };
-
-  const useImg = ()=>{
-    if(tok !== _gateToken) return;
-    if(cv) cv.style.display = "none";
-    if(!img){ startClock(); return; }
-    img.style.display = "";
-    restartPeek(img, clip.src);
-    if(img.decode) img.decode().then(startClock, startClock); else startClock();
-  };
-  PeekPlayer.play(cv, img, { src: clip.src, clock: clip.sync ? clipClock : null }).then(ok =>{ if(tok !== _gateToken) return; if(ok) startClock(); else useImg(); }, useImg);
-  setTimeout(startClock, PG_LOAD_CAP_MS);
-  function talk(){
-    if(tok !== _gateToken) return;
-    const titleAt = PHASE_GATE_TITLE_AT[toPhase];
-    if(titleAt == null) gate.classList.add("talking");
-    play(voSrc, afterVo);
-    if(titleAt != null){
-      const t0 = Date.now();
-      (function cue(){
-        if(tok !== _gateToken || !gate.classList.contains("show") || gate.classList.contains("talking")) return;
-        const v = lineMs();
-        if((v >= 0 ? v : Date.now() - t0) >= titleAt * pgScale(toPhase) - 280) gate.classList.add("talking"); else requestAnimationFrame(cue);
-      })();
-    }
-  }
-  function afterVo(){
+  const finish = ()=>{                                               // once BOTH the hold and the line are over
+    if(closed || !(lineOver && timeUp)) return; closed = true;
     if(tok !== _gateToken){ closeGate(); return; }
-    voEndClip = PG_TALK_MS + (voSrc ? pgWarp(toPhase, (voEl.currentTime || 0) * 1000) : 0);
-
-    const clipLeft = Math.max(0, clip.ms - (clip.sync ? voEndClip : Date.now() - clipAt));
-    const hold = voSrc ? Math.min(clipLeft, PG_TAIL_MS) : clipLeft;
-    const finish = ()=>{
-      PeekPlayer.stop();
-      gate.classList.remove("show", "leaving", "talking");
-      $("stage").classList.remove("blurred");
-      if(cb) cb();
-      $("stage").classList.remove("gating");
-      document.body.classList.remove("gating");
-    };
-
-    setTimeout(()=>{
-      if(tok !== _gateToken){ closeGate(); return; }
-      let done = false, fallback = 0;
-      const once = ()=>{
-        if(done) return; done = true;
-        clearTimeout(fallback);
-        if(img) img.removeEventListener("animationend", once);
-        if(cv) cv.removeEventListener("animationend", once);
-        if(tok !== _gateToken){ closeGate(); return; }
-        finish();
-      };
-      if(img) img.addEventListener("animationend", once);
-      if(cv) cv.addEventListener("animationend", once);
-      gate.classList.add("leaving");
-      fallback = setTimeout(once, PG_EXIT_MS + 500);
-    }, hold);
-  }
+    if(gate.classList.contains("pg-talk")){ gate.classList.add("pg-sink"); setTimeout(tearDown, SINK_MS); }
+    else tearDown();
+  };
+  setTimeout(()=>{ timeUp = true; finish(); }, GATE_MS);
+  setTimeout(()=>{ lineOver = true; timeUp = true; finish(); }, GATE_MS + 7000);   // never a stuck screen
+  // the headline arrives with its words (on the line's own clock; else at its time from the screen's opening)
+  const sayTitle = ()=>{
+    if(said || tok !== _gateToken || !title) return; said = true;
+    title.textContent = capText;
+    gate.classList.add("pg-say");
+    title.classList.remove("pg-pop"); void title.offsetWidth; title.classList.add("pg-pop");
+    fitGateTitle(); window.addEventListener("resize", fitGateTitle);
+  };
+  (function cue(){
+    if(said || tok !== _gateToken || !gate.classList.contains("show")) return;
+    const onLine = currentAudio === voEl && srcOf(voEl) === voSrc && voEl.currentTime > 0;
+    if(onLine && voEl.currentTime * 1000 >= capAt){ sayTitle(); return; }
+    requestAnimationFrame(cue);
+  })();
+  capT = setTimeout(sayTitle, capAt + 1500);   // a line that never sounds: the headline anyway
+  play(voSrc, ()=>{                                                  // the line starts at once: he is up and talking already
+    if(tok !== _gateToken){ closeGate(); return; }
+    sayTitle();
+    const beat = (Date.now() - openedAt >= GATE_MS) ? BEAT_MS : 0;   // a line that outran the hold: a short beat after it, then close
+    setTimeout(()=>{ lineOver = true; finish(); }, beat);
+  });
 }
 
 function completeSlide(success){
@@ -13291,7 +13571,7 @@ function completeSlide(success){
   if(next && !gateMoved && (gatePhase !== slide.phase || (slide.data && slide.data.gate_to)) && next.type !== "CELEBRATION" && next.type !== "PHASE_TRANSITION"
      && PHASE_GATE_TITLE[gatePhase] && !_gatedPhases.has(gatePhase)){
     _gatedPhases.add(gatePhase);
-    afterConfetti(()=>{ if(state.idx === fromIdx && state.mountSeq === fromSeq) Assets.when(pgClip(gatePhase).src, PG_LOAD_CAP_MS, ()=>{
+    afterConfetti(()=>{ if(state.idx === fromIdx && state.mountSeq === fromSeq) Assets.when(GATE_H04.anim, PG_LOAD_CAP_MS, ()=>{
       if(state.idx === fromIdx && state.mountSeq === fromSeq) phaseBlurTransition(()=> mountSlide(nextIdx), gatePhase); }); });
     return;
   }
@@ -13436,6 +13716,10 @@ function boot(){
   };
 
   window.addEventListener("pointerdown", ()=>{ if(onLandingNow() && !startWaiting()) armStartPulse(); }, true);
+  // [spk-ready] (2026-11-30) the cover's speaker is held off until the welcome has been heard once
+  { const v = $("sgVo"); if(v){ v.classList.add("spk-hold");
+      const heard = ()=>{ if(srcOf(voEl) === landSrc){ v.classList.remove("spk-hold"); voEl.removeEventListener("ended", heard); } };
+      voEl.addEventListener("ended", heard); } }
   const sgVo = $("sgVo"); if(sgVo) sgVo.onclick = (e)=>{ e.stopPropagation();
     if(replayTap(null, "landing_chip")) playLanding(); };
 
@@ -13500,7 +13784,7 @@ function boot(){
     return { start, restart, ready };
   })();
   // warm the animated Swiftie clips (transition / title-bar / celebration) so each plays from frame 0
-  Assets.prefetch([PG_CLIPS.tutorial.src, PG_CLIPS.guided.src, PG_CLIPS.practice.src,
+  Assets.prefetch([GATE_H04.anim, "assets/UI/cel_shabaash.webp", "assets/UI/cel_talk.webp", "assets/UI/cel_idle.webp",   // [gate-h04] [cel-h04]
     "assets/gif/sw_head_celebrate_anim.webp", "assets/gif/sw_head_hint_anim.webp", "assets/gif/sw_head_tryagain_anim.webp",
     "assets/last_swifty_end.webp"]);
 
@@ -13548,7 +13832,7 @@ function boot(){
     _ac();                // unlock/resume WebAudio on the start gesture so the first clip never clips
     _starting = true;
     // peek gate into the tutorial; the landing stays visible behind the frosted gate until the tutorial mounts
-    Assets.when(pgClip("tutorial").src, PG_LOAD_CAP_MS, ()=>{
+    Assets.when(GATE_H04.anim, PG_LOAD_CAP_MS, ()=>{
       _gatedPhases.add("tutorial");
       phaseBlurTransition(()=>{
         _starting = false;
