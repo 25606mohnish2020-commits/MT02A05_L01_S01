@@ -3209,6 +3209,15 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 @keyframes p3TitleIn{0%{opacity:0;transform:translateY(20px) scale(.94);}60%{opacity:1;transform:translateY(-3px) scale(1.01);}100%{opacity:1;transform:none;}}
 @keyframes p3TitleBack{0%{opacity:0;transform:translateY(20px) scale(.94);}60%{opacity:1;transform:translateY(-3px) scale(1.01);}100%{opacity:1;transform:none;}}   /* = p3TitleIn */
 .fig-p3 .p3-opt.in.out{animation:figOptBack .5s cubic-bezier(.2,.7,.3,1) reverse both;}
+/* [fig-blink] pages 21–26 and 28–32 (2026-11-30): the standing bird blinks every 10 s — page 20's blink. Its eyes are lifted out of the
+   picture (fig_p3n_eye_l / _r: the picture's own pixels, so at rest the page is the picture exactly) over their places with the face filled
+   in behind them (fig_p3n_eyefill_l / _r: smooth from the face round them); each squashes to a line and back towards a point a little under
+   its middle (scaleY 1 → .1 → 1 in 240 ms, both together). The layers show only while it blinks: at rest the page is the picture itself
+   (the browser scales the small cut-outs a hair differently from the whole picture) */
+.fig-p3 .p3-eye{pointer-events:none;visibility:hidden;}
+.fig-p3 .p3-eye.on{visibility:visible;}
+.fig-p3 .p3-eye img{position:absolute;left:0;top:0;width:100%;height:100%;}
+.fig-p3 .p3-eye .ee{will-change:transform;}
 
 </style>
 </head>
@@ -3966,9 +3975,7 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
       "type": "STORY_SCENE",
       "prompt_hi": "बहुत बढ़िया! अब अलग-अलग समुद्री जीव पकड़िए। फिर चित्रलेख देखकर जवाब दीजिए।",
       "audio": {
-        "intro": "vo_p9_intro",
-        "demo": "vo_p2_demo",
-        "tap": "vo_p9_tap"
+        "intro": "vo_p9_intro"
       },
       "data": {
         "image_id": "scn_sea_creatures",
@@ -11086,8 +11093,11 @@ document.addEventListener("visibilitychange", ()=>{
    Page 26 goes into it on page 20's sea wave (the same wave on the same sound, [fig-wave]); then page 20's game, run by the same code
    (figFishingRun) with the same beats, sounds, feedback and hand, but:
      1. "बहुत बढ़िया! अब अलग-अलग समुद्री जीव पकड़िए। फिर चित्रलेख देखकर जवाब दीजिए।" (vo_p9_intro, spliced from the lesson's own voice:
-        vo_p9_recipe.py) comes first, once the wave has drained away; then page 20's tutorial line (vo_p2_demo) and its tap line with
-        समुद्री जीव in place of मछलियाँ (vo_p9_tap);
+        vo_p9_recipe.py) comes first, once the wave has drained away; (2026-11-30) then no other line and no tutorial hand (page 20's
+        "काँटा चलाने के लिए पानी में टैप कीजिए।" / its tap line, and the hand riding on the first creature, are gone from this page): the
+        child's turn starts as the creatures come in, and the hand only comes after 7 s of complete stillness (no tap, the hook still,
+        nothing caught or flying to the board, nothing swimming into the hook), on a creature then on the screen, for 2 s — then again
+        only after 7 s more of it (page 20's idle hand);
      2. four sea creatures in place of the fish (the supplied glossy stickers): crabs, starfish, jellyfish and seahorses; the board's four
         compartments show them and count them as page 20's count its fish; the round: 6 crabs, 4 starfish, 2 jellyfish, 4 seahorses;
      3. the starfish, jellyfish and seahorses swim as page 20's fish do (the same levels, speeds and bobbing, behind the seaweeds,
@@ -11125,8 +11135,9 @@ const FIG_P9 = Object.assign({}, FIG_P2, { id: "P9", image_id: "scn_sea_creature
           horse: { w: 62.5, h: 106, cx: 31.25, cy: 53, nx: 0.97, ny: -37.72, fx: 24, vw: 48.5, vh: 92, cyc: 16, wag: [0.9, 1.1], hang: 0,
                    mouth: [23.52, -14.26] },
           shark: FIG_P2.fish.shark },
-  // its lines' word onsets (s): page 20's tutorial line; its own tap line's "टैप" (vo_p9_recipe.py)
-  vo: { demo: { tap: 1.84 }, tap: { tap: 0.98 } } });
+  // (2026-11-30) no tutorial (its two lines and its hand are gone): the turn starts with the creatures; the shark first comes 18 s after the
+  // first one, about when it came with the lines (the 1st creature 5 s from the hook + vo_p2_demo 2.84 s + .35 s + 13 s)
+  noTutorial: true, sharkFirst: 18 });
 const FIG_FISH = [FIG_P2, FIG_P9];
 function figFishCfg(slide){   // page 20 / page 27: the page's game (null: not one of them)
   if(!(slide && slide.type === "STORY_SCENE" && slide.data)) return null;
@@ -11135,7 +11146,7 @@ function figFishCfg(slide){   // page 20 / page 27: the page's game (null: not o
 let figP9Data = null;   // page 27's catches: { counts: {crab, star, jelly, horse}, catches: [{ kind, t }] }
 const FIG_P9_IMGS = ["fig_p9_crab_cyc", "fig_p9_star_cyc", "fig_p9_jelly_cyc", "fig_p9_horse_cyc", "fig_p9_crab", "fig_p9_star", "fig_p9_jelly",
   "fig_p9_horse", "fig_p9_rocks"].map(n => "assets/Images/" + n + ".webp");
-const FIG_P9_VO = ["assets/Audio/vo_p9_intro.mp3", "assets/Audio/vo_p9_tap.mp3"];
+const FIG_P9_VO = ["assets/Audio/vo_p9_intro.mp3"];   // (2026-11-30: its only line)
 /* warm page 27's pictures and lines while the pages before it play */
 window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_P9_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
@@ -12037,7 +12048,15 @@ function figFishingRun(wrap, slide){
     const dk = kinds[Math.floor(rnd() * kinds.length)];
     demoFish = P.fish[dk].crawl ? spawn(dk, 99, 1, P.crawlSpeed[1], true) : spawn(dk, 3, 1, 92, true);   // ([fig-p9] a crab: on the seabed)
     spawning = true; nextSpawn = T + 1.4;
-    waitDemo = true;
+    if(P.noTutorial) turnOn(); else waitDemo = true;   // ([fig-p9] page 27: no tutorial)
+  };
+  // [fig-p9] page 27 (2026-11-30): no tutorial — the child's turn starts as the creatures come in; from then the hand only comes after 7 s of
+  // complete stillness (page 20's idle hand: on a creature then on the screen for 2 s, then again only after 7 s more of it)
+  const turnOn = ()=>{
+    catching = true; playing = true;
+    fishTapped = true;   // (no tutorial hand to end: a tap hides the idle hand, as on page 20 after its first tap)
+    idleOn = true; nextNudge = T + P.beat.idle;
+    nextShark = T + P.sharkFirst;
   };
   let waitDemo = false, demoStarted = false;
   const demoStep = ()=>{   // the line once the first fish is well on its way (5 s from the hook: time for the child to tap it)
@@ -12213,7 +12232,9 @@ const FIG_P3N = { bg: "fig_p3n_bg", card: "fig_p3n_card", pic: "fig_p2_fish_", t
   // halfway to the dark rim (left 26.91, top 29.72, right 515.49, bottom 154.34; corners circles of 48.5 / 49.5 / 49.75 / 49.25 px), taken
   // 1 px out all round so that it meets the rim with no cream between: left, top, width, height (of the card's w / h), the corners' radii
   // (top-left, top-right, bottom-right, bottom-left, of its h)
-  ok: [0.0478, 0.1578, 0.90513, 0.69571, [0.27198, 0.27747, 0.27885, 0.2761]] };
+  ok: [0.0478, 0.1578, 0.90513, 0.69571, [0.27198, 0.27747, 0.27885, 0.2761]],
+  // [fig-blink] the bird's eyes (build_board_eyes.py: each cut out of fig_p3n_bg with 7 px round it; o = the squash's centre, % of its height)
+  eyes: [{ k: "l", x: 996, y: 341, w: 32, h: 36, o: 49.4 }, { k: "r", x: 1043, y: 337, w: 27, h: 33, o: 53.7 }] };
 const FIG_P3 = { id: "P3", image_id: "scn_fish_total",
   // the table's rows (top to bottom), their counts; the fish (page 20's sprites): scale, the first one's box (frame px), the step
   // (pages 22–26's board; page 21 itself has its own since 2026-11-29: FIG_P3N)
@@ -12412,7 +12433,7 @@ const FIG_SEAN = { bg: "fig_p3n_bg", card: "fig_p3n_card",
           star: [[521.78, 363.64, 57.15, 51.99], [585.78, 363.64, 57.15, 51.99], [648.78, 363.64, 57.15, 51.99], [712.78, 363.64, 57.15, 51.99]],
           jelly: [[527.78, 452.9, 51.11, 53.39], [587.78, 452.9, 51.11, 53.39]] },
   cnUp: 6,
-  lines: FIG_P3N.lines, ok: FIG_P3N.ok };   // ([fig-okfit] page 21's card, page 21's green)
+  lines: FIG_P3N.lines, ok: FIG_P3N.ok, eyes: FIG_P3N.eyes };   // ([fig-okfit] page 21's card, page 21's green; [fig-blink] its bird's eyes)
 const FIG_P10 = { id: "P10", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p10", sea: true, hintKind: "most",
   rows: FIG_SEA.rows, off: [0, 0],
   // [fig-p10n] Figma 1365:1562: the new board with this page's question (1365:1575); the four cards (image 372's visible card in 1365:1617–1620's
@@ -12507,13 +12528,32 @@ function figTotalCfg(slide){   // pages 21–26, [fig-sea] 28–32: the page's c
   return FIG_TOTALS.find(P => slide.id === P.id && slide.data.image_id === P.image_id) || null;
 }
 let figTotalBedEl = null;   // the lake waves' player: made when page 21 (or 22) opens, it runs on from one board page into the other
-const FIG_P3_IMGS = ["fig_p3n_bg", "fig_p3n_card", "fig_p2_fish_r", "fig_p2_fish_g", "fig_p2_fish_y", "fig_p2_fish_o"].map(n => "assets/Images/" + n + ".webp");   // ([fig-p5n] pages 21–26 all on fig_p3n_bg now)
+const FIG_P3_IMGS = ["fig_p3n_bg", "fig_p3n_card", "fig_p3n_eye_l", "fig_p3n_eye_r", "fig_p3n_eyefill_l", "fig_p3n_eyefill_r", "fig_p2_fish_r", "fig_p2_fish_g", "fig_p2_fish_y", "fig_p2_fish_o"].map(n => "assets/Images/" + n + ".webp");   // ([fig-p5n] pages 21–26 all on fig_p3n_bg now)
 const FIG_P3_VO = ["vo_p3_intro", "vo_p3_ask", "vo_p3_hint", "vo_p3_great", "vo_correct_read", "vo_p4_ask", "vo_p4_hint", "vo_p5_ask", "vo_p5_hint", "vo_p6_ask", "vo_p6_hint", "vo_p7_ask", "vo_p7_hint", "vo_p8_ask", "vo_p8_hint"].map(n => "assets/Audio/" + n + ".mp3");
 const FIG_P3_BED = "assets/sfx/sfx_p3_bed.ogg";
 const FIG_P3_BED_VOL = 0.5, FIG_P3_BED_DUCK = 0.3;   // the lake waves: low under the music (≈ −43 LUFS), lower under the voice
 // [fig-qflow] the question's change (ms): its rise (page 1's .6 s) → its line; the cards' exit (together, each its .5 s pop backwards) → the
 // question's (.6 s) → the next page
 const FIG_TQ_IN_MS = 600, FIG_TQ_SAY_MS = 150, FIG_TQ_OPT_OUT_MS = 500, FIG_TQ_OUT_MS = 600, FIG_TQ_NEXT_MS = 300;
+// [fig-blink] the standing bird blinks every 10 s: page 20's blink (both eyes together, each squashing to a line and back in 240 ms). One
+// clock for all the board pages, so the bird keeps its rhythm from one question into the next; it stops when no board page is up (the next
+// board page starts it again, its first blink 10 s in)
+const FIG_BIRD_BLINK_MS = 10000;
+let figBirdBlinkT = 0;
+function figBirdBlink(){
+  figBirdBlinkT = 0;
+  if(!figTotal(CARD.slides[state.idx])) return;
+  document.querySelectorAll(".fig-p3 .p3-eye").forEach(w =>{
+    const e = w.querySelector(".ee"); if(!e || !e.animate) return;
+    const off = ()=> w.classList.remove("on");
+    w.classList.add("on");   // the cut-outs over the picture for the blink only
+    const an = e.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.1)", offset: .45 },
+      { transform: "scaleY(.1)", offset: .58 }, { transform: "scaleY(1)" }], { duration: 240, easing: "ease-in-out" });
+    an.onfinish = off; an.oncancel = off; setTimeout(off, 600);
+  });
+  figBirdBlinkT = setTimeout(figBirdBlink, FIG_BIRD_BLINK_MS);
+}
+function figBirdBlinkOn(){ if(!figBirdBlinkT) figBirdBlinkT = setTimeout(figBirdBlink, FIG_BIRD_BLINK_MS); }
 function figTotal(slide){   // pages 21–26; [fig-sea] 28–32
   return !!figTotalCfg(slide);
 }
@@ -12523,7 +12563,7 @@ window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_P3_VO.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
 }, 3400));
 /* [fig-sea] warm pages 28–32's pictures and lines while the pages before them play */
-const FIG_SEA_IMGS = ["fig_p3n_bg", "fig_p3n_card", "fig_p10_crab", "fig_p10_horse", "fig_p10_star", "fig_p10_jelly"].map(n => "assets/Images/" + n + ".webp");   // ([fig-p10n] page 21's board now)
+const FIG_SEA_IMGS = ["fig_p3n_bg", "fig_p3n_card", "fig_p3n_eye_l", "fig_p3n_eye_r", "fig_p3n_eyefill_l", "fig_p3n_eyefill_r", "fig_p10_crab", "fig_p10_horse", "fig_p10_star", "fig_p10_jelly"].map(n => "assets/Images/" + n + ".webp");   // ([fig-p10n] page 21's board now)
 const FIG_SEA_VO = ["vo_p10_intro", "vo_p10_ask", "vo_p10_hint", "vo_p10_correct", "vo_p11_ask", "vo_p11_hint", "vo_p11_correct", "vo_p12_ask", "vo_p12_hint",
   "vo_p12_correct", "vo_p13_ask", "vo_p13_hint", "vo_p13_correct", "vo_p14_ask", "vo_p14_hint", "vo_p14_correct", "vo_game_done"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
@@ -12537,6 +12577,9 @@ function figSeaHTML(d, P){
   const esc = x => String(x || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const v = B.lines.v;
   let h = '<div class="p3-scene" role="img" aria-label="' + esc(d.alt_hi) + '">' + '<img class="p3-bg" src="' + I(B.bg || "fig_p10_bg") + '" alt="" draggable="false">' +
+    (B.eyes || []).map(e => '<div class="p3-eye p3-eye-' + e.k + '" style="left:' + e.x + 'px;top:' + e.y + 'px;width:' + e.w + 'px;height:' + e.h + 'px"><img class="ef" src="' +
+      I("fig_p3n_eyefill_" + e.k) + '" alt="" draggable="false"><img class="ee" src="' + I("fig_p3n_eye_" + e.k) + '" alt="" draggable="false" style="transform-origin:50% ' +
+      e.o + '%"></div>').join("") +   // [fig-blink] the bird's eyes over their places
     '<svg class="p10-lines" viewBox="0 0 1280 720" aria-hidden="true"><path fill="none" stroke="#6D2000" stroke-width="5" stroke-linecap="round" d="M' +
     (v[0] + o[0]) + ' ' + (v[1] + o[1]) + 'V' + (v[2] + o[1]) + B.lines.h.map(l => 'M' + (l[0] + o[0]) + ' ' + (l[2] + o[1]) + 'H' + (l[1] + o[0])).join("") + '"/></svg>';
   if(B.title) h += '<div class="p3-title">' + B.title + '</div>';   // [fig-p3n] page 21: the question on its top board
@@ -12605,6 +12648,7 @@ function figTotalRun(wrap, slide){
   state.ownsAudio = true;
   setNavActive(false);
   $("navBtn").style.display = "none";   // no आगे: the page moves on by itself after the right card
+  figBirdBlinkOn();   // [fig-blink] the bird's 10 s blink (one clock across the board pages)
   const seq = state.mountSeq, live = ()=> seq === state.mountSeq;
   const q = c => wrap.querySelector(c), qa = c => Array.from(wrap.querySelectorAll(c));
   const hls = qa(".p3-hl"), opts = qa(".p3-opt"), chip = q(".p3-chip"), sum = q(".p3-sum"), sumN = sum ? sum.querySelector("span") : null;
