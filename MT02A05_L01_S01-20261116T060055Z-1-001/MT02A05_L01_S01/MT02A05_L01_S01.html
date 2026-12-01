@@ -2332,6 +2332,224 @@ body.vo-speaking .t12-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 @keyframes t13nIconRel{from{transform:scale(1.14);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 2.8px rgba(242,226,255,.95)) drop-shadow(0 0 7.4px rgba(176,112,232,.6));}
   to{transform:scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 0 rgba(242,226,255,0)) drop-shadow(0 0 0 rgba(176,112,232,0));}}
 
+/* ===== [fig-t2n] PAGE 2 (T10) v2 = the Figma frame 1383:1482 (2026-12-01; .t2n) =====
+   No card any more: the room (1385:1887 "image 384", 1281x721 at 0,0) on the whole stage (.fig-t12: frame px), the cupboard's
+   floor shadow under it (1387:1890: 457x60 at 411,518, blurred — its SVG 477x80 at 401,508) and the cupboard (1383:1663 "Glossy
+   Orange Wooden Cabinet 1": 580x411 at 350,155 — page 2's own layered cupboard, its frame + doors == that picture). The rest is
+   page 2's: its landing (figAqDrop) with the thump, its line, its doors (.cb-open, with the creak) and the open picture behind
+   them — the toys in it now at the places and sizes of 1404:2450's open cupboard (that picture is this one, at the unit's 6,4) —
+   and the 🔊 chip where pages 1–3 have it. The shadow darkens in as the cupboard comes down, full at the touch-down. Once all of
+   it is over the page moves on by itself (no आगे): the cupboard and its shadow fade away, and page 3's open cupboard lands. */
+.fig-t12.t2n .t3-bg, .fig-t12.t3n .t3-bg{left:0;top:0;width:1281px;height:721px;object-fit:cover;max-width:none;display:block;}
+.fig-t12.t2n .t2-sh{left:401px;top:508px;width:477px;height:80px;max-width:none;opacity:0;}
+.fig-t12.t2n.cb-go .t2-sh{animation:t2nShadowIn .7s cubic-bezier(.3,1.3,.55,1) forwards;}
+@keyframes t2nShadowIn{0%{opacity:0;transform:scale(.8);}55%{opacity:1;transform:scale(1.02,1);}76%{opacity:.92;transform:scale(.99);}100%{opacity:1;transform:none;}}
+.fig-t12.t2n .fig-cb{left:350px;top:155px;width:580px;height:411px;opacity:0;transform-origin:50% 100%;}
+.fig-t12.t2n.cb-go .fig-cb{animation:figAqDrop .7s cubic-bezier(.3,1.3,.55,1) forwards;}   /* = page 1's landing, as before */
+/* its doors open exactly as before (page 2's [fig-t10] rules, on this page's wrap) */
+.fig-t12.t2n.cb-open .cb-door.l{animation:cbSwingL 1.25s cubic-bezier(.45,.05,.3,1) both,cbDoorFade 1.25s linear both;}
+.fig-t12.t2n.cb-open .cb-door.r{animation:cbSwingR 1.25s cubic-bezier(.45,.05,.3,1) both,cbDoorFade 1.25s linear both;}
+.fig-t12.t2n.cb-open .cb-frame{animation:cbFrameOut 1.25s linear both;}
+.fig-t12.t2n.cb-open .cb-body, .fig-t12.t2n.cb-open .toy, .fig-t12.t2n.cb-open .sh{animation:cbInsideIn 1.25s linear both;}
+.fig-t12.t2n.cb-open .cb-pic{animation:cbOpenIn 1.25s linear both;}
+/* the page over: the cupboard and its shadow fade away (their landings stay listed, so they never replay) */
+.fig-t12.t2n.cb-go.cb-bye .fig-cb{animation:figAqDrop .7s cubic-bezier(.3,1.3,.55,1) forwards,t2nBye .35s ease-in forwards;}
+.fig-t12.t2n.cb-go.cb-bye .t2-sh{animation:t2nShadowIn .7s cubic-bezier(.3,1.3,.55,1) forwards,t2nBye .35s ease-in forwards;}
+@keyframes t2nBye{from{opacity:1;}to{opacity:0;}}
+/* the 🔊 chip on the room (pages 2–5): pages 1–3's chip — its SVG, its look (at 58% while the page talks, the waves moving while a
+   line sounds) and its place on the screen (55.68 px at 194.08,581.74) */
+.fig-t12 .t3-chip{left:194.08px;top:581.74px;bottom:auto;width:55.68px;height:55.68px;z-index:8;}
+.fig-t12 .t3-chip svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2.88px 5.76px rgba(0,0,0,.22));}
+.fig-t12 .t3-chip .wv{transition:opacity .15s ease;}
+body.vo-speaking .fig-t12 .t3-chip{filter:none;}
+.fig-t12 .t3-chip.playing, .fig-t12 .t3-chip.spk-hold{opacity:.58;cursor:not-allowed;pointer-events:none;}
+
+/* ===== [fig-t3n] PAGES 3–5 (T11, T12, T13) v2 = the Figma frames 1404:2450, 1404:2707, 1387:1892, 1411:3237 (2026-12-01; .t3n) =====
+   One screen for the three pages (they follow on with no visible change — figShelfRun): the room; the open cupboard (1404:2628
+   "image 301" = page 2's open picture, 566.881x402.032 at -0.003,159) with its toys (1404:2629–2664 at their own places: the unit's
+   px = frame − (-0.003,159)) in three groups (cars, teddies, balls — each dims as one) and its floor shadow over its feet
+   (1404:2665); the table (1404:2666: 534x408 at 560,139, a 3px #002F76 border, 20px corners, 0 3px 0 shadow; its children in the
+   padding-box px) and its title (1404:2699: Baloo 2 Bold 42 centred at 843.5,87.5) as one; the key bar (1404:2703: 302x96 at
+   693,592; its smiley 1404:2706 102x69 at 700,606, "=" 1404:2704 Bold 40 and "1  खिलौना" 1404:2705 SemiBold 32 centred at 814 /
+   903.5, 643); for the balls / the teddies the − and + on their row (1392:2393 / 2394: 82x82 at 645 / 1055, 337; 1411:3487 / 3488
+   at 448), the ✓ beside the table (1411:3489: 69x68 at 1167,457 — 111 px higher for the balls) and the dashed circle (1404:3208:
+   38x38, on the face of the smiley still to come). The title stays at 1404:2450's place (1387:1892 / 1411:3237 have it 7 px left,
+   2 px up, and the table's car 17 px left — kept as 1404:2450 so nothing jumps). */
+.fig-t12.t3n .t3-cb{left:-.003px;top:159px;width:566.881px;height:402.032px;opacity:0;transform-origin:50% 100%;}
+.fig-t12.t3n.s3-go .t3-cb{animation:figAqDrop .7s cubic-bezier(.3,1.3,.55,1) forwards;}   /* = page 2's landing */
+.t3-cb > *{position:absolute;}
+.t3-cb .cb-pic{left:0;top:0;width:566.881px;height:402.032px;object-fit:cover;display:block;max-width:none;}
+.t3-cb .grp{left:0;top:0;width:566.881px;height:402.032px;transition:opacity .5s ease,filter .5s ease;}
+.t3-cb .grp > *{position:absolute;display:block;max-width:none;}
+.t3-cb .toy{object-fit:cover;}
+.fig-t12.t3n .t3-sh{left:42.836px;top:504px;width:477px;height:80px;max-width:none;opacity:0;}
+.fig-t12.t3n.s3-go .t3-sh{animation:t2nShadowIn .7s cubic-bezier(.3,1.3,.55,1) forwards;}   /* darkening in as the cupboard comes down */
+/* the table and its title, as one: they glide in from the right as page 1's table does (figAqTblIn, 1.5 s) */
+.fig-t12.t3n .t3-tw{left:0;top:0;width:1280px;height:720px;opacity:0;pointer-events:none;}
+.fig-t12.t3n.s3-tbl .t3-tw{animation:figAqTblIn 1.5s cubic-bezier(.22,.61,.36,1) both;}
+.t3-tw > *{position:absolute;}
+.t3-tw .t3-title{left:843.5px;top:87.5px;width:361px;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;
+  line-height:0;text-align:center;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:42px;color:#002F76;}
+.t3-tw .t3-title p{margin:0;line-height:normal;}
+.t3-tbl{left:560px;top:139px;width:534px;height:408px;box-sizing:border-box;border:3px solid #002F76;border-radius:20px;overflow:hidden;
+  box-shadow:0 3px 0 0 rgba(0,0,0,.3);}
+.t3-tbl > *{position:absolute;}
+.t3-tbl .c-cream{left:-9px;top:-12px;width:133px;height:423px;background:#FFF1B6;}            /* 1404:2667 */
+.t3-tbl .c-white{left:125px;top:-54px;width:431px;height:456px;background:#FFFFFF;}           /* 1404:2668 */
+.t3-tbl .ln{background:#002F76;}
+.t3-tbl .ln.h7{left:-13px;top:181.5px;width:554px;height:3px;}                                /* 1404:2669 */
+.t3-tbl .ln.h12{left:-7px;top:292.5px;width:542px;height:3px;}                               /* 1404:2670 */
+.t3-tbl .c-hd{top:-28px;height:100px;background:#002F76;}
+.t3-tbl .c-hd.a{left:-16px;width:141px;}                                                      /* 1404:2671 */
+.t3-tbl .c-hd.b{left:125px;width:416px;}                                                      /* 1404:2672 */
+.t3-tbl .ln.v11{left:123.5px;top:40px;width:3px;height:368px;}                                /* 1404:2673 */
+.t3-tbl .ln.h14{left:-3px;top:70.5px;width:538px;height:3px;}                                 /* 1404:2674 */
+.t3-tbl .ln.v18{left:123.5px;top:-23px;width:3px;height:96px;background:#FFFFFF;}            /* 1404:2696 */
+.t3-tbl .row{left:0;top:0;width:528px;height:402px;transition:opacity .5s ease,filter .5s ease;}
+.t3-tbl .row > *{position:absolute;display:block;max-width:none;}
+.t3-tbl .ic{object-fit:cover;}
+.t3-tbl .ic-ball{left:-11px;top:204px;width:102px;height:68px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.25));}   /* 1404:2675 (its shadow follows its outline) */
+.t3-tbl .ic-car{left:-3px;top:97px;width:122px;height:61px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25));}      /* 1404:2676 */
+.t3-tbl .ic-teddy{left:4px;top:323px;width:74px;height:73px;}                                                  /* 1404:2695 */
+.t3-tbl .th{top:39.5px;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;line-height:0;text-align:center;
+  white-space:nowrap;font-family:'Fig Baloo 2 T11H','Baloo 2',var(--font-hi);font-weight:600;font-size:28px;color:#FFFFFF;}
+.t3-tbl .th p{margin:0;line-height:normal;}
+.t3-tbl .th.a{left:57.5px;width:199px;}                                                       /* 1404:2697 */
+.t3-tbl .th.b{left:328.5px;width:201px;}                                                      /* 1404:2698 (the frame spells it "खिलोनों") */
+/* the rows' smileys (1404:2677–2694, 1391:2384, 1411:3465–3480: 65/64 x 43, their places set on each): hidden until they come in;
+   .peek = page 3's slow appear-and-disappear; .in = popped in (page 1's figFishPop); .on = already there (a page opened past them);
+   .out = popped out (−, or a wrong check emptying the row); .pulse = one brief pulse */
+.t3-tbl .sm{height:43px;object-fit:cover;opacity:0;transform:scale(.3);}
+.t3-tbl .sm.on{opacity:1;transform:none;}
+.t3-tbl .sm.peek{animation:t11SmPeek 2.4s ease-in-out infinite both;}
+.t3-tbl .sm.in{opacity:1;transform:none;animation:figFishPop .5s cubic-bezier(.2,.7,.3,1) both;}
+.t3-tbl .sm.in.pulse, .t3-tbl .sm.on.pulse{animation:t11Pulse .5s ease-in-out both;}
+.t3-tbl .sm.out{animation:t3nSmOut .28s ease-in both;}
+@keyframes t3nSmOut{from{opacity:1;transform:scale(1);}to{opacity:0;transform:scale(.3);}}
+/* the dashed circle where the next smiley goes (1404:3208, orange dashes): .next = appearing and disappearing, on and on; .guide =
+   the third wrong check's circles, one in every empty place up to the answer (popped in, then still; the next one of them blinks) */
+.t3-tbl .dash{width:38px;height:38px;opacity:0;pointer-events:none;}
+.t3-tbl .dash.next{animation:t3nDashBlink 1.1s ease-in-out infinite;}
+@keyframes t3nDashBlink{0%,100%{opacity:0;transform:scale(.86);}42%,62%{opacity:1;transform:scale(1);}}
+.t3-tbl .dash.guide{opacity:1;animation:figFishPop .4s cubic-bezier(.2,.7,.3,1) both;}
+.t3-tbl .dash.guide.next{animation:t3nDashBlink 1.1s ease-in-out infinite;}
+/* a row switched off (the rows not being filled): faded and greyed, as one; the cupboard's other toys with it */
+.fig-t12.t3n .t3-tbl .row.dim, .fig-t12.t3n .t3-cb .grp.dim{opacity:.32;filter:grayscale(.9);}
+/* the key bar: it rises in from below as the table glides in (the same 1.5 s, the same curve; with the text pop) */
+.fig-t12.t3n .t3-key{left:0;top:0;width:1280px;height:720px;pointer-events:none;opacity:0;}
+.fig-t12.t3n.s3-tbl .t3-key{animation:t3nKeyUp 1.5s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes t3nKeyUp{0%{opacity:0;transform:translateY(150px);}60%{opacity:1;}100%{opacity:1;transform:none;}}   /* = figAqTblIn, upward */
+.t3-key > *{position:absolute;}
+.t3-key .k-pop{left:0;top:0;width:1280px;height:720px;transform-origin:844px 640px;}   /* the key as one (its pop and hold) */
+.t3-key .k-pop > *{position:absolute;}
+.t3-key .k-bar{left:693px;top:592px;width:302px;height:96px;box-sizing:border-box;background:#FFFFFF;border:3px solid #002F76;border-radius:20px;
+  box-shadow:0 3px 0 0 rgba(0,0,0,.3);}
+.t3-key .k-smw{left:700px;top:606px;width:102px;height:69px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));}
+.fig-t12.t3n.s3-key .t3-key .k-smw{pointer-events:auto;cursor:pointer;}   /* a tap on the smiley: it blinks or winks (page 3's) */
+.t3-key .k-smw > img{position:absolute;display:block;max-width:none;}
+.t3-key .k-sm{left:0;top:0;width:102px;height:69px;object-fit:cover;}
+.t3-key .k-lid{opacity:0;clip-path:inset(0 0 100% 0);}
+.t3-key .k-smw.blink .k-lid.b{animation:t11Blink .34s ease-in-out;}
+.t3-key .k-smw.wink{animation:t11WinkTilt 1s ease-in-out;}
+.t3-key .k-smw.wink .k-lid.w{animation:t11WinkLid 1s ease-in-out;}
+.t3-key .kt{top:643px;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;line-height:0;text-align:center;}
+.t3-key .kt p{margin:0;line-height:normal;transform-origin:50% 60%;}
+.t3-key .k-eq{left:814px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:40px;color:#012F76;}
+.t3-key .k-one{left:903.5px;width:169px;white-space:pre-wrap;font-family:'Fig Baloo 2 T11','Baloo 2',var(--font-hi);font-weight:600;font-size:32px;color:#002F76;}
+/* page 3's key line (and page 5's 2nd wrong check): the key pops and holds as one, "1 खिलौना" turns T0B's orange from "एक खिलौना";
+   then it lets go and the word eases back to navy */
+.t3-key .k-pop.ph{animation:figYPopHold .5s cubic-bezier(.2,.8,.3,1) both;}
+.t3-key .k-pop.ph.rel{animation:figYRelease .4s ease-in-out both;}
+.t3-key .k-one p.hot{color:#E86A00;animation:t11WordPop .28s ease-out both;}
+.t3-key .k-one p.rel{transition:color .4s ease-in-out;}
+/* the cupboard's cars lit (page 3's light green, its reach with the car: 81 → 85.307 px), their pulse and their let-go */
+.t3-cb .car.hit{z-index:1;animation:t3nCarHit .6s cubic-bezier(.3,1.3,.5,1) both;}
+@keyframes t3nCarHit{0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(214,255,150,0)) drop-shadow(0 0 0 rgba(130,210,30,0));}
+  35%{transform:scale(1.18);filter:drop-shadow(0 0 5.48px rgba(214,255,150,1)) drop-shadow(0 0 12.64px rgba(130,210,30,.9));}
+  100%{transform:scale(1);filter:drop-shadow(0 0 2.74px rgba(214,255,150,.95)) drop-shadow(0 0 7.27px rgba(130,210,30,.6));}}
+.t3-cb .car.hit.pulse{animation:t3nCarPulse .5s ease-in-out both;}
+@keyframes t3nCarPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2.74px rgba(214,255,150,.95)) drop-shadow(0 0 7.27px rgba(130,210,30,.6));}
+  45%{transform:scale(1.18);filter:drop-shadow(0 0 5.48px rgba(214,255,150,1)) drop-shadow(0 0 12.64px rgba(130,210,30,.9));}}
+.t3-cb .car.unhit{animation:t3nCarUnhit .4s ease-out both;}
+@keyframes t3nCarUnhit{from{filter:drop-shadow(0 0 2.74px rgba(214,255,150,.95)) drop-shadow(0 0 7.27px rgba(130,210,30,.6));}
+  to{filter:drop-shadow(0 0 0 rgba(214,255,150,0)) drop-shadow(0 0 0 rgba(130,210,30,0));}}
+/* the balls lit (page 4's warm light: pop and hold, let go; the hint's pulse, glow and its fading; the praise's pulse) — their
+   size here is page 4's own (70 ≈ 71 px), so its own reach; the teddies in their purple (page 5's, 62 px as there) */
+.t3-cb .toy.ph{z-index:1;animation:t12BallPh .5s cubic-bezier(.2,.8,.3,1) both;}
+.t3-cb .toy.ph.rel{animation:t12BallRel .4s ease-in-out both;}
+.t3-cb .teddy.ph{animation-name:t13TeddyPh;}
+.t3-cb .teddy.ph.rel{animation-name:t13TeddyRel;}
+.t3-cb .toy.pulse{z-index:1;animation:t12BallPulse .45s ease-in-out 2 both;}
+.t3-cb .toy.glow{z-index:1;animation:t12BallGlow .45s ease-out both;}
+.t3-cb .toy.unglow{animation:t12BallUnglow .5s ease-out both;}
+.t3-cb .toy.cpulse{z-index:1;animation:t11Pulse .5s ease-in-out both;}
+/* the number circles over the toys (page 3's car circles, with the cupboard: 20.48 → 21.78 px, ring 2.27, number 14.52): .in = popped
+   in on the count, kept (the cars; the hint's numbers); .flash = a counted ball / teddy — in, a second, out; .bye = gone */
+.t3-cb .tc-num{width:21.78px;height:21.78px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:2.27px solid #002F76;
+  display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:14.52px;line-height:1;
+  color:#002F76;z-index:2;opacity:0;transform:scale(.3);pointer-events:none;}
+.t3-cb .tc-num span{display:block;transform:translateY(.9px);}
+.t3-cb .tc-num.in{opacity:1;transform:none;animation:figFishPop .5s cubic-bezier(.2,.7,.3,1) both;}
+.t3-cb .tc-num.flash{animation:t3nNumFlash 1.3s ease-out both;}
+@keyframes t3nNumFlash{0%{opacity:0;transform:scale(.3);}15%{opacity:1;transform:scale(1.14);}27%{transform:scale(.96);}38%,77%{opacity:1;transform:scale(1);}
+  100%{opacity:0;transform:scale(.7);}}
+.t3-cb .tc-num.bye{animation:t3nNumBye .3s ease-in both;}
+@keyframes t3nNumBye{from{opacity:1;transform:scale(1);}to{opacity:0;transform:scale(.7);}}
+/* the table's row pictures lit (pop and hold with the row's light over their own shadow; let go) — the reach with each picture */
+.t3-tbl .ic-car.hl{animation:t3nCarIconHl .5s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t3nCarIconHl{0%{transform:scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 0 rgba(214,255,150,0)) drop-shadow(0 0 0 rgba(130,210,30,0));}
+  55%{transform:scale(1.22);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 7.76px rgba(214,255,150,1)) drop-shadow(0 0 18.16px rgba(130,210,30,.9));}
+  100%{transform:scale(1.14);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 3.88px rgba(214,255,150,.95)) drop-shadow(0 0 10.4px rgba(130,210,30,.6));}}
+.t3-tbl .ic-car.hl.rel{animation:t3nCarIconRel .4s ease-in-out both;}
+@keyframes t3nCarIconRel{from{transform:scale(1.14);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 3.88px rgba(214,255,150,.95)) drop-shadow(0 0 10.4px rgba(130,210,30,.6));}
+  to{transform:scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)) drop-shadow(0 0 0 rgba(214,255,150,0)) drop-shadow(0 0 0 rgba(130,210,30,0));}}
+.t3-tbl .ic-ball.hl{animation:t3nBallIconHl .5s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t3nBallIconHl{0%{transform:scale(1);filter:drop-shadow(0 1px 4px rgba(0,0,0,.25)) drop-shadow(0 0 0 rgba(255,246,194,0)) drop-shadow(0 0 0 rgba(255,170,0,0));}
+  55%{transform:scale(1.22);filter:drop-shadow(0 1px 4px rgba(0,0,0,.25)) drop-shadow(0 0 8.05px rgba(255,246,194,1)) drop-shadow(0 0 18.7px rgba(255,170,0,.9));}
+  100%{transform:scale(1.14);filter:drop-shadow(0 1px 4px rgba(0,0,0,.25)) drop-shadow(0 0 4.02px rgba(255,246,194,.95)) drop-shadow(0 0 10.6px rgba(255,170,0,.6));}}
+.t3-tbl .ic-ball.hl.rel{animation:t3nBallIconRel .4s ease-in-out both;}
+@keyframes t3nBallIconRel{from{transform:scale(1.14);filter:drop-shadow(0 1px 4px rgba(0,0,0,.25)) drop-shadow(0 0 4.02px rgba(255,246,194,.95)) drop-shadow(0 0 10.6px rgba(255,170,0,.6));}
+  to{transform:scale(1);filter:drop-shadow(0 1px 4px rgba(0,0,0,.25)) drop-shadow(0 0 0 rgba(255,246,194,0)) drop-shadow(0 0 0 rgba(255,170,0,0));}}
+.t3-tbl .ic-teddy.hl{animation:t3nTeddyIconHl .5s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t3nTeddyIconHl{0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(242,226,255,0)) drop-shadow(0 0 0 rgba(176,112,232,0));}
+  55%{transform:scale(1.22);filter:drop-shadow(0 0 7.97px rgba(242,226,255,1)) drop-shadow(0 0 18.5px rgba(176,112,232,.9));}
+  100%{transform:scale(1.14);filter:drop-shadow(0 0 3.98px rgba(242,226,255,.95)) drop-shadow(0 0 10.5px rgba(176,112,232,.6));}}
+.t3-tbl .ic-teddy.hl.rel{animation:t3nTeddyIconRel .4s ease-in-out both;}
+@keyframes t3nTeddyIconRel{from{transform:scale(1.14);filter:drop-shadow(0 0 3.98px rgba(242,226,255,.95)) drop-shadow(0 0 10.5px rgba(176,112,232,.6));}
+  to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(242,226,255,0)) drop-shadow(0 0 0 rgba(176,112,232,0));}}
+/* the − and + (1392:2393 / 2394, their 0 3px 2px shadow on the picture's outline): hidden; .in = popped in together (with a little
+   turn, on the supplied pop); .off = switched off (greyed, no taps: + at the most smileys, − with none); .out = gone (a row done) */
+.fig-t12.t3n .t3-btn{left:0;width:82px;height:82px;opacity:0;transform:scale(.3);pointer-events:none;z-index:5;transition:filter .3s ease;}
+.fig-t12.t3n .t3-btn.minus{left:645px;}
+.fig-t12.t3n .t3-btn.plus{left:1055px;}
+.fig-t12.t3n.row-ball .t3-btn{top:337px;}
+.fig-t12.t3n.row-teddy .t3-btn{top:448px;}
+.t3-btn img, .t3-tick img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;object-fit:cover;pointer-events:none;}
+.t3-btn img{filter:drop-shadow(0 3px 2px rgba(0,0,0,.2));}
+.fig-t12.t3n .t3-btn.in{opacity:1;transform:none;animation:t3nBtnIn .5s cubic-bezier(.2,.7,.3,1) both;}
+@keyframes t3nBtnIn{0%{opacity:0;transform:scale(.3) rotate(-18deg);}45%{opacity:1;transform:scale(1.12) rotate(4deg);}72%{transform:scale(.95) rotate(-1deg);}
+  100%{opacity:1;transform:none;}}
+.fig-t12.t3n .t3-btn.out{animation:t3nBtnOut .35s ease-in both;}
+@keyframes t3nBtnOut{from{opacity:1;transform:none;}to{opacity:0;transform:scale(.5);}}
+.fig-t12.t3n .t3-btn.off, .fig-t12.t3n .t3-tick.off{filter:grayscale(1) opacity(.42);}
+.fig-t12.t3n.q-open .t3-btn.in:not(.off), .fig-t12.t3n.q-open .t3-tick.in:not(.off):not(.bye){pointer-events:auto;cursor:pointer;}
+/* the ✓ (1411:3489, its 0 2px 1px shadow on its outline): it pops in as the first smiley comes (with the supplied chime) and goes,
+   quickly, when the row is empty again; in the third wrong check's turn it waits switched off until the answer is there */
+.fig-t12.t3n .t3-tick{left:1167px;width:69px;height:68px;opacity:0;transform:scale(.3);pointer-events:none;z-index:5;transition:filter .3s ease;}
+.fig-t12.t3n.row-ball .t3-tick{top:346px;}
+.fig-t12.t3n.row-teddy .t3-tick{top:457px;}
+.t3-tick img{filter:drop-shadow(0 2px 1px rgba(0,0,0,.3));}
+.fig-t12.t3n .t3-tick.in{opacity:1;transform:none;animation:t3nTickIn .45s cubic-bezier(.2,.7,.3,1) both;}
+@keyframes t3nTickIn{0%{opacity:0;transform:scale(.3);}50%{opacity:1;transform:scale(1.15);}75%{transform:scale(.95);}100%{opacity:1;transform:none;}}
+.fig-t12.t3n .t3-tick.in.bye{animation:t3nTickIn .45s cubic-bezier(.2,.7,.3,1) both,t3nTickBye .2s ease-in both;}
+@keyframes t3nTickBye{from{opacity:1;transform:scale(1);}to{opacity:0;transform:scale(.4);}}
+/* the reference's tapping hand (page 1's), on the + — its place set by the run (its fingertip on the button's middle) */
+.fig-t12.t3n .fig-q-hand{z-index:7;}
+/* page 5's completion line (vo_t13_done): the finished table lit round its edge and every face in it pulsing once (page 5's) */
+.fig-t12.t3n.t13-done .t3-tbl{animation:t13DoneOn .6s cubic-bezier(.2,.8,.3,1) both;}
+.fig-t12.t3n.t13-done.t13-drel .t3-tbl{animation:t13DoneOff .5s ease-in-out both;}
+.fig-t12.t3n.t13-done .t3-tbl .sm.in, .fig-t12.t3n.t13-done .t3-tbl .sm.on{animation:t11Pulse .5s ease-in-out both;}
+
 /* ================= [fig-t14] page 6 (T14): the finished pictograph — Figma 1053:492 (FLN-by-MJ): "सबसे ज़्यादा कौन-से खिलौने हैं?"
    The whole-stage frame of pages 4–5 ([fig-t12]: its title bar with the bird and the chip, the key, the hand, the option cards'
    looks and moves); the table and the picture options are this frame's own. Frame px, as [fig-t12].
@@ -3595,10 +3813,11 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "type": "STORY_SCENE",
       "prompt_hi": "गेंदों की पंक्ति में कितनी स्माइली आएँगी?",
       "audio": {
-        "ask": "vo_t12_ask",
-        "retry": "vo_t12_retry",
-        "glow_hint": "vo_t12_hint",
-        "show_right": "vo_t12_show",
+        "ask": "vo_t12n_ask",
+        "howto": "vo_t12n_howto",
+        "retry": "vo_t12n_retry",
+        "glow_hint": "vo_t12n_hint",
+        "show_right": "vo_t12n_show",
         "praise": "vo_t12_correct"
       },
       "data": {
@@ -3616,10 +3835,10 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "type": "STORY_SCENE",
       "prompt_hi": "टेडी की पंक्ति में कितनी स्माइली आएँगी?",
       "audio": {
-        "ask": "vo_t13_ask",
-        "retry": "vo_t13_retry",
-        "glow_hint": "vo_t13_hint",
-        "show_right": "vo_t13_show",
+        "ask": "vo_t13n_ask",
+        "retry": "vo_t13n_retry",
+        "glow_hint": "vo_t13n_hint",
+        "show_right": "vo_t13n_show",
         "praise": "vo_t13_correct",
         "done": "vo_t13_done"
       },
@@ -4284,6 +4503,15 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_t13_show": "assets/Audio/vo_t13_show.mp3",
       "vo_t13_correct": "assets/Audio/vo_t13_correct.mp3",
       "vo_t13_done": "assets/Audio/vo_t13_done.mp3",
+      "vo_t12n_ask": "assets/Audio/vo_t12n_ask.mp3",
+      "vo_t12n_howto": "assets/Audio/vo_t12n_howto.mp3",
+      "vo_t12n_retry": "assets/Audio/vo_t12n_retry.mp3",
+      "vo_t12n_hint": "assets/Audio/vo_t12n_hint.mp3",
+      "vo_t12n_show": "assets/Audio/vo_t12n_show.mp3",
+      "vo_t13n_ask": "assets/Audio/vo_t13n_ask.mp3",
+      "vo_t13n_retry": "assets/Audio/vo_t13n_retry.mp3",
+      "vo_t13n_hint": "assets/Audio/vo_t13n_hint.mp3",
+      "vo_t13n_show": "assets/Audio/vo_t13n_show.mp3",
       "vo_t14_ready": "assets/Audio/vo_t14_ready.mp3",
       "vo_t14_ask": "assets/Audio/vo_t14_ask.mp3",
       "vo_t14_retry": "assets/Audio/vo_t14_retry.mp3",
@@ -4472,6 +4700,15 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_t13_hint": "चमकते हुए टेडी गिनिए। हर टेडी के लिए एक चेहरा चुनिए।",
       "vo_t13_show": "चार टेडी के लिए चार चेहरे। चार पर टैप कीजिए।",
       "vo_t13_correct": "शाबाश! चार टेडी के लिए चार चेहरे।",
+      "vo_t12n_ask": "अब गेंदों को देखिए, गेंदों की पंक्ति में स्माइली दर्ज कीजिए।",
+      "vo_t12n_howto": "गेंदों की पंक्ति में कितने स्माइली आएँगे? गेंदों की संख्या स्माइली से दर्ज कीजिए।",
+      "vo_t12n_retry": "गेंदों की पंक्ति में कितने स्माइली आएँगे? सही संख्या दर्ज कीजिए।",
+      "vo_t12n_hint": "चमकती हुई गेंदों को गिनिए, हर गेंद के लिए एक स्माइली दर्ज कीजिए।",
+      "vo_t12n_show": "छह गेंदों के लिए छह स्माइली। छह स्माइली दर्ज कीजिए।",
+      "vo_t13n_ask": "अब टेडी को देखिए, टेडी की पंक्ति में कितने स्माइली आएँगे? सही संख्या दर्ज कीजिए।",
+      "vo_t13n_retry": "टेडी की पंक्ति में कितने स्माइली आएँगे? सही संख्या दर्ज कीजिए।",
+      "vo_t13n_hint": "चमकते हुए टेडी गिनिए, हर टेडी के लिए एक स्माइली दर्ज कीजिए।",
+      "vo_t13n_show": "चार टेडी के लिए चार स्माइली। चार स्माइली दर्ज कीजिए।",
       "vo_t14_ready": "चित्रलेख तैयार है! अब इसे देखकर कुछ सवालों के जवाब दीजिए।",
       "vo_t14_ask": "चित्रलेख में कौन-से खिलौने सबसे ज़्यादा हैं? सही चित्र पर टैप कीजिए।",
       "vo_t14_retry": "फिर से कोशिश कीजिए। चित्रलेख में कौन-से खिलौने सबसे ज़्यादा हैं?",
@@ -7587,9 +7824,8 @@ const SlideModules = {
       const wrap = document.createElement("div"); wrap.className = "story-scene";
       const fb = String(d.emoji || "📖").replace(/'/g,"");
       if(figAquarium(slide)){ wrap.className = "fig-in t1n"; wrap.innerHTML = figAquariumHTML(d); }   // [fig-t1] ([fig-t1n] 2026-12-01: the frames 1373:447 → 1373:1275)
-      else if(figCupboard(slide)){ wrap.className = "fig-in"; wrap.innerHTML = figCupboardHTML(d); }   // [fig-t10]
-      else if(figToys(slide)){ wrap.className = "fig-in"; wrap.innerHTML = figToysHTML(d); }   // [fig-t11]
-      else if(figBalls(slide)){ wrap.className = "fig-t12 toy-" + figBallsPage(slide).toy + (figBallsPage(slide).cls ? " " + figBallsPage(slide).cls : ""); wrap.innerHTML = figBallsHTML(d, figBallsPage(slide)); }   // [fig-t12]
+      else if(figCupboard(slide)){ wrap.className = "fig-t12 t2n"; wrap.innerHTML = figCupboardHTML(d); }   // [fig-t10] ([fig-t2n] 2026-12-01: on the room, Figma 1383:1482)
+      else if(figShelf(slide)){ wrap.className = "fig-t12 t3n"; wrap.innerHTML = figShelfHTML(d, figShelfPart(slide)); }   // [fig-t11] / [fig-t12] ([fig-t3n] 2026-12-01: pages 3–5 as one screen, Figma 1404:2450 → 1411:3237)
       else if(figPicto(slide)){ wrap.className = "fig-t12 fig-t14 pc-" + figPictoPage(slide).right + (figPictoPage(slide).v2 ? " t14-v2" : "") + (figPictoPage(slide).nt ? " t15-n" : ""); wrap.innerHTML = figPictoHTML(d, figPictoPage(slide)); }   // [fig-t14] pages 6–7
       else if(figSweets(slide)){ wrap.className = "fig-in"; wrap.innerHTML = figSweetsHTML(d); }   // [fig-g2] page 9
       else if(figSweetQ(slide)){ wrap.className = "fig-t12 fig-g3" + (slide.id !== "G3" ? " fig-" + slide.id.toLowerCase() : "") + (figSQ(slide).nc ? " g3-n" : ""); wrap.innerHTML = figSweetQHTML(d, figSQ(slide)); }   // [fig-g3] page 10; [fig-g4] page 11; [fig-g5] page 12; [fig-g6] page 13
@@ -7606,9 +7842,8 @@ const SlideModules = {
         (d.caption_hi ? '<div class="story-caption">' + d.caption_hi + '</div>' : '');
       host.appendChild(wrap);
       if(figAquarium(slide)){ figAquariumRun(wrap, slide); return; }   // [fig-t1] page 1's own timed beats, no आगे
-      if(figCupboard(slide)){ figCupboardRun(wrap, slide); return; }   // [fig-t10] page 2's cupboard: lands, the line, its doors open; then आगे
-      if(figToys(slide)){ figToysRun(wrap, slide); return; }   // [fig-t11] page 3: the open cupboard, the smiley table, the car row filled; then आगे
-      if(figBalls(slide)){ figBallsRun(wrap, slide); return; }
+      if(figCupboard(slide)){ figCupboardRun(wrap, slide); return; }   // [fig-t10] page 2's cupboard: lands, the line, its doors open; then on by itself ([fig-t2n])
+      if(figShelf(slide)){ figShelfRun(wrap, slide); return; }   // [fig-t3n] pages 3–5: the cars, the balls, the teddies on one screen; then page 6
       if(figSweetQ(slide)){ figSweetQRun(wrap, slide); return; }   // [fig-g3] page 10: how many children eat laddoos? (2 / 3 / 4 / 5)
       if(figSweetCount(slide)){ figSweetCountRun(wrap, slide); return; }   // [fig-g11] page 18: how many children in all?
       if(figBeach(slide)){ figBeachRun(wrap, slide); return; }   // [fig-p1] page 19: the beach, the walk, the cloud, the खेलें shell
@@ -8946,13 +9181,17 @@ function figAquariumRun(wrap, slide){
         its own clips);
      2. its doors swing open (CSS .cb-open, 1.25 s) with the creak (sfx_cb_doors: the first squeak of the supplied
         "squeaky wooden wheel chair", its loud part under the swing) — the toys on its shelves as in 1043:191;
-     3. then आगे (the page's own STORY_SCENE nav). The 🔊 chip says the line again once all of it is over. */
+     3. then आगे (the page's own STORY_SCENE nav). The 🔊 chip says the line again once all of it is over.
+   [fig-t2n] (2026-12-01) on the Figma frame 1383:1482: the room instead of the card (no Swiftie), the cupboard at 350,155 with
+   its floor shadow, the toys at 1404:2450's places and sizes; 3. is now: a moment after the doors are open the cupboard fades
+   away and the lesson moves on by itself (no आगे). */
 function figCupboard(slide){
   return !!(slide && slide.id === "T10" && slide.type === "STORY_SCENE" && slide.data && slide.data.image_id === "scn_toys_intro");
 }
 const FIG_CB_IMGS = ["fig_t10_cb_frame", "fig_t10_cb_door_l", "fig_t10_cb_door_r", "fig_t10_cb_body", "fig_t10_cb_open",
   "fig_t10_toy_car", "fig_t10_toy_ball", "fig_t10_toy_teddy"].map(n => "assets/Images/" + n + ".webp")
-  .concat([3771, 3772, 3773, 3779, 3785, 3794].map(n => "assets/UI/fig_t10_sh_" + n + ".svg"));
+  .concat([3771, 3772, 3773, 3779, 3785, 3794].map(n => "assets/UI/fig_t10_sh_" + n + ".svg"))
+  .concat(["assets/Images/fig_t2n_room.webp", "assets/UI/fig_t3n_cb_shadow.svg"]);   // [fig-t2n] the room and the floor shadow
 const FIG_CB_SOUNDS = ["assets/Audio/vo_t10_cupboard.mp3"];   // (its two sounds: their own players, figCbPlayer)
 const FIG_CB_ENTRY_DELAY_MS = 250;   // the card settles, then the cupboard lands (page 1's FIG_AQ_ENTRY_DELAY_MS)
 const FIG_CB_THUD_AT_MS = 360;       // ms into the landing: the thump starts here, so its hit (.03 s into it) meets the touch-down (55% of the .7 s = 385 ms)
@@ -8962,30 +9201,24 @@ const FIG_CB_OPEN_MS    = 450;       // the line's end → the doors open
 const FIG_CB_DOORS_MS   = 1250;      // their swing (the CSS's 1.25 s; the creak's loud part is .15–.75 s into it)
 const FIG_CB_CREAK_VOL  = 0.6;       // levelled to the page's other sounds (the file is normalised)
 const FIG_CB_NAV_MS     = 400;       // the doors open → आगे
+/* [fig-t2n] (2026-12-01) page 2 is the Figma frame 1383:1482 now: no card and no Swiftie — the room (style [fig-t2n]), the
+   cupboard's floor shadow, the same layered cupboard at 350,155, its toys at the places and sizes of 1404:2450's open cupboard,
+   the 🔊 chip at pages 1–3's place */
+const FIG_T2_DX = 6.0025, FIG_T2_DY = -154.996;   // 1404:2450 frame px → this unit's px (that open picture at -0.003,159 is here at 6,4)
+const FIG_T2_STAY_MS = 1000;   // the doors open → a moment to see the toys → the page moves on (no आगे)
+const FIG_T2_BYE_MS  = 350;    // the cupboard and its shadow fading away before the next page
 function figCupboardHTML(d){
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  const grid = c => '<img class="fig-grid ' + c + '" src="assets/UI/story_grid.svg" width="718.497" height="718.497" alt="" draggable="false">';
-  const im = (c, n, st) => '<img class="' + c + '" src="assets/Images/' + n + '.webp" alt="" draggable="false"' + (st ? ' style="' + st + '"' : "") + ">";
-  const sh = (c, n, x, w) => '<img class="sh ' + c + '" src="assets/UI/fig_t10_sh_' + n + '.svg" style="left:' + x + "px;width:" + w + 'px" alt="" draggable="false">';
-  // the toys (Figma group 1095:41: 1095:4–40), in the unit's px (.fig-in − 242,37), in the frame's own paint order
-  let toys = "";
-  [85.87, 132.15, 178.44, 225.62, 271.0, 317.29, 363.56, 410.75].forEach(x => toys += im("toy car", "fig_t10_toy_car", "left:" + x + "px;width:85.307px"));
-  [[113.09, 33.578, 3771], [158.47, 34.486, 3772], [203.85, 34.486, 3772], [250.12, 33.578, 3771], [298.23, 33.578, 3771],
-   [343.6, 34.486, 3772], [388.98, 34.486, 3772], [435.25, 33.578, 3771]].forEach(s => toys += sh("sh-c", s[2], s[0], s[1]));
-  [[165.72, 39.931, 3773], [237.42, 39.023, 3779], [308.21, 39.023, 3779], [378.98, 39.931, 3773]].forEach(s => toys += sh("sh-t", s[2], s[0], s[1]));
-  [157.56, 228.35, 300.04, 370.83].forEach(x => toys += im("toy teddy", "fig_t10_toy_teddy", "left:" + x + "px"));
-  [[154.83, 30.856, 3785], [204.74, 30.856, 3785], [254.66, 30.856, 3785], [304.58, 30.856, 3785], [354.48, 30.856, 3785],
-   [402.59, 31.763, 3794]].forEach(s => toys += sh("sh-b", s[2], s[0], s[1]));
-  [[137.58, 64.434], [188.41, 63.527], [237.41, 64.434], [288.24, 63.527], [337.24, 64.434], [387.16, 64.434]]
-    .forEach(b => toys += im("toy ball", "fig_t10_toy_ball", "left:" + b[0] + "px;width:" + b[1] + "px"));
-  return '<div class="fig-clip">' + grid("g1") + grid("g2") + "</div>" +
-    // the cupboard, in the card's clip for its landing: the open cupboard + its toys behind, the shut frame and the doors in front
-    '<div class="fig-clip fig-aq-clip"><div class="fig-aq-cin"><div class="fig-cb" role="img" aria-label="' + esc(d.alt_hi) + '">' +
-      im("cb-body", "fig_t10_cb_body") + im("cb-pic", "fig_t10_cb_open") + toys + im("cb-frame", "fig_t10_cb_frame") +
+  const im = (c, n) => '<img class="' + c + '" src="assets/Images/' + n + '.webp" alt="" draggable="false">';
+  return '<img class="t3-bg" src="assets/Images/fig_t2n_room.webp" alt="" draggable="false">' +
+    '<img class="t2-sh" src="assets/UI/fig_t3n_cb_shadow.svg" alt="" draggable="false">' +
+    // the cupboard: the open cupboard + its toys behind, the shut frame and the doors in front (as before)
+    '<div class="fig-cb" role="img" aria-label="' + esc(d.alt_hi) + '">' +
+      im("cb-body", "fig_t10_cb_body") + im("cb-pic", "fig_t10_cb_open") + figShelfToysHTML(FIG_T2_DX, FIG_T2_DY, false) + im("cb-frame", "fig_t10_cb_frame") +
       '<div class="cb-doors">' + im("cb-door l", "fig_t10_cb_door_l") + im("cb-door r", "fig_t10_cb_door_r") + "</div>" +
-    "</div></div></div>" +
-    '<img class="fig-swiftie" src="assets/UI/title_swiftie_hello.webp" alt="Swiftee" draggable="false">';
+    "</div>" + figShelfChipHTML();
 }
+
 /* page 2's two sounds each keep a player of their own, loaded ahead (the shared sfx pool reloads its file on every play,
    which can land a sound a beat late): so the thump starts on the touch-down and the creak with the swing */
 const figCbSfx = {};
@@ -9013,29 +9246,30 @@ window.addEventListener("load", ()=> setTimeout(()=>{
 function figCupboardRun(wrap, slide){
   state.ownsAudio = true;
   setNavActive(false);
-  $("navBtn").onclick = ()=> completeSlide(true);
-  const chip = wrap.closest(".tut-card") ? wrap.closest(".tut-card").querySelector(".tut-audio") : null;
+  $("navBtn").style.display = "none";   // [fig-t2n] no आगे: the page moves on by itself (mountSlide restores it for every other page)
+  const chip = wrap.querySelector(".t3-chip");
   const seq = state.mountSeq, live = ()=> seq === state.mountSeq;
-  const busyChip = ()=>{ if(chip && live()) chip.classList.add("playing"); };   // greyed from the landing until the doors are open
-  let busy = true, entered = false, said = false, opened = false, armed = false;
-  const arm = ()=>{ if(armed || !live()) return; armed = true; busy = false;
-    if(chip && !isPlaying) chip.classList.remove("playing");
-    setNavActive(true); setSwMood("point"); };
-  // 2. the doors swing open with the creak; then आगे
+  const busyChip = ()=>{ if(chip && live()) chip.classList.add("playing"); };   // greyed throughout: the page never waits
+  let entered = false, said = false, opened = false, left = false;
+  // 3. [fig-t2n] all of it over: the cupboard and its shadow fade away and the lesson goes on (page 3's open cupboard lands)
+  const leave = ()=>{ if(left || !live()) return; left = true;
+    busyChip();
+    wrap.classList.add("cb-bye");
+    slideLater(()=> completeSlide(true), FIG_T2_BYE_MS); };
+  // 2. the doors swing open with the creak; a moment to see the toys; then on
   const open = ()=>{ if(opened || !live()) return; opened = true;
-    busyChip(); setSwMood("point");
+    busyChip();
     wrap.classList.add("cb-open");
     figCbPlay("sfx_cb_doors", FIG_CB_CREAK_VOL);
-    slideLater(arm, FIG_CB_DOORS_MS + FIG_CB_NAV_MS); };
+    slideLater(leave, FIG_CB_DOORS_MS + FIG_T2_STAY_MS); };
   // 1. the line
   const say = ()=>{ if(said || !live()) return; said = true;
-    setSwMood("talk");
     let done = false;
-    const next = ()=>{ if(done || !live()) return; done = true; busyChip(); setSwMood("point"); slideLater(open, FIG_CB_OPEN_MS); };
+    const next = ()=>{ if(done || !live()) return; done = true; busyChip(); slideLater(open, FIG_CB_OPEN_MS); };
     play(audioFor(slide, "narration") || null, next);
     slideLater(next, 15000); };   // never wait on a stalled clip
-  state.replayAudio = ()=>{ if(!busy) play(audioFor(slide, "narration") || null, ()=>{}); };
-  // 0. the landing, with its thump on the touch-down
+  state.replayAudio = ()=>{};   // (nothing to say again: the page never stops)
+  // 0. the landing, with its thump on the touch-down (its shadow darkening in under it)
   const enter = ()=>{ if(entered || !live()) return; entered = true;
     busyChip();
     wrap.classList.add("cb-go");
@@ -9049,15 +9283,14 @@ function figCupboardRun(wrap, slide){
     requestAnimationFrame(()=> requestAnimationFrame(thud));   // by then the landing has its start time
     slideLater(say, FIG_CB_SAY_MS); };
   // the pictures decoded and the thump loaded (never more than 1.5 s) → the landing
-  const pics = Array.from(wrap.querySelectorAll(".fig-cb img"));
+  const pics = Array.from(wrap.querySelectorAll("img"));
   figCbPlayer("sfx_cb_doors", FIG_CB_CREAK_VOL);
   Promise.all(pics.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(()=>{}))
       .concat([figCbReady(figCbPlayer("sfx_cb_land", FIG_CB_THUD_VOL))]))
     .then(()=> slideLater(enter, FIG_CB_ENTRY_DELAY_MS));
   slideLater(enter, 1500);
-  slideLater(arm, 30000);   // watchdog: आगे always opens in the end
+  slideLater(leave, 30000);   // watchdog: the page always moves on in the end
 }
-
 /* ---------- [fig-t11] PAGE 3 (T11) = the Figma frame "3 T11" 1314:2 (the open cupboard + the smiley table under its title) ----------
    On page 1's card (.fig-aq: its grid, its standing Swiftie and its 🔊 chip in the same places; style [fig-t11]):
      0. once its pictures are decoded, the OPEN cupboard with its toys lands exactly as page 2's cupboard does (figAqDrop)
@@ -9739,6 +9972,563 @@ function figBallsRun(wrap, slide){
   slideLater(enter, 1500);
   // watchdog: if a clip stalls before the options are out, show them anyway
   slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")) showOpt(0); }, 25000);
+}
+
+/* the 🔊 chip of pages 2–5 (.tut-audio, so the engine's speaker rules hold for it): pages 1–3's card chip, its own SVG */
+const FIG_SH_CHIP_HTML = '<span class="tut-audio t3-chip" role="button" aria-label="फिर से सुनो"><svg viewBox="0 0 62 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Audio"><g filter="url(#tutChipShadow)"><rect x="8" y="4" width="46" height="44" rx="22" fill="url(#tutChipGrad)"/><rect x="6" y="2" width="50" height="48" rx="24" stroke="white" stroke-width="4"/><path d="M29.8466 19.0574C29.8804 19.0524 29.9145 19.0496 29.9487 19.0488C30.6094 19.0317 31.0021 19.5124 31.0015 20.1414C31.0008 20.9661 31.0003 21.7911 31.0005 22.6158L31.001 27.7212L31.0009 30.5591C31.0009 31.0364 31.0122 31.5472 30.9863 32.0228C30.9662 32.2709 30.902 32.4608 30.7251 32.643C30.3831 32.9952 29.8337 33.0842 29.4386 32.7671C29.0784 32.4781 28.7473 32.1159 28.4181 31.7862L26.4414 29.8087C26.1771 29.5426 25.9071 29.2636 25.6339 29.0081C25.0227 28.9649 24.3645 29.017 23.7487 28.9979C23.445 28.9885 23.1625 29.0211 22.8589 28.9606C22.3751 28.8616 22.0618 28.4823 22.0642 27.9824C22.0706 26.5937 22.0287 25.1949 22.0828 23.8081C22.0884 23.6626 22.2302 23.4334 22.3309 23.3252C22.454 23.1907 22.6146 23.0963 22.792 23.0543C23.0567 22.9904 23.5328 23.016 23.8224 23.0128C24.4143 23.0063 25.0171 23.0277 25.609 23.0073C25.6794 22.9529 25.8505 22.7743 25.919 22.706L26.5305 22.0945L28.5396 20.0838C28.9157 19.7059 29.3217 19.1749 29.8466 19.0574Z" fill="white"/><path class="wv wv2" d="M36.2367 18.6905C36.8783 18.6449 37.3041 19.231 37.6725 19.6829C38.7675 21.0046 39.4982 22.5894 39.7923 24.2804C40.2503 26.8763 39.6548 29.5478 38.1378 31.7035C37.8393 32.1274 37.508 32.5324 37.149 32.9063C36.9404 33.1236 36.7646 33.2558 36.4622 33.3081C36.2013 33.3412 35.9378 33.2717 35.7272 33.1144C35.5185 32.9615 35.3816 32.7298 35.3483 32.4733C35.2786 31.9235 35.5696 31.6821 35.8914 31.3297C36.0448 31.1639 36.1901 30.9908 36.3269 30.811C38.3669 28.136 38.4986 24.4654 36.6555 21.6511C36.4826 21.3899 36.2966 21.1376 36.0984 20.8951C35.8252 20.5652 35.3947 20.2691 35.3472 19.8184C35.2845 19.2225 35.6439 18.768 36.2367 18.6905Z" fill="white"/><path class="wv wv1" d="M33.3868 21.5044C33.9769 21.4549 34.2563 21.7845 34.5981 22.1981C35.1982 22.924 35.6149 23.7691 35.8211 24.6886C36.171 26.2384 35.8867 27.8637 35.0314 29.2026C34.7421 29.6568 34.2333 30.3745 33.6937 30.4946C33.1633 30.5437 32.6759 30.2927 32.5495 29.7376C32.3921 29.0462 32.9849 28.6956 33.3274 28.1763C34.2088 26.833 34.1932 25.0908 33.288 23.7635C33.0747 23.4522 32.6159 23.0564 32.5518 22.7133C32.4377 22.1027 32.7745 21.619 33.3868 21.5044Z" fill="white"/></g><defs><filter id="tutChipShadow" x="0" y="0" width="62" height="60" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="4"/><feGaussianBlur stdDeviation="2"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/></filter><linearGradient id="tutChipGrad" x1="8" y1="26" x2="54" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#1987FC"/><stop offset="1" stop-color="#1565F4"/></linearGradient></defs></svg></span>';
+
+/* ---------- [fig-t3n] PAGES 3–5 (T11, T12, T13) v2 = the Figma frames 1404:2450 → 1404:2707 → 1387:1892 → 1411:3237 (2026-12-01) ----------
+   One screen for the three pages (style [fig-t3n]): they follow on with no visible change — at the end of a page the lesson
+   moves on to the next one underneath (figShelfNextPage: the page's records, the dev nav), the screen stays exactly as it is.
+   page 3 (the cars): 0. the room; the open cupboard with its toys lands at the left (page 2's landing and thump; its floor
+     shadow darkening in); 1. the table, its rows empty, glides in from the right under its title (page 1's table glide) as the
+     key bar "😊 = 1 खिलौना" rises in from below (the same 1.5 s, with the text pop); 2.–7. page 3's own beats as before — the
+     smiley's slow peek with the first car lit on "एक स्माइली", the key's line (it pops and holds, "1 खिलौना" orange), the car
+     row, the count (each car lit, its number circle, a smiley into the row), the conclusion — 8. "आइए, कुछ और खिलौने देखें और
+     गिनें।", then no आगे: the cars' number circles fade and the lesson goes on to page 4 here;
+   page 4 (the balls): 1. "अब गेंदों को देखिए, गेंदों की पंक्ति में स्माइली दर्ज कीजिए।" (vo_t12n_ask): on "गेंदों को देखिए" the six
+     balls light up and pop and hold (page 4's) and the cupboard's cars and teddies are switched off (faded, greyed); on "गेंदों की
+     पंक्ति" the table's ball lights up and the car and teddy rows are switched off; they stay so until the ball row is done; the
+     line over, the balls let go; 2. the − and + pop in together on the ball row, on the supplied pop (sfx_t12n_btn_in);
+     3. "गेंदों की पंक्ति में कितने स्माइली आएँगे? गेंदों की संख्या स्माइली से दर्ज कीजिए।" (vo_t12n_howto): from its start a
+     dashed circle appears and disappears, on and on, where the next smiley goes; from "स्माइली से दर्ज" the reference's tapping
+     hand (page 1's) taps the + once and is gone when the line is over. Then the child's turn:
+     + (sfx_t12n_plus): a smiley pops into the row at the dashed circle, the circle moves on, and the counted ball's number (the
+     cars' circle, 1 → 6, left → right) shows over it for a second; the first smiley brings the ✓ (it pops in with the supplied
+     chime, sfx_t12n_tick_in); 8 at most — then + is switched off;
+     − (sfx_t12n_minus): the last smiley pops out and the dashed circle moves back; with none left − is switched off and the ✓
+     goes, quickly;
+     ✓: the count checked — wrong: the reference's wrong sound and its wiggle (the options') on the ✓, the row emptied, then by
+     the count of wrong checks: 1st "गेंदों की पंक्ति में कितने स्माइली आएँगे? सही संख्या दर्ज कीजिए।" (vo_t12n_retry); 2nd
+     "चमकती हुई गेंदों को गिनिए, हर गेंद के लिए एक स्माइली दर्ज कीजिए।" (vo_t12n_hint) with page 4's light on the balls (they
+     pulse, then glow; their numbers pop in on "गिनिए"; light and numbers go after the line); 3rd − and ✓ switched off and, on
+     "छह स्माइली", six dashed circles come into the empty row (vo_t12n_show: "छह गेंदों के लिए छह स्माइली। छह स्माइली दर्ज
+     कीजिए।") — only + works, up to six; at six + is switched off and the ✓ comes on; right: page 4's correct sound and confetti
+     (its confetti sound 250 ms later), the buttons go and, before a third wrong check, "शाबाश! छह गेंदों के लिए छह चेहरे।"
+     (vo_t12_correct: the balls pulse on "छह गेंदों", the row's smileys on "छह चेहरे"); the switched-off toys and rows come
+     back and the lesson goes on to page 5 here;
+   page 5 (the teddies): the same with the four teddies — "अब टेडी को देखिए, टेडी की पंक्ति में कितने स्माइली आएँगे, सही संख्या
+     दर्ज कीजिए।" (vo_t13n_ask) first (the teddies and the table's teddy lit in their purple; the cars, the balls and their rows
+     switched off), then the buttons on the teddy row (no how-to line, no hand); wrong lines vo_t13n_retry, vo_t13n_hint (page 5's:
+     the teddies pop and hold, their numbers on "गिनिए", the key lit on "हर टेडी के लिए") and vo_t13n_show (four dashed circles on
+     "चार स्माइली"); right: vo_t13_correct before a third wrong check, then page 5's "हमारा चित्रलेख तैयार है!" (vo_t13_done:
+     the table lit round its edge, every face pulsing), then page 6.
+   A page opened on its own (4 or 5) shows the earlier rows filled and starts with page 3's entrance. The 🔊 chip (pages 1–3's,
+   at their place) says the current instruction again whenever the page waits for the child; so do 7 s of stillness ([idle-ask]). */
+function figShelfPart(slide){ const p = slide ? ({ T11: 0, T12: 1, T13: 2 })[slide.id] : undefined; return p === undefined ? -1 : p; }
+function figShelf(slide){ return figToys(slide) || figBalls(slide); }
+// the open cupboard's toys in the frame 1404:2450 (frame px), in its paint order (cars 1, 5, 2, 6, 3, 7, 4, 9; their shadows over
+// them; the teddies' and the balls' shadows under them; the balls right → left)
+const FIG_SH = {
+  cars:   [79.706, 264.830, 125.981, 311.121, 172.272, 357.396, 219.452, 404.584],   // y 247.030, 85.307x42.654
+  carSh:  [[106.925, 33.578, 3771], [292.064, 33.578, 3771], [152.303, 34.486, 3772], [337.434, 34.486, 3772], [197.680, 34.486, 3772],
+           [382.812, 34.486, 3772], [243.955, 33.578, 3771], [429.087, 33.578, 3771]],   // y 286.053, h 2.723 (= fig_t10_sh_*)
+  tedSh:  [[146.930, 44, 3773], [225.930, 43, 3779], [302.930, 43, 3779], [380.930, 43, 3779]],   // y 491.820, h 6 (= fig_t11_sh_*)
+  teds:   [[137.930, 62], [215.930, 62], [293.930, 62], [371.930, 61]],                              // y 435.820, 62 high
+  ballSh: [[406.930, 34, 3794], [353.930, 34, 3794], [298.930, 34, 3794], [244.930, 33, 3787], [189.930, 34, 3794], [134.930, 34, 3794]],   // y 379.820, h 5
+  balls:  [389.930, 334.930, 280.930, 225.930, 171.930, 116.930]                                 // y 337.820, 70x47
+};
+const FIG_SH_NUM = 21.78;   // the number circles: page 3's 20.48 px with the cupboard (533 → 566.881 px wide: x 1.0636)
+// their tops (frame px): over the cars (page 3's place, scaled), and over the balls / the teddies keeping page 4's / 5's gap above them
+const FIG_SH_NUM_TOP = { car: 219.8, ball: 308.8, teddy: 406.06 };
+// the rows' smiley places (1404:2677–2694: left, width; 43 high) and the rows' tops in the table (1404:2677; 1391:2384; 1411:3466)
+const FIG_SH_SLOTS = [[151, 65], [195, 64], [238, 65], [282, 64], [325, 64], [368, 64], [411, 65], [454, 65]];
+const FIG_SH_ROW_TOP = { car: 100, ball: 218, teddy: 333 };
+const FIG_SH_MAX = 8;   // the most smileys a row takes
+// word onsets, s into each clip (the clips' own sound — whisper's word starts checked against the speech runs)
+const FIG_SH_AT = {
+  ball:  { ask1: 0.55, ask2: 2.05,          // vo_t12n_ask (5.20 s): "गेंदों को देखिए", "गेंदों की पंक्ति"
+           hand: 4.45,                      // vo_t12n_howto (6.32 s): "स्माइली से दर्ज कीजिए" — the hand's tap on the +
+           pulse: 0.28, ginie: 1.62,        // vo_t12n_hint (5.48 s): "चमकती", "गिनिए"
+           guide: 1.71,                     // vo_t12n_show (5.00 s): the first "छह स्माइली"
+           praise1: 1.57, praise2: 2.77 },  // vo_t12_correct (3.96 s): "छह गेंदों", "छह चेहरे"
+  teddy: { ask1: 0.61, ask2: 2.10,          // vo_t13n_ask (6.48 s): "टेडी को देखिए", "टेडी की पंक्ति"
+           pulse: 0.27, ginie: 1.49, key: 2.39,   // vo_t13n_hint (5.36 s): "चमकते", "गिनिए", "हर टेडी के लिए एक स्माइली"
+           guide: 2.00,                     // vo_t13n_show (5.64 s): the first "चार स्माइली"
+           praise1: 1.98, praise2: 3.34 } };  // vo_t13_correct (4.80 s): "चार टेडी", "चार चेहरे"
+const FIG_SH_PARTS = { 1: { toy: "ball", n: 6, howto: true }, 2: { toy: "teddy", n: 4, howto: false, hintHold: true, hintKey: true } };
+const FIG_SH_PART_MS      = 600;   // the lesson moved on (or the entrance over) → the part's first line
+const FIG_SH_REL_AT_MS    = 300;   // the question's line over → its toys let go (page 4's)
+const FIG_SH_BTN_IN_MS    = 700;   // the question's line over → the − and + pop in (page 4's options' time)
+const FIG_SH_HOWTO_MS     = 450;   // the buttons in → the how-to line (the balls)
+const FIG_SH_WG_MS        = 640;   // a wrong check: the ✓'s wiggle (the reference's .wg-wrong time) → the row emptied
+const FIG_SH_GUIDE_GAP_MS = 90;    // the third wrong check's dashed circles: one after another
+const FIG_SH_BTN_OUT_MS   = 650;   // the right check → the buttons go
+const FIG_SH_FIN_MS       = 1600;  // after a third wrong check (no praise line): the right check → the row done
+const FIG_SH_BTN_VOL = 0.85, FIG_SH_PLUS_VOL = 1.0, FIG_SH_MINUS_VOL = 0.7, FIG_SH_TICK_VOL = 0.35;   // the supplied sounds, levelled to the page's others
+function figBox(x, y, w, h){ return "left:" + (+x.toFixed(3)) + "px;top:" + (+y.toFixed(3)) + "px;width:" + w + "px;height:" + h + "px"; }
+/* the cupboard's toys (page 2: loose in its unit, dx dy = 1404:2450 → the unit; pages 3–5: in three groups with their number circles) */
+function figShelfToysHTML(dx, dy, grouped){
+  const im = (c, n, x, y, w, h) => '<img class="' + c + '" src="assets/Images/' + n + '.webp" style="' + figBox(x + dx, y + dy, w, h) + '" alt="" draggable="false">';
+  const sh = (c, f, x, y, w, h) => '<img class="sh ' + c + '" src="assets/UI/' + f + '.svg" style="' + figBox(x + dx, y + dy, w, h) + '" alt="" draggable="false">';
+  const num = (c, i, cx, top) => '<div class="tc-num ' + c + '" style="left:' + (+(cx + dx - FIG_SH_NUM / 2).toFixed(3)) + "px;top:" + (+(top + dy).toFixed(3)) +
+    'px" aria-hidden="true"><span>' + i + "</span></div>";
+  let car = "", ted = "", ball = "";
+  FIG_SH.cars.forEach(x => car += im("toy car", "fig_t10_toy_car", x, 247.030, 85.307, 42.654));
+  FIG_SH.carSh.forEach(s => car += sh("sh-c", "fig_t10_sh_" + s[2], s[0], 286.053, s[1], 2.723));
+  FIG_SH.tedSh.forEach(s => ted += sh("sh-t", "fig_t11_sh_" + s[2], s[0], 491.820, s[1], 6));
+  FIG_SH.teds.forEach(t => ted += im("toy teddy", "fig_t10_toy_teddy", t[0], 435.820, t[1], 62));
+  FIG_SH.ballSh.forEach(s => ball += sh("sh-b", "fig_t3n_sh_" + s[2], s[0], 379.820, s[1], 5));
+  FIG_SH.balls.forEach(x => ball += im("toy ball", "fig_t10_toy_ball", x, 337.820, 70, 47));
+  if(!grouped) return car + ted + ball;
+  // the number circles, centred over each toy (left → right): the cars' 1–8 (page 3's count), the balls' 1–6 and the teddies' 1–4
+  FIG_SH.cars.slice().sort((a, b)=> a - b).forEach((x, i)=> car += num("n-car", i + 1, x + 42.654, FIG_SH_NUM_TOP.car));
+  FIG_SH.teds.slice().sort((a, b)=> a[0] - b[0]).forEach((t, i)=> ted += num("n-teddy", i + 1, t[0] + 30.6, FIG_SH_NUM_TOP.teddy));
+  FIG_SH.balls.slice().sort((a, b)=> a - b).forEach((x, i)=> ball += num("n-ball", i + 1, x + 34.7, FIG_SH_NUM_TOP.ball));
+  return '<div class="grp g-car">' + car + '</div><div class="grp g-teddy">' + ted + '</div><div class="grp g-ball">' + ball + "</div>";
+}
+/* the 🔊 chip of pages 2–5: pages 1–3's own (its SVG), on the room at their place */
+function figShelfChipHTML(){ return FIG_SH_CHIP_HTML; }
+/* the table and its title (as one); fill: the rows already filled (0 none, 1 the cars, 2 the cars and the balls) */
+function figShelfTableHTML(fill){
+  const im = (c, n, st) => '<img class="' + c + '" src="assets/Images/' + n + '.webp" alt="" draggable="false"' + (st ? ' style="' + st + '"' : "") + ">";
+  const sms = (row, on) => FIG_SH_SLOTS.map((s, i)=> im("sm" + (i < on ? " on" : ""), "fig_t11_smiley", figBox(s[0], FIG_SH_ROW_TOP[row], s[1], 43))).join("");
+  const dashes = row => FIG_SH_SLOTS.map(s => '<img class="dash" src="assets/UI/fig_t3n_dash.png" alt="" draggable="false" style="left:' + (s[0] + 13) +
+    "px;top:" + (FIG_SH_ROW_TOP[row] + 2) + 'px">').join("");
+  return '<div class="t3-tw" aria-hidden="true"><div class="t3-title"><p>अलमारी में रखे खिलौने</p></div>' +
+    '<div class="t3-tbl">' +
+      '<div class="c-cream"></div><div class="c-white"></div><div class="ln h7"></div><div class="ln h12"></div>' +
+      '<div class="c-hd a"></div><div class="c-hd b"></div><div class="ln v11"></div><div class="ln h14"></div>' +
+      '<div class="row r-ball">' + im("ic ic-ball", "fig_t10_toy_ball") + sms("ball", fill >= 2 ? 6 : 0) + dashes("ball") + "</div>" +
+      '<div class="row r-car">' + im("ic ic-car", "fig_t10_toy_car") + sms("car", fill >= 1 ? 8 : 0) + "</div>" +
+      '<div class="row r-teddy">' + im("ic ic-teddy", "fig_t10_toy_teddy") + sms("teddy", 0) + dashes("teddy") + "</div>" +
+      '<div class="ln v18"></div><div class="th a"><p>खिलौने</p></div><div class="th b"><p>खिलौनों की संख्या</p></div>' +   // (the frames spell it "खिलोनों")
+    "</div></div>";
+}
+function figShelfHTML(d, part){
+  const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const btn = (c, f, label) => '<div class="' + c + '" role="button" aria-label="' + label + '"><img src="assets/UI/' + f + '" alt="" draggable="false"></div>';
+  return '<img class="t3-bg" src="assets/Images/fig_t2n_room.webp" alt="" draggable="false">' +
+    // the open cupboard and its toys, one unit (it lands as one)
+    '<div class="t3-cb" role="img" aria-label="' + esc(d.alt_hi) + '"><img class="cb-pic" src="assets/Images/fig_t10_cb_open.webp" alt="" draggable="false">' +
+      figShelfToysHTML(0.003, -159, true) + "</div>" +
+    '<img class="t3-sh" src="assets/UI/fig_t3n_cb_shadow.svg" alt="" draggable="false">' +
+    figShelfTableHTML(part) +
+    // the key bar: 😊 = 1 खिलौना (page 3's eyelids, at their places on this 102x69 face — the same picture, cover-fitted)
+    '<div class="t3-key" aria-hidden="true"><div class="k-pop"><div class="k-bar"></div><div class="k-smw">' +
+      '<img class="k-sm" src="assets/Images/fig_t11_smiley_big.webp" alt="" draggable="false">' +
+      '<img class="k-lid b" src="assets/Images/fig_t11_sm_blink_l.webp" style="left:32.626px;top:26.626px;width:14.134px;height:15.48px" alt="" draggable="false">' +
+      '<img class="k-lid b" src="assets/Images/fig_t11_sm_blink_r.webp" style="left:53.827px;top:26.76px;width:14.403px;height:15.48px" alt="" draggable="false">' +
+      '<img class="k-lid w" src="assets/Images/fig_t11_sm_wink_r.webp" style="left:53.827px;top:26.76px;width:14.403px;height:15.48px" alt="" draggable="false">' +
+      '</div><div class="kt k-eq"><p>=</p></div><div class="kt k-one"><p>1  खिलौना</p></div></div></div>' +
+    btn("t3-btn minus", "fig_t3n_minus.webp", "एक स्माइली हटाइए") + btn("t3-btn plus", "fig_t3n_plus.webp", "एक स्माइली जोड़िए") +
+    btn("t3-tick", "fig_t3n_tick.webp", "जाँचिए") +
+    // the reference's tapping hand (page 1's)
+    '<div class="fig-q-hand" aria-hidden="true"><div class="qh"><span class="nh-tapfx"><i class="fx-ro"></i><i class="fx-ri"></i><i class="fx-sp"></i></span>' +
+      '<img class="nh-img" src="assets/UI/nudge_hand_new.svg" alt="" draggable="false"></div></div>' +
+    figShelfChipHTML();
+}
+/* a button's own small moves, on the separate scale / translate properties (so its CSS pop is never cut): "press" = a tap (the
+   options' figOptTap, quicker), "no" = the wrong tap's wiggle (the reference's wgNo: 9 / 8 / 5.5 / 3 stage px, .4 s ease-in-out),
+   "pop" = a little pop (the ✓ switched on) */
+function figShFx(el, kind){
+  if(!el || !el.animate) return;
+  if(kind === "press"){
+    const E = "cubic-bezier(.3,1.3,.5,1)";
+    el.animate([{ scale: "1", translate: "0px 0px", easing: E }, { offset: .25, scale: ".9", translate: "0px 2px", easing: E },
+      { offset: .6, scale: "1.06", translate: "0px 0px", easing: E }, { scale: "1", translate: "0px 0px" }], { duration: 320 });
+  } else if(kind === "no"){
+    const fs = parseFloat(getComputedStyle(el).getPropertyValue("--fig-s")) || 1, E = "ease-in-out";
+    const x = v => (v / fs).toFixed(3) + "px 0px";
+    el.animate([{ translate: x(0), easing: E }, { offset: .18, translate: x(-9), easing: E }, { offset: .38, translate: x(8), easing: E },
+      { offset: .6, translate: x(-5.5), easing: E }, { offset: .8, translate: x(3), easing: E }, { translate: x(0) }], { duration: 400 });
+  } else if(kind === "pop"){
+    el.animate([{ scale: "1" }, { offset: .45, scale: "1.18" }, { scale: "1" }], { duration: 420, easing: "cubic-bezier(.3,1.3,.5,1)" });
+  }
+}
+/* the lesson moves on to the next page without a new screen (completeSlide's records and mountSlide's, the screen untouched) */
+function figShelfNextPage(success){
+  const from = CARD.slides[state.idx];
+  SwiftPAL.emit("slide_completed", { slide_id: from.id, phase: from.phase, success: !!success, attempts: state.attempts,
+    latency_ms: Date.now() - state.slideStart, scaffold_level: state.scaffoldLevel, hint_used: state.hintUsed,
+    nudge_used: state.nudgeUsed, audio_replays: state.audioReplays });
+  const idx = state.idx + 1, slide = CARD.slides[idx];
+  state.idx = idx; state.slideStart = Date.now();
+  state.attempts = 0; state.selectedKey = null; state.locked = false;
+  state.hintUsed = false; state.nudgeUsed = false; state.scaffoldLevel = 0; state.hintActive = false; state.audioReplays = 0;
+  $("promptText").textContent = slide.prompt_hi || "";
+  SwiftPAL.emit("slide_entered", { slide_id: slide.id, phase: slide.phase, eis: slide.eis, type: slide.type, idx });
+  return slide;
+}
+/* warm pages 3–5's pictures and lines too, while the earlier pages play */
+const FIG_SH_IMGS = ["assets/Images/fig_t2n_room.webp", "assets/UI/fig_t3n_cb_shadow.svg", "assets/UI/fig_t3n_minus.webp", "assets/UI/fig_t3n_plus.webp",
+  "assets/UI/fig_t3n_tick.webp", "assets/UI/fig_t3n_dash.png", "assets/UI/fig_t3n_sh_3794.svg", "assets/UI/fig_t3n_sh_3787.svg"];
+const FIG_SH_SOUNDS = ["vo_t12n_ask", "vo_t12n_howto", "vo_t12n_retry", "vo_t12n_hint", "vo_t12n_show", "vo_t12_correct",
+  "vo_t13n_ask", "vo_t13n_retry", "vo_t13n_hint", "vo_t13n_show", "vo_t13_correct", "vo_t13_done"].map(n => "assets/Audio/" + n + ".mp3");
+window.addEventListener("load", ()=> setTimeout(()=>{
+  FIG_SH_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
+  FIG_SH_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  try{ figCbPlayer("sfx_t12n_btn_in", FIG_SH_BTN_VOL); figCbPlayer("sfx_t12n_plus", FIG_SH_PLUS_VOL); figCbPlayer("sfx_t12n_minus", FIG_SH_MINUS_VOL);
+       figCbPlayer("sfx_t12n_tick_in", FIG_SH_TICK_VOL); }catch(e){}
+}, 1200));
+function figShelfRun(wrap, slide0){
+  state.ownsAudio = true;
+  setNavActive(false);
+  $("navBtn").style.display = "none";   // no आगे on pages 3–5: they move on by themselves (mountSlide restores it for every other page)
+  const seq = state.mountSeq, live = ()=> seq === state.mountSeq;
+  let slide = slide0, part = figShelfPart(slide0);   // 0 the cars (T11), 1 the balls (T12), 2 the teddies (T13)
+  const q = s => wrap.querySelector(s), qa = s => Array.from(wrap.querySelectorAll(s));
+  const byLeft = (a, b)=> parseFloat(a.style.left) - parseFloat(b.style.left);
+  const chip = q(".t3-chip"), hand = q(".fig-q-hand");
+  const grp = { car: q(".t3-cb .g-car"), ball: q(".t3-cb .g-ball"), teddy: q(".t3-cb .g-teddy") };
+  const row = { car: q(".t3-tbl .r-car"), ball: q(".t3-tbl .r-ball"), teddy: q(".t3-tbl .r-teddy") };
+  const toys = { car: qa(".t3-cb .car").sort(byLeft), ball: qa(".t3-cb .ball").sort(byLeft), teddy: qa(".t3-cb .teddy").sort(byLeft) };
+  const nums = { car: qa(".t3-cb .n-car").sort(byLeft), ball: qa(".t3-cb .n-ball").sort(byLeft), teddy: qa(".t3-cb .n-teddy").sort(byLeft) };
+  const sms = { car: qa(".r-car .sm").sort(byLeft), ball: qa(".r-ball .sm").sort(byLeft), teddy: qa(".r-teddy .sm").sort(byLeft) };
+  const dashes = { ball: qa(".r-ball .dash").sort(byLeft), teddy: qa(".r-teddy .dash").sort(byLeft) };
+  const icon = { car: q(".t3-tbl .ic-car"), ball: q(".t3-tbl .ic-ball"), teddy: q(".t3-tbl .ic-teddy") };
+  const kPop = q(".t3-key .k-pop"), kOne = q(".t3-key .k-one p"), kSmw = q(".t3-key .k-smw");
+  const bMinus = q(".t3-btn.minus"), bPlus = q(".t3-btn.plus"), bTick = q(".t3-tick");
+  const restart = (el, c)=>{ if(!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+  let busy = true;
+  const setBusy = v =>{ busy = v; if(!chip || !live()) return; if(v) chip.classList.add("playing"); else if(!isPlaying) chip.classList.remove("playing"); };
+  setBusy(true);
+  // a line whose marks fire as their words are reached on the clip's own clock (a word never reached fires at its end); then then()
+  let lineTok = 0;
+  const say = (key, marks, then)=>{
+    if(!live()) return;
+    const my = ++lineTok, src = audioFor(slide, key);
+    let ended = false;
+    const ok = ()=> live() && my === lineTok;
+    const fire = m =>{ if(m.done || !ok()) return; m.done = true; m.fn(); };
+    const end = ()=>{ if(ended || !ok()) return; ended = true; marks.forEach(fire); if(busy && chip) chip.classList.add("playing"); if(then) then(); };
+    play(src, end);
+    slideLater(end, 15000);   // never wait on a stalled clip
+    const watch = ()=>{
+      if(ended || !ok() || marks.every(m => m.done)) return;
+      if(currentAudio === voEl && voEl.getAttribute("data-asset") === src) marks.forEach(m =>{ if(!m.done && voEl.currentTime >= m.at) fire(m); });
+      requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+  };
+  const cut = ()=>{ lineTok++; stopAudio(); };   // a check cuts the line that is playing (its marks are dropped)
+  // the key's smiley: page 3's blink / wink (never one inside another; on page 3's clock once the key is in; a tap shows one at once)
+  let faceUntil = 0;
+  const face = kind =>{
+    if(!kSmw || !live() || !wrap.classList.contains("s3-key") || performance.now() < faceUntil) return false;
+    faceUntil = performance.now() + (kind === "wink" ? FIG_TS_WINK_LEN_MS : FIG_TS_BLINK_LEN_MS);
+    kSmw.classList.remove("blink", "wink"); void kSmw.offsetWidth; kSmw.classList.add(kind);
+    if(kind === "blink") slideLater(()=>{ if(kSmw.classList.contains("blink")) restart(kSmw, "blink"); }, FIG_TS_BLINK2_MS);
+    return true;
+  };
+  if(kSmw) kSmw.addEventListener("click", e =>{ e.stopPropagation(); face(Math.random() < 0.5 ? "blink" : "wink"); });
+  const faceClock = ()=>{
+    const tick = i =>{ if(!live()) return; face(i % 2 ? "wink" : "blink"); slideLater(()=> tick(i + 1), FIG_TS_FACE_EVERY_MS); };
+    slideLater(()=> tick(0), FIG_TS_FACE_FIRST_MS);
+  };
+  // the reference's tapping hand: its fingertip on a button's middle (the + picture's middle: 49.2 %, 52.1 % of its box)
+  const handOn = el =>{
+    if(!hand || !el || !live()) return;
+    const fs = parseFloat(getComputedStyle(wrap).getPropertyValue("--fig-s")) || 1, cs = getComputedStyle(el);
+    const x = parseFloat(cs.left) + el.offsetWidth * 0.4924, y = parseFloat(cs.top) + el.offsetHeight * 0.5207;
+    hand.style.left = (x - 34.2 / fs).toFixed(2) + "px"; hand.style.top = (y - 15.8 / fs).toFixed(2) + "px";
+    hand.classList.add("show");
+  };
+  const handOff = ()=>{ if(hand) hand.classList.remove("show"); };
+
+  /* ---- page 3: the cars (page 3's own beats) ---- */
+  const lightCar = c =>{ if(!c) return; c.classList.remove("unhit", "pulse"); restart(c, "hit"); };
+  const dimCar = c =>{ if(!c) return; c.classList.remove("hit", "pulse"); restart(c, "unhit"); };
+  // 2. "हम हर खिलौने के लिए एक स्माइली बनाएँगे।" — on "एक स्माइली": the first smiley very slowly appears and disappears with the
+  // first car lit, on and on until "एक खिलौना" in the key's line; then both go
+  let peeking = false;
+  const peek = ()=>{ if(!live()) return; peeking = true; lightCar(toys.car[0]); restart(sms.car[0], "peek"); };
+  const endPeek = ()=>{
+    if(!peeking || !live()) return; peeking = false;
+    const s = sms.car[0];
+    if(s && s.classList.contains("peek")){
+      const cs = getComputedStyle(s), o = parseFloat(cs.opacity), tf = cs.transform;
+      s.classList.remove("peek");
+      if(o > 0.01 && s.animate) s.animate([{ opacity: o, transform: tf && tf !== "none" ? tf : "none" }, { opacity: 0, transform: "scale(.85)" }],
+        { duration: 500, easing: "ease-out" });   // fades out from wherever its slow blink is, no snap
+    }
+    dimCar(toys.car[0]);
+  };
+  const carPart = ()=>{
+    if(!live()) return;
+    setBusy(true);
+    say("narration", [{ at: FIG_TS_AT.smiley, fn: peek }], ()=> slideLater(meaning, FIG_TS_BEAT_MS));
+  };
+  // 3. (the key already in) "एक स्माइली का मतलब है एक खिलौना।": the key pops and holds, "1 खिलौना" orange on "एक खिलौना"; the line
+  // over and a beat: it lets go, "1 खिलौना" navy again
+  const meaning = ()=>{
+    if(!live()) return;
+    restart(kPop, "ph");
+    say("meaning", [{ at: FIG_TS_AT.one, fn: ()=>{ restart(kOne, "hot"); endPeek(); } }], ()=> slideLater(()=>{
+      if(!live()) return;
+      if(kPop) kPop.classList.add("rel");
+      if(kOne){ kOne.classList.remove("hot"); kOne.classList.add("rel"); }
+      slideLater(carRow, FIG_TS_REL_MS + FIG_TS_BEAT_MS);
+    }, FIG_TS_BEAT_MS));
+  };
+  // 4. "यह कारों की पंक्ति है। आइए, इसे भरकर देखें।": the table's car lights up (its smiley places still empty)
+  const carRow = ()=>{
+    if(!live()) return;
+    if(icon.car){ icon.car.classList.remove("rel"); restart(icon.car, "hl"); }
+    say("car_row", [], ()=> slideLater(count8, FIG_TS_BEAT_MS));
+  };
+  // 5. "एक, दो, … आठ।": on each number the next car lights up, its number circle pops in over it and a smiley pops into the row
+  const count8 = ()=>{
+    if(!live()) return;
+    say("count8", FIG_TS_AT.count.map((at, i)=>({ at, fn: ()=>{ lightCar(toys.car[i]); restart(nums.car[i], "in");
+      const s = sms.car[i]; if(s){ s.classList.remove("peek"); restart(s, "in"); } } })),
+      ()=> slideLater(conclude, FIG_TS_BEAT_MS));
+  };
+  // 6. "आठ कारें हैं, इसलिए कारों की पंक्ति में आठ स्माइली हैं।": the eight cars pulse on "आठ कारें", the eight smileys on "आठ स्माइली"
+  const conclude = ()=>{
+    if(!live()) return;
+    say("conclude", [{ at: FIG_TS_AT.aath, fn: ()=> toys.car.forEach(c =>{ if(c.classList.contains("hit")) restart(c, "pulse"); }) },
+                     { at: FIG_TS_AT.aath2, fn: ()=> sms.car.forEach(s => restart(s, "pulse")) }],
+      ()=> slideLater(unlight, FIG_TS_BEAT_MS));
+  };
+  // 7. the highlights go; the filled car row stays
+  const unlight = ()=>{
+    if(!live()) return;
+    toys.car.forEach(dimCar);
+    if(icon.car) restart(icon.car, "rel");
+    slideLater(carNext, FIG_TS_REL_MS + FIG_TS_BEAT_MS);
+  };
+  // 8. "आइए, कुछ और खिलौने देखें और गिनें।" — then no आगे: the cars' number circles fade and the lesson goes on to page 4 here
+  const carNext = ()=>{
+    if(!live()) return;
+    const on = ()=>{
+      if(!live()) return;
+      nums.car.forEach(n =>{ if(n.classList.contains("in")){ n.classList.remove("in"); restart(n, "bye"); } });
+      slideLater(()=>{ if(!live()) return; slide = figShelfNextPage(true); part = 1; slideLater(startPart, FIG_SH_PART_MS); }, 300);
+    };
+    if(audioFor(slide, "next")) say("next", [], on); else on();
+  };
+
+  /* ---- pages 4 and 5: the balls, the teddies ---- */
+  let P = null, A = null, count = 0, wrongs = 0, level = 0, mode3 = false, guideShown = false, qOpen = false, qLock = false, solved = false;
+  const others = t => ["car", "ball", "teddy"].filter(k => k !== t);
+  const cap = ()=> mode3 ? P.n : FIG_SH_MAX;
+  const canTap = ()=> !!P && qOpen && !qLock && !solved && live();
+  const afterLine = ()=>{ if(live() && P && !solved && qOpen) setBusy(false); };
+  // the dashed circles: the next place blinks (while the row takes smileys); the third wrong check's guide circles in every empty
+  // place up to the answer
+  const markNext = ()=>{
+    if(!P) return;
+    (dashes[P.toy] || []).forEach((d, i)=>{
+      const guide = !solved && mode3 && guideShown && i < P.n && i >= count;
+      const next = !solved && qOpen && i === count && count < cap();
+      d.classList.toggle("guide", guide);
+      if(next){ if(!d.classList.contains("next")) restart(d, "next"); } else d.classList.remove("next");
+    });
+  };
+  const updateButtons = ()=>{
+    if(!P) return;
+    bPlus.classList.toggle("off", count >= cap());
+    bMinus.classList.toggle("off", mode3 || count <= 0);
+    bTick.classList.toggle("off", mode3 && count < P.n);
+  };
+  const tickIn = ()=>{ bTick.classList.remove("bye", "off"); restart(bTick, "in"); figCbPlay("sfx_t12n_tick_in", FIG_SH_TICK_VOL); };
+  const tickOut = ()=>{ if(bTick.classList.contains("in")) bTick.classList.add("bye"); };
+  // 1. the part's question line: on its first mark the toys light up (pop and hold) and the other toys are switched off; on its
+  // second the table's row picture lights up and the other rows are switched off; the line over, the toys let go, the buttons come
+  const startPart = ()=>{
+    if(!live()) return;
+    P = FIG_SH_PARTS[part]; A = FIG_SH_AT[P.toy];
+    count = 0; wrongs = 0; level = 0; mode3 = false; guideShown = false; qOpen = false; qLock = false; solved = false;
+    wrap.classList.remove("row-ball", "row-teddy", "q-open"); wrap.classList.add("row-" + P.toy);
+    setBusy(true);
+    say("ask", [{ at: A.ask1, fn: ()=>{ toys[P.toy].forEach(t =>{ t.classList.remove("rel"); restart(t, "ph"); });
+                                         others(P.toy).forEach(k =>{ if(grp[k]) grp[k].classList.add("dim"); }); } },
+                { at: A.ask2, fn: ()=>{ const ic = icon[P.toy]; if(ic){ ic.classList.remove("rel"); restart(ic, "hl"); }
+                                         others(P.toy).forEach(k =>{ if(row[k]) row[k].classList.add("dim"); }); } }],
+      ()=>{
+        slideLater(()=>{ if(live()) toys[P.toy].forEach(t =>{ if(t.classList.contains("ph")) t.classList.add("rel"); }); }, FIG_SH_REL_AT_MS);
+        slideLater(buttonsIn, FIG_SH_BTN_IN_MS);
+      });
+  };
+  // 2. the − and + pop in together, shown as the supplied pop starts
+  const buttonsIn = ()=>{
+    if(!live()) return;
+    let shown = false;
+    const show = ()=>{ if(shown || !live()) return; shown = true;
+      [bMinus, bPlus].forEach(b =>{ b.classList.remove("out"); restart(b, "in"); });
+      updateButtons(); };
+    const a = figCbPlay("sfx_t12n_btn_in", FIG_SH_BTN_VOL);
+    if(a) a.addEventListener("playing", show, { once: true });
+    slideLater(show, 160);   // never wait on a slow or blocked sound
+    slideLater(P.howto ? howto : open, FIG_SH_HOWTO_MS);
+  };
+  // 3. (the balls) the how-to line: the dashed circle from its start; the hand's tap on the + from "स्माइली से दर्ज", gone at its end
+  const howto = ()=>{
+    if(!live()) return;
+    restart((dashes[P.toy] || [])[0], "next");   // the dashed circle from the line's start (taps wait for the line)
+    say("howto", [{ at: A.hand, fn: ()=> handOn(bPlus) }], ()=>{ handOff(); open(); });
+  };
+  const open = ()=>{
+    if(!live() || solved) return;
+    qOpen = true; wrap.classList.add("q-open");
+    markNext(); updateButtons(); setBusy(false);
+  };
+  // + : a smiley into the row, the dashed circle on, the counted toy's number over it for a second; the first brings the ✓
+  const plus = ()=>{
+    if(!canTap() || count >= cap()) return;
+    figCbPlay("sfx_t12n_plus", FIG_SH_PLUS_VOL);
+    figShFx(bPlus, "press");
+    const i = count++;
+    const s = sms[P.toy][i]; if(s){ s.classList.remove("out", "pulse"); restart(s, "in"); }
+    const n = nums[P.toy][i]; if(n){ n.classList.remove("in", "bye"); restart(n, "flash"); }
+    if(count === 1 && !mode3) tickIn();
+    if(mode3 && count === P.n){ bTick.classList.remove("off"); figShFx(bTick, "pop"); figCbPlay("sfx_t12n_tick_in", FIG_SH_TICK_VOL); }
+    markNext(); updateButtons();
+  };
+  // − : the last smiley out, the dashed circle back; none left: − off and the ✓ gone
+  const minus = ()=>{
+    if(!canTap() || mode3 || count <= 0) return;
+    figCbPlay("sfx_t12n_minus", FIG_SH_MINUS_VOL);
+    figShFx(bMinus, "press");
+    const i = --count;
+    const s = sms[P.toy][i]; if(s){ s.classList.remove("in", "pulse"); restart(s, "out"); }
+    if(count === 0) tickOut();
+    markNext(); updateButtons();
+  };
+  // ✓ : the count checked
+  const check = ()=>{
+    if(!canTap() || count <= 0 || (mode3 && count < P.n)) return;
+    if(count === P.n) right(); else wrong();
+  };
+  const unKey = ()=>{ if(kPop && kPop.classList.contains("ph")) kPop.classList.add("rel");
+    if(kOne && kOne.classList.contains("hot")){ kOne.classList.remove("hot"); kOne.classList.add("rel"); } };
+  const letGo = ()=>{ toys[P.toy].forEach(b =>{ if(b.classList.contains("ph")) b.classList.add("rel"); }); unKey(); };   // page 5's hold let go
+  // the row emptied (a wrong check): its smileys pop out, the dashed circle back to the start, the ✓ gone (the third: kept, off)
+  const clearRow = ()=>{
+    sms[P.toy].forEach(s =>{ if(s.classList.contains("in")){ s.classList.remove("in", "pulse"); restart(s, "out"); } });
+    count = 0;
+    if(mode3){ bTick.classList.remove("bye"); if(!bTick.classList.contains("in")) restart(bTick, "in"); bTick.classList.add("off"); }
+    else tickOut();
+    markNext(); updateButtons();
+  };
+  // a wrong check: the reference's wrong sound and the options' wiggle on the ✓; the row emptied; then the help by the count of
+  // wrong checks (1st the question again, 2nd the light on the toys, 3rd the guide circles with only + working)
+  const wrong = ()=>{
+    cut(); qLock = true; setBusy(true); handOff();
+    if(P.hintHold && level === 2) letGo();   // page 5: the 2nd wrong check's line cut — the held teddies and the key let go
+    wrongs++; state.attempts++;
+    SwiftPAL.emit("answer_wrong", { slide_id: slide.id, phase: slide.phase, attempts: state.attempts, chose: count, target: P.n });
+    playSfxFile("sfx_wrong_new", FIG_AQ_WRONG_VOL);
+    figShFx(bTick, "no");
+    const w = wrongs;
+    slideLater(()=>{ if(!live() || solved) return; if(w >= 3){ mode3 = true; guideShown = false; } clearRow(); }, FIG_SH_WG_MS);
+    slideLater(()=>{
+      if(!live() || solved) return;
+      qLock = false;
+      if(w === 1){ level = 1; say("retry", [], afterLine); }
+      else if(w === 2){ level = 2; hint(); }
+      else { level = 3; guide(); }
+    }, FIG_AQ_WRONG_LOCK_MS);
+  };
+  // 2nd: page 4's light on the balls (they pulse, then glow) / page 5's on the teddies (they pop and hold, lit) and its key, and on
+  // "गिनिए" their numbers pop in one by one; the line over, the light and the numbers go
+  const hint = ()=>{
+    const T = toys[P.toy], N = nums[P.toy];
+    const marks = [
+      { at: A.pulse, fn: ()=>{
+          if(P.hintHold){ T.forEach(b =>{ b.classList.remove("rel", "pulse", "glow", "unglow", "cpulse"); restart(b, "ph"); }); return; }
+          T.forEach(b =>{ b.classList.remove("ph", "rel", "glow", "unglow", "cpulse"); restart(b, "pulse"); });
+          slideLater(()=>{ if(live() && !solved) T.forEach(b =>{ b.classList.remove("pulse"); restart(b, "glow"); }); }, 900); } },
+      { at: A.ginie, fn: ()=> N.forEach((n, i)=> slideLater(()=>{ if(live() && !solved){ n.classList.remove("flash", "bye"); restart(n, "in"); } }, i * FIG_TB_NUM_GAP_MS)) }];
+    if(P.hintKey) marks.push({ at: A.key, fn: ()=>{ if(kPop){ kPop.classList.remove("rel"); restart(kPop, "ph"); }
+                                                   if(kOne){ kOne.classList.remove("rel"); restart(kOne, "hot"); } } });
+    say("glow_hint", marks, ()=> slideLater(()=>{
+      if(!live()) return;
+      if(P.hintHold) letGo(); else unKey();
+      T.forEach(b =>{ if(b.classList.contains("glow")){ b.classList.remove("glow"); restart(b, "unglow"); } });
+      N.forEach(n =>{ if(n.classList.contains("in")){ n.classList.remove("in"); restart(n, "bye"); } });
+      afterLine();
+    }, FIG_TB_UNGLOW_MS));
+  };
+  // 3rd: − and ✓ off; on the first "छह स्माइली" / "चार स्माइली" the guide circles pop into the empty row one after another
+  const guide = ()=>{
+    state.hintUsed = true; state.scaffoldLevel = 3; state.nudgeUsed = true;
+    SwiftPAL.emit("answer_revealed", { slide_id: slide.id, phase: slide.phase, attempts: state.attempts, reason: "guide_circles" });
+    say("show_right", [{ at: A.guide, fn: ()=>{
+        const ds = dashes[P.toy] || [];
+        for(let i = 0; i < P.n; i++) slideLater(()=>{ if(!live() || solved) return;
+          if(i >= count && ds[i]) ds[i].classList.add("guide");
+          if(i === P.n - 1){ guideShown = true; markNext(); } }, i * FIG_SH_GUIDE_GAP_MS);
+      } }], afterLine);
+  };
+  // the right check: page 4's correct sound and confetti (its confetti sound 250 ms later); the buttons go; before a third wrong
+  // check the praise line (the toys pulse on its first mark, the row's smileys on its second); then the row is done
+  const right = ()=>{
+    solved = true; qOpen = false; wrap.classList.remove("q-open");
+    cut(); setBusy(true); handOff();
+    const praise = wrongs < 3;
+    figShFx(bTick, "press");
+    playSfxFile("sfx_correct_feedback", FIG_TB_CORRECT_VOL);
+    FLNMotion.confetti.burst({ host: "#fxLayer", phase: slide.phase, phases: [], count: 100, fall: [1.6, 2.6] });   // the reference's burst
+    slideLater(()=> playSfxFile("sfx_confetti_std", FIG_TB_CONFETTI_VOL), FIG_TB_CONFETTI_SFX_MS);
+    const T = toys[P.toy];
+    T.forEach(b =>{ if(b.classList.contains("glow")){ b.classList.remove("glow"); restart(b, "unglow"); } });
+    if(P.hintHold) letGo(); else unKey();
+    markNext();   // (solved: no dashed circles any more)
+    slideLater(()=>{ if(!live()) return;
+      [bMinus, bPlus].forEach(b =>{ b.classList.remove("in", "off"); restart(b, "out"); });
+      if(bTick.classList.contains("in")){ bTick.classList.remove("off"); bTick.classList.add("bye"); } }, FIG_SH_BTN_OUT_MS);
+    const finish = ()=>{
+      if(!live()) return;
+      const ic = icon[P.toy]; if(ic && ic.classList.contains("hl")) ic.classList.add("rel");
+      others(P.toy).forEach(k =>{ if(grp[k]) grp[k].classList.remove("dim"); if(row[k]) row[k].classList.remove("dim"); });   // switched on again
+      if(part === 1){
+        // the lesson goes on to page 5 here, once the confetti has landed
+        afterConfetti(()=>{ if(!live()) return; slide = figShelfNextPage(praise); part = 2; slideLater(startPart, FIG_SH_PART_MS); });
+      } else slideLater(completed, 300);
+    };
+    // [vo] page 5's completion line (vo_t13_done): "हमारा चित्रलेख तैयार है!" — the finished table lit round its edge and every face
+    // in it pulsing once as it is said; the line over, the light goes and the lesson moves on (page 6)
+    const completed = ()=>{
+      if(!live()) return;
+      if(!audioFor(slide, "done")){ slideLater(()=> completeSlide(praise), FIG_TB_DONE_MS); return; }
+      wrap.classList.remove("t13-drel"); wrap.classList.add("t13-done");
+      say("done", [], ()=> slideLater(()=>{ if(!live()) return; wrap.classList.add("t13-drel");
+        slideLater(()=> completeSlide(praise), FIG_TB_DONE_MS); }, 300));
+    };
+    if(praise){
+      slideLater(()=> say("praise", [{ at: A.praise1, fn: ()=> T.forEach(b =>{ b.classList.remove("ph", "rel", "pulse", "glow", "unglow"); restart(b, "cpulse"); }) },
+                                      { at: A.praise2, fn: ()=> sms[P.toy].forEach(s =>{ if(s.classList.contains("in")) restart(s, "pulse"); }) }],
+        ()=> slideLater(finish, 500)), FIG_TB_PRAISE_MS);
+    } else slideLater(finish, FIG_SH_FIN_MS);
+  };
+  // the taps (on their own buttons, as soon as the finger is down)
+  wrap.addEventListener("pointerdown", e =>{
+    if(!canTap()) return;
+    const b = e.target && e.target.closest ? e.target.closest(".t3-btn, .t3-tick") : null;
+    if(!b || b.classList.contains("off")) return;
+    if(b === bPlus) plus(); else if(b === bMinus) minus(); else if(b === bTick) check();
+  });
+  // the line the chip says again: the current instruction; 7 s of stillness say it too ([idle-ask])
+  const LINE = ()=> [P && P.howto ? "howto" : "ask", "retry", "glow_hint", "show_right"][level];
+  const replay = ()=>{ if(!P || busy || solved || !qOpen || qLock || isPlaying || !live()) return; setBusy(true); say(LINE(), [], afterLine); };
+  if(chip) chip.addEventListener("click", e =>{ e.stopPropagation(); if(!P || busy || !replayTap(slide, "t3_chip")) return; replay(); });
+  state.replayAudio = replay;
+  idleAsk(live, ()=> !!P && qOpen && !qLock && !solved && !busy, ()=>{ if(live()){ setBusy(true); say(LINE(), [], afterLine); } });   // [idle-ask]
+
+  // 0. + 1. the landing with its thump on the touch-down (timed from the landing's own start, as page 2's); then the table glides
+  // in as the key rises; then the page's own part (page 3: the cars; a page opened on its own: its part)
+  let entered = false;
+  const enter = ()=>{
+    if(entered || !live()) return; entered = true;
+    wrap.classList.add("s3-go");
+    const unit = q(".t3-cb");
+    const thud = ()=>{ if(!live()) return;
+      const an = unit && unit.getAnimations ? unit.getAnimations().find(a => a.animationName === "figAqDrop") : null;
+      const st = an && an.startTime != null && document.timeline ? an.startTime : null;
+      const wait = st != null ? st + FIG_CB_THUD_AT_MS - document.timeline.currentTime : FIG_CB_THUD_AT_MS;
+      slideLater(()=> figCbPlay("sfx_cb_land", FIG_CB_THUD_VOL), Math.max(0, wait)); };
+    requestAnimationFrame(()=> requestAnimationFrame(thud));
+    slideLater(()=>{ if(!live()) return; wrap.classList.add("s3-tbl", "s3-key"); figTextPop(); faceClock(); }, FIG_TS_TBL_AT_MS);
+    slideLater(()=>{ if(!live()) return; if(part === 0) carPart(); else startPart(); },
+      FIG_TS_TBL_AT_MS + FIG_AQ_TBL_MS + (part === 0 ? FIG_TS_SAY_MS : FIG_SH_PART_MS));
+  };
+  const pics = Array.from(wrap.querySelectorAll("img"));
+  Promise.all(pics.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(()=>{}))
+      .concat([figCbReady(figCbPlayer("sfx_cb_land", FIG_CB_THUD_VOL))]))
+    .then(()=> slideLater(enter, FIG_CB_ENTRY_DELAY_MS));
+  slideLater(enter, 1500);
 }
 
 /* ================= [fig-t14] page 6 (T14): the finished pictograph (Figma 1053:492) — which toys are the most?
@@ -13420,10 +14210,10 @@ function mountSlide(idx){
   const isTut = (slide.phase === "tutorial" && slide.type !== "PHASE_TRANSITION" && slide.type !== "CELEBRATION") || figSweets(slide);   // [fig-g2] page 9 (guided) on the same card
   $("stage").classList.toggle("tut", isTut);
   document.body.classList.toggle("tut-page", isTut);
-  const isFigAq = isTut && (figAquarium(slide) || figCupboard(slide) || figToys(slide) || figSweets(slide));   // [fig-t1] page 1 on the Figma frame (style [fig-t1]); [fig-t10] page 2 / [fig-t11] page 3 on the same card
+  const isFigAq = isTut && (figAquarium(slide) || figSweets(slide));   // [fig-t1] page 1 on the Figma frame (style [fig-t1]) ([fig-t2n] / [fig-t3n] 2026-12-01: pages 2 and 3 left the card for the room)
   $("stage").classList.toggle("fig-aq", isFigAq);
   document.body.classList.toggle("fig-aq-page", isFigAq);
-  const isFigBalls = (isTut && (figBalls(slide) || figPicto(slide))) || (slide.phase === "guided" && (figPicto(slide) || figSweetQ(slide) || figSweetMost(slide) || figSweetCount(slide))) || figBeach(slide) || figFishing(slide) || figTotal(slide);   // [fig-p1] page 19 (practice)   // [fig-g3] page 10 too   // [fig-t14] pages 6–7 too; [fig-g1] page 8 (guided)   // [fig-t12] page 4: the Figma frame on the whole stage — no card (style [fig-t12])
+  const isFigBalls = (isTut && (figBalls(slide) || figPicto(slide) || figCupboard(slide) || figToys(slide))) || (slide.phase === "guided" && (figPicto(slide) || figSweetQ(slide) || figSweetMost(slide) || figSweetCount(slide))) || figBeach(slide) || figFishing(slide) || figTotal(slide);   // [fig-p1] page 19 (practice)   // [fig-g3] page 10 too   // [fig-t14] pages 6–7 too; [fig-g1] page 8 (guided)   // [fig-t12] page 4: the Figma frame on the whole stage — no card (style [fig-t12])
   $("stage").classList.toggle("fig-t12-stage", isFigBalls);
   document.body.classList.toggle("fig-t12-page", isFigBalls);
   let mountHost = $("slideHost");
