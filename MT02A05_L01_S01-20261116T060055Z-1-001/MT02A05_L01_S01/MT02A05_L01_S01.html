@@ -1803,6 +1803,65 @@ body.vo-speaking .tut-card.fig-aq .tut-audio{filter:none;}
 /* the totals' row numbers (3, 2, 4): no pop, no blink, no let-go — at their word they just turn the same orange and stay */
 .fig-aq-table.t2 .t-num p.held{color:#E86A00;transition:color .2s ease-out;}
 
+/* ===== [fig-t1n] (2026-12-01) PAGE 1 (T1) v2 = the Figma frames "1 T1" 1373:447 → 1373:240 → 1373:861 → 1373:1069 → 1373:1275
+   (FLN-by-MJ). The card, grid, standing Swiftie, 🔊 chip, the aquarium (its layers, landing, life and tank sound) and the table's
+   rows, fish and numbers are page 1's as before, in the same px; only page 1's .fig-in.t1n carries these rules:
+   1. the aquarium first lands ALONE in the card's middle (1373:447: "image 297" at card 197,35 = .fig-in 185,23 — 133 px right of
+      its old place; its clip's .fig-aq-cin, .t1-aqm, carries the shift) and the first line is said there;
+   2. then it glides left to its old place (1373:240: card 64,35) as the empty table glides in exactly as it always has
+      (figAqTblIn), the two on page 1's table clock (1.5 s, cubic-bezier(.22,.61,.36,1));
+   3. the table's header is navy across (1373:429 #002F76, "संख्या" 1373:431 white) with a white 3 px divider over it all
+      (1373:446 "Vector 19": 169,-3, 93 tall, in the table's padding px);
+   4. after the purple count the aquarium slides off to the left, fading away as page 14's sweet-shop picture does (g7PicFade, on
+      the same clock), as the table moves to the card's middle (1373:861: frame 497,220 = .fig-in 389,102 — its clip's .fig-aq-cin,
+      .t1-tbm, carries the moves) and the question's line rises in above it (1373:1068: Baloo 2 ExtraBold 45, centred at 532.5,54);
+   5. the answers are tapped on the table's own fish: each row's white cell (.c-sel: under the fish, inside the grid lines) takes
+      the second question's taps, and a row answered turns the lesson's correct green there (the options' #CCF8D8 face with its
+      #00B132 edge, inside the cell);
+   6. after the second question the line leaves, the table rises a little to 1373:1275's place (frame 497,138 = .fig-in 389,20) and
+      its कुल row grows in under the last row (1011:653: the table 352 → 444 tall, the row revealed downward as the table's foot
+      moves; "कुल" 1012:678 Baloo 2 SemiBold 32 centred at 83.5,393.5; the longer centre line 1011:668 takes over from 1373:439) */
+.fig-in.t1n .t1-aqm{translate:133px 0;}
+.fig-in.t1n.aq-left .t1-aqm{animation:t1AqLeft 1.5s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes t1AqLeft{from{translate:133px 0;}to{translate:0 0;}}
+.fig-in.t1n.aq-left.aq-away .t1-aqm{animation:t1AqAway 1.5s cubic-bezier(.22,.61,.36,1) both,g7PicFade 1.5s ease-in both;}
+@keyframes t1AqAway{from{translate:0 0;}to{translate:-360px 0;}}   /* the table's own 360 px to the left: the two as one (page 14's picture and table) */
+.fig-in.t1n.aq-gone .t1-aqm{display:none;}   /* faded out: put away, so its fish and plants stop moving */
+.fig-in.t1n .fig-vl.v6{display:none;}   /* 1373:422 lies wholly under the table's opaque header (as 989:598 did): it never shows */
+.fig-in.t1n.aq-go .fig-aq-table{animation:none;}   /* the table no longer comes with the landing … */
+.fig-in.t1n.aq-go.tb-in .fig-aq-table{animation:figAqTblIn 1.5s cubic-bezier(.22,.61,.36,1) both;}   /* … but with the aquarium's glide */
+.fig-in.t1n.tb-mid .t1-tbm{animation:t1TbMid 1.5s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes t1TbMid{from{translate:0 0;}to{translate:-360px 46px;}}   /* .fig-in 749,56 → 389,102 */
+.fig-in.t1n.tb-mid.tb-up .t1-tbm{animation:t1TbUp 1s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes t1TbUp{from{translate:-360px 46px;}to{translate:-360px -36px;}}   /* → 389,20 */
+.fig-in.t1n .fig-aq-table .c-head-n{background:#002F76;}                                                         /* 1373:429 */
+.fig-in.t1n .fig-aq-table .t-head-n{color:#FFFFFF;}                                                              /* 1373:431 */
+.fig-in.t1n .fig-aq-table .fig-vl.v19{left:169px;top:-3px;height:93px;}                                          /* 1373:446 */
+.fig-in.t1n .fig-q-text{left:532.5px;top:54px;}                                                                  /* 1373:1068 */
+/* the rows' white cells, inside the grid lines (x 0–167.5; the yellow row 90–173.5, the pink 176.5–259, the purple 262–346) */
+.fig-in.t1n .fig-aq-table .c-sel{left:0;width:167.5px;background-color:rgba(204,248,216,0);transition:background-color .2s,box-shadow .2s;}
+.fig-in.t1n .fig-aq-table .c-sel.s1{top:90px;height:83.5px;}
+.fig-in.t1n .fig-aq-table .c-sel.s2{top:176.5px;height:82.5px;}
+.fig-in.t1n .fig-aq-table .c-sel.s3{top:262px;height:84px;border-bottom-left-radius:17px;}   /* the table's inner corner */
+.fig-in.t1n .fig-aq-table .c-sel.on{background-color:#CCF8D8;box-shadow:inset 0 0 0 2.39px #00B132;}
+.fig-in.t1n.q-tapping .fig-aq-table .c-sel{pointer-events:auto;cursor:pointer;}
+/* the कुल row: unseen until it grows in */
+.fig-in.t1n .fig-aq-table .c-k, .fig-in.t1n .fig-aq-table .t-head-k, .fig-in.t1n .fig-aq-table .fig-hl.v10,
+.fig-in.t1n .fig-aq-table .fig-hl.v11b, .fig-in.t1n .fig-aq-table .c-box.b4, .fig-in.t1n .fig-aq-table .t-num.n4{visibility:hidden;}
+.fig-in.t1n.tb-k .fig-aq-table .c-k, .fig-in.t1n.tb-k .fig-aq-table .t-head-k, .fig-in.t1n.tb-k .fig-aq-table .fig-hl.v10,
+.fig-in.t1n.tb-k .fig-aq-table .fig-hl.v11b, .fig-in.t1n.tb-k .fig-aq-table .c-box.b4, .fig-in.t1n.tb-k .fig-aq-table .t-num.n4{visibility:visible;}
+.fig-in.t1n.tb-k .fig-aq-table .fig-vl.v11{visibility:hidden;}
+.fig-in.t1n .fig-aq-table .t-head.t-head-k{left:83.5px;font-size:32px;}                                       /* 1012:678 */
+.fig-in.t1n.aq-go.tb-in.tb-k .fig-aq-table{animation:figAqTblIn 1.5s cubic-bezier(.22,.61,.36,1) both,t1TbGrow .9s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes t1TbGrow{from{height:352px;}to{height:444px;}}
+.fig-in.t1n.tb-k .fig-aq-table .t-head-k, .fig-in.t1n.tb-k .fig-aq-table .c-box.b4{animation:t1RowIn .9s ease-out both;}
+@keyframes t1RowIn{from{opacity:0;}to{opacity:1;}}
+/* the totals' marks on this table (the old totals table's own rules): the 4 slightly faded while "तीन पीली और दो गुलाबी …" is
+   said; the rows' 3 / 2 / 4 just turn the same orange at their word and stay so */
+.fig-in.t1n .fig-aq-table .t-num{transition:opacity .4s ease;}
+.fig-in.t1n .fig-aq-table .t-num.dim{opacity:.45;}
+.fig-in.t1n .fig-aq-table .t-num p.held{color:#E86A00;transition:color .2s ease-out;}
+
 /* ===== [fig-t10] PAGE 2 (T10) = the Figma frames "2 T0B IF" 1029:460 (the cupboard shut) and 1043:191 (open, its toys) =====
    The same card, grid, standing Swiftie and 🔊 chip as page 1 (.fig-aq / .fig-in / .fig-swiftie: the bird and the chip exactly
    where page 1 has them). The cupboard (1029:882: 580x411 at .fig-in 242,37) lands exactly as page 1's aquarium does
@@ -7521,7 +7580,7 @@ const SlideModules = {
       const d = slide.data || {};
       const wrap = document.createElement("div"); wrap.className = "story-scene";
       const fb = String(d.emoji || "📖").replace(/'/g,"");
-      if(figAquarium(slide)){ wrap.className = "fig-in"; wrap.innerHTML = figAquariumHTML(d); }   // [fig-t1]
+      if(figAquarium(slide)){ wrap.className = "fig-in t1n"; wrap.innerHTML = figAquariumHTML(d); }   // [fig-t1] ([fig-t1n] 2026-12-01: the frames 1373:447 → 1373:1275)
       else if(figCupboard(slide)){ wrap.className = "fig-in"; wrap.innerHTML = figCupboardHTML(d); }   // [fig-t10]
       else if(figToys(slide)){ wrap.className = "fig-in"; wrap.innerHTML = figToysHTML(d); }   // [fig-t11]
       else if(figBalls(slide)){ wrap.className = "fig-t12 toy-" + figBallsPage(slide).toy + (figBallsPage(slide).cls ? " " + figBallsPage(slide).cls : ""); wrap.innerHTML = figBallsHTML(d, figBallsPage(slide)); }   // [fig-t12]
@@ -7911,47 +7970,40 @@ function figAquariumHTML(d){
   const vl = (c, n) => '<div class="fig-vl ' + c + '"><div><img src="assets/UI/fig_t1_line' + n + '.svg" alt="" draggable="false"></div></div>';
   const hl = (c, n) => '<div class="fig-hl ' + c + '"><div><div><div><img src="assets/UI/fig_t1_line' + n + '.svg" alt="" draggable="false"></div></div></div></div>';
   const fish = (c, f) => '<img class="fish ' + c + '" src="assets/Images/fig_t1_fish_' + f + '.webp" alt="" draggable="false">';
-  // the question's options (Figma 1010:199 / 239 / 242): lip, face, the table's own fish picture, the colour's name
-  const opt = (c, f, name) => '<div class="fig-q-opt ' + c + '"><div class="lip"></div><div class="face"></div>' +
-    '<img class="qf" src="assets/Images/fig_t1_fish_' + f + '.webp" alt="" draggable="false"><div class="lbl"><p>' + name + '</p></div></div>';
   return '<div class="fig-clip">' + grid("g1") + grid("g2") + '</div>' +
-    '<div class="fig-clip fig-aq-clip"><div class="fig-aq-cin">' + figAqTankHTML(esc(d.alt_hi)) + '</div></div>' +   // the aquarium (layers), in the card's clip for its landing
-    '<div class="fig-clip fig-aq-clip"><div class="fig-aq-cin"><div class="fig-q" aria-hidden="true">' +   // the question, in the aquarium's place (hidden until the purple count is over)
-      '<div class="fig-q-text"><p>' + FIG_Q_MOST_HI + '</p></div>' +   // the frame's 1010:198 (then 1011:429's line, the second question)
-      opt("o1", "yellow", "पीली") + opt("o2", "pink", "गुलाबी") + opt("o3", "purple", "बैंगनी") +   // the labels' trailing spaces dropped, as the table's
+    // the aquarium (layers), in the card's clip for its landing; [fig-t1n] its .fig-aq-cin (.t1-aqm) carries its glides
+    '<div class="fig-clip fig-aq-clip"><div class="fig-aq-cin t1-aqm">' + figAqTankHTML(esc(d.alt_hi)) + '</div></div>' +
+    '<div class="fig-clip fig-aq-clip"><div class="fig-aq-cin"><div class="fig-q" aria-hidden="true">' +   // [fig-t1n] the question's line, above the table (hidden until the purple count is over)
+      '<div class="fig-q-text"><p>' + FIG_Q_MOST_HI + '</p></div>' +   // the frame's 1373:1068 (then 1373:1250's line, the second question)
     '</div></div></div>' +
     vl("v6", 6) +
     '<img class="fig-swiftie" src="assets/UI/title_swiftie_hello.webp" alt="Swiftee" draggable="false">' +
-    '<div class="fig-clip fig-aq-clip"><div class="fig-aq-cin">' +   // the table, in the card's clip for its glide in from the right
+    '<div class="fig-clip fig-aq-clip"><div class="fig-aq-cin t1-tbm">' +   // the table, in the card's clip for its glide in from the right; [fig-t1n] its .fig-aq-cin (.t1-tbm) carries its moves
+    // [fig-t1n] ONE table for the whole page (1373:424 → 1373:1045 → 1011:653), in the frames' own paint order: the rows, the header
+    // (navy across, its white divider 1373:446 over all) and, grown in for the totals, the कुल row (1011:676 / 1012:678 / 1011:675 /
+    // 1011:668 / 1011:677 / 1013:679)
     '<div class="fig-aq-table" aria-hidden="true">' +
-      '<div class="c-white"></div>' + fish("fish-y", "yellow") + fish("fish-p", "pink") + fish("fish-u", "purple") +
-      '<div class="c-head-n"></div><div class="c-head-c"></div>' +
+      '<div class="c-white"></div>' +
+      [1, 2, 3].map(k => '<div class="c-sel s' + k + '"></div>').join("") +   // the rows' white cells (under the fish): a row answered turns green; the second question's taps
+      fish("fish-y", "yellow") + fish("fish-p", "pink") + fish("fish-u", "purple") +
+      '<div class="c-head-n"></div><div class="c-k"></div><div class="c-head-c"></div>' +
       '<div class="fig-t t-head t-head-n"><p>संख्या</p></div>' +
-      '<div class="fig-t t-head t-head-c"><p>मछली का रंग</p></div>' +   // the frame's trailing spaces dropped: Figma centres the ink
+      '<div class="fig-t t-head t-head-k"><p>कुल</p></div>' +   // the frame's trailing spaces dropped: Figma centres the ink
+      '<div class="fig-t t-head t-head-c"><p>मछली का रंग</p></div>' +
       '<div class="c-y"></div>' + hl("v8", 8) + '<div class="c-p"></div>' + hl("v7", 7) +
-      '<div class="c-u"></div>' + hl("v9", 9) + vl("v11", 11) +
+      '<div class="c-u"></div>' + hl("v9", 9) + hl("v10", 9) + vl("v11", 11) + hl("v11b", "11b") +
       [1, 2, 3].map(k => '<div class="c-box b' + k + '"><svg class="fig-dash" width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">' +
         '<rect x="1" y="1" width="68" height="68" rx="7" ry="7"/></svg></div>').join("") +   // empty at first (no digits); the dash shows only in the blink
+      '<div class="c-box b4"></div>' +   // कुल's box (1011:677)
       '<div class="fig-t t-num n1"><p></p></div>' +   // the yellow row's number: the count writes 1 → 2 → 3 here (the frame's 989:620)
       '<div class="fig-t t-num n2"><p></p></div>' +   // the pink row's number: the pink count writes 1 → 2 here (the frame's 989:621)
       '<div class="fig-t t-num n3"><p></p></div>' +   // the purple row's number: the child's taps write 1 → 2 → 3 → 4 here (the frame's 989:622)
-    '</div>' +
-    // the totals table (Figma 1011:653, frame 1011:469): the rows with their numbers written, and a कुल row with an empty box
-    // (its total: 5, then 9); it glides in once both questions are over and the first table has glided out
-    '<div class="fig-aq-table t2" aria-hidden="true">' +
-      '<div class="c-white"></div>' + fish("fish-y in", "yellow") + fish("fish-p in", "pink") + fish("fish-u in", "purple") +
-      '<div class="c-head-n"></div><div class="c-k"></div><div class="c-head-c"></div>' +
-      '<div class="fig-t t-head t-head-n"><p>संख्या</p></div>' +
-      '<div class="fig-t t-head t-head-k"><p>कुल</p></div>' +   // the frame's trailing space dropped, as the headings'
-      '<div class="fig-t t-head t-head-c"><p>मछली का रंग</p></div>' +
-      '<div class="c-y"></div>' + hl("v8", 8) + '<div class="c-p"></div>' + hl("v7", 7) +
-      '<div class="c-u"></div>' + hl("v9", 9) + hl("v10", 9) + hl("v11b", "11b") +
-      [1, 2, 3, 4].map(k => '<div class="c-box b' + k + '"></div>').join("") +
-      '<div class="fig-t t-num n1"><p>3</p></div><div class="fig-t t-num n2"><p>2</p></div><div class="fig-t t-num n3"><p>4</p></div>' +
-      '<div class="fig-t t-num n4"><p></p></div>' +   // कुल's number: 5 at "पाँच", then 9 at the last line's "नौ"
+      '<div class="fig-t t-num n4"><p></p></div>' +   // कुल's number: 5 at "पाँच", then 9 at the last line's "नौ" (1013:679)
+      vl("v19", 19) +   // the header's white divider (1373:446)
     '</div>' +
     '</div></div>' +
-    // the question's tapping hand: the reference's #nudgeHand (its ripples and sparks behind, its hand over them), on top of all
+    // the question's tapping hand: the reference's #nudgeHand (its ripples and sparks behind, its hand over them), on top of all;
+    // [fig-t1n] placed by the run on the table's purple fish
     '<div class="fig-q-hand" aria-hidden="true"><div class="qh"><span class="nh-tapfx"><i class="fx-ro"></i><i class="fx-ri"></i><i class="fx-sp"></i></span>' +
       '<img class="nh-img" src="assets/UI/nudge_hand_new.svg" alt="" draggable="false"></div></div>' +
     // [t1-nudge] (2026-11-30) the same tapping hand, for the purple fish (placed on a fish by the run)
@@ -7971,9 +8023,11 @@ window.addEventListener("load", ()=> setTimeout(()=>{
 }, 800));
 
 /* [fig-t1] page 1's timed beats. Page 1 has NO आगे button — it moves on by itself:
-     0. the entrance (figAquariumRun, CSS .aq-go): the aquarium lands (the reference mtcg2a04l02 T2 table's pkDrop)
-        and starts living on the fish-tank sound (figAqLife); the table glides in from the right; then:
+     0. the entrance (figAquariumRun, CSS .aq-go): [fig-t1n] the aquarium ALONE lands in the card's middle (1373:447; the
+        reference mtcg2a04l02 T2 table's pkDrop) and starts living on the fish-tank sound (figAqLife); then:
      1. "इस एक्वेरियम में अलग-अलग रंगों की मछलियाँ हैं।"  (vo_t1_story_a = the line's 1st sentence)
+     1b. [fig-t1n] the aquarium glides left to its place as the EMPTY table glides in from the right exactly as it always has
+        (1373:240), the two on one clock (page 1's table clock, 1.5 s); then
      2. the table's three fish pop in one by one, top to bottom, each on its own bubble sound
         (sfx_bubble_1..3, cut from the bubble-in-water clip; the pop starts when its bubble starts)
      3. "चलो, गिनकर उनकी संख्या दर्ज करें।"  (vo_t1_story_b) — as it starts, the three EMPTY number
@@ -8014,39 +8068,40 @@ window.addEventListener("load", ()=> setTimeout(()=>{
         बैंगनी म (vo_t6_story) + छलियाँ हैं। (vo_t2_conclude) + इनके सामने (as in vo_t1_pink_conclude) + चार (vo_g3_prompt,
         its voiced part raised to the voice's focus pitch) + लिखा है। (vo_t5_story)): pop and hold; as the first "चार" is
         said the 4 turns T0B's orange and blinks till the line ends; then it is navy again, still held; a beat; both let go
-    10. the aquarium leaves: its landing played backwards (.7 s), with the whoosh (sfx_aq_whoosh = the supplied
-        floraphonic-underwater-movement-whoosh-1, its lead-in silence trimmed), and the tank sound fades out and stops with
-        it (its life stops too); the whole completed table stays where it is
-    11. the question (Figma 1010:17) in the aquarium's place: its line "किस रंग की मछलियाँ सबसे ज़्यादा हैं?" rises in whole,
-        at once, with the reference's (hi02h12l01s01) text-appearing sound (its sfxPopSoft: _tone 720 Hz sine, .10 s, .07),
-        as "आइए, देखें—किस रंग की मछलियाँ सबसे ज़्यादा हैं?" is said (vo_t1_most_prompt — the same voice, joined from its own
-        clips: आ (vo_pt_practice's आपकी) + इए (vo_pt_tutorial's देखिए) + देखें (vo_t1_pink_prompt) + the question
-        (vo_t6_story)); then its three options (पीली / गुलाबी / बैंगनी, the table's own fish pictures) pop in one by one,
-        each with its pop (sfx_option_pop = the supplied dragon-studio-pop, lead-in trimmed)
+    10. [fig-t1n] the aquarium slides off to the left, fading away as page 14's sweet-shop picture does (1.5 s), with the whoosh
+        (sfx_aq_whoosh = the supplied floraphonic-underwater-movement-whoosh-1, its lead-in silence trimmed), and the tank sound
+        fades out and stops with it (its life stops too); on the same clock the whole completed table moves to the card's
+        middle (1373:861)
+    11. above the table the question's line "किस रंग की मछलियाँ सबसे ज़्यादा हैं?" (1373:1068) rises in whole, at once, with the
+        reference's (hi02h12l01s01) text-appearing sound (its sfxPopSoft: _tone 720 Hz sine, .10 s, .07), as "आइए, देखें—किस रंग
+        की मछलियाँ सबसे ज़्यादा हैं?" is said (vo_t1_most_prompt — the same voice, joined from its own clips: आ (vo_pt_practice's
+        आपकी) + इए (vo_pt_tutorial's देखिए) + देखें (vo_t1_pink_prompt) + the question (vo_t6_story)); no option cards any more
     12. the reference's (hi02h12l01s01) tapping nudge hand — its #nudgeHand: nudge_hand_new.svg, its 1.3 s press with the
-        ripples and sparks — shows on बैंगनी and taps it once: as the finger touches, the bubble pop (sfx_tap_bubble_pop =
-        the supplied soundreality-bubble-pop, lead-in trimmed) and the option presses in and turns the lesson's correct
-        green; the finger lifts and the hand is gone
+        ripples and sparks — shows on the TABLE's purple fish and taps it once: as the finger touches, the bubble pop
+        (sfx_tap_bubble_pop = the supplied soundreality-bubble-pop, lead-in trimmed), the fish presses in and bounces back (the
+        options' own tap) and the purple row's white cell turns the lesson's correct green; the finger lifts and the hand is gone
     13. "चार सबसे बड़ी संख्या है। इसलिए बैंगनी मछलियाँ सबसे ज़्यादा हैं।" (vo_t1_most_conclude — the same voice, joined from
         its own clips: चार (vo_g3_prompt) + सबसे बड़ी (vo_t6_story) + संख्या है। + इसलिए (vo_t7_story) + बैंगनी मछलियाँ सबसे
         ज़्यादा हैं। (vo_t6_story)): the table's purple fish and its 4 pop and hold as before, the 4 the same orange from
         "चार", blinking till the line ends; then navy again, still held; a beat; both let go
-    14. the second question (Figma 1011:248): the first question and its options leave together (their entrances played
-        backwards); in the same place "किस रंग की मछलियाँ सबसे कम हैं?" comes in exactly as the first did (with the text pop)
+    14. the second question (1373:1069): the first question's line leaves (its entrance played backwards) and the purple row's
+        green with it; in the same place "किस रंग की मछलियाँ सबसे कम हैं?" comes in exactly as the first did (with the text pop)
         as "अब बताइए—किस रंग की मछलियाँ सबसे कम हैं? उस रंग की मछली पर टैप कीजिए।" is said (vo_t1_least_prompt — the same
         voice, joined from its own clips: अब (vo_g1_prompt) + बता (vo_t10_story's बताता) + इए (vo_pt_tutorial's देखिए) +
         किस रंग की मछलियाँ (vo_t6_story) + सबसे कम हैं? (vo_p5_prompt) + उस (vo_g3_prompt) + रंग / की मछली पर टैप / की
-        (vo_g3_prompt) + ज (vo_reveal_read's जवाब) + इए (vo_pt_tutorial's देखिए)); its options pop in one by one with their pops
-    15. the child taps: a wrong option gets the reference's (hi02h12l01s01) wrong-answer sound (sfx_wrong_new, its own file, at
-        its .85) and its wiggle (playWrongSelect: wgNo .4 s; no stroke colour change), as often as
-        it is tapped; the right one (गुलाबी) gets the first question's bubble pop and its correct green, and then
+        (vo_g3_prompt) + ज (vo_reveal_read's जवाब) + इए (vo_pt_tutorial's देखिए))
+    15. the child taps a fish in the table (its row's white cell takes the tap): a wrong one gets the reference's
+        (hi02h12l01s01) wrong-answer sound (sfx_wrong_new, its own file, at its .85) and its wiggle (wgNo .4 s; no colour
+        change) on that fish only, as often as it is tapped; the right one (गुलाबी) gets the first question's bubble pop, the
+        fish's press and its row's correct green, and then — while the page waits, 7 s of stillness say the question again
+        ([idle-ask]) and 12 s of complete stillness from the child set the table's three fish pulsing as the आगे button does,
+        until the child's next tap —
     16. "शाबाश! दो सबसे छोटी संख्या है। इसलिए गुलाबी मछलियाँ सबसे कम हैं।" (vo_t1_least_conclude = vo_correct_read's शाबाश! +
         vo_t7_story): the table's pink fish and its 2 pop and hold, the 2 the same orange from "दो", blinking till the line
         ends; navy again; a beat; both let go (the line is said once only — no recap)
-    17. the totals: the question and its options leave (their entrances backwards) as the table glides out (its entrance
-        backwards); the aquarium lands back exactly as it first landed, with the exit's whoosh (its peak at the touch-down),
-        and once down its life and tank sound start again; the totals table (Figma 1011:469: a कुल row, its box empty)
-        glides in as the first table did. The same voice, joined from its own clips (vo_t1_total_*: see the recipe):
+    17. the totals: the question's line leaves (its entrance backwards) and the pink row's green with it; the table rises a
+        little (1 s) to 1373:1275's place, then its कुल row grows in under the last row (.9 s); the aquarium does not come back.
+        The same voice, joined from its own clips (vo_t1_total_*: see the recipe):
         "अब देखें, एक्वेरियम में कुल कितनी मछलियाँ हैं।"; then "तीन पीली और दो गुलाबी मछलियाँ मिलाकर पाँच मछलियाँ हैं।" — the 4
         slightly faded, the yellow row lit on "तीन", the pink row on "दो" (the fish pop and hold and let go; the 3 and the 2
         simply turn the same orange and STAY orange — no pop, no blink, no let-go), कुल's box gets 5 on "पाँच" (pop and hold
@@ -8162,8 +8217,8 @@ function figAqStop(ms){
   figAqFade(a, 0, ms, ()=>{ if(!a._figOn) a.pause(); });
 }
 const FIG_AQ_ENTRY_DELAY_MS = 250;   // the card settles, then the aquarium lands
-const FIG_AQ_ENTRY_MS = 2100;        // landing .7s; the table's glide .35s + 1.5s; a breath -> the line starts
-const FIG_AQ_FIRST_POP_MS = 250;   // after sentence 1 ends
+const FIG_AQ_ENTRY_MS = 950;         // [fig-t1n] landing .7s and a breath -> the line starts (the table now comes after the line)
+const FIG_AQ_FIRST_POP_MS = 250;   // [fig-t1n] after sentence 1 and then the aquarium's and the table's glide
 const FIG_AQ_POP_GAP_MS   = 650;   // fish → fish
 const FIG_AQ_LINE2_MS     = 500;   // last fish → "चलो, …"
 const FIG_AQ_BOX_HL_MS    = 3500;  // the boxes' blink: the reference T2's blink_ms (2 x its 1.75s blink_cycle_ms, the CSS's figBoxBlink)
@@ -8212,7 +8267,7 @@ const figTextPop = ()=> _tone([720], "sine", 0.10, 0.07);   // the reference's (
 /* [fig-t1] then the second question: "किस रंग की मछलियाँ सबसे कम हैं?", answered by the child's own tap */
 const FIG_Q_MOST_HI  = "किस रंग की मछलियाँ सबसे ज़्यादा हैं?";   // the first question's line (Figma 1010:198)
 const FIG_Q_LEAST_HI = "किस रंग की मछलियाँ सबसे कम हैं?";       // the second's (Figma 1011:429)
-const FIG_Q_LEAST_RIGHT = 1;       // its right option: गुलाबी (qOpts: पीली, गुलाबी, बैंगनी)
+const FIG_Q_LEAST_RIGHT = 1;       // its right answer: गुलाबी ([fig-t1n] the table's rows: पीली, गुलाबी, बैंगनी)
 const FIG_AQ_LEAST_MS     = 400;   // the purple fish and its 4 released → the first question and its options leave
 const FIG_AQ_QOUT_MS      = 600;   // their exit (the text's .6 s entrance backwards; the options' .5 s inside it)
 const FIG_AQ_LEAST_OPEN_MS = 300;  // the last option in → the options take taps
@@ -8233,21 +8288,64 @@ const FIG_AQ_T_CHAR_AT  = 1.19;   // s into vo_t1_total_add9: "चार"
 const FIG_AQ_T_NAU3_AT  = 3.54;    // s into vo_t1_total_add9: "नौ" (…तो नौ मछलियाँ…) — कुल's 5 becomes 9 right here
 const FIG_AQ_T_NAU_AT   = 1.96;    // s into vo_t1_total_conclude: "नौ"
 const FIG_AQ_TOTAL_WATCH_MS = 45000;  // from the question's exit: if a clip stalls, show the 9 and move on anyway
+/* [fig-t1n] (2026-12-01) the new frames' moves (1373:447 → 1373:240 → 1373:861 → 1373:1069 → 1373:1275) */
+const FIG_AQ_SHIFT_MS      = 250;    // the first line's end → the aquarium glides left as the empty table glides in
+const FIG_AQ_MOVE_MS       = 1500;   // every glide of the aquarium and of the table: page 1's table clock (figAqTblIn, 1.5 s)
+const FIG_AQ_Q_HAND_MS     = 800;    // the first question's line over → the hand shows on the table's purple fish
+const FIG_AQ_PULSE_IDLE_MS = 12000;  // the second question: this long of complete stillness from the child → the three fish pulse
+const FIG_AQ_UP_MS         = 1000;   // after the second question the table rises a little (to 1373:1275's place) …
+const FIG_AQ_ROW_MS        = 900;    // … then its कुल row grows in under the last row
+/* [fig-t1n] a table fish's own small moves, on top of its CSS pop and hold: Web Animations on the separate scale / translate
+   properties, so they never restart or cut those. "press" = the options' tap (figOptTap: in 2 px at .96, out at 1.05, .5 s, its
+   curve), "no" = the wrong tap's wiggle (the reference's wgNo: 9 / 8 / 5.5 / 3 stage px, .4 s ease-in-out), "pulse" = the आगे
+   button's call (ctaPop .6 s, then ctaPulse 1.15 s from 1.2 s on, endless), "calm" = a pulse eases back to its own size (.2 s),
+   null = all of them stopped at once */
+function figT1Fx(f, kind){
+  if(!f || !f.animate) return;
+  const own = id => (f.getAnimations ? f.getAnimations() : []).filter(a => a.id === id);
+  if(kind === "press"){
+    const E = "cubic-bezier(.3,1.3,.5,1)";
+    f.animate([{ scale: "1", translate: "0px 0px", easing: E }, { offset: .25, scale: ".96", translate: "0px 2px", easing: E },
+      { offset: .6, scale: "1.05", translate: "0px 0px", easing: E }, { scale: "1", translate: "0px 0px" }], { duration: 500, id: "t1fx" });
+  } else if(kind === "no"){
+    const fs = parseFloat(getComputedStyle(f).getPropertyValue("--fig-s")) || 1, E = "ease-in-out";
+    const x = v => (v / fs).toFixed(3) + "px 0px";
+    f.animate([{ translate: x(0), easing: E }, { offset: .18, translate: x(-9), easing: E }, { offset: .38, translate: x(8), easing: E },
+      { offset: .6, translate: x(-5.5), easing: E }, { offset: .8, translate: x(3), easing: E }, { translate: x(0) }], { duration: 400, id: "t1fx" });
+  } else if(kind === "pulse"){
+    if(own("t1pulse").length) return;
+    if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // (the आगे button keeps still then too)
+    const P = "cubic-bezier(.34,1.3,.5,1)", Q = "cubic-bezier(.34,.62,.3,1)";
+    f.animate([{ scale: "1", easing: P }, { offset: .35, scale: "1.2", easing: P }, { offset: .6, scale: ".93", easing: P },
+      { offset: .8, scale: "1.05", easing: P }, { scale: "1" }], { duration: 600, id: "t1pulse" });
+    f.animate([{ scale: "1", easing: Q }, { offset: .3, scale: "1.1", easing: Q }, { offset: .58, scale: ".985", easing: Q }, { scale: "1" }],
+      { duration: 1150, delay: 1200, iterations: Infinity, id: "t1pulse" });
+  } else if(kind === "calm"){
+    const p = own("t1pulse"); if(!p.length) return;
+    const sc = parseFloat(getComputedStyle(f).scale) || 1;
+    p.forEach(a => a.cancel());
+    if(Math.abs(sc - 1) > .002) f.animate([{ scale: String(sc) }, { scale: "1" }], { duration: 200, easing: "ease-out", id: "t1fx" });
+  } else {
+    own("t1pulse").concat(own("t1fx")).forEach(a => a.cancel());
+  }
+}
 function figAquariumRun(wrap, slide){
   state.ownsAudio = true;
   setNavActive(false);
   $("navBtn").style.display = "none";   // no आगे on page 1 (mountSlide restores it for every other page)
-  const fishes = Array.from(wrap.querySelectorAll(".fig-aq-table:not(.t2) .fish"));   // yellow, pink, purple = top → bottom
-  const boxes  = Array.from(wrap.querySelectorAll(".fig-aq-table:not(.t2) .c-box"));
-  // the totals table: its fish (yellow, pink, purple) and its numbers (3, 2, 4, कुल)
-  const tFish = Array.from(wrap.querySelectorAll(".fig-aq-table.t2 .fish"));
-  const tNums = Array.from(wrap.querySelectorAll(".fig-aq-table.t2 .t-num p"));
+  const fishes = Array.from(wrap.querySelectorAll(".fig-aq-table .fish"));   // yellow, pink, purple = top → bottom
+  const boxes  = Array.from(wrap.querySelectorAll(".fig-aq-table .c-box:not(.b4)"));   // the three colours' boxes (b4: कुल's)
+  // [fig-t1n] the rows' white cells, on the fish's side (under the fish): a row answered turns the lesson's correct green there,
+  // and the second question's taps land on them
+  const sels = Array.from(wrap.querySelectorAll(".fig-aq-table .c-sel"));
   const aqFish = Array.from(wrap.querySelectorAll(".fig-aq-tank .aq-fish"));
-  const cellY = wrap.querySelector(".fig-aq-table:not(.t2) .c-y"), numY = wrap.querySelector(".fig-aq-table:not(.t2) .t-num.n1 p");
-  const cellP = wrap.querySelector(".fig-aq-table:not(.t2) .c-p"), numP = wrap.querySelector(".fig-aq-table:not(.t2) .t-num.n2 p");
-  const cellU = wrap.querySelector(".fig-aq-table:not(.t2) .c-u"), numU = wrap.querySelector(".fig-aq-table:not(.t2) .t-num.n3 p");
-  const qOpts = Array.from(wrap.querySelectorAll(".fig-q-opt"));   // the question's options: पीली, गुलाबी, बैंगनी (the right one)
-  const qHand = wrap.querySelector(".fig-q-hand");   // the reference's tapping hand
+  const cellY = wrap.querySelector(".fig-aq-table .c-y"), numY = wrap.querySelector(".fig-aq-table .t-num.n1 p");
+  const cellP = wrap.querySelector(".fig-aq-table .c-p"), numP = wrap.querySelector(".fig-aq-table .t-num.n2 p");
+  const cellU = wrap.querySelector(".fig-aq-table .c-u"), numU = wrap.querySelector(".fig-aq-table .t-num.n3 p");
+  const numK = wrap.querySelector(".fig-aq-table .t-num.n4 p");   // कुल's number (its row grows in for the totals)
+  // [fig-t1n] the totals run on this same table: its fish (yellow, pink, purple) and its numbers (3, 2, 4, कुल)
+  const tFish = fishes, tNums = [numY, numP, numU, numK];
+  const qHand = wrap.querySelector(".fig-q-hand");   // the reference's tapping hand ([fig-t1n] the first question's: on the table's purple fish)
   const qText = wrap.querySelector(".fig-q-text p");   // the question's line (the first question's, then the second's)
   const chip = wrap.closest(".tut-card") ? wrap.closest(".tut-card").querySelector(".tut-audio") : null;
   const seq = state.mountSeq;
@@ -8260,14 +8358,16 @@ function figAquariumRun(wrap, slide){
   wrap.addEventListener("pointerdown", e =>{ if(onFishDown) onFishDown(e); });
   const aqHand = wrap.querySelector(".fig-aq-hand");
   const aqHandOff = ()=>{ if(aqHand) aqHand.classList.remove("show"); };
-  const aqHandOn = f =>{
-    if(!aqHand || !f) return;
+  // a tapping hand, its fingertip on an element's middle (a purple fish in the aquarium; [fig-t1n] the table's purple fish)
+  const handOn = (h, f)=>{
+    if(!h || !f) return;
     const w = wrap.getBoundingClientRect(), k = (w.width / wrap.offsetWidth) || 1, r = f.getBoundingClientRect();
     const fs = parseFloat(getComputedStyle(wrap).getPropertyValue("--fig-s")) || 1;
     const x = (r.left + r.width / 2 - w.left) / k, y = (r.top + r.height / 2 - w.top) / k;
-    aqHand.style.left = (x - 34.2 / fs).toFixed(1) + "px"; aqHand.style.top = (y - 15.8 / fs).toFixed(1) + "px";
-    aqHand.classList.remove("show"); void aqHand.offsetWidth; aqHand.classList.add("show");   // its tap starts from its first beat
+    h.style.left = (x - 34.2 / fs).toFixed(1) + "px"; h.style.top = (y - 15.8 / fs).toFixed(1) + "px";
+    h.classList.remove("show"); void h.offsetWidth; h.classList.add("show");   // its tap starts from its first beat
   };
+  const aqHandOn = f => handOn(aqHand, f);
   const advance = ()=>{ if(advanced || seq !== state.mountSeq) return; advanced = true; completeSlide(true); };
   const restart = (el, c)=>{ if(!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
   const go = ()=>{
@@ -8275,28 +8375,23 @@ function figAquariumRun(wrap, slide){
     const live = ()=> my === run && seq === state.mountSeq;
     const busyChip = ()=>{ if(chip && live()) chip.classList.add("playing"); };   // greyed between the lines too
     let litAt = 0;
-    fishes.forEach(f => f.classList.remove("in", "yt", "rel"));
+    fishes.forEach(f =>{ f.classList.remove("in", "yt", "rel"); figT1Fx(f, null); });
     boxes.forEach(b => b.classList.remove("hl", "cue"));
+    sels.forEach(c => c.classList.remove("on"));
     aqFish.forEach(f => f.classList.remove("aq-hit"));
-    if(cellY) cellY.classList.remove("cue");
-    if(cellP) cellP.classList.remove("cue");
-    if(numY){ numY.textContent = ""; numY.classList.remove("pop", "yt", "hot", "calm", "rel"); numY.parentNode.classList.remove("blink"); }
-    if(numP){ numP.textContent = ""; numP.classList.remove("pop", "yt", "hot", "calm", "rel"); numP.parentNode.classList.remove("blink"); }
-    if(cellU) cellU.classList.remove("cue");
-    if(numU){ numU.textContent = ""; numU.classList.remove("pop", "yt", "hot", "calm", "rel"); numU.parentNode.classList.remove("blink"); }
+    [cellY, cellP, cellU].forEach(c =>{ if(c) c.classList.remove("cue"); });
+    [numY, numP, numU, numK].forEach(p =>{ if(!p) return; p.textContent = ""; p.classList.remove("pop", "yt", "hot", "calm", "rel", "now", "held");
+      p.parentNode.classList.remove("blink", "dim"); });
     onFishTap = null; tapReplay = null; onFishDown = null; aqHandOff();
     wrap.classList.remove("aq-tapping"); aqFish.forEach(f => f.classList.remove("aq-tap"));
     let purpleReached = false, mostReached = false, leastReached = false, totalReached = false;
-    // the question gone again (the first question's line back), and the aquarium back (it lands again) with its life and
-    // sound, if it had left; the first table back in place of the totals table (its numbers as written, कुल empty)
-    wrap.classList.remove("q-on", "aq-out", "q-out", "q-tapping", "tb-out", "tb2");
-    tFish.forEach(f => f.classList.remove("yt", "rel"));
-    tNums.forEach(p =>{ p.classList.remove("pop", "yt", "hot", "calm", "rel", "now", "held"); p.parentNode.classList.remove("blink", "dim"); });
-    if(tNums[3]) tNums[3].textContent = "";
+    // [fig-t1n] the page as it opens: the aquarium alone in the card's middle (landing again, with its life and tank sound, if
+    // it had left), the table not in yet, no question line, no कुल row
+    wrap.classList.remove("q-on", "q-out", "q-tapping", "aq-left", "aq-away", "aq-gone", "tb-in", "tb-mid", "tb-up", "tb-k");
     if(qText) qText.textContent = FIG_Q_MOST_HI;
-    qOpts.forEach(o =>{ o.classList.remove("in", "tap", "wg", "wg-rel"); o._wgTok = (o._wgTok || 0) + 1; });
     if(qHand) qHand.classList.remove("show");
-    if(aqGone){ aqGone = false; try{ figAqLife(wrap); }catch(e){ console.error("[fig-t1] aquarium life", e); } }
+    if(aqGone){ aqGone = false; wrap.classList.remove("aq-go"); void wrap.offsetWidth; wrap.classList.add("aq-go");
+      try{ figAqLife(wrap); }catch(e){ console.error("[fig-t1] aquarium life", e); } }
     wrap.querySelectorAll(".fig-aq-cue").forEach(c => c.remove());
     setSwMood("talk");
     // a small light from a counted fish to the yellow row's box, on a soft arc (in .fig-in's own px)
@@ -8489,24 +8584,26 @@ function figAquariumRun(wrap, slide){
         }, FIG_AQ_HOLD_MS);
       });
     };
-    // the question. 1. the aquarium leaves — its landing played backwards — with the whoosh, and the tank sound fades out
-    // and stops with it; the whole table stays where it is
+    // [fig-t1n] the question. 1. the aquarium slides off to the left, fading away as page 14's sweet-shop picture does, with the
+    // whoosh, and the tank sound fades out and stops with it; on the same clock the whole table moves to the card's middle
+    // (1373:861)
     const mostTurn = ()=>{
       if(!live()) return;
       mostReached = true;
       slideLater(()=>{ if(!live() || advanced || leastReached) return; run++; busy = false; stopAudio();   // if a clip stalls: the answer, then on
-        wrap.classList.add("q-on"); qOpts.forEach(o => o.classList.add("in")); if(qOpts[2]) qOpts[2].classList.add("tap");
+        wrap.classList.add("aq-away", "tb-mid", "q-on"); if(sels[2]) sels[2].classList.add("on");
         if(qHand) qHand.classList.remove("show");
         if(numU){ numU.textContent = String(FIG_AQ_PURPLE.length); numU.parentNode.classList.remove("blink"); }
         advance(); }, FIG_AQ_MOST_WATCH_MS);
       setSwMood("point");
       playSfxFile("sfx_aq_whoosh", FIG_AQ_WHOOSH_VOL);
-      wrap.classList.add("aq-out");
-      aqGone = true; figAqStop(FIG_AQ_OUT_MS);
-      slideLater(askMost, FIG_AQ_OUT_MS + FIG_AQ_ASK_MS);
+      wrap.classList.add("aq-away", "tb-mid");
+      aqGone = true; figAqStop(FIG_AQ_MOVE_MS);
+      slideLater(()=>{ if(live()) wrap.classList.add("aq-gone"); }, FIG_AQ_MOVE_MS + 100);   // faded out: put away (its fish stop moving)
+      slideLater(askMost, FIG_AQ_MOVE_MS + FIG_AQ_ASK_MS);
     };
-    // 2. in the aquarium's place the question's line rises in, whole, with the reference's text pop, as "आइए, देखें—किस रंग
-    // की मछलियाँ सबसे ज़्यादा हैं?" is said
+    // 2. above the table the question's line rises in, whole, with the reference's text pop, as "आइए, देखें—किस रंग की मछलियाँ
+    // सबसे ज़्यादा हैं?" is said
     const askMost = ()=>{
       if(!live()) return;
       wrap.classList.add("q-on");
@@ -8515,32 +8612,24 @@ function figAquariumRun(wrap, slide){
       play(audioFor(slide, "most_prompt"), ()=>{
         if(!live()) return;
         busyChip(); setSwMood("point");
-        slideLater(()=> showOpt(0, ()=> slideLater(handTap, FIG_AQ_HAND_IN_MS)), FIG_AQ_OPT_IN_MS);
+        slideLater(handTap, FIG_AQ_Q_HAND_MS);
       });
     };
-    // 3. its options pop in one by one, top to bottom, each with its pop (shown as its sound starts); then done()
-    const showOpt = (i, done)=>{
-      if(!live()) return;
-      if(i >= qOpts.length){ done(); return; }
-      const o = qOpts[i]; let shown = false;
-      const show = ()=>{ if(shown || !live()) return; shown = true; o.classList.add("in"); };
-      const a = playSfxFile("sfx_option_pop", FIG_AQ_OPT_POP_VOL);
-      if(a) a.addEventListener("playing", show, { once: true });
-      slideLater(show, 160);   // never wait on a slow or blocked sound
-      slideLater(()=> showOpt(i + 1, done), FIG_AQ_OPT_GAP_MS);
-    };
-    // 4. the reference's tapping hand shows on the right option (बैंगनी) and taps it once on its own 1.3 s beat: as its finger
-    // reaches the bottom (its ripples and sparks opening) the bubble pop sounds and the option presses in and bounces back in
-    // the lesson's correct colours; the finger lifts, and the hand is gone (shown and hidden at once, as the reference's is)
+    // a row answered: its white cell turns the lesson's correct green (the options' #CCF8D8 face, its #00B132 edge) and its fish
+    // presses in and bounces back (the options' own tap, on the fish)
+    const tapRow = k =>{ if(sels[k]) sels[k].classList.add("on"); figT1Fx(fishes[k], "press"); };
+    // 3. the reference's tapping hand shows on the table's purple fish and taps it once on its own 1.3 s beat: as its finger
+    // reaches the bottom (its ripples and sparks opening) the bubble pop sounds and the purple row is answered; the finger lifts,
+    // and the hand is gone (shown and hidden at once, as the reference's is)
     const handTap = ()=>{
       if(!live() || !qHand) return;
-      qHand.classList.add("show");   // its beat starts here (the CSS animations start as it shows)
+      handOn(qHand, fishes[2]);   // its beat starts here (the CSS animations start as it shows)
       slideLater(()=>{ if(live()) playSfxFile("sfx_tap_bubble_pop", FIG_AQ_TAP_POP_VOL); }, FIG_AQ_TAP_SFX_MS);
-      slideLater(()=>{ if(live() && qOpts[2]) qOpts[2].classList.add("tap"); }, FIG_AQ_TAP_AT_MS);
+      slideLater(()=>{ if(live()) tapRow(2); }, FIG_AQ_TAP_AT_MS);
       slideLater(()=>{ if(live()) qHand.classList.remove("show"); }, FIG_AQ_TAP_CYCLE_MS);
       slideLater(mostConclude, FIG_AQ_ANSWER_MS);
     };
-    // 5. "चार सबसे बड़ी संख्या है। इसलिए बैंगनी मछलियाँ सबसे ज़्यादा हैं।": the table's purple fish and its 4 pop and hold
+    // 4. "चार सबसे बड़ी संख्या है। इसलिए बैंगनी मछलियाँ सबसे ज़्यादा हैं।": the table's purple fish and its 4 pop and hold
     // again, exactly as before (the 4 turns the same orange as "चार" is said, and blinks till the line ends; then it is
     // navy again, still held; a beat; both let go); then the second question
     const mostConclude = ()=>{
@@ -8556,20 +8645,19 @@ function figAquariumRun(wrap, slide){
         }, FIG_AQ_HOLD_MS);
       });
     };
-    // the second question (Figma 1011:248). 1. the first question and its options leave together (their entrances played
-    // backwards); then, in the same place, the second's line comes in exactly as the first's did (rising in whole, with the
-    // reference's text pop) as "अब बताइए—किस रंग की मछलियाँ सबसे कम हैं? उस रंग की मछली पर टैप कीजिए।" is said, and its
-    // options pop in one by one with their pops, as the first's did
+    // [fig-t1n] the second question (1373:1069). 1. the first question's line leaves (its entrance played backwards) and the
+    // purple row's green with it; then, in the same place, the second's line comes in exactly as the first's did (rising in
+    // whole, with the reference's text pop) as "अब बताइए—किस रंग की मछलियाँ सबसे कम हैं? उस रंग की मछली पर टैप कीजिए।" is said
     let qOpen = false, qLock = false;
     const leastTurn = ()=>{
       if(!live()) return;
       leastReached = true;
       setSwMood("point");
       wrap.classList.add("q-out");
+      if(sels[2]) sels[2].classList.remove("on");
       slideLater(()=>{
         if(!live()) return;
         wrap.classList.remove("q-on", "q-out");
-        qOpts.forEach(o => o.classList.remove("in", "tap"));
         if(qText) qText.textContent = FIG_Q_LEAST_HI;
         void wrap.offsetWidth;
         slideLater(askLeast, FIG_AQ_ASK_MS);
@@ -8582,45 +8670,57 @@ function figAquariumRun(wrap, slide){
       setSwMood("talk");
       let asked = false;
       const next = ()=>{ if(asked || !live()) return; asked = true; busyChip(); setSwMood("point");
-        slideLater(()=> showOpt(0, ()=> slideLater(openLeast, FIG_AQ_LEAST_OPEN_MS)), FIG_AQ_OPT_IN_MS); };
+        slideLater(openLeast, FIG_AQ_LEAST_OPEN_MS); };
       play(audioFor(slide, "least_prompt"), next);
       slideLater(next, FIG_AQ_TAP_OPEN_MS + 3000);   // never wait on a stalled clip
     };
-    // 2. this time the child taps. A wrong option: the reference's wrong-answer sound and its wiggle (no tap is taken while
-    // that sound plays); the right one (गुलाबी): the same bubble pop as the first question's tap, and the option presses in
-    // and turns the same correct green. While the page waits, the 🔊 chip says the question's line again.
+    // 2. this time the child taps a fish in the table (its row's white cell takes the tap, the fish lying over it). A wrong fish:
+    // the reference's wrong-answer sound and its wiggle, on that fish only (no tap is taken while that sound plays); the right
+    // one (गुलाबी): the same bubble pop as the first question's tap, and its row answered as the purple row was. While the page
+    // waits, the 🔊 chip says the question's line again, and so do 7 s of stillness ([idle-ask]); 12 s of complete stillness from
+    // the child and the table's three fish pulse as the आगे button does, until the child's next tap
     const chipFreeQ = ()=>{ if(chip && live() && qOpen && !qLock && !isPlaying) chip.classList.remove("playing"); };
+    let pulsing = false;
+    const pulseOn  = ()=>{ if(pulsing) return; pulsing = true; fishes.forEach(f => figT1Fx(f, "pulse")); };
+    const pulseOff = ()=>{ if(!pulsing) return; pulsing = false; fishes.forEach(f => figT1Fx(f, "calm")); };
+    const idlePulse = ()=>{
+      let idle = 0, prev = performance.now(), seen = _lastInputT;
+      const tick = ()=>{
+        if(!live() || !qOpen){ pulseOff(); return; }
+        const now = performance.now(), dt = Math.min(300, now - prev); prev = now;
+        if(_lastInputT !== seen){ seen = _lastInputT; idle = 0; pulseOff(); } else idle += dt;   // any touch at all restarts the 12 s
+        if(idle >= FIG_AQ_PULSE_IDLE_MS) pulseOn();
+        slideLater(tick, 200);
+      };
+      slideLater(tick, 200);
+    };
     const openLeast = ()=>{
       if(qOpen || !live()) return;
       qOpen = true;
       wrap.classList.add("q-tapping");
-      onFishTap = e =>{
+      onFishDown = e =>{
         if(!qOpen || qLock || !live()) return;
-        const o = e.target && e.target.closest ? e.target.closest(".fig-q-opt.in") : null;
-        const k = qOpts.indexOf(o); if(k < 0) return;
-        if(k === FIG_Q_LEAST_RIGHT){ rightLeast(o); return; }
+        const c = e.target && e.target.closest ? e.target.closest(".c-sel") : null;
+        const k = sels.indexOf(c); if(k < 0) return;
+        pulseOff();
+        if(k === FIG_Q_LEAST_RIGHT){ rightLeast(k); return; }
         qLock = true; busyChip();
         playSfxFile("sfx_wrong_new", FIG_AQ_WRONG_VOL);
-        wrongSelect(o);
+        figT1Fx(fishes[k], "no");
         slideLater(()=>{ if(!live()) return; qLock = false; chipFreeQ(); }, FIG_AQ_WRONG_LOCK_MS);
       };
       tapReplay = ()=>{ if(!qLock && live()) play(audioFor(slide, "least_prompt"), ()=>{ if(live()) chipFreeQ(); }); };
       chipFreeQ();
       // [idle-ask] (2026-11-30) 7 s of complete stillness → the question again
       idleAsk(live, ()=> qOpen && !qLock, ()=>{ if(live()) play(audioFor(slide, "least_prompt"), ()=>{ if(live()) chipFreeQ(); }); });
+      idlePulse();
     };
-    // the reference's playWrongSelect: .wg (its .wg-wrong) for 640 ms, then .wg-rel for 260 ms; a new one restarts it
-    const wrongSelect = o =>{
-      const tok = o._wgTok = (o._wgTok || 0) + 1;
-      o.classList.remove("wg", "wg-rel"); void o.offsetWidth; o.classList.add("wg");
-      slideLater(()=>{ if(o._wgTok !== tok) return; o.classList.add("wg-rel"); o.classList.remove("wg");
-        slideLater(()=>{ if(o._wgTok === tok) o.classList.remove("wg-rel"); }, FIG_AQ_WG_REL_MS); }, FIG_AQ_WG_MS);
-    };
-    const rightLeast = o =>{
-      qOpen = false; onFishTap = null; tapReplay = null;
+    const rightLeast = k =>{
+      qOpen = false; onFishTap = null; onFishDown = null; tapReplay = null;
       wrap.classList.remove("q-tapping");
+      pulseOff();
       busyChip();
-      o.classList.add("tap");
+      tapRow(k);
       playSfxFile("sfx_tap_bubble_pop", FIG_AQ_TAP_POP_VOL);
       slideLater(()=>{ if(!live() || advanced || totalReached) return; run++; busy = false; stopAudio();   // if a clip stalls: the 2, then on
         if(numP){ numP.textContent = String(FIG_AQ_PINK.length); numP.parentNode.classList.remove("blink"); }
@@ -8643,30 +8743,28 @@ function figAquariumRun(wrap, slide){
         }, FIG_AQ_HOLD_MS);
       });
     };
-    // the totals. 1. the question and its options leave (their entrances backwards) as the table glides out (its entrance
-    // backwards); the aquarium lands back where it was, exactly as it first landed, with the exit's whoosh (timed so its
-    // peak meets the touch-down), and once it is down its life and tank sound start again; once the first table is gone the
-    // totals table (Figma 1011:469) glides in as the first one did
+    // [fig-t1n] the totals. 1. the question's line leaves (its entrance backwards) and the pink row's green with it; then the table
+    // rises a little to 1373:1275's place, and then its कुल row grows in under the last row (the table lengthening downward, the
+    // row revealed as its foot moves); the aquarium does not come back
     const totalTurn = ()=>{
       if(!live()) return;
       totalReached = true;
       slideLater(()=>{ if(!live() || advanced) return; run++; busy = false; stopAudio();   // if a clip stalls: the 9, then on
-        wrap.classList.add("tb-out", "tb2"); if(tNums[3]){ tNums[3].textContent = "9"; tNums[3].parentNode.classList.remove("blink", "dim"); }
+        wrap.classList.remove("q-on", "q-out"); wrap.classList.add("tb-up", "tb-k");
+        if(numK){ numK.textContent = "9"; numK.parentNode.classList.remove("blink", "dim"); }
         advance(); }, FIG_AQ_TOTAL_WATCH_MS);
       setSwMood("point");
-      wrap.classList.add("q-out", "tb-out");
-      slideLater(()=>{ if(live()) playSfxFile("sfx_aq_whoosh", FIG_AQ_WHOOSH_VOL); }, FIG_AQ_QOUT_MS - FIG_AQ_WHOOSH_LEAD_MS);
+      wrap.classList.add("q-out");
+      if(sels[1]) sels[1].classList.remove("on");
       slideLater(()=>{
         if(!live()) return;
-        wrap.classList.remove("q-on", "q-out");   // the question gone (at rest it is unseen)
-        qOpts.forEach(o => o.classList.remove("in", "tap", "wg", "wg-rel"));
-        aqFish.forEach(f => f.classList.remove("aq-hit"));   // the aquarium as it first came: no fish lit
-        wrap.classList.remove("aq-out");   // its landing again (figAqDrop)
-        slideLater(()=>{ if(!live()) return; aqGone = false; try{ figAqLife(wrap); }catch(e){ console.error("[fig-t1] aquarium life", e); } },
-          FIG_AQ_OUT_MS);   // down: its life and tank sound again
+        wrap.classList.remove("q-on", "q-out");   // the line gone (at rest it is unseen)
+        // the rows' numbers back to plain — to the eye they already are (navy, their own size) — so the totals' marks start clean
+        [numY, numP, numU].forEach(p =>{ if(p) p.classList.remove("pop", "yt", "hot", "calm", "rel", "now", "held"); });
+        wrap.classList.add("tb-up");
+        slideLater(()=>{ if(live()) wrap.classList.add("tb-k"); }, FIG_AQ_UP_MS);
+        slideLater(totalAsk, FIG_AQ_UP_MS + FIG_AQ_ROW_MS + FIG_AQ_TOTAL_ASK_MS);
       }, FIG_AQ_QOUT_MS);
-      slideLater(()=>{ if(live()) wrap.classList.add("tb2"); }, FIG_AQ_TBL_MS);
-      slideLater(totalAsk, FIG_AQ_TBL_MS * 2 + FIG_AQ_TOTAL_ASK_MS);
     };
     // a totals line: as each of its words is said, that row's fish pops and holds and its number (hold: true) just turns the
     // same orange and stays orange to the page's end; कुल's number (written then) pops and holds
@@ -8780,23 +8878,35 @@ function figAquariumRun(wrap, slide){
       voEl.addEventListener("playing", lightBoxes, { once: true });   // the glow starts with "चलो"
       slideLater(lightBoxes, 400);
     };
+    // [fig-t1n] the first line over: the aquarium glides left to its place as the empty table glides in exactly as it always has,
+    // the two on one clock (1373:447 → 1373:240); the table settled, its three fish pop in one by one with their bubbles, as before
+    const shiftIn = ()=>{
+      if(!live()) return;
+      wrap.classList.add("aq-left", "tb-in");
+      slideLater(()=>{
+        if(!live()) return;
+        fishes.forEach((f, i)=> slideLater(()=>{ if(live()) popFish(f, i + 1); }, FIG_AQ_FIRST_POP_MS + i * FIG_AQ_POP_GAP_MS));
+        slideLater(line2, FIG_AQ_FIRST_POP_MS + (fishes.length - 1) * FIG_AQ_POP_GAP_MS + FIG_AQ_LINE2_MS);
+      }, FIG_AQ_MOVE_MS);
+    };
     play(audioFor(slide, "narration_a"), ()=>{
       if(!live()) return;
-      if(chip) chip.classList.add("playing");   // the chip stays busy through the fish pops too
+      if(chip) chip.classList.add("playing");   // the chip stays busy through the glide and the fish pops too
       setSwMood("point");
-      fishes.forEach((f, i)=> slideLater(()=>{ if(live()) popFish(f, i + 1); }, FIG_AQ_FIRST_POP_MS + i * FIG_AQ_POP_GAP_MS));
-      slideLater(line2, FIG_AQ_FIRST_POP_MS + (fishes.length - 1) * FIG_AQ_POP_GAP_MS + FIG_AQ_LINE2_MS);
+      slideLater(shiftIn, FIG_AQ_SHIFT_MS);
     });
-    // watchdog: if a clip stalls without ending, show the fish (and the 3) and move on anyway — but never once the
+    // watchdog: if a clip stalls without ending, show the table, its fish (and the 3) and move on anyway — but never once the
     // child's turn has begun (from there the page waits for the taps, and its own watch covers the last line)
     slideLater(()=>{ if(!live() || advanced || purpleReached) return; run++; busy = false; stopAudio();
+      wrap.classList.add("aq-left", "tb-in");
       fishes.forEach(f => f.classList.add("in")); boxes.forEach(b => b.classList.remove("hl"));
       if(numY) numY.textContent = String(FIG_AQ_YELLOW.length); if(numP) numP.textContent = String(FIG_AQ_PINK.length);
       advance(); }, 70000);
   };
   state.replayAudio = ()=>{ if(tapReplay) tapReplay(); else if(!busy) go(); };
   // [fig-t1] the entrance: once its pictures are decoded (never more than 1.5s), the aquarium lands and starts living
-  // (fish, water, plants, the tank sound), the table glides in from the right — then the line starts (go)
+  // (fish, water, plants, the tank sound) — [fig-t1n] alone, in the card's middle (the table comes after the first line) —
+  // then the line starts (go)
   busy = true;
   let entered = false;
   const enter = ()=>{
