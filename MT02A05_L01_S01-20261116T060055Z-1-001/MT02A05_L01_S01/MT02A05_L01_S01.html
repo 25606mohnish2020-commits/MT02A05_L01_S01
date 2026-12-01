@@ -10353,7 +10353,7 @@ function figShelfRun(wrap, slide0){
   /* ---- pages 4 and 5: the balls, the teddies ---- */
   let P = null, A = null, count = 0, wrongs = 0, level = 0, mode3 = false, guideShown = false, qOpen = false, qLock = false, solved = false;
   const others = t => ["car", "ball", "teddy"].filter(k => k !== t);
-  const cap = ()=> mode3 ? P.n : FIG_SH_MAX;
+  const cap = ()=> mode3 ? P.n : P.n + 1;   // [t4-5btn] (2026-12-02) one past the answer: 7 balls / 5 teddies (was FIG_SH_MAX, 8)
   const canTap = ()=> !!P && qOpen && !qLock && !solved && live();
   const afterLine = ()=>{ if(live() && P && !solved && qOpen) setBusy(false); };
   // the dashed circles: the next place blinks (while the row takes smileys); the third wrong check's guide circles in every empty
@@ -10367,10 +10367,21 @@ function figShelfRun(wrap, slide0){
       if(next){ if(!d.classList.contains("next")) restart(d, "next"); } else d.classList.remove("next");
     });
   };
+  /* [t4-5btn] (2026-12-02) the − and + are no longer switched off (greyed) — they pop out (t3nBtnOut) and back in (t3nBtnIn) instead:
+     − only while the row has a smiley (never in the third wrong check's turn); + gone from the (answer + 1)th smiley — the 7th ball /
+     5th teddy (the third wrong check's turn: at the answer, as before) — and back only once the row is below the answer again (6 → 5,
+     4 → 3); the ✓ as before */
+  let plusGone = false;
+  const showBtn = (b, on)=>{
+    if(!b || on === b.classList.contains("in")) return;
+    if(on){ b.classList.remove("out", "off"); restart(b, "in"); }
+    else { b.classList.remove("in", "off"); restart(b, "out"); }
+  };
   const updateButtons = ()=>{
     if(!P) return;
-    bPlus.classList.toggle("off", count >= cap());
-    bMinus.classList.toggle("off", mode3 || count <= 0);
+    if(count >= cap()) plusGone = true; else if(count < P.n) plusGone = false;
+    showBtn(bPlus, !plusGone);
+    showBtn(bMinus, !mode3 && count > 0);
     bTick.classList.toggle("off", mode3 && count < P.n);
   };
   // [t2-5fb] (2026-12-02) the row at its answer (6 / 4 smileys): those toys and smileys softly lit; off as soon as the count changes
@@ -10389,7 +10400,7 @@ function figShelfRun(wrap, slide0){
   const startPart = ()=>{
     if(!live()) return;
     P = FIG_SH_PARTS[part]; A = FIG_SH_AT[P.toy];
-    count = 0; wrongs = 0; level = 0; mode3 = false; guideShown = false; qOpen = false; qLock = false; solved = false; matched = false;
+    count = 0; wrongs = 0; level = 0; mode3 = false; guideShown = false; qOpen = false; qLock = false; solved = false; matched = false; plusGone = false;
     wrap.classList.remove("row-ball", "row-teddy", "q-open"); wrap.classList.add("row-" + P.toy);
     setBusy(true);
     say("ask", [{ at: A.ask1, fn: ()=>{ toys[P.toy].forEach(t =>{ t.classList.remove("rel"); restart(t, "ph"); });
@@ -10401,12 +10412,11 @@ function figShelfRun(wrap, slide0){
         slideLater(buttonsIn, FIG_SH_BTN_IN_MS);
       });
   };
-  // 2. the − and + pop in together, shown as the supplied pop starts
+  // 2. the − and + pop in together, shown as the supplied pop starts ([t4-5btn] the + alone: the − comes with the first smiley)
   const buttonsIn = ()=>{
     if(!live()) return;
     let shown = false;
     const show = ()=>{ if(shown || !live()) return; shown = true;
-      [bMinus, bPlus].forEach(b =>{ b.classList.remove("out"); restart(b, "in"); });
       updateButtons(); };
     const a = figCbPlay("sfx_t12n_btn_in", FIG_SH_BTN_VOL);
     if(a) a.addEventListener("playing", show, { once: true });
@@ -10426,7 +10436,7 @@ function figShelfRun(wrap, slide0){
   };
   // + : a smiley into the row, the dashed circle on, the counted toy's number over it for a second; the first brings the ✓
   const plus = ()=>{
-    if(!canTap() || count >= cap()) return;
+    if(!canTap() || count >= cap() || plusGone) return;
     figCbPlay("sfx_t12n_plus", FIG_SH_PLUS_VOL);
     figShFx(bPlus, "press");
     const i = count++;
@@ -10527,7 +10537,7 @@ function figShelfRun(wrap, slide0){
     if(P.hintHold) letGo(); else unKey();
     markNext();   // (solved: no dashed circles any more)
     slideLater(()=>{ if(!live()) return;
-      [bMinus, bPlus].forEach(b =>{ b.classList.remove("in", "off"); restart(b, "out"); });
+      [bMinus, bPlus].forEach(b => showBtn(b, false));   // [t4-5btn] (one already gone stays gone)
       if(bTick.classList.contains("in")){ bTick.classList.remove("off"); bTick.classList.add("bye"); } }, FIG_SH_BTN_OUT_MS);
     const finish = ()=>{
       if(!live()) return;
@@ -10558,7 +10568,7 @@ function figShelfRun(wrap, slide0){
   wrap.addEventListener("pointerdown", e =>{
     if(!canTap()) return;
     const b = e.target && e.target.closest ? e.target.closest(".t3-btn, .t3-tick") : null;
-    if(!b || b.classList.contains("off")) return;
+    if(!b || b.classList.contains("off") || !b.classList.contains("in")) return;   // ([t4-5btn] never a button that is gone)
     if(b === bPlus) plus(); else if(b === bMinus) minus(); else if(b === bTick) check();
   });
   // the line the chip says again: the current instruction; 7 s of stillness say it too ([idle-ask])
