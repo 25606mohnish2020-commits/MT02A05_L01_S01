@@ -4770,6 +4770,48 @@ const voEl = new Audio(); voEl.preload = "auto";
    speakers' waves move only then */
 ["playing", "pause", "ended", "emptied", "abort", "error"].forEach(t => voEl.addEventListener(t, ()=>{
   document.body.classList.toggle("vo-on", t === "playing" && isVoClip(srcOf(voEl)) && !voEl.paused); }));
+/* ===== [vo-mute] BEGIN (2026-12-01) — TEMPORARY: to take it out, delete everything from this BEGIN line to the END line below.
+   A small round speaker button at the stage's top-right corner, on every page (cover, pages, transition screens, celebration). A tap
+   mutes every voice-over line (the vo_ clips on voEl); a second tap brings them back. A muted line still runs to its end silently, so
+   every timing, gate, hand, highlight and page change goes on exactly as before. Sound effects and music are untouched. Taps on the
+   button are caught here, before any of the lesson's own listeners (the vo-lock, the cover's tap-anywhere, the 7 s stillness count),
+   so they never count as a tap on the lesson. Not remembered across a reload. */
+const VO_MUTE = { on: false };
+(function(){
+  const fix = ()=>{ voEl.muted = VO_MUTE.on && isVoClip(srcOf(voEl)); };
+  const vp = voEl.play; voEl.play = function(){ fix(); return vp.apply(this, arguments); };
+  const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9h3.6L12 5v14l-4.9-4H3.5z" fill="currentColor"/>'
+    + '<path class="vm-wv" d="M15.3 8.6a4.8 4.8 0 0 1 0 6.8M17.9 6.1a8.4 8.4 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+    + '<path class="vm-x" d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>';
+  const CSS = '#voMute{position:absolute;top:calc(6px*var(--scale,1));right:calc(8px*var(--scale,1));z-index:100001;'
+    + 'width:max(28px,calc(38px*var(--scale,1)));height:max(28px,calc(38px*var(--scale,1)));padding:0;margin:0;border:2px solid #fff;border-radius:50%;'
+    + 'background:rgba(255,255,255,.94);color:#12306B;box-shadow:0 2px 6px rgba(0,0,0,.28);cursor:pointer;display:flex;align-items:center;justify-content:center;'
+    + 'touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .15s;}'
+    + '#voMute:active{transform:scale(.9);}#voMute svg{width:64%;height:64%;display:block;}'
+    + '#voMute .vm-x{display:none;}#voMute.is-muted{background:#E5484D;color:#fff;}#voMute.is-muted .vm-x{display:inline;}#voMute.is-muted .vm-wv{display:none;}'
+    + 'body:not(.loaded) #voMute{visibility:hidden;}';
+  let btn = null;
+  const paint = ()=>{ if(!btn) return;
+    btn.classList.toggle("is-muted", VO_MUTE.on); btn.setAttribute("aria-pressed", VO_MUTE.on ? "true" : "false");
+    btn.title = VO_MUTE.on ? "Voice-over muted (tap to turn it back on)" : "Mute voice-over"; btn.setAttribute("aria-label", btn.title); };
+  const toggle = ()=>{ VO_MUTE.on = !VO_MUTE.on; fix(); paint(); };
+  const mount = ()=>{
+    if(document.getElementById("voMute")) return;
+    const host = document.querySelector(".stage-wrap"); if(!host) return;
+    const st = document.createElement("style"); st.id = "voMuteCss"; st.textContent = CSS; document.head.appendChild(st);
+    btn = document.createElement("button"); btn.id = "voMute"; btn.type = "button"; btn.innerHTML = ICON;
+    host.appendChild(btn); paint();
+  };
+  ["pointerdown", "pointerup", "mousedown", "mouseup", "click", "dblclick", "touchstart", "touchend", "contextmenu"].forEach(type =>
+    window.addEventListener(type, e =>{
+      const t = e.target; if(!btn || !t || !t.closest || !t.closest("#voMute")) return;
+      e.stopImmediatePropagation();
+      if(type === "click") toggle();
+    }, { capture: true, passive: false }));
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+  window.__voMute = { get on(){ return VO_MUTE.on; }, toggle };   // (QA)
+})();
+/* ===== [vo-mute] END ===== */
 /* [vo-lock] (2026-11-30) while a line of the voice is sounding nothing on the screen takes a tap (the dev navigator excepted); every touch
    is still noted (_lastInputT) for the 7 s stillness rules */
 let _lastInputT = 0;
