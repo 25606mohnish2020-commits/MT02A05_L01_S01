@@ -2391,6 +2391,10 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-t12.t3n.from-t2 .t3-cb{opacity:1;translate:356.0025px 0;}
 .fig-t12.t3n.from-t2.s3-slide .t3-cb{animation:t3nCbLeft 1.5s cubic-bezier(.22,.61,.36,1) both;}
 @keyframes t3nCbLeft{from{translate:356.0025px 0;}to{translate:0 0;}}
+/* [t2-t3b] (2026-12-02) the table and its title move parallel with the cupboard: the same 356.0025 px from the right, the same 1.5 s and
+   curve (as one), fading in over the first 60 % as figAqTblIn does (it starts on the screen's right part) — not figAqTblIn's own 180 px */
+.fig-t12.t3n.from-t2.s3-tbl .t3-tw{animation:t3nTwLeft 1.5s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes t3nTwLeft{0%{opacity:0;transform:translateX(356.0025px);}60%{opacity:1;}100%{opacity:1;transform:none;}}
 /* the floor shadow: page 2 has it under the cupboard, page 3 over its feet (1404:2665) — so a copy under the cupboard (.t3-sh-u, page
    2's) starts it and hands over to page 3's own during the glide (one fades out as the other fades in), so the feet never darken at once */
 .fig-t12.t3n .t3-sh-u{left:42.836px;top:504px;width:477px;height:80px;max-width:none;opacity:0;}
