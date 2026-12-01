@@ -1813,8 +1813,9 @@ body.vo-speaking .tut-card.fig-aq .tut-audio{filter:none;}
    3. the table's header is navy across (1373:429 #002F76, "संख्या" 1373:431 white) with a white 3 px divider over it all
       (1373:446 "Vector 19": 169,-3, 93 tall, in the table's padding px);
    4. after the purple count the aquarium slides off to the left, fading away as page 14's sweet-shop picture does (g7PicFade, on
-      the same clock), as the table moves to the card's middle (1373:861: frame 497,220 = .fig-in 389,102 — its clip's .fig-aq-cin,
-      .t1-tbm, carries the moves) and the question's line rises in above it (1373:1068: Baloo 2 ExtraBold 45, centred at 532.5,54);
+      the same clock), as the table moves straight left with it to the card's middle; only then does the table settle a little
+      down to its place (1373:861: frame 497,220 = .fig-in 389,102 — its clip's .fig-aq-cin, .t1-tbm, carries the moves), and the
+      question's line rises in above it (1373:1068: Baloo 2 ExtraBold 45, centred at 532.5,54);
    5. the answers are tapped on the table's own fish: each row's white cell (.c-sel: under the fish, inside the grid lines) takes
       the second question's taps, and a row answered turns the lesson's correct green there (the options' #CCF8D8 face with its
       #00B132 edge, inside the cell);
@@ -1830,8 +1831,11 @@ body.vo-speaking .tut-card.fig-aq .tut-audio{filter:none;}
 .fig-in.t1n .fig-vl.v6{display:none;}   /* 1373:422 lies wholly under the table's opaque header (as 989:598 did): it never shows */
 .fig-in.t1n.aq-go .fig-aq-table{animation:none;}   /* the table no longer comes with the landing … */
 .fig-in.t1n.aq-go.tb-in .fig-aq-table{animation:figAqTblIn 1.5s cubic-bezier(.22,.61,.36,1) both;}   /* … but with the aquarium's glide */
-.fig-in.t1n.tb-mid .t1-tbm{animation:t1TbMid 1.5s cubic-bezier(.22,.61,.36,1) both;}
-@keyframes t1TbMid{from{translate:0 0;}to{translate:-360px 46px;}}   /* .fig-in 749,56 → 389,102 */
+/* (2026-12-01 b) the move to the middle in two steps: straight left with the aquarium (its 1.5 s, its curve), then — once there —
+   a little down to the frame's place (.7 s, eased in and out: it starts from rest as the first step ends at rest) */
+.fig-in.t1n.tb-mid .t1-tbm{animation:t1TbMid 1.5s cubic-bezier(.22,.61,.36,1) both,t1TbDown .7s cubic-bezier(.4,0,.2,1) 1.5s forwards;}
+@keyframes t1TbMid{from{translate:0 0;}to{translate:-360px 0;}}            /* .fig-in 749,56 → 389,56 */
+@keyframes t1TbDown{from{translate:-360px 0;}to{translate:-360px 46px;}}   /* → 389,102 */
 .fig-in.t1n.tb-mid.tb-up .t1-tbm{animation:t1TbUp 1s cubic-bezier(.22,.61,.36,1) both;}
 @keyframes t1TbUp{from{translate:-360px 46px;}to{translate:-360px -36px;}}   /* → 389,20 */
 .fig-in.t1n .fig-aq-table .c-head-n{background:#002F76;}                                                         /* 1373:429 */
@@ -4841,16 +4845,18 @@ function voSounding(){ return isPlaying && currentAudio === voEl && isVoClip(src
     e.stopImmediatePropagation(); if(e.cancelable) e.preventDefault();
   }, { capture: true, passive: false }));
 /* [idle-ask] (2026-11-30) an MCQ page waiting for its answer: 7 s of complete stillness from the child (no tap anywhere, no line
-   sounding) and its question is said again; the 7 s count afresh from that line's end and from any tap */
+   sounding) and its question is said again; the 7 s count afresh from that line's end and from any tap. (A page may pass its own
+   wait: page 1's second question waits 12 s — [fig-t1n].) */
 const IDLE_ASK_MS = 7000;
-function idleAsk(live, isOpen, ask){
+function idleAsk(live, isOpen, ask, waitMs){
+  const wait = waitMs || IDLE_ASK_MS;
   let idle = 0, prev = performance.now(), seen = _lastInputT;
   const tick = ()=>{
     if(!live()) return;
     const now = performance.now(), dt = Math.min(300, now - prev); prev = now;
     if(_lastInputT !== seen){ seen = _lastInputT; idle = 0; }
     if(!isOpen() || isPlaying) idle = 0; else idle += dt;
-    if(idle >= IDLE_ASK_MS){ idle = 0; ask(); }
+    if(idle >= wait){ idle = 0; ask(); }
     setTimeout(tick, 200);
   };
   setTimeout(tick, 200);
@@ -8070,8 +8076,8 @@ window.addEventListener("load", ()=> setTimeout(()=>{
         said the 4 turns T0B's orange and blinks till the line ends; then it is navy again, still held; a beat; both let go
     10. [fig-t1n] the aquarium slides off to the left, fading away as page 14's sweet-shop picture does (1.5 s), with the whoosh
         (sfx_aq_whoosh = the supplied floraphonic-underwater-movement-whoosh-1, its lead-in silence trimmed), and the tank sound
-        fades out and stops with it (its life stops too); on the same clock the whole completed table moves to the card's
-        middle (1373:861)
+        fades out and stops with it (its life stops too); on the same clock the whole completed table moves straight left to
+        the card's middle, and only then settles a little down (.7 s) to its place (1373:861)
     11. above the table the question's line "किस रंग की मछलियाँ सबसे ज़्यादा हैं?" (1373:1068) rises in whole, at once, with the
         reference's (hi02h12l01s01) text-appearing sound (its sfxPopSoft: _tone 720 Hz sine, .10 s, .07), as "आइए, देखें—किस रंग
         की मछलियाँ सबसे ज़्यादा हैं?" is said (vo_t1_most_prompt — the same voice, joined from its own clips: आ (vo_pt_practice's
@@ -8093,9 +8099,9 @@ window.addEventListener("load", ()=> setTimeout(()=>{
     15. the child taps a fish in the table (its row's white cell takes the tap): a wrong one gets the reference's
         (hi02h12l01s01) wrong-answer sound (sfx_wrong_new, its own file, at its .85) and its wiggle (wgNo .4 s; no colour
         change) on that fish only, as often as it is tapped; the right one (गुलाबी) gets the first question's bubble pop, the
-        fish's press and its row's correct green, and then — while the page waits, 7 s of stillness say the question again
-        ([idle-ask]) and 12 s of complete stillness from the child set the table's three fish pulsing as the आगे button does,
-        until the child's next tap —
+        fish's press and its row's correct green, and then — while the page waits, 12 s of complete stillness from the child
+        (no tap anywhere, no line sounding) say the question again ([idle-ask], waiting 12 s here) and, as its line starts,
+        set the table's three fish pulsing as the cover's play button does (its idle pulse), until the child's next touch —
     16. "शाबाश! दो सबसे छोटी संख्या है। इसलिए गुलाबी मछलियाँ सबसे कम हैं।" (vo_t1_least_conclude = vo_correct_read's शाबाश! +
         vo_t7_story): the table's pink fish and its 2 pop and hold, the 2 the same orange from "दो", blinking till the line
         ends; navy again; a beat; both let go (the line is said once only — no recap)
@@ -8291,15 +8297,18 @@ const FIG_AQ_TOTAL_WATCH_MS = 45000;  // from the question's exit: if a clip sta
 /* [fig-t1n] (2026-12-01) the new frames' moves (1373:447 → 1373:240 → 1373:861 → 1373:1069 → 1373:1275) */
 const FIG_AQ_SHIFT_MS      = 250;    // the first line's end → the aquarium glides left as the empty table glides in
 const FIG_AQ_MOVE_MS       = 1500;   // every glide of the aquarium and of the table: page 1's table clock (figAqTblIn, 1.5 s)
+const FIG_AQ_DOWN_MS       = 700;    // the table at the card's middle → it settles a little down to 1373:861's place (CSS t1TbDown)
 const FIG_AQ_Q_HAND_MS     = 800;    // the first question's line over → the hand shows on the table's purple fish
-const FIG_AQ_PULSE_IDLE_MS = 12000;  // the second question: this long of complete stillness from the child → the three fish pulse
+const FIG_AQ_PULSE_IDLE_MS = 12000;  // the second question: this long of complete stillness from the child → its line again, and
+                                     // with it the three fish pulse ([idle-ask]'s wait here, not 7 s)
 const FIG_AQ_UP_MS         = 1000;   // after the second question the table rises a little (to 1373:1275's place) …
 const FIG_AQ_ROW_MS        = 900;    // … then its कुल row grows in under the last row
 /* [fig-t1n] a table fish's own small moves, on top of its CSS pop and hold: Web Animations on the separate scale / translate
    properties, so they never restart or cut those. "press" = the options' tap (figOptTap: in 2 px at .96, out at 1.05, .5 s, its
-   curve), "no" = the wrong tap's wiggle (the reference's wgNo: 9 / 8 / 5.5 / 3 stage px, .4 s ease-in-out), "pulse" = the आगे
-   button's call (ctaPop .6 s, then ctaPulse 1.15 s from 1.2 s on, endless), "calm" = a pulse eases back to its own size (.2 s),
-   null = all of them stopped at once */
+   curve), "no" = the wrong tap's wiggle (the reference's wgNo: 9 / 8 / 5.5 / 3 stage px, .4 s ease-in-out), "pulse" = the
+   cover's play button's idle pulse (2026-12-01 b; was the आगे button's ctaPop + ctaPulse): sgPlayPulse — 1.15 s, its curve,
+   endless, from its first beat, about the fish's middle as the button's is about its own — "calm" = a pulse eases back to its
+   own size (.2 s), null = all of them stopped at once */
 function figT1Fx(f, kind){
   if(!f || !f.animate) return;
   const own = id => (f.getAnimations ? f.getAnimations() : []).filter(a => a.id === id);
@@ -8314,12 +8323,10 @@ function figT1Fx(f, kind){
       { offset: .6, translate: x(-5.5), easing: E }, { offset: .8, translate: x(3), easing: E }, { translate: x(0) }], { duration: 400, id: "t1fx" });
   } else if(kind === "pulse"){
     if(own("t1pulse").length) return;
-    if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // (the आगे button keeps still then too)
-    const P = "cubic-bezier(.34,1.3,.5,1)", Q = "cubic-bezier(.34,.62,.3,1)";
-    f.animate([{ scale: "1", easing: P }, { offset: .35, scale: "1.2", easing: P }, { offset: .6, scale: ".93", easing: P },
-      { offset: .8, scale: "1.05", easing: P }, { scale: "1" }], { duration: 600, id: "t1pulse" });
+    if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // (the play button keeps still then too)
+    const Q = "cubic-bezier(.34,.62,.3,1)";
     f.animate([{ scale: "1", easing: Q }, { offset: .3, scale: "1.1", easing: Q }, { offset: .58, scale: ".985", easing: Q }, { scale: "1" }],
-      { duration: 1150, delay: 1200, iterations: Infinity, id: "t1pulse" });
+      { duration: 1150, iterations: Infinity, id: "t1pulse" });
   } else if(kind === "calm"){
     const p = own("t1pulse"); if(!p.length) return;
     const sc = parseFloat(getComputedStyle(f).scale) || 1;
@@ -8585,8 +8592,8 @@ function figAquariumRun(wrap, slide){
       });
     };
     // [fig-t1n] the question. 1. the aquarium slides off to the left, fading away as page 14's sweet-shop picture does, with the
-    // whoosh, and the tank sound fades out and stops with it; on the same clock the whole table moves to the card's middle
-    // (1373:861)
+    // whoosh, and the tank sound fades out and stops with it; on the same clock the whole table moves straight left to the card's
+    // middle, and only then settles a little down to its place (1373:861; both steps in the CSS, .tb-mid)
     const mostTurn = ()=>{
       if(!live()) return;
       mostReached = true;
@@ -8600,7 +8607,7 @@ function figAquariumRun(wrap, slide){
       wrap.classList.add("aq-away", "tb-mid");
       aqGone = true; figAqStop(FIG_AQ_MOVE_MS);
       slideLater(()=>{ if(live()) wrap.classList.add("aq-gone"); }, FIG_AQ_MOVE_MS + 100);   // faded out: put away (its fish stop moving)
-      slideLater(askMost, FIG_AQ_MOVE_MS + FIG_AQ_ASK_MS);
+      slideLater(askMost, FIG_AQ_MOVE_MS + FIG_AQ_DOWN_MS + FIG_AQ_ASK_MS);   // the table settled → the question
     };
     // 2. above the table the question's line rises in, whole, with the reference's text pop, as "आइए, देखें—किस रंग की मछलियाँ
     // सबसे ज़्यादा हैं?" is said
@@ -8677,22 +8684,32 @@ function figAquariumRun(wrap, slide){
     // 2. this time the child taps a fish in the table (its row's white cell takes the tap, the fish lying over it). A wrong fish:
     // the reference's wrong-answer sound and its wiggle, on that fish only (no tap is taken while that sound plays); the right
     // one (गुलाबी): the same bubble pop as the first question's tap, and its row answered as the purple row was. While the page
-    // waits, the 🔊 chip says the question's line again, and so do 7 s of stillness ([idle-ask]); 12 s of complete stillness from
-    // the child and the table's three fish pulse as the आगे button does, until the child's next tap
+    // waits, the 🔊 chip says the question's line again; and (2026-12-01 b) 12 s of complete stillness from the child (no tap
+    // anywhere, no line sounding: [idle-ask] waiting 12 s here, not 7 s) say it again too, the table's three fish starting to
+    // pulse as the line starts — the cover's play button's idle pulse — until the child's next touch
     const chipFreeQ = ()=>{ if(chip && live() && qOpen && !qLock && !isPlaying) chip.classList.remove("playing"); };
     let pulsing = false;
     const pulseOn  = ()=>{ if(pulsing) return; pulsing = true; fishes.forEach(f => figT1Fx(f, "pulse")); };
     const pulseOff = ()=>{ if(!pulsing) return; pulsing = false; fishes.forEach(f => figT1Fx(f, "calm")); };
-    const idlePulse = ()=>{
-      let idle = 0, prev = performance.now(), seen = _lastInputT;
+    const pulseWatch = ()=>{   // any touch at all: the fish calm down (and [idle-ask]'s 12 s count afresh)
+      let seen = _lastInputT;
       const tick = ()=>{
         if(!live() || !qOpen){ pulseOff(); return; }
-        const now = performance.now(), dt = Math.min(300, now - prev); prev = now;
-        if(_lastInputT !== seen){ seen = _lastInputT; idle = 0; pulseOff(); } else idle += dt;   // any touch at all restarts the 12 s
-        if(idle >= FIG_AQ_PULSE_IDLE_MS) pulseOn();
+        if(_lastInputT !== seen){ seen = _lastInputT; pulseOff(); }
         slideLater(tick, 200);
       };
       slideLater(tick, 200);
+    };
+    // the 12 s call: the question's line again, the fish pulsing from the moment it sounds (the voice's "playing"; should it never
+    // start, 1.2 s on anyway); a touch in between and they keep still
+    const askAgain = ()=>{
+      if(!live()) return;
+      const t0 = _lastInputT; let on = false;
+      const start = ()=>{ if(on) return; on = true; voEl.removeEventListener("playing", start);
+        if(live() && qOpen && _lastInputT === t0) pulseOn(); };
+      voEl.addEventListener("playing", start);
+      slideLater(start, 1200);
+      play(audioFor(slide, "least_prompt"), ()=>{ if(live()) chipFreeQ(); });
     };
     const openLeast = ()=>{
       if(qOpen || !live()) return;
@@ -8711,9 +8728,9 @@ function figAquariumRun(wrap, slide){
       };
       tapReplay = ()=>{ if(!qLock && live()) play(audioFor(slide, "least_prompt"), ()=>{ if(live()) chipFreeQ(); }); };
       chipFreeQ();
-      // [idle-ask] (2026-11-30) 7 s of complete stillness → the question again
-      idleAsk(live, ()=> qOpen && !qLock, ()=>{ if(live()) play(audioFor(slide, "least_prompt"), ()=>{ if(live()) chipFreeQ(); }); });
-      idlePulse();
+      // [idle-ask] (2026-11-30) complete stillness → the question again: (2026-12-01 b) here after 12 s, not 7 s, the fish pulsing with it
+      idleAsk(live, ()=> qOpen && !qLock, askAgain, FIG_AQ_PULSE_IDLE_MS);
+      pulseWatch();
     };
     const rightLeast = k =>{
       qOpen = false; onFishTap = null; onFishDown = null; tapReplay = null;
