@@ -2430,7 +2430,7 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .t3-tbl .row > *{position:absolute;display:block;max-width:none;}
 .t3-tbl .ic{object-fit:cover;}
 .t3-tbl .ic-ball{left:-11px;top:204px;width:102px;height:68px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.25));}   /* 1404:2675 (its shadow follows its outline) */
-.t3-tbl .ic-car{left:-3px;top:97px;width:122px;height:61px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25));}      /* 1404:2676 */
+.t3-tbl .ic-car{left:-20px;top:93px;width:122px;height:61px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25));}     /* 1387:2122 ([t3-5c] 2026-12-02: 1387:1892's place -17,96; was 1404:2676's 0,100) */
 .t3-tbl .ic-teddy{left:4px;top:323px;width:74px;height:73px;}                                                  /* 1404:2695 */
 .t3-tbl .th{top:39.5px;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;line-height:0;text-align:center;
   white-space:nowrap;font-family:'Fig Baloo 2 T11H','Baloo 2',var(--font-hi);font-weight:600;font-size:28px;color:#FFFFFF;}
@@ -2545,6 +2545,7 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-t12.t3n .t3-btn.plus{left:1055px;}
 .fig-t12.t3n.row-ball .t3-btn{top:337px;}
 .fig-t12.t3n.row-teddy .t3-btn{top:448px;}
+.fig-t12.t3n.row-car .t3-btn{top:225px;}   /* [t3-5c] (2026-12-02) page 3's car row (1387:1892 re-sent: 1392:2393 / 2394 at 645 / 1055, 225) */
 .t3-btn img, .t3-tick img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;object-fit:cover;pointer-events:none;}
 .t3-btn img{filter:drop-shadow(0 3px 2px rgba(0,0,0,.2));}
 .fig-t12.t3n .t3-btn.in{opacity:1;transform:none;animation:t3nBtnIn .5s cubic-bezier(.2,.7,.3,1) both;}
@@ -2559,6 +2560,7 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-t12.t3n .t3-tick{left:1167px;width:69px;height:68px;opacity:0;transform:scale(.3);pointer-events:none;z-index:5;transition:filter .3s ease;}
 .fig-t12.t3n.row-ball .t3-tick{top:346px;}
 .fig-t12.t3n.row-teddy .t3-tick{top:457px;}
+.fig-t12.t3n.row-car .t3-tick{top:234px;}   /* [t3-5c] (the ✓ 9 px under the buttons' top, as on the ball and teddy rows) */
 .t3-tick img{filter:drop-shadow(0 2px 1px rgba(0,0,0,.3));}
 .fig-t12.t3n .t3-tick.in{opacity:1;transform:none;animation:t3nTickIn .45s cubic-bezier(.2,.7,.3,1) both;}
 @keyframes t3nTickIn{0%{opacity:0;transform:scale(.3);}50%{opacity:1;transform:scale(1.15);}75%{transform:scale(.95);}100%{opacity:1;transform:none;}}
@@ -2566,6 +2568,22 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 @keyframes t3nTickBye{from{opacity:1;transform:scale(1);}to{opacity:0;transform:scale(.4);}}
 /* the reference's tapping hand (page 1's), on the + — its place set by the run (its fingertip on the button's middle) */
 .fig-t12.t3n .fig-q-hand{z-index:7;}
+/* [t3-5c] (2026-12-02) page 3's car row filled with the buttons: the hand stays on the + and its taps are driven one by one (.drive:
+   its own loop off; .tap: one beat of its own keyframes, --tap-d long, --tap-dl in) so its finger is down as each smiley comes;
+   .glide: it moves over to the ✓ */
+.fig-t12.t3n .fig-q-hand.glide{transition:left .55s cubic-bezier(.45,0,.2,1),top .55s cubic-bezier(.45,0,.2,1);}
+.fig-t12.t3n .fig-q-hand.drive .nh-img, .fig-t12.t3n .fig-q-hand.drive .nh-tapfx i{animation:none;}
+.fig-t12.t3n .fig-q-hand.drive.tap .nh-img{animation:nhTapNew var(--tap-d,1.3s) ease-in-out var(--tap-dl,0s) 1 both;}
+.fig-t12.t3n .fig-q-hand.drive.tap .nh-tapfx .fx-ro{animation:nhRippleOuter var(--tap-d,1.3s) ease-out var(--tap-dl,0s) 1 both;}
+.fig-t12.t3n .fig-q-hand.drive.tap .nh-tapfx .fx-ri{animation:nhRippleInner var(--tap-d,1.3s) ease-out var(--tap-dl,0s) 1 both;}
+.fig-t12.t3n .fig-q-hand.drive.tap .nh-tapfx .fx-sp{animation:nhSparkPop var(--tap-d,1.3s) ease-out var(--tap-dl,0s) 1 both;}
+/* [t3-5c] the buttons' pulses, on the picture inside (so the button's own pop, press and wiggle are never cut), on a steady beat
+   until the child acts: .gp = guided (the balls' + until the 6th smiley; after the 2nd wrong check the + or the −; in the 3rd's
+   turn its one button, then the ✓ at the answer); .np = the 12 s stillness nudge (very slight, as before) */
+.fig-t12.t3n .t3-btn.np img, .fig-t12.t3n .t3-tick.np img{animation:t3nBtnPulseS .9s ease-in-out infinite;}
+.fig-t12.t3n .t3-btn.gp img, .fig-t12.t3n .t3-tick.gp img{animation:t3nBtnPulse .9s ease-in-out infinite;}
+@keyframes t3nBtnPulseS{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+@keyframes t3nBtnPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
 /* page 5's completion line (vo_t13_done): the finished table lit round its edge and every face in it pulsing once (page 5's) */
 .fig-t12.t3n.t13-done .t3-tbl{animation:t13DoneOn .6s cubic-bezier(.2,.8,.3,1) both;}
 .fig-t12.t3n.t13-done.t13-drel .t3-tbl{animation:t13DoneOff .5s ease-in-out both;}
@@ -3846,7 +3864,9 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
         "howto": "vo_t12n_howto",
         "retry": "vo_t12n_retry",
         "glow_hint": "vo_t12n_hint",
-        "show_right": "vo_t12n_show",
+        "less": "vo_sm_less",
+        "more": "vo_sm_more",
+        "show_right": "vo_t12n_count",
         "praise": "vo_t12_correct"
       },
       "data": {
@@ -3867,6 +3887,8 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
         "ask": "vo_t13n_ask",
         "retry": "vo_t13n_retry",
         "glow_hint": "vo_t13n_hint",
+        "less": "vo_sm_less",
+        "more": "vo_sm_more",
         "show_right": "vo_t13n_show",
         "praise": "vo_t13_correct",
         "done": "vo_t13_done"
@@ -4541,6 +4563,9 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_t13n_retry": "assets/Audio/vo_t13n_retry.mp3",
       "vo_t13n_hint": "assets/Audio/vo_t13n_hint.mp3",
       "vo_t13n_show": "assets/Audio/vo_t13n_show.mp3",
+      "vo_sm_less": "assets/Audio/vo_sm_less.mp3",
+      "vo_sm_more": "assets/Audio/vo_sm_more.mp3",
+      "vo_t12n_count": "assets/Audio/vo_t12n_count.mp3",
       "vo_t14_ready": "assets/Audio/vo_t14_ready.mp3",
       "vo_t14_ask": "assets/Audio/vo_t14_ask.mp3",
       "vo_t14_retry": "assets/Audio/vo_t14_retry.mp3",
@@ -4738,6 +4763,9 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_t13n_retry": "टेडी की पंक्ति में कितने स्माइली आएँगे? सही संख्या दर्ज कीजिए।",
       "vo_t13n_hint": "चमकते हुए टेडी गिनिए, हर टेडी के लिए एक स्माइली दर्ज कीजिए।",
       "vo_t13n_show": "चार टेडी के लिए चार स्माइली। चार स्माइली दर्ज कीजिए।",
+      "vo_sm_less": "स्माइली की संख्या कम है।",
+      "vo_sm_more": "स्माइली की संख्या ज़्यादा है।",
+      "vo_t12n_count": "गेंदों की संख्या छह है।",
       "vo_t14_ready": "चित्रलेख तैयार है! अब इसे देखकर कुछ सवालों के जवाब दीजिए।",
       "vo_t14_ask": "चित्रलेख में कौन-से खिलौने सबसे ज़्यादा हैं? सही चित्र पर टैप कीजिए।",
       "vo_t14_retry": "फिर से कोशिश कीजिए। चित्रलेख में कौन-से खिलौने सबसे ज़्यादा हैं?",
@@ -10072,13 +10100,13 @@ const FIG_SH_AT = {
   ball:  { ask1: 0.55, ask2: 2.05,          // vo_t12n_ask (5.20 s): "गेंदों को देखिए", "गेंदों की पंक्ति"
            hand: 4.45,                      // vo_t12n_howto (6.32 s): "स्माइली से दर्ज कीजिए" — the hand's tap on the +
            pulse: 0.28, ginie: 1.62,        // vo_t12n_hint (5.48 s): "चमकती", "गिनिए"
-           guide: 1.71,                     // vo_t12n_show (5.00 s): the first "छह स्माइली"
+           guide: 1.76,                     // [t3-5c] vo_t12n_count (2.68 s): "छह" (after the pause; was vo_t12n_show's 1.71)
            praise1: 1.57, praise2: 2.77 },  // vo_t12_correct (3.96 s): "छह गेंदों", "छह चेहरे"
   teddy: { ask1: 0.61, ask2: 2.10,          // vo_t13n_ask (6.48 s): "टेडी को देखिए", "टेडी की पंक्ति"
            pulse: 0.27, ginie: 1.49, key: 2.39,   // vo_t13n_hint (5.36 s): "चमकते", "गिनिए", "हर टेडी के लिए एक स्माइली"
            guide: 2.00,                     // vo_t13n_show (5.64 s): the first "चार स्माइली"
            praise1: 1.98, praise2: 3.34 } };  // vo_t13_correct (4.80 s): "चार टेडी", "चार चेहरे"
-const FIG_SH_PARTS = { 1: { toy: "ball", n: 6, howto: true }, 2: { toy: "teddy", n: 4, howto: false, hintHold: true, hintKey: true } };
+const FIG_SH_PARTS = { 1: { toy: "ball", n: 6, howto: true, guide: true }, 2: { toy: "teddy", n: 4, howto: false, hintHold: true, hintKey: true } };
 const FIG_SH_PART_MS      = 600;   // the lesson moved on (or the entrance over) → the part's first line
 const FIG_SH_REL_AT_MS    = 300;   // the question's line over → its toys let go (page 4's)
 const FIG_SH_BTN_IN_MS    = 700;   // the question's line over → the − and + pop in (page 4's options' time)
@@ -10087,14 +10115,33 @@ const FIG_SH_WG_MS        = 640;   // a wrong check: the ✓'s wiggle (the refer
 const FIG_SH_GUIDE_GAP_MS = 90;    // the third wrong check's dashed circles: one after another
 const FIG_SH_BTN_OUT_MS   = 650;   // the right check → the buttons go
 const FIG_SH_FIN_MS       = 1600;  // after a third wrong check (no praise line): the right check → the row done
-const FIG_SH_BTN_VOL = 0.85, FIG_SH_PLUS_VOL = 1.0, FIG_SH_MINUS_VOL = 0.7, FIG_SH_TICK_VOL = 0.35;   // the supplied sounds, levelled to the page's others
+const FIG_SH_BTN_VOL = 0.85, FIG_SH_PLUS_VOL = 0.85, FIG_SH_MINUS_VOL = 0.7, FIG_SH_TICK_VOL = 0.35;   // the supplied sounds, levelled to the page's others ([t3-5c] the + 15 % lower; was 1.0)
 /* [t2-5fb] (2026-12-02, the user's 7 points for pages 2–5): no 🔊 chip; the other toys and rows switched off for the car count too;
    the dashed circle as slow as the smiley's peek; the latest line said again only after 12 s of complete stillness, the buttons on the
    screen pulsing very slightly with it; no dashed circle past the answer (6 balls / 4 teddies) and, at the answer, those toys and
    smileys softly lit until the count changes */
 const FIG_SH_IDLE_MS = 12000;       // complete stillness (no touch anywhere, no line sounding) → the latest line again
 const FIG_SH_IDLE_BEAT_S = 0.9;     // the buttons' pulse with it: about this long a beat, a whole number of beats over the line
-const FIG_SH_IDLE_SCALE = 1.05;     // … and this little
+const FIG_SH_IDLE_SCALE = 1.05;     // … and this little ([t3-5c] both now the CSS t3nBtnPulseS)
+/* [t3-5c] (2026-12-02, the user's 9 points for pages 3–5):
+   page 3 — the car row is filled the way the child will fill the others: after "यह कारों की पंक्ति है…" the − and + pop in on the
+     car row (1387:1892, re-sent; its car 17 px left, 4 px up), the hand comes onto the + and taps it once for every number of the
+     count (its finger down as each smiley comes; the ✓ pops in with the first), after "आठ" it moves to the ✓ and taps it once; then
+     the buttons, the ✓ and the hand go and "आठ कारें हैं…" follows with its lights as before (the demo's taps are silent: only the
+     count is heard);
+   pages 4–5 — a wrong check never empties the row; 1st: the wrong sound, the ✓'s wiggle and the same line; 2nd: "स्माइली की संख्या
+     कम है।" (+ pulses) / "… ज़्यादा है।" (− pulses), as the row stands; 3rd: "गेंदों की संख्या छह है।" (the teddies: their
+     "चार टेडी के लिए चार स्माइली…" as before) and a guided turn — only the button that leads to the answer, pulsing; at the answer
+     both go and the ✓ pulses; the balls' + pulses until the 6th smiley; the teddies' buttons just come (no pulse); 12 s of
+     stillness: the line again and — the balls: no smiley yet → the hand taps the +, else only the ✓ pulses; the teddies: the +
+     pulses while it is on the screen (even past the answer), once it has gone the ✓ — until the next touch; the + sound 15 % lower */
+const FIG_SH_DEMO_HAND_MS    = 600;   // the − and + in → the hand onto the +
+const FIG_SH_DEMO_COUNT_MS   = 700;   // the hand on the + → the count line
+const FIG_SH_DEMO_PRESS      = 0.45;  // where in the hand's tap (nhTapNew 45–62 %) its finger is fully down
+const FIG_SH_DEMO_TO_TICK_MS = 600;   // the 8th press → the hand moves to the ✓ …
+const FIG_SH_DEMO_GLIDE_MS   = 550;   // … over this long (.fig-q-hand.glide)
+const FIG_SH_DEMO_TAP_S      = 1.3;   // its tap on the ✓: one of its own beats
+const FIG_SH_DEMO_OUT_MS     = 250;   // that tap over → the buttons, the ✓ and the hand go
 function figBox(x, y, w, h){ return "left:" + (+x.toFixed(3)) + "px;top:" + (+y.toFixed(3)) + "px;width:" + w + "px;height:" + h + "px"; }
 /* the cupboard's toys (page 2: loose in its unit, dx dy = 1404:2450 → the unit; pages 3–5: in three groups with their number circles) */
 function figShelfToysHTML(dx, dy, grouped){
@@ -10191,7 +10238,7 @@ function figShelfNextPage(success){
 /* warm pages 3–5's pictures and lines too, while the earlier pages play */
 const FIG_SH_IMGS = ["assets/Images/fig_t2n_room.webp", "assets/UI/fig_t3n_cb_shadow.svg", "assets/UI/fig_t3n_minus.webp", "assets/UI/fig_t3n_plus.webp",
   "assets/UI/fig_t3n_tick.webp", "assets/UI/fig_t3n_dash.png", "assets/UI/fig_t3n_sh_3794.svg", "assets/UI/fig_t3n_sh_3787.svg"];
-const FIG_SH_SOUNDS = ["vo_t12n_ask", "vo_t12n_howto", "vo_t12n_retry", "vo_t12n_hint", "vo_t12n_show", "vo_t12_correct",
+const FIG_SH_SOUNDS = ["vo_t12n_ask", "vo_t12n_howto", "vo_t12n_retry", "vo_t12n_hint", "vo_t12n_show", "vo_t12_correct", "vo_t12n_count", "vo_sm_less", "vo_sm_more",
   "vo_t13n_ask", "vo_t13n_retry", "vo_t13n_hint", "vo_t13n_show", "vo_t13_correct", "vo_t13_done"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_SH_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
@@ -10272,7 +10319,7 @@ function figShelfRun(wrap, slide0){
     hand.style.left = (x - 34.2 / fs).toFixed(2) + "px"; hand.style.top = (y - 15.8 / fs).toFixed(2) + "px";
     hand.classList.add("show");
   };
-  const handOff = ()=>{ if(hand) hand.classList.remove("show"); };
+  const handOff = ()=>{ if(hand) hand.classList.remove("show", "drive", "tap", "glide"); };   // ([t3-5c] its driven taps and glide too)
 
   /* ---- page 3: the cars (page 3's own beats) ---- */
   const lightCar = c =>{ if(!c) return; c.classList.remove("unhit", "pulse"); restart(c, "hit"); };
@@ -10315,14 +10362,63 @@ function figShelfRun(wrap, slide0){
     if(icon.car){ icon.car.classList.remove("rel"); restart(icon.car, "hl"); }
     // [t2-5fb] (2026-12-02) the balls and the teddies (the cupboard's and the table's rows) switched off while the cars are counted
     ["ball", "teddy"].forEach(k =>{ if(grp[k]) grp[k].classList.add("dim"); if(row[k]) row[k].classList.add("dim"); });
-    say("car_row", [], ()=> slideLater(count8, FIG_TS_BEAT_MS));
+    say("car_row", [], ()=> slideLater(carButtons, FIG_TS_BEAT_MS));   // [t3-5c] the buttons first
   };
+  // [t3-5c] 4b. the − and + pop in together on the car row (the balls' pop and its sound); then the hand comes onto the + (still);
+  // then the count
+  const carButtons = ()=>{
+    if(!live()) return;
+    wrap.classList.add("row-car");
+    let shown = false;
+    const show = ()=>{ if(shown || !live()) return; shown = true; showBtn(bMinus, true); showBtn(bPlus, true); };
+    const a = figCbPlay("sfx_t12n_btn_in", FIG_SH_BTN_VOL);
+    if(a) a.addEventListener("playing", show, { once: true });
+    slideLater(show, 160);   // never wait on a slow or blocked sound
+    slideLater(()=>{ if(!live() || !hand) return; hand.classList.add("drive"); handOn(bPlus); }, FIG_SH_DEMO_HAND_MS);
+    slideLater(count8, FIG_SH_DEMO_HAND_MS + FIG_SH_DEMO_COUNT_MS);
+  };
+  // [t3-5c] one tap of the hand, d s long, already `into` s in (its finger fully down at FIG_SH_DEMO_PRESS of it)
+  const handTap = (d, into)=>{
+    if(!hand || !live()) return;
+    hand.style.setProperty("--tap-d", d.toFixed(3) + "s");
+    hand.style.setProperty("--tap-dl", (-Math.max(0, into)).toFixed(3) + "s");
+    hand.classList.remove("tap"); void hand.offsetWidth; hand.classList.add("tap");
+  };
+  let demoEnd = null;
   // 5. "एक, दो, … आठ।": on each number the next car lights up, its number circle pops in over it and a smiley pops into the row
+  // ([t3-5c] as the hand's finger comes down on the +: each tap starts so far ahead of its number — one beat as long as the gap to
+  // the next number — the ✓ popping in with the first; the 8th → the ✓'s tap; the line and that tap over → the conclusion)
   const count8 = ()=>{
     if(!live()) return;
-    say("count8", FIG_TS_AT.count.map((at, i)=>({ at, fn: ()=>{ lightCar(toys.car[i]); restart(nums.car[i], "in");
-      const s = sms.car[i]; if(s){ s.classList.remove("peek"); restart(s, "in"); } } })),
-      ()=> slideLater(conclude, FIG_TS_BEAT_MS));
+    const CNT = FIG_TS_AT.count, src = audioFor(slide, "count8");
+    const tapD = i => Math.min(1.3, Math.max(0.8, i < CNT.length - 1 ? CNT[i + 1] - CNT[i] : 1.0));
+    const tapAt = i => CNT[i] - FIG_SH_DEMO_PRESS * tapD(i);
+    const marks = CNT.map((at, i)=>({ at, fn: ()=>{ lightCar(toys.car[i]); restart(nums.car[i], "in");
+      const s = sms.car[i]; if(s){ s.classList.remove("peek"); restart(s, "in"); }
+      figShFx(bPlus, "press");
+      if(i === 0) tickIn(true);
+      if(i === CNT.length - 1) slideLater(demoTick, FIG_SH_DEMO_TO_TICK_MS); } }));
+    CNT.forEach((at, i)=> marks.push({ at: Math.max(0.02, tapAt(i)), fn: ()=>{
+      const t = currentAudio === voEl && voEl.getAttribute("data-asset") === src ? voEl.currentTime : Math.max(0.02, tapAt(i));
+      handTap(tapD(i), t - tapAt(i)); } }));
+    let wait = 2;
+    const go = ()=>{ if(--wait === 0) slideLater(conclude, FIG_TS_BEAT_MS); };
+    demoEnd = go;
+    say("count8", marks, go);
+  };
+  // [t3-5c] after "आठ": the hand moves over to the ✓ and taps it once; then the − and +, the ✓ and the hand go
+  const demoTick = ()=>{
+    if(!live()) return;
+    const done = ()=>{ if(!live()) return; handOff(); showBtn(bMinus, false); showBtn(bPlus, false); tickOut();
+      const f = demoEnd; demoEnd = null; if(f) f(); };
+    if(!hand){ done(); return; }
+    hand.classList.add("glide"); handOn(bTick);
+    slideLater(()=>{
+      if(!live()) return;
+      handTap(FIG_SH_DEMO_TAP_S, 0);
+      slideLater(()=>{ if(live()) figShFx(bTick, "press"); }, FIG_SH_DEMO_PRESS * FIG_SH_DEMO_TAP_S * 1000);
+      slideLater(done, FIG_SH_DEMO_TAP_S * 1000 + FIG_SH_DEMO_OUT_MS);
+    }, FIG_SH_DEMO_GLIDE_MS);
   };
   // 6. "आठ कारें हैं, इसलिए कारों की पंक्ति में आठ स्माइली हैं।": the eight cars pulse on "आठ कारें", the eight smileys on "आठ स्माइली"
   const conclude = ()=>{
@@ -10379,10 +10475,29 @@ function figShelfRun(wrap, slide0){
   };
   const updateButtons = ()=>{
     if(!P) return;
-    if(count >= cap()) plusGone = true; else if(count < P.n) plusGone = false;
-    showBtn(bPlus, !plusGone);
-    showBtn(bMinus, !mode3 && count > 0);
-    bTick.classList.toggle("off", mode3 && count < P.n);
+    if(mode3){
+      // [t3-5c] the third wrong check's turn: only the button that leads to the answer (+ below it, − above it); at the answer both
+      // are gone and the ✓ (switched on) pulses
+      showBtn(bPlus, count < P.n);
+      showBtn(bMinus, count > P.n);
+      bTick.classList.toggle("off", count !== P.n);
+    } else {
+      if(count >= cap()) plusGone = true; else if(count < P.n) plusGone = false;
+      showBtn(bPlus, !plusGone);
+      showBtn(bMinus, count > 0);
+      bTick.classList.remove("off");
+    }
+    updatePulse();
+  };
+  // [t3-5c] the guided pulses (.gp): the balls' + until the 6th smiley; after the 2nd wrong check the + (too few) or the − (too
+  // many), as the row stands; in the 3rd's turn its one button, then the ✓ at the answer — none while a wrong check sounds
+  const updatePulse = ()=>{
+    let p = false, m = false, t = false;
+    if(P && !solved && qOpen && !qLock){
+      if(mode3){ p = count < P.n; m = count > P.n; t = count === P.n; }
+      else { p = (!!P.guide || level >= 2) && count < P.n; m = level >= 2 && count > P.n; }
+    }
+    bPlus.classList.toggle("gp", p); bMinus.classList.toggle("gp", m); bTick.classList.toggle("gp", t);
   };
   // [t2-5fb] (2026-12-02) the row at its answer (6 / 4 smileys): those toys and smileys softly lit; off as soon as the count changes
   // (and when the row is done)
@@ -10393,7 +10508,7 @@ function figShelfRun(wrap, slide0){
     sms[P.toy].forEach((s, i)=> s.classList.toggle("match", on && i < P.n));
   };
   const markMatch = ()=> setMatch(!!P && count === P.n);
-  const tickIn = ()=>{ bTick.classList.remove("bye", "off"); restart(bTick, "in"); figCbPlay("sfx_t12n_tick_in", FIG_SH_TICK_VOL); };
+  const tickIn = quiet =>{ bTick.classList.remove("bye", "off"); restart(bTick, "in"); if(!quiet) figCbPlay("sfx_t12n_tick_in", FIG_SH_TICK_VOL); };   // ([t3-5c] quiet: page 3's demo)
   const tickOut = ()=>{ if(bTick.classList.contains("in")) bTick.classList.add("bye"); };
   // 1. the part's question line: on its first mark the toys light up (pop and hold) and the other toys are switched off; on its
   // second the table's row picture lights up and the other rows are switched off; the line over, the toys let go, the buttons come
@@ -10401,7 +10516,8 @@ function figShelfRun(wrap, slide0){
     if(!live()) return;
     P = FIG_SH_PARTS[part]; A = FIG_SH_AT[P.toy];
     count = 0; wrongs = 0; level = 0; mode3 = false; guideShown = false; qOpen = false; qLock = false; solved = false; matched = false; plusGone = false;
-    wrap.classList.remove("row-ball", "row-teddy", "q-open"); wrap.classList.add("row-" + P.toy);
+    wrap.classList.remove("row-car", "row-ball", "row-teddy", "q-open"); wrap.classList.add("row-" + P.toy);   // ([t3-5c] row-car: page 3's buttons)
+    clearNudge(); updatePulse();
     setBusy(true);
     say("ask", [{ at: A.ask1, fn: ()=>{ toys[P.toy].forEach(t =>{ t.classList.remove("rel"); restart(t, "ph"); });
                                          others(P.toy).forEach(k =>{ if(grp[k]) grp[k].classList.add("dim"); }); } },
@@ -10436,7 +10552,7 @@ function figShelfRun(wrap, slide0){
   };
   // + : a smiley into the row, the dashed circle on, the counted toy's number over it for a second; the first brings the ✓
   const plus = ()=>{
-    if(!canTap() || count >= cap() || plusGone) return;
+    if(!canTap() || count >= cap() || (!mode3 && plusGone)) return;
     figCbPlay("sfx_t12n_plus", FIG_SH_PLUS_VOL);
     figShFx(bPlus, "press");
     const i = count++;
@@ -10448,17 +10564,18 @@ function figShelfRun(wrap, slide0){
   };
   // − : the last smiley out, the dashed circle back; none left: − off and the ✓ gone
   const minus = ()=>{
-    if(!canTap() || mode3 || count <= 0) return;
+    if(!canTap() || count <= 0 || (mode3 && count <= P.n)) return;   // [t3-5c] the guided turn: − only down to the answer
     figCbPlay("sfx_t12n_minus", FIG_SH_MINUS_VOL);
     figShFx(bMinus, "press");
     const i = --count;
     const s = sms[P.toy][i]; if(s){ s.classList.remove("in", "pulse"); restart(s, "out"); }
     if(count === 0) tickOut();
+    if(mode3 && count === P.n){ bTick.classList.remove("off"); figShFx(bTick, "pop"); figCbPlay("sfx_t12n_tick_in", FIG_SH_TICK_VOL); }
     markNext(); updateButtons(); markMatch();
   };
   // ✓ : the count checked
   const check = ()=>{
-    if(!canTap() || count <= 0 || (mode3 && count < P.n)) return;
+    if(!canTap() || count <= 0 || (mode3 && count !== P.n)) return;
     if(count === P.n) right(); else wrong();
   };
   const unKey = ()=>{ if(kPop && kPop.classList.contains("ph")) kPop.classList.add("rel");
@@ -10472,23 +10589,26 @@ function figShelfRun(wrap, slide0){
     else tickOut();
     markNext(); updateButtons(); markMatch();
   };
-  // a wrong check: the reference's wrong sound and the options' wiggle on the ✓; the row emptied; then the help by the count of
-  // wrong checks (1st the question again, 2nd the light on the toys, 3rd the guide circles with only + working)
+  // a wrong check: the reference's wrong sound and the options' wiggle on the ✓; [t3-5c] the row keeps the smileys the child entered;
+  // then the help by the count of wrong checks (1st the question again; 2nd "स्माइली की संख्या कम / ज़्यादा है।" with the + / −
+  // pulsing; 3rd the guided turn: only the button that leads to the answer)
   const wrong = ()=>{
-    cut(); qLock = true; setBusy(true); handOff();
+    cut(); qLock = true; setBusy(true); handOff(); clearNudge();
     if(P.hintHold && level === 2) letGo();   // page 5: the 2nd wrong check's line cut — the held teddies and the key let go
     wrongs++; state.attempts++;
     SwiftPAL.emit("answer_wrong", { slide_id: slide.id, phase: slide.phase, attempts: state.attempts, chose: count, target: P.n });
     playSfxFile("sfx_wrong_new", FIG_AQ_WRONG_VOL);
     figShFx(bTick, "no");
+    updatePulse();   // (no pulse while the wrong check sounds)
     const w = wrongs;
-    slideLater(()=>{ if(!live() || solved) return; if(w >= 3){ mode3 = true; guideShown = false; } clearRow(); }, FIG_SH_WG_MS);
+    slideLater(()=>{ if(!live() || solved) return; if(w >= 3){ mode3 = true; guideShown = false; }
+      markNext(); updateButtons(); markMatch(); }, FIG_SH_WG_MS);   // [t3-5c] (no emptying: was clearRow())
     slideLater(()=>{
       if(!live() || solved) return;
       qLock = false;
-      if(w === 1){ level = 1; say("retry", [], afterLine); }
-      else if(w === 2){ level = 2; hint(); }
-      else { level = 3; guide(); }
+      if(w === 1){ level = 1; updatePulse(); say("retry", [], afterLine); }
+      else if(w === 2){ level = 2; updatePulse(); say(count < P.n ? "less" : "more", [], afterLine); }   // [t3-5c] (was hint())
+      else { level = 3; updatePulse(); guide(); }
     }, FIG_AQ_WRONG_LOCK_MS);
   };
   // 2nd: page 4's light on the balls (they pulse, then glow) / page 5's on the teddies (they pop and hold, lit) and its key, and on
@@ -10526,7 +10646,7 @@ function figShelfRun(wrap, slide0){
   // check the praise line (the toys pulse on its first mark, the row's smileys on its second); then the row is done
   const right = ()=>{
     solved = true; qOpen = false; wrap.classList.remove("q-open");
-    cut(); setBusy(true); handOff();
+    cut(); setBusy(true); handOff(); clearNudge(); updatePulse();   // ([t3-5c] the pulses stop)
     const praise = wrongs < 3;
     figShFx(bTick, "press");
     playSfxFile("sfx_correct_feedback", FIG_TB_CORRECT_VOL);
@@ -10566,41 +10686,40 @@ function figShelfRun(wrap, slide0){
   };
   // the taps (on their own buttons, as soon as the finger is down)
   wrap.addEventListener("pointerdown", e =>{
+    clearNudge();   // [t3-5c] a touch: the stillness nudge goes
     if(!canTap()) return;
     const b = e.target && e.target.closest ? e.target.closest(".t3-btn, .t3-tick") : null;
     if(!b || b.classList.contains("off") || !b.classList.contains("in")) return;   // ([t4-5btn] never a button that is gone)
     if(b === bPlus) plus(); else if(b === bMinus) minus(); else if(b === bTick) check();
   });
   // the line the chip says again: the current instruction; 7 s of stillness say it too ([idle-ask])
-  const LINE = ()=> [P && P.howto ? "howto" : "ask", "retry", "glow_hint", "show_right"][level];
+  const LINE = ()=>{
+    if(level === 2 && P) return count < P.n ? "less" : count > P.n ? "more" : "retry";   // [t3-5c] the 2nd wrong check's line, as the row stands now
+    return [P && P.howto ? "howto" : "ask", "retry", "glow_hint", "show_right"][level];
+  };
   const replay = ()=>{ if(!P || busy || solved || !qOpen || qLock || isPlaying || !live()) return; setBusy(true); say(LINE(), [], afterLine); };
   if(chip) chip.addEventListener("click", e =>{ e.stopPropagation(); if(!P || busy || !replayTap(slide, "t3_chip")) return; replay(); });
   state.replayAudio = replay;
   // [t2-5fb] (2026-12-02) 12 s of complete stillness (no touch anywhere, no line sounding) and the latest line is said again — the only
-  // way now (no 🔊 chip); while it sounds the buttons on the screen (those switched on) pulse very slightly in time with it: a whole
-  // number of beats from its first sound to its end, the last one settling as it ends
+  // way now (no 🔊 chip). [t3-5c] (2026-12-02) with it, instead of all the buttons pulsing: the balls — no smiley yet → the hand taps
+  // the +, else only the ✓ pulses; the teddies — the + pulses while it is on the screen (even past the answer), once it has gone the
+  // ✓; the 3rd wrong check's turn — its own button pulses already. The nudge stays until the child touches the screen again
+  let nudgeHand = false;
+  const clearNudge = ()=>{
+    [bMinus, bPlus, bTick].forEach(b =>{ if(b) b.classList.remove("np"); });
+    if(nudgeHand){ nudgeHand = false; handOff(); }
+  };
+  const nudge = ()=>{
+    clearNudge();
+    if(!P || solved || mode3 || !live()) return;
+    if(P.guide){ if(count === 0){ handOn(bPlus); nudgeHand = true; } else bTick.classList.add("np"); }
+    else (bPlus.classList.contains("in") ? bPlus : bTick).classList.add("np");
+  };
   const idleSay = ()=>{
     if(!live()) return;
     setBusy(true);
-    const key = LINE(), src = audioFor(slide, key);
-    let over = false, beats = [];
-    const btns = ()=> [bMinus, bPlus, bTick].filter(b => b && b.animate && b.classList.contains("in") && !b.classList.contains("off") && !b.classList.contains("bye"));
-    const beatOn = ()=>{
-      if(over || !live() || !src) return;
-      if(!(currentAudio === voEl && voEl.getAttribute("data-asset") === src && !voEl.paused && voEl.currentTime > 0)){ requestAnimationFrame(beatOn); return; }
-      const left = isFinite(voEl.duration) && voEl.duration > 0 ? Math.max(0.5, voEl.duration - voEl.currentTime) : 2 * FIG_SH_IDLE_BEAT_S;
-      const n = Math.max(1, Math.round(left / FIG_SH_IDLE_BEAT_S)), E = "ease-in-out";
-      beats = btns().map(b => b.animate([{ scale: "1", easing: E }, { offset: .5, scale: String(FIG_SH_IDLE_SCALE), easing: E }, { scale: "1" }],
-        { duration: left * 1000 / n, iterations: n }));
-    };
-    const beatOff = ()=>{
-      over = true;
-      beats.forEach(a =>{ try{ if(a.playState !== "finished"){ const it = a.effect.getComputedTiming().currentIteration;
-        a.effect.updateTiming({ iterations: (it == null ? 0 : it) + 1 }); } }catch(e){} });   // the beat in hand settles, no snap
-      beats = [];
-    };
-    requestAnimationFrame(beatOn);
-    say(key, [], ()=>{ beatOff(); afterLine(); });
+    nudge();
+    say(LINE(), [], afterLine);
   };
   idleAsk(live, ()=> !!P && qOpen && !qLock && !solved && !busy, idleSay, FIG_SH_IDLE_MS);   // [idle-ask] ([t2-5fb] 12 s)
 
