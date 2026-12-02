@@ -2596,6 +2596,14 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-t12.t3n .t3-tbl .sm{transition:filter .5s ease;}
 .fig-t12.t3n .t3-tbl .r-ball .sm.match{filter:drop-shadow(0 0 2px rgba(255,246,194,.8)) drop-shadow(0 0 6px rgba(255,170,0,.45));}   /* (a touch more on the white table) */
 .fig-t12.t3n .t3-tbl .r-teddy .sm.match{filter:drop-shadow(0 0 2px rgba(242,226,255,.8)) drop-shadow(0 0 6px rgba(176,112,232,.45));}
+/* [t4-5g3] (2026-12-02) the third wrong check's line: the row's smileys (up to the answer) pop a little and hold in the row's light
+   (on "छह" / the first "चार स्माइली"), then let go with the toys */
+.t3-tbl .sm.in.ph{animation:t3nSmPh .5s cubic-bezier(.2,.8,.3,1) both;}
+.t3-tbl .sm.in.ph.rel{animation:t3nSmRel .4s ease-in-out both;}
+@keyframes t3nSmPh{0%{transform:scale(1);}55%{transform:scale(1.16);}100%{transform:scale(1.08);}}
+@keyframes t3nSmRel{from{transform:scale(1.08);}to{transform:scale(1);}}
+.fig-t12.t3n .t3-tbl .r-ball .sm.ph:not(.rel){filter:drop-shadow(0 0 2px rgba(255,246,194,.8)) drop-shadow(0 0 6px rgba(255,170,0,.45));}
+.fig-t12.t3n .t3-tbl .r-teddy .sm.ph:not(.rel){filter:drop-shadow(0 0 2px rgba(242,226,255,.8)) drop-shadow(0 0 6px rgba(176,112,232,.45));}
 
 /* ================= [fig-t14] page 6 (T14): the finished pictograph — Figma 1053:492 (FLN-by-MJ): "सबसे ज़्यादा कौन-से खिलौने हैं?"
    The whole-stage frame of pages 4–5 ([fig-t12]: its title bar with the bird and the chip, the key, the hand, the option cards'
@@ -10101,10 +10109,12 @@ const FIG_SH_AT = {
            hand: 4.45,                      // vo_t12n_howto (6.32 s): "स्माइली से दर्ज कीजिए" — the hand's tap on the +
            pulse: 0.28, ginie: 1.62,        // vo_t12n_hint (5.48 s): "चमकती", "गिनिए"
            guide: 1.76,                     // [t3-5c] vo_t12n_count (2.68 s): "छह" (after the pause; was vo_t12n_show's 1.71)
+           show1: 0.27, show2: 1.76,        // [t4-5g3] vo_t12n_count: "गेंदों" — the count's first ball; "छह" — its sixth
            praise1: 1.57, praise2: 2.77 },  // vo_t12_correct (3.96 s): "छह गेंदों", "छह चेहरे"
   teddy: { ask1: 0.61, ask2: 2.10,          // vo_t13n_ask (6.48 s): "टेडी को देखिए", "टेडी की पंक्ति"
            pulse: 0.27, ginie: 1.49, key: 2.39,   // vo_t13n_hint (5.36 s): "चमकते", "गिनिए", "हर टेडी के लिए एक स्माइली"
            guide: 2.00,                     // vo_t13n_show (5.64 s): the first "चार स्माइली"
+           show1: 0.28, show2: 1.19,        // [t4-5g3] vo_t13n_show: "चार टेडी" — the count's first teddy; "के लिए" — its fourth
            praise1: 1.98, praise2: 3.34 } };  // vo_t13_correct (4.80 s): "चार टेडी", "चार चेहरे"
 const FIG_SH_PARTS = { 1: { toy: "ball", n: 6, howto: true, guide: true }, 2: { toy: "teddy", n: 4, howto: false, hintHold: true, hintKey: true } };
 const FIG_SH_PART_MS      = 600;   // the lesson moved on (or the entrance over) → the part's first line
@@ -10142,6 +10152,13 @@ const FIG_SH_DEMO_TO_TICK_MS = 600;   // the 8th press → the hand moves to the
 const FIG_SH_DEMO_GLIDE_MS   = 550;   // … over this long (.fig-q-hand.glide)
 const FIG_SH_DEMO_TAP_S      = 1.3;   // its tap on the ✓: one of its own beats
 const FIG_SH_DEMO_OUT_MS     = 250;   // that tap over → the buttons, the ✓ and the hand go
+/* [t4-5g3] (2026-12-02, the user's point for pages 4–5): the third wrong check's line shown as it is said — "गेंदों की संख्या छह
+   है।": from "गेंदों" the six balls light up (pop and hold) one after another, left to right, each with its number circle over it
+   (the count), the sixth on "छह" (the table's ball pops once with the first); on "छह" the row's smileys (up to six) pop a little
+   and hold in the row's light as the guide circles come into the empty places; the teddies' "चार टेडी के लिए चार स्माइली…" the
+   same — the four teddies counted from "चार टेडी" to "के लिए", the smileys on the first "चार स्माइली"; the line over and a beat,
+   all of it lets go (a tap on + / − / ✓ lets go at once) */
+const FIG_SH_SHOW_REL_MS = 500;   // the line over → its lights let go (as the hint's FIG_TB_UNGLOW_MS)
 function figBox(x, y, w, h){ return "left:" + (+x.toFixed(3)) + "px;top:" + (+y.toFixed(3)) + "px;width:" + w + "px;height:" + h + "px"; }
 /* the cupboard's toys (page 2: loose in its unit, dx dy = 1404:2450 → the unit; pages 3–5: in three groups with their number circles) */
 function figShelfToysHTML(dx, dy, grouped){
@@ -10553,10 +10570,11 @@ function figShelfRun(wrap, slide0){
   // + : a smiley into the row, the dashed circle on, the counted toy's number over it for a second; the first brings the ✓
   const plus = ()=>{
     if(!canTap() || count >= cap() || (!mode3 && plusGone)) return;
+    show3Off();   // [t4-5g3]
     figCbPlay("sfx_t12n_plus", FIG_SH_PLUS_VOL);
     figShFx(bPlus, "press");
     const i = count++;
-    const s = sms[P.toy][i]; if(s){ s.classList.remove("out", "pulse"); restart(s, "in"); }
+    const s = sms[P.toy][i]; if(s){ s.classList.remove("out", "pulse", "ph", "rel"); restart(s, "in"); }
     const n = nums[P.toy][i]; if(n){ n.classList.remove("in", "bye"); restart(n, "flash"); }
     if(count === 1 && !mode3) tickIn();
     if(mode3 && count === P.n){ bTick.classList.remove("off"); figShFx(bTick, "pop"); figCbPlay("sfx_t12n_tick_in", FIG_SH_TICK_VOL); }
@@ -10565,10 +10583,11 @@ function figShelfRun(wrap, slide0){
   // − : the last smiley out, the dashed circle back; none left: − off and the ✓ gone
   const minus = ()=>{
     if(!canTap() || count <= 0 || (mode3 && count <= P.n)) return;   // [t3-5c] the guided turn: − only down to the answer
+    show3Off();   // [t4-5g3]
     figCbPlay("sfx_t12n_minus", FIG_SH_MINUS_VOL);
     figShFx(bMinus, "press");
     const i = --count;
-    const s = sms[P.toy][i]; if(s){ s.classList.remove("in", "pulse"); restart(s, "out"); }
+    const s = sms[P.toy][i]; if(s){ s.classList.remove("in", "pulse", "ph", "rel"); restart(s, "out"); }
     if(count === 0) tickOut();
     if(mode3 && count === P.n){ bTick.classList.remove("off"); figShFx(bTick, "pop"); figCbPlay("sfx_t12n_tick_in", FIG_SH_TICK_VOL); }
     markNext(); updateButtons(); markMatch();
@@ -10631,22 +10650,43 @@ function figShelfRun(wrap, slide0){
       afterLine();
     }, FIG_TB_UNGLOW_MS));
   };
-  // 3rd: − and ✓ off; on the first "छह स्माइली" / "चार स्माइली" the guide circles pop into the empty row one after another
+  // 3rd: on "छह" / the first "चार स्माइली" the guide circles pop into the empty row one after another; [t4-5g3] (2026-12-02) and the
+  // line is shown as it is said: the toys counted — lit (pop and hold) one after another, left to right, each with its number
+  // circle, from "गेंदों" / "चार टेडी" to "छह" / "के लिए" (the table's row picture pops once with the first); on "छह" / "चार
+  // स्माइली" the row's smileys up to the answer pop a little and hold, lit; the line over and a beat, all of it lets go
+  let shown3 = false;
+  const show3Off = ()=>{
+    if(!shown3 || !P) return; shown3 = false;
+    toys[P.toy].forEach(t =>{ if(t.classList.contains("ph")) t.classList.add("rel"); });
+    nums[P.toy].forEach(c =>{ if(c.classList.contains("in")){ c.classList.remove("in"); restart(c, "bye"); } });
+    sms[P.toy].forEach(s =>{ if(s.classList.contains("ph")) s.classList.add("rel"); });
+  };
   const guide = ()=>{
     state.hintUsed = true; state.scaffoldLevel = 3; state.nudgeUsed = true;
     SwiftPAL.emit("answer_revealed", { slide_id: slide.id, phase: slide.phase, attempts: state.attempts, reason: "guide_circles" });
-    say("show_right", [{ at: A.guide, fn: ()=>{
+    const T = toys[P.toy].slice(0, P.n), C = nums[P.toy], step = P.n > 1 ? (A.show2 - A.show1) / (P.n - 1) : 0;
+    shown3 = true;
+    const marks = T.map((t, i)=>({ at: A.show1 + i * step, fn: ()=>{
+      if(!shown3 || solved) return;
+      t.classList.remove("rel", "pulse", "glow", "unglow", "cpulse"); restart(t, "ph");
+      const c = C[i]; if(c){ c.classList.remove("flash", "bye"); restart(c, "in"); }
+      const ic = icon[P.toy];
+      if(i === 0 && ic && ic.animate) ic.animate([{ scale: "1" }, { offset: .45, scale: "1.1" }, { scale: "1" }], { duration: 450, easing: "ease-in-out" });
+    } }));
+    marks.push({ at: A.guide, fn: ()=>{
+        if(shown3 && !solved) sms[P.toy].forEach((s, i)=>{ if(i < P.n && s.classList.contains("in")){ s.classList.remove("pulse", "rel"); restart(s, "ph"); } });
         const ds = dashes[P.toy] || [];
         for(let i = 0; i < P.n; i++) slideLater(()=>{ if(!live() || solved) return;
           if(i >= count && ds[i]) ds[i].classList.add("guide");
           if(i === P.n - 1){ guideShown = true; markNext(); } }, i * FIG_SH_GUIDE_GAP_MS);
-      } }], afterLine);
+      } });
+    say("show_right", marks, ()=> slideLater(()=>{ if(!live()) return; show3Off(); afterLine(); }, FIG_SH_SHOW_REL_MS));
   };
   // the right check: page 4's correct sound and confetti (its confetti sound 250 ms later); the buttons go; before a third wrong
   // check the praise line (the toys pulse on its first mark, the row's smileys on its second); then the row is done
   const right = ()=>{
     solved = true; qOpen = false; wrap.classList.remove("q-open");
-    cut(); setBusy(true); handOff(); clearNudge(); updatePulse();   // ([t3-5c] the pulses stop)
+    cut(); setBusy(true); handOff(); clearNudge(); updatePulse(); show3Off();   // ([t3-5c] the pulses stop; [t4-5g3] the line's lights go)
     const praise = wrongs < 3;
     figShFx(bTick, "press");
     playSfxFile("sfx_correct_feedback", FIG_TB_CORRECT_VOL);
