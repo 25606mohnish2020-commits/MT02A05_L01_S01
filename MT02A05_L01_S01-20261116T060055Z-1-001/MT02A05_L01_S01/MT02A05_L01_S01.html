@@ -12964,8 +12964,9 @@ function figBeachRun(wrap, slide){
         c. "मछलियाँ पकड़ते हुए शार्क मछली से बचके रहिए।" (vo_p2_shark, the user's recording): the shark comes in from either side on a
            free level; as the line ends the hand taps at the line on its level by itself and the hook goes to it: the shark runs
            into the hook and is caught on it (the snag, see 6);
-        d. once the shark is off the hook, "कांटा चलाओ!!" in the middle of the sea (the reference's page 9 start), with its line
-           (vo_p2_go, the user's recording, [p2-v11]: the text in as the line starts, out as it ends) and the game is on: the fish (1179:2's red, yellow, green and orange) come in from the left and the right, one level each (never above
+        d. once the shark is off the hook and ([p2-v12] 12-03) has swum right off the screen, "कांटा चलाओ!!" in the middle of the
+           sea (the reference's page 9 start), with its line (vo_p2_go, the user's recording, [p2-v11]: the text in as the line
+           starts, out as it ends); only then ([p2-v12]: no fish come in before) the game is on: the fish (1179:2's red, yellow, green and orange) come in from the left and the right, one level each (never above
            the red fish's level in 1179:2), slowly, their tails beating, apart from each other; they pass behind the seaweeds
            (round 7);
      5. a tap in the water sends the hook straight up or down (never sideways, a short whirr of the reel) to that level — to the
@@ -13052,8 +13053,10 @@ const FIG_P2 = { id: "P2", image_id: "scn_fishing_game",
             .19, .11, .1, .08, .07, .06, .05, .05, .04, .04, .03, .02, .02, .02, .02, 0] },
     // the legs: once the game is on, a very little swing (±amp°, dur s) the first time `first` s in, then every `every` s
     feet: { first: [4, 6], every: [9, 15], amp: 2.2, dur: 1.7 },
-    // the game's start: its text, out `goTail` s after its line (vo_p2_go) ends (and `goMax` s after it came in, whatever the line does)
-    go: "कांटा चलाओ!!", goTail: 0.1, goMax: 2.4 },
+    // the game's start ([p2-v12] once the shark is off the screen): its text in as its line (vo_p2_go) really sounds (a clip slow to
+    // start: no more than `goWait` s waited for), out `goTail` s after it ends (and `goMax` s after it came in, whatever the line does);
+    // the game on as it goes
+    go: "कांटा चलाओ!!", goTail: 0.1, goMax: 2.4, goWait: 1.5 },
   fanfare: [0, 0.068, 0.135, 0.205],    // the round's fanfare: its four rising notes (s after its first) — a compartment lights up on each
   breath: { first: [0.8, 2.6], every: [3.4, 5.8], n: [2, 3],   // a swimming fish breathes out 2–3 small bubbles every 3.4–5.8 s,
             gap: 0.19, sz: [7.6, 5.9, 4.5], rise: [40, 7], dur: 2700, carry: 0.5, tau: 0.35 },   // .19 s apart (page 1's, 1.4x), at its lips .5 s
@@ -14162,7 +14165,8 @@ function figFishingRun(wrap, slide){
     alarm(); legKick();
     bubbles(P.hookX, hook.y);
     if(nudge.on) handHide();
-    if(guiding()){ gd.step = "snag"; if(!spawning){ spawning = true; nextSpawn = T + 0.8; } }   // (the guided start's: the sea fills for the game meanwhile)
+    if(guiding()){ gd.step = "snag";   // (the guided start's; [p2-v12] no new fish till the game is on)
+      try{ const a = new Audio(); a.preload = "auto"; a.src = audioFor(slide, "go"); }catch(e){} }   // ([p2-v12] its line ready for when the shark is gone)
   };
   const snagStep = dt =>{
     if(!snag.on) return;
@@ -14215,7 +14219,7 @@ function figFishingRun(wrap, slide){
     hook.wob = snag.phi; hook.wobV = 0;   // the bobber goes on from the line's slant
     if(cut){ if(f && f.snagged){ f.snagged = false; f.vmax = snag.v0 * G.snag.dart; f.v = snag.v0; f.ly = f.y; } rod.to = 0; rod.trem = 0; return; }
     hook.busy = false;
-    if(gd.step === "snag"){ goStart(); return; }   // the guided start: the game now
+    if(gd.step === "snag"){ gd.step = "away"; return; }   // the guided start: [p2-v12] "कांटा चलाओ!!" once the shark is off the screen (guideStep)
     if(hook.queued != null){ const y = hook.queued; hook.queued = null; sendHook(y); }   // a tap while it was stuck
     else if(Math.abs(hook.y - hook.work) > 1.5) sendHook(hook.work);                     // (caught while going to a level)
   };
@@ -14369,21 +14373,40 @@ function figFishingRun(wrap, slide){
       if(!gd.hand && e <= G.shark.eta + G.shark.show){ gd.hand = true; gd.pressAt = T + G.shark.show;
         handShowAt(P.lineX, S.ly + 4, G.shark.show); nudge.until = Infinity; }
       if(gd.hand && !gd.pressed && T >= gd.pressAt){ gd.pressed = true; tapRing(P.lineX, S.ly); sendHook(S.ly); }   // its tap: the hook to the shark's level
-      if(swimmers.indexOf(S) < 0 || e < -1.2) goStart();   // (it never reached the hook: the game all the same)
+      if(swimmers.indexOf(S) < 0 || e < -1.2){ gd.step = "away"; if(nudge.on) handHide(); }   // (it never reached the hook: the game all the same)
+    } else if(gd.step === "away"){   // [p2-v12] (12-03) the shark gone right off the screen (its picture: w wide about its centre): the text
+      const S = gd.S, M = P.fish.shark, out = M.w / 2 + 8;
+      if(!S || swimmers.indexOf(S) < 0 || (S.dir > 0 ? S.x - out > 1280 : S.x + out < 0)) goStart();
     }
   };
-  // [p2-v11] (12-03) "कांटा चलाओ!!" with its line (vo_p2_go): the text pops in as the line starts and goes as it ends
+  // [p2-v11] (12-03) "कांटा चलाओ!!" with its line (vo_p2_go): the text pops in as the line starts and goes as it ends;
+  // [p2-v12] (12-03) it only comes once the shark is off the screen, and the game is only on as it goes
   let goState = 0;   // the text: 0 not yet, 1 up, 2 gone
-  const goOut = ()=>{ if(!goEl || goState !== 1 || !live()) return; goState = 2; goEl.classList.add("out"); };
+  const goOut = ()=>{
+    if(!live()) return;
+    if(goEl && goState === 1){ goState = 2; goEl.classList.add("out"); } else if(!goState) goState = 2;   // (not up yet: it never comes now)
+    gameOn();
+  };
   const goIn = ()=>{
     if(!goEl || goState || !live()) return;
     goState = 1; goEl.classList.remove("show", "out"); void goEl.offsetWidth; goEl.classList.add("show");
     later(G.goMax, goOut);   // (whatever becomes of the line)
   };
-  const goStart = ()=>{   // "कांटा चलाओ!!" — and the game is on
-    if(!live() || gd.step === "done") return;
-    gd.step = "done"; if(nudge.on) handHide();
-    say("go", [], ()=> later(G.goTail, goOut), goIn);
+  const goStart = ()=>{   // "कांटा चलाओ!!" — then the game
+    if(!live() || gd.step === "go" || gd.step === "done") return;
+    gd.step = "go"; if(nudge.on) handHide();
+    const t0 = T, src = audioFor(slide, "go");
+    const withLine = ()=>{   // the text in with the line itself sounding (say()'s start can be its 0.6 s fallback for a slow clip)
+      if(!live() || goState) return;
+      if((voEl.getAttribute("data-asset") === src && voEl.currentTime > 0 && !voEl.paused) || T - t0 >= G.goWait) goIn();
+      else requestAnimationFrame(withLine);
+    };
+    say("go", [], ()=> later(G.goTail, goOut), withLine);
+    later(G.goWait + G.goMax + 0.2, goOut);   // (never held up: the text that never came up)
+  };
+  const gameOn = ()=>{   // the game is on
+    if(!live() || gd.step !== "go") return;
+    gd.step = "done";
     playing = true; catching = true; fishTapped = true;
     if(!spawning){ spawning = true; nextSpawn = T + 0.3; }
     idleOn = true; nextNudge = T + P.beat.idle;
