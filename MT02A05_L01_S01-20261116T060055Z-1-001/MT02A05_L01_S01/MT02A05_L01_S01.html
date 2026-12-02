@@ -2900,6 +2900,13 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .g2-pic .g2-scene{position:absolute;left:-.4968px;top:0;width:1670px;height:942px;transform:scale(.42993631);transform-origin:0 0;}
 .g2-scene > *{position:absolute;display:block;}
 .g2-scene .g2-base{left:0;top:0;width:1670px;height:942px;max-width:none;}
+/* [fig-g2n] (2026-12-02, the user's) PAGE 9 (G2) = Figma 1426:512: the sweet shop over the whole screen — no card, grid, Swiftie or
+   chip (pages 4–8's whole stage, .fig-t12). The picture (1670x942) covers the 1280x720 frame as the frame's object-cover draws it
+   (1280x722 at 0,-1); it appears in place with the same soft .45 s fade and stays still while the line plays; then the next page
+   by itself (all as before) */
+.fig-t12.fig-g2n{overflow:hidden;}
+.fig-t12.fig-g2n .g2-full{position:absolute;left:0;top:-1px;width:1280px;height:722px;max-width:none;display:block;opacity:0;}
+.fig-t12.fig-g2n.g2-go .g2-full{animation:g2PicIn .45s ease-out forwards;}
 
 /* ================= [fig-g3] page 10 (G3): "कितने बच्चे लड्डू खा रहे हैं?" — Figma 1047:274 (FLN-by-MJ), on the whole stage as pages 4–8
    ([fig-t12]: the title bar with the bird and the chip, the number cards' looks and moves, the hand). Frame px. The sweet-shop
@@ -3022,6 +3029,51 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-t12.fig-g6.g3-n .fig-q-hand{left:calc(314.189px - 48px / var(--fig-s));}
 .fig-t12.fig-g6 .g3-tbl .box.jl .n span{transform:translate(-1px,1px);}   /* 1114:516 ("4", no trailing space) sits 1px left, 1px low */
 
+/* ================= [g3-kp] (2026-12-02, the user's) PAGES 10–13 (G3–G6) on the Figma frames 1445:1042 / 1434:981 / 1445:1081 /
+   1445:1120 (FLN-by-MJ): the same pages, lines and moves, with
+     · the picture on its card and the table 17 px higher (the card and the table at y 154, the picture at 160);
+     · the table's new colours: no coloured count cells (white), the header's right cell navy like its left, "बच्चों की संख्या"
+       white, a white divider between the header's two cells (1445:1077), each count box the light cream #FFF1B6; page 10's 3 now
+       44 px like the other rows' numbers (1445:1075: Baloo 2 Bold, centred);
+     · in place of the four cards, the number pad 0–9 (1445:1080: one picture of the ten keys, 1774x887 drawn 472x236 at 404,481)
+       cut into its keys — each key a box over its own outline (its taps) showing its own cell of the picture, so each pops,
+       wiggles, presses, greys and turns green on its own; laid side by side they draw the picture exactly ================= */
+.fig-t12.fig-g3.g3-kp .g3-card{top:154px;}
+.fig-t12.fig-g3.g3-kp .g3-pic{top:160px;}
+.fig-t12.fig-g3.g3-kp .g3-tbl{top:154px;}
+.fig-t12.fig-g3.g3-kp .g3-tbl .h-cr{background:#002F76;}                                      /* 1445:1057 */
+.fig-t12.fig-g3.g3-kp .g3-tbl .ln.d{left:207.5px;top:-3.5px;width:3px;height:63px;background:#FFFFFF;}   /* 1445:1077 */
+.fig-t12.fig-g3.g3-kp .g3-tbl .box{background:#FFF1B6;}                                       /* 1445:1067–1070 */
+/* every number Baloo 2 Bold 44 centred in its box (1445:1075, 1450:1159–1161 — the old frames' 1 px nudges gone), so a number
+   written on one page stands exactly where the next page draws it */
+.fig-t12.fig-g3.g3-kp .g3-tbl .box .n{font-size:44px;}
+.fig-t12.fig-g3.g3-kp .g3-tbl .box.ld .n span, .fig-t12.fig-g3.g3-kp .g3-tbl .box.kk .n span, .fig-t12.fig-g3.g3-kp .g3-tbl .box.jl .n span,
+.fig-t12.fig-g3.g3-kp .g3-tbl .box.gj .n span{transform:none;}
+/* the keys: hidden until the question has been said; then they pop in one after another, 0 → 9 (the reference's popIn, run by
+   figSweetQRun); a wrong key: the cards' wiggle; the third wrong: every other key greyed (the cards' look); the right key: the
+   cards' press and bounce, turning green (the picture's own key, hue-turned) */
+.fig-t12 .g3-key{position:absolute;opacity:0;pointer-events:none;transition:filter .3s ease;-webkit-tap-highlight-color:transparent;}
+.g3-key > i{position:absolute;display:block;pointer-events:none;}
+.g3-key .kv{background:url(assets/Images/fig_g3_keypad.webp) no-repeat;background-size:472px 236px;transition:filter .2s;}
+.g3-key.in{opacity:1;}
+.fig-t12.q-tapping .g3-key.in{pointer-events:auto;cursor:pointer;}
+.g3-key.in.wg{animation:wgNo .4s ease-in-out both;}
+.fig-t12 .g3-key.off{pointer-events:none !important;cursor:default;filter:grayscale(1) opacity(.42);}
+.g3-key.in.tap{animation:figOptTap .5s cubic-bezier(.3,1.3,.5,1) both;}
+.g3-key.tap .kv{filter:hue-rotate(80deg);}
+/* [kp-soft] (2026-12-02, the user's) pages 10 → 11 → 12 → 13 as one screen, as pages 6 → 7 → 8 ([pc-soft]): a page over, its
+   question's text leaves by its entrance backwards and its keys by their pop backwards, together; then the next page opens on the
+   same screen as it stands — the title bar, the picture and the table where they are, no entrance — its text rising into the
+   title bar with its text pop as its question is said, then its keys popping in again */
+.fig-t12.fig-g3.g3-kp.kp-soft.kp-out .t12-bar .tb-text{animation:t14QTextBack .6s cubic-bezier(.2,.8,.3,1) reverse both;}
+.fig-t12.fig-g3.g3-kp.kp-soft.tb-go .t12-bar, .fig-t12.fig-g3.g3-kp.kp-soft.tb-go .g3-card, .fig-t12.fig-g3.g3-kp.kp-soft.tb-go .g3-pic,
+.fig-t12.fig-g3.g3-kp.kp-soft.tb-go .g3-tbl{animation:none;opacity:1;}   /* already in (t12In's end) */
+.fig-t12.fig-g3.g3-kp.kp-soft .t12-bar .tb-text{opacity:0;animation:kpTextWait 1s linear infinite;}
+/* (the next page's text waits where the page before's left it — t14QTextBack's end, held by a running animation — so Chrome draws
+   the screen through the same layers on both sides of the swap: the table's anti-aliased edge stays put) */
+@keyframes kpTextWait{from,to{opacity:0;transform:translateY(20px) scale(.94);}}
+.fig-t12.fig-g3.g3-kp.kp-soft.tq-on .t12-bar .tb-text{animation:t14QTextIn .6s cubic-bezier(.2,.8,.3,1) both;}
+
 /* ================= [fig-g7] page 14 (G7): "सबसे ज़्यादा बच्चे कौन-सी मिठाई खा रहे हैं?" — Figma 1056:894 (FLN-by-MJ). It opens as
    page 13 ended ([fig-g3]'s frame: the title bar, the sweet-shop picture on its card, the table with every row filled — 3 / 3 / 4 /
    2); then the picture slides out to the left as the table slides to the stage's middle (1056:917: 378x335 at 451,171), both on
@@ -3030,17 +3082,16 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
    sweet (the same image files) ================= */
 .fig-t12.fig-g7 .g3-tbl .box .n{font-size:44px;}
 .fig-t12.fig-g7 .g3-tbl .box .n span{transform:none;}                                /* 1056:942 / 945 ("3 ", "2") centred in their boxes */
-.fig-t12.fig-g7 .g3-tbl .box.kk .n span{transform:translate(-1px,1px);}             /* 1056:943 sits 1px left, 1px low */
-.fig-t12.fig-g7 .g3-tbl .box.jl .n span{transform:translateY(1px);}                 /* 1056:944 sits 1px low */
+/* (1056:943 sits 1px left, 1px low; 1056:944 1px low; the gulab jamun row 1px lower than pages 10–13's: [g7-soft]'s g7-nudge) */
 /* 1. the move, on page 1's table clock (figAqTblIn: 1.5 s, cubic-bezier(.22,.61,.36,1)): the picture (and its card) and the table
    slide to the left together, as one — the same 318 px, the same curve, so the gap between them (52 px) never closes; the table ends at
    the middle (769 → 451) and the picture, sliding off to the left, fades away as it goes (ease-in: it is there while they move, gone
    as they settle) */
 .fig-t12.fig-g3.fig-g7.g7-move .g3-card, .fig-t12.fig-g3.fig-g7.g7-move .g3-pic{animation:g7PicSlide 1.5s cubic-bezier(.22,.61,.36,1) both,g7PicFade 1.5s ease-in both;}
-@keyframes g7PicSlide{0%{transform:none;}100%{transform:translateX(-318px);}}   /* = g7TblMove */
+@keyframes g7PicSlide{0%{transform:none;}100%{transform:translate(-318px,17px);}}   /* = g7TblMove ([g7-soft]: from page 13's 154 to 1056:894's 171) */
 @keyframes g7PicFade{0%{opacity:1;}100%{opacity:0;}}
 .fig-t12.fig-g3.fig-g7.g7-move .g3-tbl{animation:g7TblMove 1.5s cubic-bezier(.22,.61,.36,1) both;}
-@keyframes g7TblMove{0%{opacity:1;transform:none;}100%{opacity:1;transform:translateX(-318px);}}
+@keyframes g7TblMove{0%{opacity:1;transform:none;}100%{opacity:1;transform:translate(-318px,17px);}}
 /* (the right tap: the table stays at the middle — pages 14–17 do not bring the picture back, 2026-11-29) */
 /* the cards (1056:882–966), at the frame's places */
 .fig-g7 .g7-opt{position:absolute;top:547px;width:244px;height:111px;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
@@ -3145,6 +3196,74 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-t12.fig-g11 .g11-count.on{opacity:1;transform:none;animation:figOptPop .4s cubic-bezier(.2,.7,.3,1) both;}
 .fig-t12.fig-g11 .g11-count.on.bump{animation:g11Bump .35s cubic-bezier(.3,1.4,.5,1) both;}
 @keyframes g11Bump{0%{transform:scale(1);}40%{transform:scale(1.18);}100%{transform:scale(1);}}
+
+/* ================= [g7-soft] (2026-12-02, the user's) PAGES 13 → 14 → 15 → 16 → 17 → 18 AS ONE SCREEN, on the Figma frames 1056:894
+   (page 14), 1453:1217 (page 16), 1453:1282 (page 17) and 1114:573 (page 18) (FLN-by-MJ):
+     · pages 14–18's table is pages 10–13's new one ([g3-kp]: the header's right cell navy with its white divider, white rows, cream
+       count boxes, 44 px numbers) — page 15's own frame (1057:967) still shows the old colours: it takes the new ones too, so the table
+       never changes between the pages; 1056:894's own 1 px offsets (the kaju katli 3 1 px left and low, the jalebi 4 1 px low, the gulab
+       jamun row 1 px lower than pages 10–13's) glide in while the table moves (g7-nudge), and stay;
+     · page 14 opens on page 13's screen as it ended (the picture's card and the table at 154, the picture at 160 — [g3-kp]'s); a beat,
+       then its move: the picture slides out to the left, fading, as the table slides to the middle (1056:917: 451,171); then its
+       question;
+     · a page over (its lights let go once its line is over), its question's text and its cards leave by their entrances backwards
+       (pages 6–13's); the next page opens on the same screen as it stands, its text rising into the title bar with its pop as its
+       question is said, then its cards popping in as before;
+     · page 18 opens on page 17's screen (the table at the middle); a beat, then page 14's move the other way: the table slides out to
+       the left, fading, as the sweet-shop picture on its card slides in from the right to the middle (1114:573), the two the same 52 px
+       apart all the way (page 14's gap); then its question ================= */
+.fig-t12.fig-g3.g3-tn .g3-tbl .h-cr{background:#002F76;}                                      /* 1056:924 */
+.fig-t12.fig-g3.g3-tn .g3-tbl .ln.d{left:207.5px;top:-3.5px;width:3px;height:63px;background:#FFFFFF;}   /* 1433:980 (pages 10–13's 1445:1077) */
+.fig-t12.fig-g3.g3-tn .g3-tbl .box{background:#FFF1B6;}                                       /* 1056:936–939 */
+.fig-t12.fig-g3.g3-tn .g3-tbl .box .n{font-size:44px;}
+.fig-t12.fig-g3.g3-tn .g3-tbl .box .n span{transform:none;}
+.fig-t12.fig-g3.g3-tn .g3-tbl .box.kk .n span, .fig-t12.fig-g3.g3-tn .g3-tbl .box.jl .n span, .fig-t12.fig-g3.g3-tn .g3-tbl .gj-w,
+.fig-t12.fig-g3.g3-tn .g3-tbl .gj-i{transition:translate 1.5s cubic-bezier(.22,.61,.36,1);}     /* with the move (page 14's clock) */
+.fig-t12.fig-g3.g3-tn.g7-nudge .g3-tbl .box.kk .n span{translate:-1px 1px;}                   /* 1056:943 */
+.fig-t12.fig-g3.g3-tn.g7-nudge .g3-tbl .box.jl .n span{translate:0 1px;}                      /* 1056:944 */
+.fig-t12.fig-g3.g3-tn.g7-nudge .g3-tbl .gj-w, .fig-t12.fig-g3.g3-tn.g7-nudge .g3-tbl .gj-i{translate:0 1px;}   /* 1056:946 / 947 (y 298 / 269) */
+/* page 14 opens where page 13 ended … */
+.fig-t12.fig-g3.fig-g7.g3-tn:not(.g7-mid) .g3-card{top:154px;}
+.fig-t12.fig-g3.fig-g7.g3-tn:not(.g7-mid) .g3-pic{top:160px;}
+.fig-t12.fig-g3.fig-g7.g3-tn:not(.g7-mid) .g3-tbl{top:154px;}
+/* … and, its move over, its table stands at the middle by its own place, as pages 15–17 draw it */
+.fig-t12.fig-g3.fig-g7.g3-tn.g7-mid .g3-tbl{left:451px;top:171px;}                           /* 1056:917, 1453:1227, 1453:1292 */
+.fig-t12.fig-g3.fig-g7.g7-set .g3-tbl{animation:none;opacity:1;}
+.fig-t12.fig-g3.fig-g7.g7-set .g3-card, .fig-t12.fig-g3.fig-g7.g7-set .g3-pic{animation:none;opacity:0;}
+/* the unseen picture is kept out of the drawing while the table stands at the middle (page 14 after its move, pages 15–17) and while
+   page 18 waits: drawn unseen, it still moves the table's edges by a hair, and pages 17 and 18 hold different pictures there — so the
+   table would flicker at the page change */
+.fig-t12.fig-g3.fig-g7.g3-tn.g7-mid .g3-card, .fig-t12.fig-g3.fig-g7.g3-tn.g7-mid .g3-pic{visibility:hidden;}
+/* the soft pages: the title bar stands as the page before left it; its text waits (held by a running animation, as [kp-soft]'s), rises
+   in as its question is said, and leaves by its entrance backwards */
+.fig-t12.fig-g3.sm-soft.tb-go .t12-bar{animation:none;opacity:1;}
+.fig-t12.fig-g3.sm-soft .t12-bar .tb-text{opacity:0;animation:kpTextWait 1s linear infinite;}
+.fig-t12.fig-g3.sm-soft.tq-on .t12-bar .tb-text{animation:t14QTextIn .6s cubic-bezier(.2,.8,.3,1) both;}
+.fig-t12.fig-g3.sm-soft.sm-out .t12-bar .tb-text{animation:t14QTextBack .6s cubic-bezier(.2,.8,.3,1) reverse both;}
+/* its cards leave by their pop backwards (pages 6–8's) */
+.fig-t12.fig-g3.sm-out .g7-opt.in{animation:figOptBack .5s cubic-bezier(.2,.7,.3,1) reverse both;}
+/* pages 15–17: the table at the middle as it stands */
+.fig-t12.fig-g3.fig-g7.g7-mid.sm-soft.tb-go .g3-tbl{animation:none;opacity:1;}
+/* page 14 held on page 13's screen until its move */
+.fig-t12.fig-g3.fig-g7.g7-hold.tb-go .g3-card, .fig-t12.fig-g3.fig-g7.g7-hold.tb-go .g3-pic,
+.fig-t12.fig-g3.fig-g7.g7-hold.tb-go .g3-tbl{animation:none;opacity:1;}
+/* the right tap's lights let go before the page leaves: the row's number and picture, their pop and hold backwards */
+.g3-tbl .box.ph.rel{animation:g7BoxRel .4s ease-in-out both;}
+@keyframes g7BoxRel{from{transform:scale(1.14);box-shadow:0 0 0 3px rgba(255,255,255,1),0 0 10px 4px rgba(255,236,140,1),0 0 20px 7px rgba(255,160,0,.8);}
+  to{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,0),0 0 0 0 rgba(255,236,140,0),0 0 0 0 rgba(255,160,0,0);}}
+.g3-tbl .ic.hl.rel{animation:t12IconRel .4s ease-in-out both;}
+/* page 18: pages 14–17's table at the middle stands only when page 18 opens from page 17 — then it slides out to the left as the picture
+   comes in from the right (page 14's clock: 1.5 s, cubic-bezier(.22,.61,.36,1); the one leaving fades ease-in as page 14's picture did,
+   the one coming ease-out — that fade backwards) */
+.fig-t12.fig-g3.fig-g11 .g3-tbl{left:451px;top:171px;}
+.fig-t12.fig-g3.fig-g11.tb-go .g3-tbl{animation:none;}                                         /* page 18 opened by itself: no table */
+.fig-t12.fig-g3.fig-g11.g11-hold.tb-go .g3-tbl{opacity:1;}
+.fig-t12.fig-g3.fig-g11.g11-hold.tb-go .g3-card, .fig-t12.fig-g3.fig-g11.g11-hold.tb-go .g3-pic{animation:none;opacity:0;visibility:hidden;}
+.fig-t12.fig-g3.fig-g11.tb-go.g11-move .g3-tbl{animation:g11TblOut 1.5s cubic-bezier(.22,.61,.36,1) both,g7PicFade 1.5s ease-in both;}
+@keyframes g11TblOut{0%{transform:none;}100%{transform:translateX(-567px);}}
+.fig-t12.fig-g3.fig-g11.tb-go.g11-move .g3-card, .fig-t12.fig-g3.fig-g11.tb-go.g11-move .g3-pic{animation:g11PicIn 1.5s cubic-bezier(.22,.61,.36,1) both,g11PicFadeIn 1.5s ease-out both;}
+@keyframes g11PicIn{0%{transform:translateX(567px);}100%{transform:none;}}
+@keyframes g11PicFadeIn{0%{opacity:0;}100%{opacity:1;}}
 
 /* ================= [fig-p1] page 19 (P1): the practice section's opening — Figma 1139:2 / 1153:59 / 1157:86 / 1160:98 / 1161:113 /
    1162:128 (FLN-by-MJ). The beach and its pier on the whole stage (no title bar, no chip, no आगे); every part in its frame box (frame
@@ -7915,13 +8034,13 @@ const SlideModules = {
       else if(figCupboard(slide)){ wrap.className = "fig-t12 t2n"; wrap.innerHTML = figCupboardHTML(d); }   // [fig-t10] ([fig-t2n] 2026-12-01: on the room, Figma 1383:1482)
       else if(figShelf(slide)){ wrap.className = "fig-t12 t3n"; wrap.innerHTML = figShelfHTML(d, figShelfPart(slide)); }   // [fig-t11] / [fig-t12] ([fig-t3n] 2026-12-01: pages 3–5 as one screen, Figma 1404:2450 → 1411:3237)
       else if(figPicto(slide)){ wrap.className = "fig-t12 fig-t14 pc-" + figPictoPage(slide).right + (figPictoPage(slide).v2 ? " t14-v2" : "") + (figPictoPage(slide).nt ? " t15-n" : ""); wrap.innerHTML = figPictoHTML(d, figPictoPage(slide)); }   // [fig-t14] pages 6–7
-      else if(figSweets(slide)){ wrap.className = "fig-in"; wrap.innerHTML = figSweetsHTML(d); }   // [fig-g2] page 9
-      else if(figSweetQ(slide)){ wrap.className = "fig-t12 fig-g3" + (slide.id !== "G3" ? " fig-" + slide.id.toLowerCase() : "") + (figSQ(slide).nc ? " g3-n" : ""); wrap.innerHTML = figSweetQHTML(d, figSQ(slide)); }   // [fig-g3] page 10; [fig-g4] page 11; [fig-g5] page 12; [fig-g6] page 13
-      else if(figSweetCount(slide)){ wrap.className = "fig-t12 fig-g3 fig-g11"; wrap.innerHTML = figSweetCountHTML(d, FIG_G11); }   // [fig-g11] page 18
+      else if(figSweets(slide)){ wrap.className = "fig-t12 fig-g2n"; wrap.innerHTML = figSweetsHTML(d); }   // [fig-g2] page 9 ([fig-g2n] 2026-12-02: the whole screen)
+      else if(figSweetQ(slide)){ wrap.className = "fig-t12 fig-g3" + (slide.id !== "G3" ? " fig-" + slide.id.toLowerCase() : "") + (figSQ(slide).nc ? " g3-n" : "") + (figSQ(slide).kp ? " g3-kp" : ""); wrap.innerHTML = figSweetQHTML(d, figSQ(slide)); }   // [fig-g3] page 10; [fig-g4] page 11; [fig-g5] page 12; [fig-g6] page 13
+      else if(figSweetCount(slide)){ wrap.className = "fig-t12 fig-g3 fig-g11 g3-tn g7-nudge"; wrap.innerHTML = figSweetCountHTML(d, FIG_G11); }   // [fig-g11] page 18 ([g7-soft] its table for the opening from page 17)
       else if(figBeach(slide)){ wrap.className = "fig-t12 fig-p1"; wrap.innerHTML = figBeachHTML(d); }   // [fig-p1] page 19
       else if(figFishing(slide)){ const FP = figFishCfg(slide); wrap.className = "fig-t12 fig-p2" + (FP.cls ? " " + FP.cls : ""); wrap.innerHTML = figFishingHTML(d, FP); }   // [fig-p2] page 20; [fig-p9] page 27
       else if(figTotal(slide)){ const TP = figTotalCfg(slide); wrap.className = "fig-t12 fig-p3" + (TP.cls ? " " + TP.cls : ""); wrap.innerHTML = figTotalHTML(d, TP); }   // [fig-p3] page 21; [fig-p4] page 22; [fig-p5] page 23; [fig-p6] page 24; [fig-p7] page 25; [fig-p8] page 26
-      else if(figSweetMost(slide)){ const P = figSMP(slide); wrap.className = "fig-t12 fig-g3 fig-g7" + (P.mid ? " " + (P.cls || "fig-g8") + " g7-mid" : ""); wrap.innerHTML = figSweetMostHTML(d, P); }   // [fig-g7] page 14; [fig-g8] page 15; [fig-g9] page 16; [fig-g10] page 17
+      else if(figSweetMost(slide)){ const P = figSMP(slide); wrap.className = "fig-t12 fig-g3 fig-g7 g3-tn" + (P.mid ? " " + (P.cls || "fig-g8") + " g7-mid g7-nudge" : ""); wrap.innerHTML = figSweetMostHTML(d, P); }   // [g7-soft] the new table; [fig-g7] page 14; [fig-g8] page 15; [fig-g9] page 16; [fig-g10] page 17
       else wrap.innerHTML =
         '<div class="story-frame">' +
           '<img class="story-img" src="assets/Images/' + d.image_id + '.' + IMG_EXT + '" alt="' + (d.alt_hi||'') + '" ' +
@@ -11323,7 +11442,8 @@ function figPictoRun(wrap, slide){
         wrong tap, "शाबाश! तीन बच्चे लड्डू खा रहे हैं।" (vo_g3_correct) follows — (2026-11-30) on its "तीन" the three laddoo-eating
         children light up and pulse (the 2nd wrong's glow), lit through the line, the glow fading a beat after it; then the page moves
         on (after the confetti has landed). The title bar's chip says the page's current instruction again whenever the page is free. */
-const FIG_G3 = { id: "G3", image_id: "scn_sweet_table", opts: [2, 3, 4, 5], right: 3, row: "ld", filled: {}, kid: "fig_g3_kid_", numPx: 40,
+const FIG_G3 = { id: "G3", image_id: "scn_sweet_table", opts: [2, 3, 4, 5], right: 3, row: "ld", filled: {}, kid: "fig_g3_kid_", numPx: 44,   // ([g3-kp] 1445:1075's 3: 44 px, was 40)
+  kp: true,   // [g3-kp] (2026-12-02) the number pad in place of the cards, on 1445:1042's layout
   nc: true,   // [fig-g3n] the revised 1047:274's cards (2026-11-29; pages 10–13)
   // word onsets, s into each clip (vo_g3_recipe.py)
   at: {"glow": 0.28, "count": 1.62, "hand": 3.67, "kids": 1.71} };   // kids: "तीन" in vo_g3_correct (the end of the pause after "शाबाश!")
@@ -11334,6 +11454,7 @@ FIG_G3.kids = FIG_G3_KIDS;
    (the boy on the mat, the girl in pink and purple, the girl in the blue dress); the lines vo_g4_ask (also the 1st wrong's) /
    vo_g3_hint (word for word the same) / vo_g4_show / vo_g4_correct */
 const FIG_G4 = { id: "G4", image_id: "scn_sweet_table", opts: [4, 2, 3, 5], right: 3, row: "kk", filled: { ld: 3 }, kid: "fig_g4_kid_", numPx: 44,
+  kp: true,   // [g3-kp] (2026-12-02) the number pad in place of the cards, on 1434:981's layout
   nc: true,   // [fig-g3n] the revised 1114:355's cards (2026-11-29: page 10's new ones)
   kids: [[565, 641, 191, 272], [915, 232, 167, 282], [1481, 319, 176, 350]],   // left → right: x, y, w, h in the picture's px
   // word onsets, s into each clip (vo_g3_recipe.py / vo_g4_recipe.py)
@@ -11343,6 +11464,7 @@ const FIG_G4 = { id: "G4", image_id: "scn_sweet_table", opts: [4, 2, 3, 5], righ
    in yellow on the mat, the girl in the orange dress, the boy in blue on the bench, the boy in red on the stool); the lines vo_g5_ask
    (also the 1st wrong's) / vo_g3_hint (word for word the same) / vo_g5_show / vo_g5_correct */
 const FIG_G5 = { id: "G5", image_id: "scn_sweet_table", opts: [3, 5, 2, 4], right: 4, row: "jl", filled: { ld: 3, kk: 3 }, kid: "fig_g5_kid_", numPx: 44,
+  kp: true,   // [g3-kp] (2026-12-02) the number pad in place of the cards, on 1445:1081's layout
   nc: true,   // [fig-g3n] the revised 1114:408's cards (2026-11-29: page 10's new ones)
   kids: [[303, 644, 202, 269], [581, 241, 208, 298], [844, 460, 155, 321], [1307, 366, 201, 330]],   // left → right: x, y, w, h in the picture's px
   // word onsets, s into each clip (vo_g3_recipe.py / vo_g5_recipe.py)
@@ -11352,6 +11474,7 @@ const FIG_G5 = { id: "G5", image_id: "scn_sweet_table", opts: [3, 5, 2, 4], righ
    children glowing (the girl in the purple polka-dot dress, the boy in the purple shirt on the bench); the lines vo_g6_ask (also the
    1st wrong's) / vo_g3_hint (word for word the same) / vo_g6_show / vo_g6_correct */
 const FIG_G6 = { id: "G6", image_id: "scn_sweet_table", opts: [2, 3, 1, 4], right: 2, row: "gj", filled: { ld: 3, kk: 3, jl: 4 }, kid: "fig_g6_kid_", numPx: 44,
+  kp: true,   // [g3-kp] (2026-12-02) the number pad in place of the cards, on 1445:1120's layout
   nc: true,   // [fig-g3n] the revised 1114:462's cards (2026-11-29: page 10's new ones)
   kids: [[450, 477, 183, 334], [1145, 473, 156, 305]],   // left → right: x, y, w, h in the picture's px
   // word onsets, s into each clip (vo_g3_recipe.py / vo_g6_recipe.py)
@@ -11367,13 +11490,73 @@ const FIG_G3_FLY_MS     = 760;     // … its flight to the box
 function figSweetQ(slide){ return !!figSQ(slide); }   // pages 10–13
 const FIG_G3_IMGS = ["assets/Images/fig_g2_shop.webp"].concat(["fig_g3_kid_1", "fig_g3_kid_2", "fig_g3_kid_3", "fig_g3_laddoo", "fig_g3_kaju",
   "fig_g3_jalebi", "fig_g3_jamun", "fig_g4_kid_1", "fig_g4_kid_2", "fig_g4_kid_3", "fig_g5_kid_1", "fig_g5_kid_2", "fig_g5_kid_3",
-  "fig_g5_kid_4", "fig_g6_kid_1", "fig_g6_kid_2"].map(n => "assets/Images/" + n + ".webp"));
+  "fig_g5_kid_4", "fig_g6_kid_1", "fig_g6_kid_2", "fig_g3_keypad"].map(n => "assets/Images/" + n + ".webp"));   // ([g3-kp] + the pad)
 const FIG_G3_SOUNDS = ["vo_g3_ask", "vo_g3_hint", "vo_g3_show", "vo_g3_correct", "vo_g4_ask", "vo_g4_show", "vo_g4_correct", "vo_g5_ask", "vo_g5_show",
   "vo_g5_correct", "vo_g6_ask", "vo_g6_show", "vo_g6_correct"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_G3_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
   FIG_G3_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  try{ figCbPlayer("sfx_key_click", FIG_KP_CLICK_VOL); }catch(e){}   // [g3-kp] the key click, its own player loaded ahead
 }, 1700));
+/* [g3-kp] (2026-12-02, the user's) pages 10–13: the number pad 0–9 (1445:1080) in place of the four cards. After the question has
+   been said, the keys pop in one after another, 0 → 9, each with its own pop sound — exactly the reference's card appearance
+   (mtg2a03lo1s03 P4: popIn — scale .3 → 1 and fade in over 450 ms, 120 ms apart, cubic-bezier(.3,1.6,.5,1); sfxCubePop, its
+   rising notes on the same 120 ms beat, the last one's sparkle — its seven notes carried on up the same scale for the 8th–10th
+   key); every key press gives the user's click (denielcz "immersivecontrol button click", its silent lead cut) with the answer's
+   own sound; the rest is the cards' (the wrong wiggle and sound, the help, the third wrong greying every other key and the hand
+   tapping on the right one, the right one's press, green and its number flying into the table) */
+const FIG_KP_IMG = "assets/Images/fig_g3_keypad.webp";   // 1445:1080's picture (1774x887), webp q90
+const FIG_KP_S = 472 / 1774;   // the pad picture's px → frame px
+const FIG_KP = { x: 404, y: 481,
+  cols: [0, 366, 714, 1060, 1408, 1774].map(v => 404 + v * FIG_KP_S), rows: [0, 458, 887].map(v => 481 + v * FIG_KP_S),   // its cells (cut at its clear seams)
+  // each key 0 … 9: its own outline (x0, y0, x1, y1 — its taps) and its printed digit's ink (x0, y0, x1, y1), frame px
+  keys: [[416.77, 520.91, 492.07, 596.21, 442.58, 541.13, 468.39, 575.99], [510.69, 521.44, 584.92, 596.21, 540.49, 541.40, 556.46, 575.99],
+         [602.75, 521.18, 677.25, 596.21, 629.62, 541.40, 653.30, 575.99], [694.54, 521.18, 769.31, 596.21, 721.42, 541.40, 744.56, 576.25],
+         [787.93, 521.44, 862.96, 596.21, 812.41, 541.66, 840.08, 576.25], [416.77, 609.51, 492.07, 684.81, 443.91, 628.67, 468.39, 663.52],
+         [510.69, 609.51, 584.92, 684.81, 536.77, 628.40, 563.11, 663.52], [602.75, 609.51, 677.25, 684.81, 629.36, 629.20, 653.30, 663.52],
+         [694.54, 609.51, 769.31, 685.07, 720.09, 628.40, 746.16, 663.79], [787.93, 609.51, 862.96, 685.07, 814.27, 628.40, 840.35, 663.52]] };
+const FIG_KP_POP_MS = 450, FIG_KP_POP_GAP_MS = 120, FIG_KP_POP_EASE = "cubic-bezier(.3,1.6,.5,1)";   // the reference's popIn
+const FIG_KP_CLICK_VOL = 1;   // the user's click at its own level
+// the right key's number lifts off its printed digit — at its size (the key's 34.85 px digit / Baloo 2 Bold's 41 px at 64 px), its
+// ink a hair above its box's middle (2 px at 64 px), in its ink (the green key's) — and turns the table's navy as it flies
+const FIG_KP_FLY = { s0: 0.85, ox: 0, oy: -2, ink: "#081802" };
+// [kp-soft] pages 10 → 11 → 12 → 13 on one screen: the mount (page 11 / 12 / 13) that opens on the screen as the page before left it
+let figKpSoftSeq = 0;
+// the reference's sfxCubePop (mtg2a03lo1s03), note for note; its CUBE_NOTES (C5 D5 E5 G5 A5 C6 D6) go on up the same scale
+// (E6 G6 A6) so each of the ten keys rises
+const FIG_KP_NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
+function figKpPopSfx(i, last, when){
+  const c = _ac(); if(!c || c.state !== "running") return;
+  const t0 = when != null ? Math.max(when, c.currentTime) : c.currentTime, f = FIG_KP_NOTES[Math.min(i, FIG_KP_NOTES.length - 1)], out = c.createGain();
+  out.gain.value = 0.9; out.connect(c.destination);
+  const o = c.createOscillator(), g = c.createGain(); o.type = "sine";
+  o.frequency.setValueAtTime(f * 0.55, t0); o.frequency.exponentialRampToValueAtTime(f, t0 + 0.07);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.26);
+  o.connect(g).connect(out); o.start(t0); o.stop(t0 + 0.28);
+  const h = c.createOscillator(), hg = c.createGain(); h.type = "triangle"; h.frequency.value = f * 2;
+  hg.gain.setValueAtTime(0.0001, t0 + 0.05); hg.gain.exponentialRampToValueAtTime(0.045, t0 + 0.065); hg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+  h.connect(hg).connect(out); h.start(t0 + 0.05); h.stop(t0 + 0.24);
+  const tl = t0 + 0.16, k = c.createOscillator(), kg = c.createGain(); k.type = "triangle";
+  k.frequency.setValueAtTime(260, tl); k.frequency.exponentialRampToValueAtTime(120, tl + 0.05);
+  kg.gain.setValueAtTime(0.0001, tl); kg.gain.exponentialRampToValueAtTime(0.11, tl + 0.004); kg.gain.exponentialRampToValueAtTime(0.0001, tl + 0.07);
+  k.connect(kg).connect(out); k.start(tl); k.stop(tl + 0.08);
+  if(last) [1567.98, 2093, 2637].forEach((sf, j)=>{
+    const ts = t0 + 0.22 + j * 0.06, so = c.createOscillator(), sg = c.createGain(); so.type = "sine"; so.frequency.value = sf;
+    sg.gain.setValueAtTime(0.0001, ts); sg.gain.exponentialRampToValueAtTime(0.05, ts + 0.01); sg.gain.exponentialRampToValueAtTime(0.0001, ts + 0.3);
+    so.connect(sg).connect(out); so.start(ts); so.stop(ts + 0.32); });
+}
+// the keys: each a box over its outline, showing its own cell of the pad picture (and a mark on its digit, for the number's flight)
+function figKpHTML(){
+  const f = v => +v.toFixed(3);
+  return FIG_KP.keys.map((k, n)=>{
+    const ci = n % 5, ri = Math.floor(n / 5), cx = FIG_KP.cols[ci], cy = FIG_KP.rows[ri];
+    return '<div class="g3-key" data-n="' + n + '" role="button" aria-label="' + n + '" style="left:' + k[0] + "px;top:" + k[1] + "px;width:" + f(k[2] - k[0]) +
+        "px;height:" + f(k[3] - k[1]) + 'px">' +
+      '<i class="kv" style="left:' + f(cx - k[0]) + "px;top:" + f(cy - k[1]) + "px;width:" + f(FIG_KP.cols[ci + 1] - cx) + "px;height:" + f(FIG_KP.rows[ri + 1] - cy) +
+        "px;background-position:" + f(FIG_KP.x - cx) + "px " + f(FIG_KP.y - cy) + 'px"></i>' +
+      '<i class="kd" style="left:' + f(k[4] - k[0]) + "px;top:" + f(k[5] - k[1]) + "px;width:" + f(k[6] - k[4]) + "px;height:" + f(k[7] - k[5]) + 'px"></i></div>';
+  }).join("");
+}
 function figSweetQHTML(d, P){
   P = P || FIG_G3;
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -11397,7 +11580,16 @@ function figSweetQHTML(d, P){
     // the picture on its white card
     '<div class="g3-card"></div><div class="g3-pic" role="img" aria-label="' + esc(d.alt_hi) + '"><div class="g3-scene">' +
       '<img class="g3-base" src="' + FIG_G3_IMGS[0] + '" alt="" draggable="false">' + kids + "</div></div>" +
-    // the table, in the frame's paint order
+    // the table, in the frame's paint order ([g3-kp] 1445:1042's: no coloured cells; "बच्चों की संख्या" white, then the header's white
+    // divider and the line under the header over everything — [g7-soft] pages 14–18's too, 1056:894's)
+    (P.kp || P.tn ? '<div class="g3-tbl" aria-hidden="true"><div class="c-wh"></div><div class="h-nv"></div><div class="h-cr"></div>' + ln(125) + ln(195) + ln(265.11) +
+      '<div class="ln v"></div>' + tx(97.5, 29.5, 27, "#FFFFFF", 175, "मिठाई") + tx(127.5, 230.5, 28, "", 175, "जलेबी") +
+      tx(134.5, 163, 26, "", 175, "काजू कतली") + im("ic", "fig_g3_kaju", "left:2px;top:137px;width:77px;height:51px") +
+      im("ic", "fig_g3_jalebi", "left:8px;top:204px;width:69px;height:46px") +
+      box(271, "gj") + box(203, "jl") + box(133, "kk") + box(65, "ld") +
+      im("ic", "fig_g3_laddoo", "left:15px;top:66px;width:50px;height:47px") + tx(130.5, 91.5, 28, "", 175, "लड्डू") +
+      tx(133.5, 297, 26, "", 175, "गुलाब जामुन") + im("ic", "fig_g3_jamun", "left:10px;top:268px;width:58px;height:58px") +
+      tx(290.5, 30.5, 22, "#FFFFFF", 123, "बच्चों की संख्या ") + '<div class="ln d"></div>' + ln(58) + "</div>" :
     '<div class="g3-tbl" aria-hidden="true"><div class="c-gj"></div><div class="c-ld"></div><div class="c-kk"></div><div class="c-jl"></div>' +
       '<div class="c-wh"></div><div class="h-nv"></div><div class="h-cr"></div>' + ln(58) + ln(125) + ln(195) + ln(265.11) + '<div class="ln v"></div>' +
       tx(97.5, 29.5, 27, "#FFFFFF", 175, "मिठाई") + tx(290.5, 30.5, 22, "", 123, "बच्चों की संख्या ") + tx(127.5, 230.5, 28, "", 175, "जलेबी") +
@@ -11405,23 +11597,35 @@ function figSweetQHTML(d, P){
       im("ic", "fig_g3_jalebi", "left:8px;top:204px;width:69px;height:46px") +
       box(271, "gj") + box(203, "jl") + box(133, "kk") + box(65, "ld") +
       im("ic", "fig_g3_laddoo", "left:15px;top:66px;width:50px;height:47px") + tx(130.5, 91.5, 28, "", 175, "लड्डू") +
-      tx(133.5, 297, 26, "", 175, "गुलाब जामुन") + im("ic", "fig_g3_jamun", "left:10px;top:268px;width:58px;height:58px") + "</div>" +
-    // the cards 2 / 3 / 4 / 5
-    P.opts.map(opt).join("") +
+      tx(133.5, 297, 26, "", 175, "गुलाब जामुन") + im("ic", "fig_g3_jamun", "left:10px;top:268px;width:58px;height:58px") + "</div>") +
+    // the cards 2 / 3 / 4 / 5 ([g3-kp] the number pad's keys 0 … 9)
+    (P.kp ? figKpHTML() : P.opts.map(opt).join("")) +
     // the reference's tapping hand (page 1's)
     '<div class="fig-q-hand" aria-hidden="true"><div class="qh"><span class="nh-tapfx"><i class="fx-ro"></i><i class="fx-ri"></i><i class="fx-sp"></i></span>' +
       '<img class="nh-img" src="assets/UI/nudge_hand_new.svg" alt="" draggable="false"></div></div>');
 }
 function figSweetQRun(wrap, slide){
   const P = figSQ(slide) || FIG_G3;
+  const kp = !!P.kp;   // [g3-kp] (2026-12-02) pages 10–13: the number pad 0–9 in place of the cards
+  // [kp-soft] opened straight from the page before's end (pages 11–13): its title bar, picture and table already stand where that
+  // page left them (no entrance); its question's text and its keys not in yet
+  const soft = kp && figKpSoftSeq === state.mountSeq;
+  figKpSoftSeq = 0;
+  if(soft) wrap.classList.add("kp-soft", "tb-go");
+  // … and at its own end the next page on this same screen, if it has the pad too (10 → 11 → 12 → 13) — [g7-soft] or is page 14 (13 → 14)
+  const nextSl = CARD.slides[state.idx + 1], nextP = figSQ(nextSl);
+  const softNext = kp && ((!!nextP && !!nextP.kp) || figSweetMost(nextSl));
   state.ownsAudio = true;
   setNavActive(false);
   $("navBtn").style.display = "none";   // no आगे: the page moves on by itself after the right tap (as pages 4–8)
   const seq = state.mountSeq, live = ()=> seq === state.mountSeq;
   const kids = Array.from(wrap.querySelectorAll(".g3-kid"));   // left → right
-  const opts = Array.from(wrap.querySelectorAll(".t12-opt"));   // 2, 3, 4, 5
+  const opts = Array.from(wrap.querySelectorAll(kp ? ".g3-key" : ".t12-opt"));   // 2, 3, 4, 5 ([g3-kp] the keys 0 … 9, in order)
   const cell = wrap.querySelector(".g3-tbl .box.tgt"), cellNum = cell ? cell.querySelector(".n") : null;
   const hand = wrap.querySelector(".fig-q-hand");
+  // [g3-kp] the hand on the right key as on a card: its middle less 48px, its top 56px above the key's foot
+  if(kp && hand){ const k = FIG_KP.keys[P.right];
+    hand.style.left = "calc(" + ((k[0] + k[2]) / 2).toFixed(2) + "px - 48px / var(--fig-s))"; hand.style.top = "calc(" + k[3] + "px - 56px / var(--fig-s))"; }
   const chip = wrap.querySelector(".t12-chip");
   const restart = (el, c)=>{ if(!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
   let busy = true, qOpen = false, qLock = false, solved = false, wrongs = 0, level = 0;
@@ -11469,8 +11673,27 @@ function figSweetQRun(wrap, slide){
     say(LINE[level], [], null);
   });
   state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) say(LINE[level], [], null); };
-  // 1. the question; then the cards pop in
-  const ask = ()=>{ if(!live()) return; say("ask", [], ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };
+  // 1. the question; then the cards pop in ([g3-kp] the keys) — [kp-soft] its text rising in with its text pop as it is said
+  const ask = ()=>{ if(!live()) return;
+    if(soft && !wrap.classList.contains("tq-on")){ wrap.classList.add("tq-on"); figTextPop(); }
+    say("ask", [], ()=> slideLater(()=> kp ? showPad() : showOpt(0), FIG_TB_OPT_IN_MS)); };
+  // [g3-kp] the keys pop in one after another, 0 → 9, each with its pop sound on the same beat (the reference's popIn); taps are
+  // taken once the last is in (the reference's own wait)
+  let padOut = false;
+  const padPic = kp ? new Image() : null;
+  if(padPic){ padPic.decoding = "async"; padPic.src = FIG_KP_IMG; }
+  const showPad = ()=>{
+    if(!live() || padOut) return; padOut = true;
+    let gone = false;
+    const go = ()=>{ if(gone || !live()) return; gone = true;
+      const c = _ac();
+      opts.forEach((k, i)=>{ k.classList.add("in");
+        if(k.animate) k.animate([{ opacity: 0, scale: .3 }, { opacity: 1, scale: 1 }], { duration: FIG_KP_POP_MS, delay: i * FIG_KP_POP_GAP_MS, easing: FIG_KP_POP_EASE, fill: "backwards" });
+        if(c) figKpPopSfx(i, i === opts.length - 1, c.currentTime + i * FIG_KP_POP_GAP_MS / 1000); });
+      slideLater(openQ, opts.length * FIG_KP_POP_GAP_MS + FIG_KP_POP_MS); };
+    // its picture drawn first (it is loaded long before; never wait more than .8 s)
+    if(padPic && padPic.decode && !(padPic.complete && padPic.naturalWidth)){ padPic.decode().then(go, go); slideLater(go, 800); } else go();
+  };
   const showOpt = i =>{
     if(!live()) return;
     if(i >= opts.length){ slideLater(openQ, FIG_TB_OPEN_MS); return; }
@@ -11535,6 +11758,21 @@ function figSweetQRun(wrap, slide){
     SwiftPAL.emit("answer_revealed", { slide_id: slide.id, phase: slide.phase, attempts: state.attempts, reason: "hand_on_right" });
     say("show_right", [{ at: P.at.hand, fn: ()=>{ if(hand && !solved) hand.classList.add("show"); } }], null);
   };
+  // [kp-soft] the page over and its confetti landed: its question's text and its keys leave together (pages 6–8's), the title bar's
+  // bird back to its still head and the table as the next page draws it (the landed number held plainly, the cell's glow and the
+  // children's light over); then the next page, on this same screen — not a pixel changing as it takes over
+  const leaveSoft = ok => afterConfetti(()=>{
+    if(!live()) return;
+    setBird("talk");
+    wrap.classList.remove("tq-on");
+    wrap.classList.add("kp-out", "kp-soft");
+    if(cell) cell.classList.remove("hot");
+    if(cellNum && cellNum.classList.contains("in")){ cellNum.classList.add("on"); cellNum.classList.remove("in"); }
+    kids.forEach(k => k.classList.remove("on", "out", "pp"));
+    opts.forEach(o =>{ if(o.classList.contains("in") && o.animate)
+      o.animate([{ opacity: 0, scale: .3 }, { opacity: 1, scale: 1 }], { duration: FIG_KP_POP_MS, easing: FIG_KP_POP_EASE, direction: "reverse", fill: "forwards" }); });
+    slideLater(()=>{ if(!live()) return; if(nextP) figKpSoftSeq = state.mountSeq + 1; else figSmSoftSeq = state.mountSeq + 1; completeSlide(ok); }, FIG_AQ_QOUT_MS);
+  });
   // 3. the right tap: page 4's tap, correct sound and confetti; a 3 flies from the card into the laddoo row's box, lands, the cell
   // glows briefly; "शाबाश! …" before a 3rd wrong
   const fly = o =>{
@@ -11542,15 +11780,19 @@ function figSweetQRun(wrap, slide){
     const land = ()=>{ if(!live()) return; if(cellNum) restart(cellNum, "in"); restart(cell, "hot"); };
     const w = wrap.getBoundingClientRect(), k = (w.width / wrap.offsetWidth) || 1;
     const mid = el =>{ const r = el.getBoundingClientRect(); return [(r.left + r.width / 2 - w.left) / k, (r.top + r.height / 2 - w.top) / k]; };
-    const a = mid(o.querySelector(".num p")), b = mid(cell), c = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 150];
+    // [g3-kp] from a key: from its printed digit, at its size and in its ink (turning the table's navy on the way)
+    const s0 = kp ? FIG_KP_FLY.s0 : 1, a0 = mid(o.querySelector(".num p") || o.querySelector(".kd"));
+    const a = kp ? [a0[0] - s0 * FIG_KP_FLY.ox, a0[1] - s0 * FIG_KP_FLY.oy] : a0, b = mid(cell), c = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 150];
     const el = document.createElement("div"); el.className = "g3-fly"; el.textContent = String(P.right); wrap.appendChild(el);
     const r0 = el.getBoundingClientRect(), hw = r0.width / k / 2, hh = r0.height / k / 2;
     if(!el.animate){ el.remove(); land(); return; }
     const frames = [0, .12, .25, .38, .5, .62, .75, .88, 1].map(t =>{
       const u = 1 - t, x = u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], y = u * u * a[1] + 2 * u * t * c[1] + t * t * b[1];
-      const sc = t < .12 ? 1 + t * 1.2 : 1.14 - (1.14 - P.numPx / 64) * ((t - .12) / .88);   // lands at the box's size (64px → 40 / 44px)
+      const sc = t < .12 ? s0 * (1 + t * 1.2) : s0 * 1.14 - (s0 * 1.14 - P.numPx / 64) * ((t - .12) / .88);   // lands at the box's size (64px → 40 / 44px)
       return { offset: t, transform: "translate(" + (x - hw).toFixed(1) + "px," + (y - hh).toFixed(1) + "px) scale(" + sc.toFixed(3) + ")" }; });
     const an = el.animate(frames, { duration: FIG_G3_FLY_MS, easing: "cubic-bezier(.45,.05,.35,1)", fill: "forwards" });
+    if(kp) el.animate([{ color: FIG_KP_FLY.ink }, { color: FIG_KP_FLY.ink, offset: .12 }, { color: "#002F76", offset: .5 }, { color: "#002F76" }],
+      { duration: FIG_G3_FLY_MS, fill: "forwards" });
     let landed = false; const done = ()=>{ if(landed) return; landed = true; el.remove(); land(); };
     an.onfinish = done; slideLater(done, FIG_G3_FLY_MS + 150);
   };
@@ -11566,7 +11808,7 @@ function figSweetQRun(wrap, slide){
     slideLater(()=> playSfxFile("sfx_confetti_std", FIG_TB_CONFETTI_VOL), FIG_TB_CONFETTI_SFX_MS);
     fadeKids();
     slideLater(()=> fly(o), FIG_G3_FLY_AT_MS);
-    const finish = ()=>{ if(live()) slideLater(()=> completeSlide(praise), FIG_TB_DONE_MS); };
+    const finish = ()=>{ if(live()) slideLater(()=> softNext ? leaveSoft(praise) : completeSlide(praise), FIG_TB_DONE_MS); };   // [kp-soft]
     // [fig-g3k] (2026-11-30) as the line names them ("तीन बच्चे …"), the answer's children light up and pulse (the 2nd wrong's glow), lit
     // through the line; a beat after it the glow fades
     const lightKids = ()=>{ if(!live()) return; hintTok++; kids.forEach(k =>{ k.classList.remove("out", "pp"); k.classList.add("on"); restart(k, "pp"); }); };
@@ -11576,8 +11818,9 @@ function figSweetQRun(wrap, slide){
   };
   wrap.addEventListener("click", e =>{
     if(!qOpen || qLock || solved || !live()) return;
-    const o = e.target && e.target.closest ? e.target.closest(".t12-opt.in") : null;
+    const o = e.target && e.target.closest ? e.target.closest(".t12-opt.in, .g3-key.in") : null;
     if(!o || o.classList.contains("off")) return;
+    if(kp) figCbPlay("sfx_key_click", FIG_KP_CLICK_VOL);   // [g3-kp] every key press: the user's click (with the answer's own sound)
     if(+o.dataset.n === P.right) right(o); else wrong(o);
   });
   // 0. all in together: the title bar, the picture and the empty table
@@ -11585,13 +11828,15 @@ function figSweetQRun(wrap, slide){
   const enter = ()=>{
     if(entered || !live()) return; entered = true;
     wrap.classList.add("tb-go");
+    if(soft){ slideLater(ask, FIG_AQ_ASK_MS); return; }   // [kp-soft] already in: a beat (pages 7–8's), then its question
     slideLater(ask, FIG_TB_SAY_MS);
   };
+  if(soft) enter();   // [kp-soft] nothing to wait for: its pictures are the ones on the screen
   const pics = Array.from(wrap.querySelectorAll("img"));
   Promise.all(pics.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(()=>{}))).then(()=> slideLater(enter, FIG_CB_ENTRY_DELAY_MS));
   slideLater(enter, 1500);
   // watchdog: if a clip stalls before the cards are out, show them anyway
-  slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")) showOpt(0); }, 30000);
+  slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")){ if(soft) wrap.classList.add("tq-on"); if(kp) showPad(); else showOpt(0); } }, 30000);
 }
 
 /* ---------- [fig-g7] PAGE 14 (G7) = the Figma frame 1056:894 (style [fig-g7]) — page 13's frame, then the table at the middle ----------
@@ -11646,7 +11891,10 @@ const FIG_G9 = { id: "G9", image_id: "scn_sweet_compare", right: "ad", row: "jl"
          { k: "bb", word: "बराबर", w: [137.5, 56.98, 45] }],
   icon: "fig_g3_jalebi", mid: true,
   // word onsets, s into each clip (vo_g9_recipe.py): the pulses from "संख्याएँ"; चार, its end; the 2nd अधिक
-  at: { sabse: 2.49, char: 0.31, icon: 0.78, hand: 3.3 } };
+  at: { sabse: 2.49, char: 0.31, icon: 0.78, hand: 3.3 },
+  // [g9-qrow] vo_g9_ask (6.20 s): "लड्डू" (its first sound), "जलेबी" (its ज, past the closure) — each sweet's row lights as it is said
+  askRows: [{ k: "ld", at: 0.31 }, { k: "jl", at: 1.64 }],
+  idleMs: FIG_SH_IDLE_MS };   // [g9-qrow] 12 s of complete stillness → the question again (pages 14–15: 7 s, IDLE_ASK_MS)
 /* [fig-g10] PAGE 17 (G10) = the Figma frame 1058:1089: page 16's page for "लड्डू … काजू कतली … कम, अधिक या बराबर?" — the same table,
    at the middle from the start, the same word cards; the answer is बराबर (3 = 3). 2nd wrong: on "दोनों मिठाइयों" the laddoo and kaju
    katli rows light up, from "संख्याएँ" the 3 in each row pulses, one after the other; the line over, the lights fade (all cards stay
@@ -11655,18 +11903,24 @@ const FIG_G9 = { id: "G9", image_id: "scn_sweet_compare", right: "ad", row: "jl"
    The lines: vo_g10_ask ("… तालिका देखकर सही विकल्प पर टैप कीजिए।"), vo_g10_retry (the 1st wrong's: the question only),
    vo_g10_hint, vo_g10_show, vo_g10_correct */
 const FIG_G10 = { id: "G10", image_id: "scn_sweet_equal", right: "bb", rows: ["ld", "kk"], filled: FIG_G7.filled, cls: "fig-g10",
-  // the cards (1121:933–942): page 16's words, every one at the frame's y 602.98 (1px lower as rendered, as page 16's)
+  // the cards (1121:933–942): page 16's words, at the frame's y 602.98 (1px lower as rendered, as page 16's) — [g7-soft] 1453:1282
+  // (2026-12-02) draws अधिक at 603.35, as page 16's
   opts: [{ k: "km", word: "कम",    w: [137.5, 56.98, 45] },
-         { k: "ad", word: "अधिक",  w: [137.5, 56.98, 45] },
+         { k: "ad", word: "अधिक",  w: [137.5, 57.35, 45] },
          { k: "bb", word: "बराबर", w: [137.5, 56.98, 45] }],
   icon: null, mid: true, stay: true,
   // word onsets, s into each clip (vo_g10_recipe.py): "दोनों (मिठाइयों)", "संख्याएँ"; the first "तीन", the 2nd "बराबर"
-  at: { rows: 0.27, sabse: 2.06, char: 0.25, hand: 7.1 } };
+  at: { rows: 0.27, sabse: 2.06, char: 0.25, hand: 7.1 },
+  // [g9-qrow] vo_g10_ask (9.76 s): "लड्डू" (its first sound), "काजू (कतली)" (as the sound comes back after "बच्चे,")
+  askRows: [{ k: "ld", at: 0.30 }, { k: "kk", at: 2.21 }],
+  idleMs: FIG_SH_IDLE_MS };   // [g9-qrow] 12 s of complete stillness → the question again
 const FIG_G10_ROWS_MS = 1500;   // the right tap: how long the two rows stay lit
 const FIG_G7_MOVE_AT_MS  = 1200;   // all in (t12In, .6 s) and a beat → the picture out, the table to the middle …
 const FIG_G7_MOVE_MS     = 1500;   // … that move (page 1's table: figAqTblIn's length) …
 const FIG_G7_ASK_MS      = 500;    // … and a beat → the question
 const FIG_G7_SOLO_DONE_MS = 3400;  // the right tap after the 3rd wrong (no line): on from here (+ FIG_TB_DONE_MS)
+// [g7-soft] pages 13 → 14 → … → 18 on one screen: the mount (page 14 … 18) that opens on the screen as the page before left it
+let figSmSoftSeq = 0;
 function figSMP(slide){   // page 14's or page 15's values
   if(!slide || slide.type !== "STORY_SCENE" || !slide.data) return null;
   const P = [FIG_G7, FIG_G8, FIG_G9, FIG_G10].find(c => c.id === slide.id) || null;
@@ -11680,16 +11934,22 @@ const FIG_G7_SOUNDS = ["vo_g7_ask", "vo_g7_hint", "vo_g7_show", "vo_g7_correct",
 window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_G7_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
 }, 1900));
+// [g7-soft] pages 14–18's table: pages 10–13's new one (tn), its gulab jamun row marked — 1056:894 draws it 1 px lower than pages
+// 10–13's (1056:946 at y 298, 1056:947 at y 269): g7-nudge
+function figG7Tbl(html){
+  return html.replace('<div class="tx" style="left:133.5px;top:297px;', '<div class="tx gj-w" style="left:133.5px;top:297px;')
+    .replace('<img class="ic" src="assets/Images/fig_g3_jamun.webp"', '<img class="ic gj-i" src="assets/Images/fig_g3_jamun.webp"');
+}
 function figSweetMostHTML(d, P){
   P = P || FIG_G7;
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   // page 13's page as it ended (pages 10–13's builder: the title bar, the picture, the table all filled, the hand) — no number cards,
   // no children cut-outs (the picture never comes back); the jalebi row's light goes in under the table's lines and words
-  const base = figSweetQHTML(d, { opts: [], right: 0, row: null, filled: P.filled, kid: "", kids: [] })
+  const base = figG7Tbl(figSweetQHTML(d, { opts: [], right: 0, row: null, filled: P.filled, kid: "", kids: [], tn: true }))
     .replace('<div class="h-cr"></div>', '<div class="h-cr"></div>' +
-      (P.rows ? P.rows.map(c => '<div class="g7-band g10-band b-' + c + '"></div>').join("") : '<div class="g7-band"></div>'))
-    // this frame's gulab jamun row sits 1px lower than pages 10–13's (1056:946 at y 298, 1056:947 at y 269)
-    .replace("left:133.5px;top:297px;", "left:133.5px;top:298px;").replace("left:10px;top:268px;width:58px;height:58px", "left:10px;top:269px;width:58px;height:58px");
+      (P.rows ? P.rows.map(c => '<div class="g7-band g10-band b-' + c + '"></div>').join("") : '<div class="g7-band"></div>') +
+      // [g9-qrow] a light for each row its question names that has none yet (page 16: the laddoo row's)
+      (P.askRows || []).filter(r => !(P.rows || [P.row || P.right]).includes(r.k)).map(r => '<div class="g7-band g10-band b-' + r.k + '"></div>').join(""));
   const opt = (o, i) => '<div class="g7-opt o-' + o.k + " p" + i + '" data-k="' + o.k + '" role="button" aria-label="' + esc(o.word) + '">' +
     '<div class="lip"></div><div class="face"></div>' + (o.img ? '<img class="pic" src="assets/Images/' + o.img + '.webp" alt="" draggable="false" style="left:' +
     o.pic[0] + "px;top:" + o.pic[1] + "px;width:" + o.pic[2] + "px;height:" + o.pic[3] + 'px">' : "") + '<div class="word" style="left:' + o.w[0] +
@@ -11699,6 +11959,15 @@ function figSweetMostHTML(d, P){
 }
 function figSweetMostRun(wrap, slide){
   const P = figSMP(slide) || FIG_G7;
+  // [g7-soft] opened straight from the page before's end (13 → 14, 14 → 15 …): the screen as that page left it — page 14 held on page
+  // 13's (the picture and the table at page 13's places) until its move; pages 15–17 with the table at the middle
+  const soft = figSmSoftSeq === state.mountSeq;
+  figSmSoftSeq = 0;
+  if(soft) wrap.classList.add("sm-soft", "tb-go");
+  if(soft && !P.mid) wrap.classList.add("g7-hold");
+  // … and at its own end the next page on this same screen (14 → 15 → 16 → 17 → 18)
+  const nextSl = CARD.slides[state.idx + 1];
+  const softNext = !!(figSMP(nextSl) || figSweetCount(nextSl));
   state.ownsAudio = true;
   setNavActive(false);
   $("navBtn").style.display = "none";   // no आगे: the page moves on by itself after the right tap (as pages 4–13)
@@ -11708,7 +11977,7 @@ function figSweetMostRun(wrap, slide){
   const pulsed = P.rows ? P.rows.map(c => wrap.querySelector(".g3-tbl .box." + c)) : boxes;   // the 2nd wrong's boxes (page 17: its two rows')
   const lit = P.rows ? pulsed : [wrap.querySelector(".g3-tbl .box." + (P.row || P.right))];   // the 3rd wrong's: the answer row's number (page 17: both 3s)
   const icon = P.icon ? wrap.querySelector('.g3-tbl .ic[src$="' + P.icon + '.webp"]') : null;   // the answer row's picture
-  const band = P.rows ? null : wrap.querySelector(".g3-tbl .g7-band");
+  const band = P.rows ? null : wrap.querySelector(".g3-tbl .g7-band:not(.g10-band)");   // (not a [g9-qrow] row light)
   const rowBands = Array.from(wrap.querySelectorAll(".g3-tbl .g10-band"));   // page 17: the two rows' lights
   const hand = wrap.querySelector(".fig-q-hand");
   const chip = wrap.querySelector(".t12-chip");
@@ -11748,6 +12017,31 @@ function figSweetMostRun(wrap, slide){
     requestAnimationFrame(watch);
   };
   const cut = ()=>{ lineTok++; stopAudio(); };   // a tap cuts the line that is playing (its marks are dropped)
+  // [g9-qrow] (2026-12-02, the user's) pages 16–17: each time the question is said (first, again after 12 s of complete stillness,
+  // from the chip), as each sweet's name is said its row lights up — the right tap's row light: its band, its sweet and its number
+  // pop and hold — all held until the line is over; then they let go together (whatever another help holds stays as it is)
+  const held = (e, c)=> e.classList.contains(c) && !e.classList.contains("rel");
+  const icFor = k =>{ const o = FIG_G7.opts.find(x => x.k === k); return o ? wrap.querySelector('.g3-tbl .ic[src$="' + o.img + '.webp"]') : null; };
+  const qRows = (P.askRows || []).map(r => ({ at: r.at, icon: icFor(r.k), box: wrap.querySelector(".g3-tbl .box." + r.k),
+    band: wrap.querySelector(".g3-tbl .g10-band.b-" + r.k) || (!P.rows && r.k === (P.row || P.right) ? band : null) }));
+  let qLit = [];
+  const qLight = r =>{
+    if(!live() || solved || !voSounding()) return;   // (a word the clip never reached: no light at its end)
+    if(r.band && !r.band.classList.contains("on")){ r.band.classList.add("on"); qLit.push(r.band); }
+    if(r.icon && !held(r.icon, "hl")){ r.icon.classList.remove("rel"); restart(r.icon, "hl"); qLit.push(r.icon); }
+    if(r.box && !held(r.box, "ph")){ r.box.classList.remove("rel", "pz", "pz-out"); restart(r.box, "ph"); qLit.push(r.box); }
+  };
+  const qUnlight = ()=>{
+    const els = qLit; qLit = [];
+    els.forEach(e =>{
+      if(e.classList.contains("g7-band")){ e.classList.remove("on"); return; }   // its fade (.35 s)
+      if(e.classList.contains("rel")) return;
+      e.classList.add("rel");                                                      // its pop and hold backwards (.4 s)
+      slideLater(()=>{ if(e.classList.contains("rel")) e.classList.remove("ph", "hl", "rel"); }, 450);
+    });
+  };
+  const askMarks = ()=> qRows.map(r => ({ at: r.at, fn: ()=> qLight(r) }));   // (fresh marks each time)
+  const sayLine = key => key === "ask" ? say("ask", askMarks(), qUnlight) : say(key, [], null);
   // the line the chip says again: the page's current instruction
   const LINE = ["ask", "retry", "glow_hint", "show_right"];
   if(chip) chip.addEventListener("click", e =>{
@@ -11755,11 +12049,13 @@ function figSweetMostRun(wrap, slide){
     if(busy || solved || !qOpen || qLock || isPlaying || !live()) return;
     state.audioReplays++;
     SwiftPAL.emit("audio_replay", { slide_id: slide.id, phase: slide.phase, count: state.audioReplays, src: "g7_chip", ignored_while_playing: false });
-    say(LINE[level], [], null);
+    sayLine(LINE[level]);   // [g9-qrow]
   });
-  state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) say(LINE[level], [], null); };
+  state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) sayLine(LINE[level]); };
   // 2. the question; then the cards pop in
-  const ask = ()=>{ if(!live()) return; say("ask", [], ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };
+  const ask = ()=>{ if(!live()) return;
+    if(soft && !wrap.classList.contains("tq-on")){ wrap.classList.add("tq-on"); figTextPop(); }   // [g7-soft] its text rising in with its pop
+    say("ask", askMarks(), ()=>{ qUnlight(); slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS); }); };   // [g9-qrow]
   const showOpt = i =>{
     if(!live()) return;
     if(i >= opts.length){ slideLater(openQ, FIG_TB_OPEN_MS); return; }
@@ -11771,7 +12067,7 @@ function figSweetMostRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
-  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> sayLine("ask"), P.idleMs);   // [idle-ask] 7 s still → the question again ([g9-qrow] pages 16–17: 12 s, its rows lit)
   // 3. a wrong tap: pages 4–13's (its sound, one wiggle, no tap while its sound plays); then the next help
   const wrongSelect = o =>{
     const tok = o._wgTok = (o._wgTok || 0) + 1;
@@ -11817,8 +12113,8 @@ function figSweetMostRun(wrap, slide){
   };
   // 3rd: the other cards switch off; on "चार" the jalebi row's 4 lights up, on "जलेबी" the jalebi in that row, on "जलेबी पर टैप" the
   // hand taps on जलेबी — all held until it is tapped
-  const light4 = ()=> lit.forEach(b =>{ if(b && !b.classList.contains("ph")){ b.classList.remove("pz", "pz-out"); restart(b, "ph"); } });
-  const lightIcon = ()=>{ if(icon && !icon.classList.contains("hl")) restart(icon, "hl"); };
+  const light4 = ()=> lit.forEach(b =>{ if(b && !held(b, "ph")){ b.classList.remove("pz", "pz-out", "rel"); restart(b, "ph"); } });   // ([g9-qrow] one letting go lights again)
+  const lightIcon = ()=>{ if(icon && !held(icon, "hl")){ icon.classList.remove("rel"); restart(icon, "hl"); } };
   const showRight = ()=>{
     opts.forEach(o =>{ if(o.dataset.k !== P.right) o.classList.add("off"); });
     setBird("hint");   // the answer shown: the reference's hint clip, kept until the right tap
@@ -11828,6 +12124,27 @@ function figSweetMostRun(wrap, slide){
                        { at: P.at.icon, fn: ()=>{ if(!solved) lightIcon(); } },
                        { at: P.at.hand, fn: ()=>{ if(hand && !solved) hand.classList.add("show"); } }], null);
   };
+  // [g7-soft] the right tap's lights let go (the row's light fades; its number and its picture let go of their pop and hold)
+  const unlight = ()=>{ if(!live()) return;
+    if(band) band.classList.remove("on");
+    rowBands.forEach(b => b.classList.remove("on"));
+    boxes.forEach(b =>{ if(b && b.classList.contains("ph")) b.classList.add("rel"); });
+    if(icon && icon.classList.contains("hl")) icon.classList.add("rel"); };
+  // [g7-soft] the page over and its confetti landed: its question's text and its cards leave together (pages 6–13's), the title bar's
+  // bird back to its still head and the table plain, as the next page draws it (unseen, under the leaving); then the next page, on this
+  // same screen
+  const leaveSoft = ok => afterConfetti(()=>{
+    if(!live()) return;
+    setBird("talk");
+    wrap.classList.remove("tq-on");
+    wrap.classList.add("sm-out", "sm-soft");
+    hintTok++;
+    if(band) band.classList.remove("on");
+    rowBands.forEach(b => b.classList.remove("on"));
+    boxes.forEach(b =>{ if(b) b.classList.remove("ph", "rel", "pz", "pz-out"); });
+    wrap.querySelectorAll(".g3-tbl .ic").forEach(e => e.classList.remove("hl", "rel"));   // ([g9-qrow] any row's)
+    slideLater(()=>{ if(!live()) return; figSmSoftSeq = state.mountSeq + 1; completeSlide(ok); }, FIG_AQ_QOUT_MS);
+  });
   // 4. the right tap: pages 4–13's tap, correct sound and confetti; the jalebi row lit (its band, its jalebi, its 4) where the table is
   // — it stays at the middle, the picture does not come back (2026-11-29); "शाबाश! …" before a 3rd wrong
   const right = o =>{
@@ -11841,19 +12158,21 @@ function figSweetMostRun(wrap, slide){
     FLNMotion.confetti.burst({ host: "#fxLayer", phase: slide.phase, phases: [], count: 100, fall: [1.6, 2.6] });   // the reference's burst
     slideLater(()=> playSfxFile("sfx_confetti_std", FIG_TB_CONFETTI_VOL), FIG_TB_CONFETTI_SFX_MS);
     fadeBoxes();
+    // [g7-soft] the next page on this same screen: the lights let go once the line is over (pages 10–13's beat), then the page leaves
+    const end = ()=>{ if(!live()) return; if(softNext) leaveSoft(praise); else completeSlide(praise); };
     if(P.stay){   // page 17: both rows light up together for a moment; the table stays where it is, its values as they are
       rowBands.forEach(b => b.classList.add("on"));
       slideLater(()=>{ if(live()) rowBands.forEach(b => b.classList.remove("on")); }, FIG_G10_ROWS_MS);
-      const done = ()=>{ if(live()) slideLater(()=> completeSlide(praise), FIG_TB_DONE_MS); };
-      if(praise) slideLater(()=> say("praise", [], ()=> slideLater(done, 500)), FIG_TB_PRAISE_MS);
-      else slideLater(done, FIG_G7_SOLO_DONE_MS);
+      const done = ()=>{ if(live()) slideLater(end, FIG_TB_DONE_MS); };
+      if(praise) slideLater(()=> say("praise", [], ()=>{ if(softNext) slideLater(unlight, FIG_TB_UNGLOW_MS); slideLater(done, 500); }), FIG_TB_PRAISE_MS);
+      else { if(softNext) slideLater(unlight, FIG_G7_SOLO_DONE_MS); slideLater(done, FIG_G7_SOLO_DONE_MS); }
       return;
     }
     if(band) band.classList.add("on");
     light4(); lightIcon();
-    const finish = ()=>{ if(live()) slideLater(()=> completeSlide(praise), FIG_TB_DONE_MS); };
-    if(praise) slideLater(()=> say("praise", [], ()=> slideLater(finish, 500)), FIG_TB_PRAISE_MS);
-    else slideLater(finish, FIG_G7_SOLO_DONE_MS);
+    const finish = ()=>{ if(live()) slideLater(end, FIG_TB_DONE_MS); };
+    if(praise) slideLater(()=> say("praise", [], ()=>{ if(softNext) slideLater(unlight, FIG_TB_UNGLOW_MS); slideLater(finish, 500); }), FIG_TB_PRAISE_MS);
+    else { if(softNext) slideLater(unlight, FIG_G7_SOLO_DONE_MS); slideLater(finish, FIG_G7_SOLO_DONE_MS); }
   };
   wrap.addEventListener("click", e =>{
     if(!qOpen || qLock || solved || !live()) return;
@@ -11866,15 +12185,30 @@ function figSweetMostRun(wrap, slide){
   const enter = ()=>{
     if(entered || !live()) return; entered = true;
     wrap.classList.add("tb-go");
-    if(P.mid){ slideLater(ask, FIG_TB_SAY_MS); return; }   // page 15: the table is at the middle already — straight to the question (pages 10–13's beat)
-    slideLater(()=>{ if(!live() || solved) return; wrap.classList.add("g7-move");
-      slideLater(ask, FIG_G7_MOVE_MS + FIG_G7_ASK_MS); }, FIG_G7_MOVE_AT_MS);
+    // page 15: the table is at the middle already — straight to the question (pages 10–13's beat); [g7-soft] opened from the page
+    // before: a beat (pages 7–8's), then its question
+    if(P.mid){ slideLater(ask, soft ? FIG_AQ_ASK_MS : FIG_TB_SAY_MS); return; }
+    slideLater(move, soft ? FIG_AQ_ASK_MS : FIG_G7_MOVE_AT_MS);   // [g7-soft] from page 13's screen: a beat, then the move
   };
+  // 1. the picture out, the table to the middle ([g7-soft] its 1 px offsets gliding in with it); the move over, the table stands at the
+  // middle by its own place (as pages 15–17 draw it); then the question
+  const move = ()=>{
+    if(!live() || solved) return;
+    wrap.classList.remove("g7-hold");
+    wrap.classList.add("g7-move", "g7-nudge");
+    const tbl = wrap.querySelector(".g3-tbl");
+    let set = false;
+    const settle = ()=>{ if(set || !live()) return; set = true; wrap.classList.add("g7-mid", "g7-set"); wrap.classList.remove("g7-move"); };
+    if(tbl) tbl.addEventListener("animationend", e =>{ if(e.target === tbl && e.animationName === "g7TblMove") settle(); });
+    slideLater(settle, FIG_G7_MOVE_MS + 150);
+    slideLater(ask, FIG_G7_MOVE_MS + FIG_G7_ASK_MS);
+  };
+  if(soft) enter();   // [g7-soft] nothing to wait for: its pictures are the ones on the screen
   const pics = Array.from(wrap.querySelectorAll("img"));
   Promise.all(pics.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(()=>{}))).then(()=> slideLater(enter, FIG_CB_ENTRY_DELAY_MS));
   slideLater(enter, 1500);
   // watchdog: if a clip stalls before the cards are out, show them anyway
-  slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")) showOpt(0); }, 30000);
+  slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")){ if(soft) wrap.classList.add("tq-on"); showOpt(0); } }, 30000);
 }
 
 /* ---------- [fig-g11] PAGE 18 (G11) = the Figma frame 1114:573 (style [fig-g11]; revised 2026-11-29) — the picture alone, bigger and in the
@@ -11918,7 +12252,11 @@ function figSweetCountHTML(d, P){
   // its number circle over its head
   const full = figSweetQHTML(d, P);
   const t0 = full.indexOf('<div class="g3-tbl"'), t1 = full.indexOf('<div class="t12-opt', t0);
-  const base = t0 < 0 || t1 < 0 ? full : full.slice(0, t0) + '<div class="g11-count" aria-hidden="true"><span>1</span></div>' + full.slice(t1);
+  // [g7-soft] … and pages 14–17's table in its place, at the middle — seen only when page 18 opens from page 17 (then it slides out)
+  const tf = figG7Tbl(figSweetQHTML(d, { opts: [], right: 0, row: null, filled: FIG_G7.filled, kid: "", kids: [], tn: true }));
+  const u0 = tf.indexOf('<div class="g3-tbl"'), u1 = tf.indexOf('<div class="fig-q-hand"', u0);
+  const tbl = u0 < 0 || u1 < 0 ? "" : tf.slice(u0, u1);
+  const base = t0 < 0 || t1 < 0 ? full : full.slice(0, t0) + tbl + '<div class="g11-count" aria-hidden="true"><span>1</span></div>' + full.slice(t1);
   const kids = P.count.map((k, i)=> ({ k, i })).sort((a, b)=> (a.k[2] + a.k[4]) - (b.k[2] + b.k[4])).map(({ k, i })=>
     '<div class="g3-kid g11-kid" data-i="' + i + '" style="left:' + k[1] + "px;top:" + k[2] + "px;width:" + k[3] + "px;height:" + k[4] + 'px">' +
     '<img src="assets/Images/' + k[0] + '.webp" alt="" draggable="false"></div>').join("");
@@ -11929,6 +12267,10 @@ function figSweetCountHTML(d, P){
 }
 function figSweetCountRun(wrap, slide){
   const P = FIG_G11;
+  // [g7-soft] opened straight from page 17's end: its screen as page 17 left it (the table at the middle; the picture not in yet)
+  const soft = figSmSoftSeq === state.mountSeq;
+  figSmSoftSeq = 0;
+  if(soft) wrap.classList.add("sm-soft", "tb-go", "g11-hold");
   state.ownsAudio = true;
   setNavActive(false);
   $("navBtn").style.display = "none";   // no आगे: the page moves on by itself after the right tap (as pages 4–17)
@@ -11987,7 +12329,9 @@ function figSweetCountRun(wrap, slide){
   });
   state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying){ if(level === 2) countAlong(); else say(LINE[level], [], null); } };
   // 1. the question; then the cards pop in
-  const ask = ()=>{ if(!live()) return; say("ask", [], ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };
+  const ask = ()=>{ if(!live()) return;
+    if(soft && !wrap.classList.contains("tq-on")){ wrap.classList.add("tq-on"); figTextPop(); }   // [g7-soft] its text rising in with its pop
+    say("ask", [], ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };
   const showOpt = i =>{
     if(!live()) return;
     if(i >= opts.length){ slideLater(openQ, FIG_TB_OPEN_MS); return; }
@@ -12083,18 +12427,32 @@ function figSweetCountRun(wrap, slide){
     if(!o || o.classList.contains("off")) return;
     if(+o.dataset.n === P.right) right(o); else wrong(o);
   });
-  // 0. all in together (page 13's page as it ended); then the question
+  // 0. all in together (page 13's page as it ended); then the question — [g7-soft] opened from page 17: a beat, then the table slides
+  // out to the left as the picture slides in from the right (page 14's move the other way), then the question
   let entered = false;
   const enter = ()=>{
     if(entered || !live()) return; entered = true;
     wrap.classList.add("tb-go");
+    if(soft){ slideLater(move, FIG_AQ_ASK_MS); return; }
     slideLater(ask, FIG_TB_SAY_MS);
   };
+  const scene = wrap.querySelector(".g3-base");
+  let moved = false;
+  const move = ()=>{
+    if(moved || !live()) return; moved = true;
+    const go = ()=>{ if(!live() || wrap.classList.contains("g11-move")) return;
+      wrap.classList.remove("g11-hold"); wrap.classList.add("g11-move");
+      slideLater(ask, FIG_G7_MOVE_MS + FIG_G7_ASK_MS); };
+    // the picture drawn first (it is loaded long before; never wait more than .4 s)
+    if(scene && scene.decode){ scene.decode().then(go, go); slideLater(go, 400); } else go();
+  };
+  if(soft) enter();   // [g7-soft] nothing to wait for: the picture is the one pages 9–14 showed
   const pics = Array.from(wrap.querySelectorAll("img"));
   Promise.all(pics.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(()=>{}))).then(()=> slideLater(enter, FIG_CB_ENTRY_DELAY_MS));
   slideLater(enter, 1500);
   // watchdog: if a clip stalls before the cards are out, show them anyway
-  slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")) showOpt(0); }, 30000);
+  slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")){
+    if(soft){ wrap.classList.remove("g11-hold"); wrap.classList.add("tq-on", "g11-move"); } showOpt(0); } }, 30000);
 }
 
 /* ---------- [fig-p1] PAGE 19 (P1) = the Figma frames 1139:2 → 1153:59 → 1157:86 → 1160:98 → 1161:113 → 1162:128 (style [fig-p1]) ----------
@@ -14480,13 +14838,8 @@ window.addEventListener("load", ()=> setTimeout(()=>{
 }, 1500));
 function figSweetsHTML(d){
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  const grid = c => '<img class="fig-grid ' + c + '" src="assets/UI/story_grid.svg" width="718.497" height="718.497" alt="" draggable="false">';
-  return '<div class="fig-clip">' + grid("g1") + grid("g2") + "</div>" +
-    // the picture, in the card's clip
-    '<div class="fig-clip fig-aq-clip"><div class="fig-aq-cin"><div class="g2-pic" role="img" aria-label="' + esc(d.alt_hi) + '">' +
-      '<div class="g2-in"><div class="g2-scene"><img class="g2-base" src="' + FIG_SW_IMGS[0] + '" alt="" draggable="false"></div></div>' +
-    "</div></div></div>" +
-    '<img class="fig-swiftie" src="assets/UI/title_swiftie_hello.webp" alt="Swiftee" draggable="false">';
+  // [fig-g2n] (2026-12-02) the picture over the whole screen (Figma 1426:512) — no card, grid, Swiftie or chip
+  return '<img class="g2-full" src="' + FIG_SW_IMGS[0] + '" alt="' + esc(d.alt_hi) + '" draggable="false">';
 }
 function figSweetsRun(wrap, slide){
   state.ownsAudio = true;
@@ -14513,7 +14866,7 @@ function figSweetsRun(wrap, slide){
     wrap.classList.add("g2-go");
     slideLater(say, FIG_SW_SAY_MS); };
   // the picture decoded (never more than 1.5 s) → it appears
-  const base = wrap.querySelector(".g2-base");
+  const base = wrap.querySelector(".g2-full");   // [fig-g2n]
   (base && base.decode ? base.decode() : Promise.resolve()).catch(()=>{}).then(()=> slideLater(enter, FIG_SW_ENTRY_DELAY_MS));
   slideLater(enter, 1500);
 }
@@ -14565,13 +14918,13 @@ function mountSlide(idx){
   // [engine JS] r4/F1 TEACHING FRAME: tutorial slides mount inside a grid-paper .tut-card (header hidden,
   // prompt in-card, standing Swiftie bottom-left + shoulder audio chip). Type-agnostic — any tutorial-phase
   // module renders into the card. Non-tutorial slides mount bare into slideHost as before.
-  const isTut = (slide.phase === "tutorial" && slide.type !== "PHASE_TRANSITION" && slide.type !== "CELEBRATION") || figSweets(slide);   // [fig-g2] page 9 (guided) on the same card
+  const isTut = (slide.phase === "tutorial" && slide.type !== "PHASE_TRANSITION" && slide.type !== "CELEBRATION");   // ([fig-g2n] 2026-12-02: page 9 left the card for the whole screen)
   $("stage").classList.toggle("tut", isTut);
   document.body.classList.toggle("tut-page", isTut);
-  const isFigAq = isTut && (figAquarium(slide) || figSweets(slide));   // [fig-t1] page 1 on the Figma frame (style [fig-t1]) ([fig-t2n] / [fig-t3n] 2026-12-01: pages 2 and 3 left the card for the room)
+  const isFigAq = isTut && figAquarium(slide);   // [fig-t1] page 1 on the Figma frame (style [fig-t1]) ([fig-t2n] / [fig-t3n] 2026-12-01: pages 2 and 3 left the card for the room)
   $("stage").classList.toggle("fig-aq", isFigAq);
   document.body.classList.toggle("fig-aq-page", isFigAq);
-  const isFigBalls = (isTut && (figBalls(slide) || figPicto(slide) || figCupboard(slide) || figToys(slide))) || (slide.phase === "guided" && (figPicto(slide) || figSweetQ(slide) || figSweetMost(slide) || figSweetCount(slide))) || figBeach(slide) || figFishing(slide) || figTotal(slide);   // [fig-p1] page 19 (practice)   // [fig-g3] page 10 too   // [fig-t14] pages 6–7 too; [fig-g1] page 8 (guided)   // [fig-t12] page 4: the Figma frame on the whole stage — no card (style [fig-t12])
+  const isFigBalls = (isTut && (figBalls(slide) || figPicto(slide) || figCupboard(slide) || figToys(slide))) || (slide.phase === "guided" && (figPicto(slide) || figSweets(slide) || figSweetQ(slide) || figSweetMost(slide) || figSweetCount(slide))) || figBeach(slide) || figFishing(slide) || figTotal(slide);   // [fig-p1] page 19 (practice)   // [fig-g3] page 10 too   // [fig-t14] pages 6–7 too; [fig-g1] page 8 (guided)   // [fig-t12] page 4: the Figma frame on the whole stage — no card (style [fig-t12])
   $("stage").classList.toggle("fig-t12-stage", isFigBalls);
   document.body.classList.toggle("fig-t12-page", isFigBalls);
   let mountHost = $("slideHost");
