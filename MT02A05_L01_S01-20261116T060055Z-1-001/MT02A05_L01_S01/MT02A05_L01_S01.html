@@ -10861,7 +10861,15 @@ FIG_PC_PAGES.G1 = { image_id: "scn_toys_full", right: "more", row: 0, ready: fal
   // word onsets, s into each clip (vo_g1_recipe.py)
   at: { rows: 0.29, pairs: 1.88,        // vo_g1_hint (5.44 s): "दोनों (पंक्तियों)" — both rows lit; "मिलाकर" — the pairs, one at a time
         extra: 1.49, hand: 5.45,         // vo_g1_show (6.96 s): "चेहरे ज़्यादा" — the two extra faces; the 2nd "अधिक" (अधिक पर टैप) — the hand
-        unlight: 4.26 } };                    // vo_g1_correct (6.60 s): the 2nd "कारें" (after "… छह गेंदें हैं।")
+        unlight: 4.26,                   // vo_g1_correct (6.60 s): the 2nd "कारें" (after "… छह गेंदें हैं।")
+        askCar: 1.56 },                  // [g1-pop] vo_g1_ask (6.08 s): "कारें" (its क, after the pause behind "में") — the car and its row pop
+  idleMs: FIG_SH_IDLE_MS };   // [g1-pop] (2026-12-02) 12 s of complete stillness → the question again (pages 6–7: 7 s, IDLE_ASK_MS)
+// [g1-pop] (2026-12-02, the user's) page 8: each time its question is said (first, again after 12 s of stillness, from the chip), on
+// "कारें" the table's car and the eight faces in front of it give one slight pop together — laid over whatever they show (a held
+// face stays held), no sound
+const FIG_G1_POP = [{ transform: "scale(1)", easing: "cubic-bezier(.3,.7,.4,1)" }, { transform: "scale(1.15)", offset: .4, easing: "ease-in-out" },
+                    { transform: "scale(1)" }];
+const FIG_G1_POP_MS = 500;
 const FIG_PC_PAIR_GAP_MS = 380;    // G1's 2nd wrong: one pair → the next
 const FIG_PC_CMP_HOLD_MS = 1500;   // … the line over → the lights and the lines fade (before the next tap)
 function figPictoPage(slide){
@@ -10999,6 +11007,11 @@ function figPictoRun(wrap, slide){
   const chip = wrap.querySelector(".t12-chip");
   const kSmw = wrap.querySelector(".t12-key .k-smw");
   const restart = (el, c)=>{ if(!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+  // [g1-pop] page 8: the question's "कारें" → the table's car and its row's faces pop once, together (added to what they show)
+  const icCar = tbl.querySelector(".ic-car");
+  const carPop = ()=>{ if(!live()) return;
+    [icCar].concat(rows[0]).forEach(e =>{ if(e && e.animate) e.animate(FIG_G1_POP, { duration: FIG_G1_POP_MS, composite: "add" }); }); };
+  const lineMarks = key => key === "ask" && P.at.askCar != null ? [{ at: P.at.askCar, fn: carPop }] : [];   // (fresh marks each time)
   let busy = true, qOpen = false, qLock = false, solved = false, wrongs = 0, level = 0;
   const setBusy = v =>{ busy = v; if(chip) chip.classList.toggle("busy", v || solved); };
   // the title bar's bird (pages 4–5's): each reaction clip from its first frame, swapped in once loaded; the talking head is still
@@ -11055,13 +11068,13 @@ function figPictoRun(wrap, slide){
     if(busy || solved || !qOpen || qLock || isPlaying || !live()) return;
     state.audioReplays++;
     SwiftPAL.emit("audio_replay", { slide_id: slide.id, phase: slide.phase, count: state.audioReplays, src: "t14_chip", ignored_while_playing: false });
-    say(LINE[level], [], null);
+    say(LINE[level], lineMarks(LINE[level]), null);   // [g1-pop]
   });
-  state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) say(LINE[level], [], null); };
+  state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) say(LINE[level], lineMarks(LINE[level]), null); };
   // 1. "चित्रलेख तैयार है! …", then the question; then the cards pop in
   const ask = ()=>{ if(!live()) return;
     if(qWait && !wrap.classList.contains("tq-on")){ wrap.classList.add("tq-on"); figTextPop(); }   // [t14-q] its text rises in with page 1's text pop as it is said ([pc-soft] pages 7–8 too)
-    say("ask", [], ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };
+    say("ask", lineMarks("ask"), ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };   // [g1-pop]
   // page 6: once its bird has gone, the card's screen turns into the title bar's (style [fig-t14n] B: the card and the key go, the
   // title bar comes, the table and its title glide to their places)
   const turn = ()=>{ if(live()) wrap.classList.add("t14-b"); };
@@ -11144,7 +11157,7 @@ function figPictoRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
-  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", lineMarks("ask"), null), P.idleMs);   // [idle-ask] 7 s still → the question again ([g1-pop] page 8: 12 s)
   // 3. a wrong tap: page 4's (its sound, one wiggle, no tap while its sound plays); then the next help
   const wrongSelect = o =>{
     const tok = o._wgTok = (o._wgTok || 0) + 1;
