@@ -3496,13 +3496,17 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-p2 .p2-eye-r .p2-iris{transform-origin:39.57% 59.53%;}
 .fig-p2 .p2-sweat{left:428.5px;top:37px;width:9px;height:12px;opacity:0;overflow:visible;pointer-events:none;transform-origin:50% 100%;}
 /* [p2-v10] the game's start: "कांटा चलाओ!!" as the reference's page 9 starts its race (10-ka-jadu.vercel.app, its .jt-count: Baloo 2
-   800 150px, a 14px navy outline and a 10px navy shadow; in from 2.2x, held, out to .7x in .8 s) — golden yellow on the blue water,
-   in the middle of the sea */
-.fig-p2 .p2-go{left:0;top:401px;width:1280px;text-align:center;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;
-  font-size:150px;line-height:1;color:#FFD21E;-webkit-text-stroke:14px #10307E;paint-order:stroke fill;text-shadow:0 10px 0 #10307E;
+   800, a navy outline and a navy shadow; in from 2.2x in .2 s, held, out to .7x in .16 s) — golden yellow on the blue water, in the
+   middle of the sea. [p2-v11] (12-03) smaller for this screen: 96px (was 150; its outline 9px and shadow 6.4px with it, its middle
+   where it was, 476), and held as long as its line (vo_p2_go) sounds: .show brings it in as the line starts, .out takes it away as
+   the line ends */
+.fig-p2 .p2-go{left:0;top:428px;width:1280px;text-align:center;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;
+  font-size:96px;line-height:1;color:#FFD21E;-webkit-text-stroke:9px #10307E;paint-order:stroke fill;text-shadow:0 6.4px 0 #10307E;
   opacity:0;pointer-events:none;}
-.fig-p2 .p2-go.show{animation:p2Go .8s ease-out both;}
-@keyframes p2Go{0%{opacity:0;transform:scale(2.2);}25%{opacity:1;transform:scale(1);}80%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(.7);}}
+.fig-p2 .p2-go.show{animation:p2GoIn .2s ease-out both;}
+.fig-p2 .p2-go.show.out{animation:p2GoOut .16s ease-out both;}
+@keyframes p2GoIn{0%{opacity:0;transform:scale(2.2);}100%{opacity:1;transform:scale(1);}}
+@keyframes p2GoOut{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(.7);}}
 /* the fish's breath: a few small glossy rings from the mouth, rising and swaying (page 1's aquarium bubbles, .aq-bub, the same) */
 .fig-p2 .p2-breath{position:absolute;display:block;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);opacity:0;pointer-events:none;}
 .fig-p2 .p2-breath > b{display:block;width:100%;height:100%;border-radius:50%;
@@ -4368,7 +4372,8 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
         "intro": "vo_p2_intro",
         "demo": "vo_p2_demo",
         "tap": "vo_p2_tap",
-        "shark": "vo_p2_shark"
+        "shark": "vo_p2_shark",
+        "go": "vo_p2_go"
       },
       "data": {
         "image_id": "scn_fishing_game",
@@ -4826,6 +4831,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_p2_demo": "assets/Audio/vo_p2_demo.mp3",
       "vo_p2_tap": "assets/Audio/vo_p2_tap.mp3",
       "vo_p2_shark": "assets/Audio/vo_p2_shark.mp3",
+      "vo_p2_go": "assets/Audio/vo_p2_go.mp3",
       "vo_p3_intro": "assets/Audio/vo_p3_intro.mp3",
       "vo_p3_ask": "assets/Audio/vo_p3_ask.mp3",
       "vo_p3_hint": "assets/Audio/vo_p3_hint.mp3",
@@ -5026,6 +5032,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_p2_demo": "काँटा चलाने के लिए पानी में टैप कीजिए।",
       "vo_p2_tap": "पानी में टैप करके मछलियाँ पकड़िए।",
       "vo_p2_shark": "मछलियाँ पकड़ते हुए शार्क मछली से बचके रहिए।",
+      "vo_p2_go": "कांटा चलाओ!!",
       "vo_p3_intro": "मछलियाँ पकड़ ली हैं! अब देखिए, किस रंग की कितनी मछलियाँ मिलीं।",
       "vo_p3_ask": "कुल कितनी मछलियाँ पकड़ीं?",
       "vo_p3_hint": "चार और दो मिलकर छह। छह और तीन मिलकर नौ। नौ और छह मिलकर पंद्रह। अब सही उत्तर चुनिए।",
@@ -12957,8 +12964,8 @@ function figBeachRun(wrap, slide){
         c. "मछलियाँ पकड़ते हुए शार्क मछली से बचके रहिए।" (vo_p2_shark, the user's recording): the shark comes in from either side on a
            free level; as the line ends the hand taps at the line on its level by itself and the hook goes to it: the shark runs
            into the hook and is caught on it (the snag, see 6);
-        d. once the shark is off the hook, "कांटा चलाओ!!" in the middle of the sea (the reference's page 9 start) and the game is
-           on: the fish (1179:2's red, yellow, green and orange) come in from the left and the right, one level each (never above
+        d. once the shark is off the hook, "कांटा चलाओ!!" in the middle of the sea (the reference's page 9 start), with its line
+           (vo_p2_go, the user's recording, [p2-v11]: the text in as the line starts, out as it ends) and the game is on: the fish (1179:2's red, yellow, green and orange) come in from the left and the right, one level each (never above
            the red fish's level in 1179:2), slowly, their tails beating, apart from each other; they pass behind the seaweeds
            (round 7);
      5. a tap in the water sends the hook straight up or down (never sideways, a short whirr of the reel) to that level — to the
@@ -12976,8 +12983,8 @@ function figBeachRun(wrap, slide){
         and shakes on the supplied spring boing (sfx_p2_boing — its shake follows the sound's own loudness); the rod bends and
         trembles; the board swings and bounces on its ropes; the bird is alarmed and a little stressed (its beak snaps shut with a
         nervous chatter, its brows go up tilted with worry, its eyes open wide with small trembling irises, a bead of sweat on its
-        temple, a start of its legs: 2 s); 2.1 s in the shark tears free and zooms off, diving away under the hook, and the line springs back, the hook flung
-        up over its back (2.8 s in all);
+        temple, a start of its legs: 1 s); 1.1 s in the shark tears free and zooms off, diving away under the hook, and the line springs back, the hook flung
+        up over its back (1.8 s in all — [p2-v11] 12-03 a second shorter than the first build's 2.8 s);
      7. once 4 red, 3 yellow, 2 green and 6 orange are on the board, the round's fanfare comes after the last count's chime
         (sfx_p2_done: the supplied level-up, round 6) and a light passes along the board on its four rising notes (a compartment
         on each); the line is wound in, the ocean fades and a sea wave sweeps over the whole stage, bringing the next page (round 9,
@@ -13038,14 +13045,15 @@ const FIG_P2 = { id: "P2", image_id: "scn_fishing_game",
     // darting off at `dart` x its speed (`acc` px/s²), diving `dive` px in 0.8 s (its centre no lower than 600: on the lowest level the
     // hook is flung up the more); the line springs back in `back` s, the hook flung up `lift` px at once and back to its level. The line shakes `amp` px x the boing's loudness (env: every 20 ms, its peak 1) and `trem` px more while
     // stuck, at `hz` (its two shapes); the rod bends `rod`° (kicked `kick`); the board swings `board[0]` on the hit and `board[1]`
-    // more on the boing's second swell (`kick2` s into it)
-    snag: { stop: 0.5, hold: 2.1, back: 0.7, dart: 2.4, acc: 1400, dive: 60, lift: 44, amp: 5.5, trem: 0.8, hz: [11, 17], rod: 3.0, kick: 42,
+    // more on the boing's second swell (`kick2` s into it). [p2-v11] (12-03) a second shorter: `hold` 1.1 (was 2.1), 1.8 s in all
+    snag: { stop: 0.5, hold: 1.1, back: 0.7, dart: 2.4, acc: 1400, dive: 60, lift: 44, amp: 5.5, trem: 0.8, hz: [11, 17], rod: 3.0, kick: 42,
       board: [2.0, 1.2], kick2: 0.34,
       env: [0, .8, 1, .66, .33, .73, .47, .3, .31, .25, .23, .21, .25, .27, .26, .28, .35, .54, .54, .57, .52, .48, .36, .24, .22, .24, .18,
             .19, .11, .1, .08, .07, .06, .05, .05, .04, .04, .03, .02, .02, .02, .02, 0] },
     // the legs: once the game is on, a very little swing (±amp°, dur s) the first time `first` s in, then every `every` s
     feet: { first: [4, 6], every: [9, 15], amp: 2.2, dur: 1.7 },
-    go: "कांटा चलाओ!!" },
+    // the game's start: its text, out `goTail` s after its line (vo_p2_go) ends (and `goMax` s after it came in, whatever the line does)
+    go: "कांटा चलाओ!!", goTail: 0.1, goMax: 2.4 },
   fanfare: [0, 0.068, 0.135, 0.205],    // the round's fanfare: its four rising notes (s after its first) — a compartment lights up on each
   breath: { first: [0.8, 2.6], every: [3.4, 5.8], n: [2, 3],   // a swimming fish breathes out 2–3 small bubbles every 3.4–5.8 s,
             gap: 0.19, sz: [7.6, 5.9, 4.5], rise: [40, 7], dur: 2700, carry: 0.5, tau: 0.35 },   // .19 s apart (page 1's, 1.4x), at its lips .5 s
@@ -13059,7 +13067,8 @@ const FIG_P2_IMGS = ["fig_p2_bg", "fig_p2_front", "fig_p2_rod", "fig_p2_hook", "
   "fig_p2_beak", "fig_p2_eye_l_w", "fig_p2_eye_l_i", "fig_p2_eye_r_w", "fig_p2_eye_r_i"].map(n => "assets/Images/" + n + ".webp");   // ([p2-v10] the last ten)
 const FIG_P2_SFX = ["sfx_p2_board", "sfx_p2_reel", "sfx_p2_reel_s", "sfx_p2_reel_up", "sfx_p2_catch", "sfx_p2_count", "sfx_p2_done", "sfx_p2_boing"];
 const FIG_P2_AMB = "assets/sfx/sfx_p2_ocean.ogg";
-const FIG_P2_VO = ["assets/Audio/vo_p2_intro.mp3", "assets/Audio/vo_p2_demo.mp3", "assets/Audio/vo_p2_tap.mp3", "assets/Audio/vo_p2_shark.mp3"];
+const FIG_P2_VO = ["assets/Audio/vo_p2_intro.mp3", "assets/Audio/vo_p2_demo.mp3", "assets/Audio/vo_p2_tap.mp3", "assets/Audio/vo_p2_shark.mp3",
+  "assets/Audio/vo_p2_go.mp3"];
 // the ocean at page 19's beach level (.30, under the voice .18); the cues
 // (round 2: the ocean 20 % down from page 19's .30 / .18; the rod's sounds — its reel and its whoosh — 25 % down)
 const FIG_P2_AMB_VOL = 0.24, FIG_P2_AMB_DUCK = 0.144;
@@ -14224,37 +14233,41 @@ function figFishingRun(wrap, slide){
     }
     paths.forEach(p => p.setAttribute("d", d));
   };
-  // the bird's alarm (2 s) — frightened and a little stressed ([p2-v10] 12-03): its beak snaps shut (a nervous chatter, then held tight:
+  // the bird's alarm (1 s) — frightened and a little stressed ([p2-v10] 12-03): its beak snaps shut (a nervous chatter, then held tight:
   // no more happy smile), its brows shoot up and tilt with worry (their inner ends most), its eyes open wide with their irises shrunk
-  // small and trembling, a bead of sweat on its temple; all back as it calms down, with a blink
+  // small and trembling, a bead of sweat on its temple; all back as it calms down, with a blink. ([p2-v11] 12-03: a second shorter
+  // (was 2 s) with the snag — its start as quick as before, the tremble and the calming down shorter; its keyframes are in seconds)
   const IRIS_DC = [[-0.1, 1.525], [-2.159, 2.41]];   // each iris's centre from its eye's (frame px): it stays put as the eye widens
+  const ALARM = 1.0;   // its length (s)
   const alarm = ()=>{
     if(alarmOn || !browEls[0] || !browEls[0].animate) return;
     alarmOn = true;
     eyes.forEach(e =>{ if(e) e.classList.add("p2-split"); });   // (each eye as its white and its iris till it calms down)
-    const us = [0, .04, .085, .12]; for(let u = .1428; u < .76; u += .02275) us.push(+u.toFixed(4)); us.push(.8, .93, 1);
-    const lvl = u => u === 0 || u === 1 ? 0 : u === .04 ? 1.3 : u === .085 ? .82 : u === .12 ? 1.06 : u === .93 ? -.08 : 1;
-    const eyeS = u => u === 0 || u === 1 ? 1 : u === .04 ? 1.22 : u === .085 ? 1.13 : u === .93 ? .97 : 1.17;
-    const irisK = (u, k)=> u === 0 || u === 1 ? 1 : u === .04 ? .56 : u === .085 ? .7 : u === .12 ? .6 : u === .8 ? .68 : u === .93 ? 1.04 : (k % 2 ? .64 : .62);
-    const jit = (u, k)=>{ if(u <= .12 || u >= .78) return [0, 0]; const a = .5 - .35 * (u - .12) / .66, sg = k % 2 ? 1 : -1; return [a * sg, -.6 * a * sg]; };
-    const shake = (u, k)=> u <= .12 || u >= .78 ? [0, 0] : [[.35, 0], [-.3, .25], [.1, -.3], [-.35, -.1]][k % 4];   // the small irises tremble
-    eyeImgs.forEach(e =>{ if(e && e.animate) e.animate(us.map((u, k)=>{ const j = jit(u, k);
-      return { offset: u, transform: "translate(" + j[0].toFixed(2) + "px," + j[1].toFixed(2) + "px) scale(" + eyeS(u) + ")" }; }), { duration: 2000 }); });
-    irisEls.forEach((e, i)=>{ if(e && e.animate) e.animate(us.map((u, k)=>{ const j = jit(u, k), sh = shake(u, k), S = eyeS(u), dc = IRIS_DC[i];
-      return { offset: u, transform: "translate(" + ((S - 1) * dc[0] + j[0] + sh[0]).toFixed(2) + "px," + ((S - 1) * dc[1] + j[1] + sh[1]).toFixed(2) + "px) scale(" +
-        (S * irisK(u, k)).toFixed(3) + ")" }; }), { duration: 2000 }); });
+    // its moments (s): the start (.08 up at once, .17 back a little, .24 set), the tremble (every .0455 s), calming from .64 (.86 a dip)
+    const D = ALARM, ts = [0, .08, .17, .24]; for(let t = .2856; t < .6; t += .0455) ts.push(+t.toFixed(4)); ts.push(.64, .86, D);
+    const us = ts.map(t => Math.min(1, +(t / D).toFixed(4))), ms = { duration: D * 1000 };
+    const lvl = t => t === 0 || t === D ? 0 : t === .08 ? 1.3 : t === .17 ? .82 : t === .24 ? 1.06 : t === .86 ? -.08 : 1;
+    const eyeS = t => t === 0 || t === D ? 1 : t === .08 ? 1.22 : t === .17 ? 1.13 : t === .86 ? .97 : 1.17;
+    const irisK = (t, k)=> t === 0 || t === D ? 1 : t === .08 ? .56 : t === .17 ? .7 : t === .24 ? .6 : t === .64 ? .68 : t === .86 ? 1.04 : (k % 2 ? .64 : .62);
+    const jit = (t, k)=>{ if(t <= .24 || t >= .62) return [0, 0]; const a = .5 - .35 * (t - .24) / .34, sg = k % 2 ? 1 : -1; return [a * sg, -.6 * a * sg]; };
+    const shake = (t, k)=> t <= .24 || t >= .62 ? [0, 0] : [[.35, 0], [-.3, .25], [.1, -.3], [-.35, -.1]][k % 4];   // the small irises tremble
+    eyeImgs.forEach(e =>{ if(e && e.animate) e.animate(ts.map((t, k)=>{ const j = jit(t, k);
+      return { offset: us[k], transform: "translate(" + j[0].toFixed(2) + "px," + j[1].toFixed(2) + "px) scale(" + eyeS(t) + ")" }; }), ms); });
+    irisEls.forEach((e, i)=>{ if(e && e.animate) e.animate(ts.map((t, k)=>{ const j = jit(t, k), sh = shake(t, k), S = eyeS(t), dc = IRIS_DC[i];
+      return { offset: us[k], transform: "translate(" + ((S - 1) * dc[0] + j[0] + sh[0]).toFixed(2) + "px," + ((S - 1) * dc[1] + j[1] + sh[1]).toFixed(2) + "px) scale(" +
+        (S * irisK(t, k)).toFixed(3) + ")" }; }), ms); });
     browEls.forEach((e, i)=>{ const R = i ? 3.4 : 4.6, A = i ? 15 : -15;   // the right one nearer the head's outline: a little less
-      e.animate(us.map((u, k)=>{ const j = jit(u, k), l = lvl(u);
-        return { offset: u, transform: "translate(" + j[0].toFixed(2) + "px," + (j[1] - R * l).toFixed(2) + "px) rotate(" + (A * l).toFixed(2) + "deg) scaleY(" +
-          (1 - .14 * Math.max(0, l)).toFixed(3) + ")" }; }), { duration: 2000 }); });   // (flatter: worried)
-    if(sweatEl && sweatEl.animate) sweatEl.animate([
+      e.animate(ts.map((t, k)=>{ const j = jit(t, k), l = lvl(t);
+        return { offset: us[k], transform: "translate(" + j[0].toFixed(2) + "px," + (j[1] - R * l).toFixed(2) + "px) rotate(" + (A * l).toFixed(2) + "deg) scaleY(" +
+          (1 - .14 * Math.max(0, l)).toFixed(3) + ")" }; }), ms); });   // (flatter: worried)
+    if(sweatEl && sweatEl.animate) sweatEl.animate([   // (in by .18 s, set by .3, runs down a little till .78, gone by the end)
       { offset: 0, opacity: 0, transform: "translate(0px,-1px) rotate(-14deg) scale(.3)", easing: "ease-out" },
-      { offset: .09, opacity: 1, transform: "translate(0px,0px) rotate(-14deg) scale(1.12)", easing: "ease-in-out" },
-      { offset: .15, opacity: 1, transform: "translate(0px,0px) rotate(-14deg) scale(1)" },
-      { offset: .78, opacity: 1, transform: "translate(.8px,5px) rotate(-9deg) scale(1)", easing: "ease-in" },
-      { offset: 1, opacity: 0, transform: "translate(1.1px,7.5px) rotate(-7deg) scale(.9)" }], { duration: 2000 });
-    if(beakEl){ beakTo(1, 0.09); beak.trem = { t0: T + 0.12, len: 0.3 }; later(1.72, ()=>{ if(live()){ beak.trem = null; beakTo(0, 0.26); } }); }
-    later(2.0, ()=>{ alarmOn = false; eyes.forEach(e =>{ if(e) e.classList.remove("p2-split"); }); later(0.05, blinkOnce); });
+      { offset: .18 / D, opacity: 1, transform: "translate(0px,0px) rotate(-14deg) scale(1.12)", easing: "ease-in-out" },
+      { offset: .3 / D, opacity: 1, transform: "translate(0px,0px) rotate(-14deg) scale(1)" },
+      { offset: .78 / D, opacity: 1, transform: "translate(.8px,5px) rotate(-9deg) scale(1)", easing: "ease-in" },
+      { offset: 1, opacity: 0, transform: "translate(1.1px,7.5px) rotate(-7deg) scale(.9)" }], ms);
+    if(beakEl){ beakTo(1, 0.09); beak.trem = { t0: T + 0.12, len: 0.3 }; later(D - 0.28, ()=>{ if(live()){ beak.trem = null; beakTo(0, 0.26); } }); }
+    later(D, ()=>{ alarmOn = false; eyes.forEach(e =>{ if(e) e.classList.remove("p2-split"); }); later(0.05, blinkOnce); });
   };
   // the legs: a start as the shark is caught (both feet kick out, swing back, settle), and — once the game is on — a very little
   // swing now and then, one leg against the other (from the hems of the shorts)
@@ -14359,10 +14372,18 @@ function figFishingRun(wrap, slide){
       if(swimmers.indexOf(S) < 0 || e < -1.2) goStart();   // (it never reached the hook: the game all the same)
     }
   };
+  // [p2-v11] (12-03) "कांटा चलाओ!!" with its line (vo_p2_go): the text pops in as the line starts and goes as it ends
+  let goState = 0;   // the text: 0 not yet, 1 up, 2 gone
+  const goOut = ()=>{ if(!goEl || goState !== 1 || !live()) return; goState = 2; goEl.classList.add("out"); };
+  const goIn = ()=>{
+    if(!goEl || goState || !live()) return;
+    goState = 1; goEl.classList.remove("show", "out"); void goEl.offsetWidth; goEl.classList.add("show");
+    later(G.goMax, goOut);   // (whatever becomes of the line)
+  };
   const goStart = ()=>{   // "कांटा चलाओ!!" — and the game is on
     if(!live() || gd.step === "done") return;
     gd.step = "done"; if(nudge.on) handHide();
-    if(goEl){ goEl.classList.remove("show"); void goEl.offsetWidth; goEl.classList.add("show"); }
+    say("go", [], ()=> later(G.goTail, goOut), goIn);
     playing = true; catching = true; fishTapped = true;
     if(!spawning){ spawning = true; nextSpawn = T + 0.3; }
     idleOn = true; nextNudge = T + P.beat.idle;
