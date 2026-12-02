@@ -2825,6 +2825,19 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-t14.t15-n .t11-tw .t11-title{left:640px;top:177.5px;}                                     /* 1337:1051 */
 .fig-t14.t15-n .t11-tbl.t11-n .th.b{left:294.5px;}                                             /* 1337:1028 */
 .pc-teddy .t14-n .band{top:223.5px;height:70.5px;background:rgba(232,210,255,.7);}             /* the teddy row (under its lines), in the teddy's light purple */
+/* [t14-q] (2026-12-02) PAGE 6 (T14) on its question screen from the start — 1316:481, the screen page 7 has (.t15-n; no card, no
+   bird, no key): the title bar (its question not yet in it) and the table come in together (page 7's); "चित्रलेख तैयार है! …" with
+   the whole pictograph's pop and hold from "चित्रलेख" (the table and its divider about its centre, lit round its edge: page 6's
+   t14TblPop / t14HdvPop, as the bird's), let go after the line; then the question's text rises into the title bar page 1's way
+   (its figQTextIn, with its text pop) as the question is said */
+.fig-t14.t15-n.t14-q .t11-tw .fig-vl.t11-hdv{transform-origin:88px 150px;}
+.fig-t14.t15-n.t14-q.t14-tpop .t11-tw .t11-tbl.t11-n{animation:t14TblPop .6s cubic-bezier(.2,.8,.3,1) both;}
+.fig-t14.t15-n.t14-q.t14-tpop .t11-tw .fig-vl.t11-hdv{animation:t14HdvPop .6s cubic-bezier(.2,.8,.3,1) both;}
+.fig-t14.t15-n.t14-q.t14-tpop.t14-trel .t11-tw .t11-tbl.t11-n{animation:t14TblRel .5s ease-in-out both;}
+.fig-t14.t15-n.t14-q.t14-tpop.t14-trel .t11-tw .fig-vl.t11-hdv{animation:t14HdvRel .5s ease-in-out both;}
+.fig-t14.t14-q .t12-bar .tb-text{opacity:0;}
+.fig-t14.t14-q.tq-on .t12-bar .tb-text{animation:t14QTextIn .6s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t14QTextIn{0%{opacity:0;transform:translateY(20px) scale(.94);}60%{opacity:1;transform:translateY(-3px) scale(1.01);}100%{opacity:1;transform:none;}}   /* = figQTextIn (page 1), without its centring */
 /* [fig-g1n] PAGE 8 (G1) on the Figma frame 1316:846 (2026-11-29): page 7's screen (the same table, its title and divider, the
    cards at the same places — 1316:856–861 / 869–902) with page 8's question and its word cards (1316:863 / 865 / 903: कम SemiBold
    48 centred at 132.5,59.5 in its card; अधिक and बराबर SemiBold 45 at 137.5,61), no key. Page 8's moves as before: its 2nd wrong
@@ -10816,9 +10829,10 @@ function figShelfRun(wrap, slide0){
 // 410,212 under its title, the picture cards at their places), its own question, no key; its moves and its help as before
 const FIG_PC_PAGES = {
   T14: { image_id: "scn_toys_full", right: "car", row: 0, ready: true,
-         v2: true,   // 1316:584 → 1316:481 (style [fig-t14n])
+         nt: true, rq: true,   // [t14-q] (2026-12-02) 1316:481 from the start (page 7's .t15-n screen; was v2: 1316:584 and its bird → 1316:481)
          // word onsets, s into each clip (vo_t14_recipe.py)
-         at: { rows: 0.97,                 // vo_t14_hint (5.20 s): "किस (पंक्ति)" — the rows pulse from here
+         at: { ready: 0.27,                // [t14-q] vo_t14_ready (4.88 s): "चित्रलेख" — the pictograph pops and holds
+               rows: 0.97,                 // vo_t14_hint (5.20 s): "किस (पंक्ति)" — the rows pulse from here
                faces: 1.68, pic: 3.48, hand: 5.46,   // vo_t14_show (7.60 s): "आठ चेहरे", "(इसलिए) कारें सबसे", "कारों के चित्र"
                unlight: 3.05 } },      // vo_t14_correct (5.00 s): the 2nd "कारें" (after "शाबाश! आठ कारें हैं।")
   T15: { image_id: "scn_toys_pair", right: "teddy", row: 2, ready: false,
@@ -10868,14 +10882,17 @@ const FIG_T14_BIRD = { sheet: "assets/Images/fig_t14_bird.webp", n: 36, cols: 6,
   exitGap: 300,        // the line over → it glides out (pace.exit_gap)
   turnGap: 250 };      // gone → the screen turns (pace.cam_gap)
 const FIG_T14_TURN_MS = 1500;   // the turn (the title bar in by 1.5 s) → the question (+ FIG_PC_READY_GAP_MS)
-const FIG_PC_IMGS = ["fig_t14_car", "fig_t14_ball", "fig_t14_teddy", "fig_t14_smiley", "fig_t14_bird"].map(n => "assets/Images/" + n + ".webp")
+// [t14-q] (2026-12-02) page 6 without its bird (the user's): the ready line on the question screen itself
+const FIG_T14_REL_MS = 300;    // "चित्रलेख तैयार है! …" over → the pictograph lets go (.5 s; the bird's exit gap before)
+const FIG_T14_ASK_MS = 1150;   // … over → the question's text and line (the let-go over and FIG_PC_READY_GAP_MS)
+const FIG_PC_IMGS = ["fig_t14_car", "fig_t14_ball", "fig_t14_teddy", "fig_t14_smiley"].map(n => "assets/Images/" + n + ".webp")   // ([t14-q] no bird sheet)
   .concat([7, 12, 11].map(n => "assets/UI/fig_t14_line" + n + ".svg"));
 const FIG_PC_SOUNDS = ["vo_t14_ready", "vo_t14_ask", "vo_t14_retry", "vo_t14_hint", "vo_t14_show", "vo_t14_correct",
                        "vo_t15_ask", "vo_t15_retry", "vo_t15_hint", "vo_t15_show", "vo_t15_correct",
                        "vo_g1_ask", "vo_g1_retry", "vo_g1_hint", "vo_g1_show", "vo_g1_correct"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_PC_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_PC_SOUNDS.concat([SFX_DIR + FIG_T14_BIRD.whoosh + ".ogg"]).forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  FIG_PC_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });   // ([t14-q] no bird whoosh)
 }, 1300));
 function figPictoHTML(d, P){
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -10941,6 +10958,7 @@ function figPictoHTML(d, P){
 }
 function figPictoRun(wrap, slide){
   const P = figPictoPage(slide);   // this page's own values (page 6: the cars, the most; page 7: the teddies, the fewest)
+  if(P.rq) wrap.classList.add("t14-q");   // [t14-q] page 6: its question's text waits for its line
   state.ownsAudio = true;
   setNavActive(false);
   $("navBtn").style.display = "none";   // no आगे: the page moves on by itself after the right tap (as pages 4–5)
@@ -11019,11 +11037,20 @@ function figPictoRun(wrap, slide){
   });
   state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) say(LINE[level], [], null); };
   // 1. "चित्रलेख तैयार है! …", then the question; then the cards pop in
-  const ask = ()=>{ if(!live()) return; say("ask", [], ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };
+  const ask = ()=>{ if(!live()) return;
+    if(P.rq && !wrap.classList.contains("tq-on")){ wrap.classList.add("tq-on"); figTextPop(); }   // [t14-q] its text rises in with page 1's text pop as it is said
+    say("ask", [], ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };
   // page 6: once its bird has gone, the card's screen turns into the title bar's (style [fig-t14n] B: the card and the key go, the
   // title bar comes, the table and its title glide to their places)
   const turn = ()=>{ if(live()) wrap.classList.add("t14-b"); };
-  const ready = ()=>{ if(!live()) return; if(P.v2){ birdTalk(); return; } say("ready", [], ()=> slideLater(ask, FIG_PC_READY_GAP_MS)); };
+  const ready = ()=>{ if(!live()) return; if(P.v2){ birdTalk(); return; } if(P.rq){ readyQ(); return; } say("ready", [], ()=> slideLater(ask, FIG_PC_READY_GAP_MS)); };
+  // [t14-q] (2026-12-02) page 6, no bird: "चित्रलेख तैयार है! अब इसे देखकर …" on the question screen — on "चित्रलेख" the whole
+  // pictograph pops and holds, lit round its edge (once); the line over and a beat, it lets go; then the question
+  const readyQ = ()=>{
+    say("ready", [{ at: P.at.ready, fn: ()=> wrap.classList.add("t14-tpop") }], ()=>{
+      slideLater(()=>{ if(live()) wrap.classList.add("t14-trel"); }, FIG_T14_REL_MS);
+      slideLater(ask, FIG_T14_ASK_MS); });
+  };
   // [fig-t14b] page 6's bird — the reference's page 16 (L2) bird, its moves and its whoosh (hi02h12l01s01's STAMP_DEMO zoomBird /
   // dust / birdTalk): 1. it glides in from the left on its whoosh; 2. "चित्रलेख तैयार है! अब इसे देखकर …" with its GIF frame by
   // frame on the clip's own clock (3 loops over the clip: it ends on its first frame) — as it first points (frame 3), the table
@@ -11214,7 +11241,9 @@ function figPictoRun(wrap, slide){
   // watchdog: if a clip stalls before the cards are out, show them anyway (page 6: its bird away, on the turned screen; its bird's
   // entrance and exit make its way to the cards ~4 s longer)
   slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")){
-    if(P.v2){ if(bird6) bird6.style.visibility = "hidden"; wrap.classList.remove("t14-tpop"); turn(); } showOpt(0); } }, P.v2 ? 40000 : 30000);
+    if(P.v2){ if(bird6) bird6.style.visibility = "hidden"; wrap.classList.remove("t14-tpop"); turn(); }
+    if(P.rq) wrap.classList.add("tq-on");   // [t14-q] its question's text in the title bar
+    showOpt(0); } }, P.v2 ? 40000 : 30000);
 }
 
 /* ---------- [fig-g3] PAGE 10 (G3) = the Figma frame 1047:274 (style [fig-g3]) — pages 4–8's whole-stage frame ----------
