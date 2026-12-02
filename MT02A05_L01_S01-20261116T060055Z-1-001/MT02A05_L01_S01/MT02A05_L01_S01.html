@@ -10865,11 +10865,19 @@ FIG_PC_PAGES.G1 = { image_id: "scn_toys_full", right: "more", row: 0, ready: fal
         askCar: 1.56 },                  // [g1-pop] vo_g1_ask (6.08 s): "कारें" (its क, after the pause behind "में") — the car and its row pop
   idleMs: FIG_SH_IDLE_MS };   // [g1-pop] (2026-12-02) 12 s of complete stillness → the question again (pages 6–7: 7 s, IDLE_ASK_MS)
 // [g1-pop] (2026-12-02, the user's) page 8: each time its question is said (first, again after 12 s of stillness, from the chip), on
-// "कारें" the table's car and the eight faces in front of it give one slight pop together — laid over whatever they show (a held
-// face stays held), no sound
-const FIG_G1_POP = [{ transform: "scale(1)", easing: "cubic-bezier(.3,.7,.4,1)" }, { transform: "scale(1.15)", offset: .4, easing: "ease-in-out" },
+// "कारें" the table's car and the eight faces in front of it give one pop together — laid over whatever they show (a held
+// face stays held), no sound. v2 (the user's, the same day): a little more (the table's own pop peak, t14nPh's 1.22) and lit as it
+// pops — the car row's own light (its --g1…--g4 glow, its reach --gk), at its brightest with the pop, fading as it settles; over
+// "कारें," and its pause (over as "गेंदों" starts)
+const FIG_G1_POP = [{ transform: "scale(1)", easing: "cubic-bezier(.2,.8,.3,1)" }, { transform: "scale(1.22)", offset: .35, easing: "ease-in-out" },
                     { transform: "scale(1)" }];
-const FIG_G1_POP_MS = 500;
+const FIG_G1_POP_MS = 800;
+const figG1Glow = e =>{   // the highlight: t14nPh's glow (0 → its peak → its hold → 0), in the element's own row light
+  const cs = getComputedStyle(e), v = n => cs.getPropertyValue(n).trim(), k = parseFloat(v("--gk")) || 1;
+  const ds = (r1, c1, r2, c2) => "drop-shadow(0 0 " + (r1 * k).toFixed(2) + "px " + v(c1) + ") drop-shadow(0 0 " + (r2 * k).toFixed(2) + "px " + v(c2) + ")";
+  return [{ filter: ds(0, "--g0", 0, "--g5"), easing: "ease-out" }, { filter: ds(6, "--g1", 14, "--g2"), offset: .35 },
+          { filter: ds(3, "--g3", 8, "--g4"), offset: .6, easing: "ease-in-out" }, { filter: ds(0, "--g0", 0, "--g5") }];
+};
 const FIG_PC_PAIR_GAP_MS = 380;    // G1's 2nd wrong: one pair → the next
 const FIG_PC_CMP_HOLD_MS = 1500;   // … the line over → the lights and the lines fade (before the next tap)
 function figPictoPage(slide){
@@ -11007,10 +11015,12 @@ function figPictoRun(wrap, slide){
   const chip = wrap.querySelector(".t12-chip");
   const kSmw = wrap.querySelector(".t12-key .k-smw");
   const restart = (el, c)=>{ if(!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
-  // [g1-pop] page 8: the question's "कारें" → the table's car and its row's faces pop once, together (added to what they show)
+  // [g1-pop] page 8: the question's "कारें" → the table's car and its row's faces pop once, together, lit (added to what they show)
   const icCar = tbl.querySelector(".ic-car");
   const carPop = ()=>{ if(!live()) return;
-    [icCar].concat(rows[0]).forEach(e =>{ if(e && e.animate) e.animate(FIG_G1_POP, { duration: FIG_G1_POP_MS, composite: "add" }); }); };
+    [icCar].concat(rows[0]).forEach(e =>{ if(!e || !e.animate) return;
+      e.animate(FIG_G1_POP, { duration: FIG_G1_POP_MS, composite: "add" });
+      e.animate(figG1Glow(e), { duration: FIG_G1_POP_MS, composite: "add" }); }); };
   const lineMarks = key => key === "ask" && P.at.askCar != null ? [{ at: P.at.askCar, fn: carPop }] : [];   // (fresh marks each time)
   let busy = true, qOpen = false, qLock = false, solved = false, wrongs = 0, level = 0;
   const setBusy = v =>{ busy = v; if(chip) chip.classList.toggle("busy", v || solved); };
