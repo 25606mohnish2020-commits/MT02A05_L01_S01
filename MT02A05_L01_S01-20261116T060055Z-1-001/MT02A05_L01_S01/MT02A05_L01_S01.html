@@ -3473,6 +3473,36 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-p2 .p2-eye img{width:100%;height:100%;}
 .fig-p2 .p2-eye-l{left:375.404px;top:65.695px;width:25.298px;height:28.364px;transform-origin:50% 53.8%;}
 .fig-p2 .p2-eye-r{left:416.800px;top:63.395px;width:20.698px;height:25.298px;transform-origin:50% 55.8%;}
+/* [p2-v10] (2026-12-02) page 20 only (page 27 keeps its picture as it was): the bird's legs and brows lifted out of the picture too —
+   fig_p2_front_fill over the picture only where they were (the pier and the face filled in under them), each leg and each brow a
+   layer of its own over it (at rest the layers give the picture back exactly). The legs swing a very little now and then, from
+   the hems of the shorts; the brows go up and the eyes open wide when the shark is caught on the hook (the bird's alarm) */
+.fig-p2 .p2-fill{left:375.404px;top:50.363px;width:95.059px;height:181.686px;pointer-events:none;}
+.fig-p2 .p2-leg,.fig-p2 .p2-brow{pointer-events:none;will-change:transform;}
+.fig-p2 .p2-leg-l{left:386.903px;top:175.320px;width:42.930px;height:61.329px;transform-origin:16.559px 6.133px;}
+.fig-p2 .p2-leg-r{left:422.167px;top:168.420px;width:52.896px;height:59.029px;transform-origin:16.386px 7.666px;}
+.fig-p2 .p2-brow-l{left:375.404px;top:51.896px;width:17.632px;height:13.799px;transform-origin:2.300px 9.966px;}   /* (about its outer end) */
+.fig-p2 .p2-brow-r{left:417.567px;top:50.363px;width:15.332px;height:10.732px;transform-origin:12.266px 7.283px;}
+/* [p2-v10] (2026-12-03) page 20: the beak — six frames out of the picture itself (its lower jaw folded up under the upper bill a sixth
+   more each, the mouth's inside away into a dark seam; the picture's own pixels everywhere else), over the picture only while the beak is
+   not open; in the alarm each eye as its white and its iris (the iris shrinks: frightened eyes; at rest the eye's own picture);
+   a bead of sweat on the temple in the alarm */
+.fig-p2 .p2-beak{left:382.303px;top:84.860px;width:50.596px;height:36.797px;overflow:hidden;visibility:hidden;pointer-events:none;}
+.fig-p2 .p2-beak img{position:absolute;left:0;top:0;width:303.577px;height:36.797px;}
+.fig-p2 .p2-eye .p2-sclera,.fig-p2 .p2-eye .p2-iris{position:absolute;left:0;top:0;visibility:hidden;}
+.fig-p2 .p2-eye.p2-split > img{visibility:hidden;}
+.fig-p2 .p2-eye.p2-split > .p2-sclera,.fig-p2 .p2-eye.p2-split > .p2-iris{visibility:visible;}
+.fig-p2 .p2-eye-l .p2-iris{transform-origin:49.6% 55.38%;}
+.fig-p2 .p2-eye-r .p2-iris{transform-origin:39.57% 59.53%;}
+.fig-p2 .p2-sweat{left:428.5px;top:37px;width:9px;height:12px;opacity:0;overflow:visible;pointer-events:none;transform-origin:50% 100%;}
+/* [p2-v10] the game's start: "कांटा चलाओ!!" as the reference's page 9 starts its race (10-ka-jadu.vercel.app, its .jt-count: Baloo 2
+   800 150px, a 14px navy outline and a 10px navy shadow; in from 2.2x, held, out to .7x in .8 s) — golden yellow on the blue water,
+   in the middle of the sea */
+.fig-p2 .p2-go{left:0;top:401px;width:1280px;text-align:center;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;
+  font-size:150px;line-height:1;color:#FFD21E;-webkit-text-stroke:14px #10307E;paint-order:stroke fill;text-shadow:0 10px 0 #10307E;
+  opacity:0;pointer-events:none;}
+.fig-p2 .p2-go.show{animation:p2Go .8s ease-out both;}
+@keyframes p2Go{0%{opacity:0;transform:scale(2.2);}25%{opacity:1;transform:scale(1);}80%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(.7);}}
 /* the fish's breath: a few small glossy rings from the mouth, rising and swaying (page 1's aquarium bubbles, .aq-bub, the same) */
 .fig-p2 .p2-breath{position:absolute;display:block;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);opacity:0;pointer-events:none;}
 .fig-p2 .p2-breath > b{display:block;width:100%;height:100%;border-radius:50%;
@@ -3490,6 +3520,10 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-p2 .p9-weed-back{left:-1px;top:193.718px;width:1281px;height:526.659px;pointer-events:none;}
 .fig-p2 .p9-crabs{left:0;top:0;width:1280px;height:720px;pointer-events:none;}
 .fig-p2 svg.p2-line{left:0;top:0;width:1280px;height:720px;overflow:visible;pointer-events:none;}
+/* [p2-v10] the line caught on the shark: drawn as two paths instead (the same two strokes), so it can bend and shake */
+.fig-p2 svg.p2-line path{fill:none;display:none;}
+.fig-p2 svg.p2-line.snag line{display:none;}
+.fig-p2 svg.p2-line.snag path{display:inline;}
 .fig-p2 .p2-hook{left:0;top:0;width:28.364px;height:76.661px;transform-origin:13.799px 3.066px;will-change:transform;pointer-events:none;}
 .fig-p2 .p2-hook img{width:100%;height:100%;}
 .fig-p2 .p2-rod{left:486.562px;top:58.029px;width:114.991px;height:63.628px;transform-origin:0 54.029px;will-change:transform;pointer-events:none;}
@@ -4333,7 +4367,8 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "audio": {
         "intro": "vo_p2_intro",
         "demo": "vo_p2_demo",
-        "tap": "vo_p2_tap"
+        "tap": "vo_p2_tap",
+        "shark": "vo_p2_shark"
       },
       "data": {
         "image_id": "scn_fishing_game",
@@ -4790,6 +4825,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_p2_intro": "assets/Audio/vo_p2_intro.mp3",
       "vo_p2_demo": "assets/Audio/vo_p2_demo.mp3",
       "vo_p2_tap": "assets/Audio/vo_p2_tap.mp3",
+      "vo_p2_shark": "assets/Audio/vo_p2_shark.mp3",
       "vo_p3_intro": "assets/Audio/vo_p3_intro.mp3",
       "vo_p3_ask": "assets/Audio/vo_p3_ask.mp3",
       "vo_p3_hint": "assets/Audio/vo_p3_hint.mp3",
@@ -4989,6 +5025,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_p2_intro": "मछलियाँ पकड़ने के लिए तैयार? पानी में टैप करके काँटा चलाइए। फिर देखें, कौन-सी मछलियाँ कितनी मिलीं!",
       "vo_p2_demo": "काँटा चलाने के लिए पानी में टैप कीजिए।",
       "vo_p2_tap": "पानी में टैप करके मछलियाँ पकड़िए।",
+      "vo_p2_shark": "मछलियाँ पकड़ते हुए शार्क मछली से बचके रहिए।",
       "vo_p3_intro": "मछलियाँ पकड़ ली हैं! अब देखिए, किस रंग की कितनी मछलियाँ मिलीं।",
       "vo_p3_ask": "कुल कितनी मछलियाँ पकड़ीं?",
       "vo_p3_hint": "चार और दो मिलकर छह। छह और तीन मिलकर नौ। नौ और छह मिलकर पंद्रह। अब सही उत्तर चुनिए।",
@@ -12463,8 +12500,8 @@ function figSweetCountRun(wrap, slide){
         time; the beach sound (sfx_beach_amb, a seamless loop) comes in and plays all page long — the lesson's music fades out under
         it (it comes back with the next page);
      1. the bird walks along the pier (1139:2's 36-frame walking sheet) to 1458:1330's place ([p1-v4]: sooner than 1153:59's), smaller as it goes away, behind the posts
-        on the pier's near side; each of its feet lands on a step of the walking sound (sfx_bird_walk: 12 steps 0.533 s apart — the
-        sheet's frame on the sound's own clock);
+        on the pier's near side; each of its feet lands on a step of the walking sound (sfx_bird_walk_p1, sfx_bird_walk's first 8 steps:
+        0.533 s apart — the sheet's frame on the sound's own clock; [p1-v5] the first step waits for the sound to be heard);
      2. there it turns round to face us (1458:1330, as 1157:86: the bird and its shadow);
      3. the cloud grows out of its tail (sfx_cloud_pop) and "आओ दोस्तों मछलियाँ पकड़ें !" comes in word by word on the line's own clock
         (vo_p1_intro, the lesson's own voice); the bird stands still;
@@ -12486,7 +12523,10 @@ const FIG_P1 = { id: "P1", image_id: "scn_beach_pier",
   // the walking sound's steps (the first 0.08 s in, then every 0.5327 s); the sheet's feet land on its frames 4, 10, 16 … (a step every
   // 6 frames, so a frame every 88.8 ms); [p1-v4] after the 8th step it walks on to frame 50 (= 14: both feet down) and stops (4.16 s;
   // it was 12 steps to frame 74, 6.29 s) — the sound fades out there, before its 9th step
-  steps: { t0: 0.08, dt: 0.5327, f0: 4, per: 6, stop: 50, ease: 0.5, fade: 0.06 },
+  // [p1-v5] the walk waits for its sound up to `wait` s (its clock really running, not just its "playing"): in the lesson's flow it
+  // runs at once; only in the first ~13 s after the lesson is opened (its sounds still loading) can it take up to ~10 s. After that
+  // the bird walks without it, and the sound joins it on its step when it comes
+  steps: { t0: 0.08, dt: 0.5327, f0: 4, per: 6, stop: 50, ease: 0.5, fade: 0.06, wait: 12 },
   // the line's word onsets, s into vo_p1_intro ([p1-v4] the user's new recording, "आओ दोस्तों मछलियाँ पकड़ें !", 2.64 s: whisper's words,
   // each at its first sound — दोस्तों in its द's closure, as before); a word comes in 40 ms before it is heard
   at: { aao: 0.27, doston: 0.58, machhliyan: 1.32, pakden: 1.94 }, lead: 0.04,
@@ -12499,7 +12539,9 @@ const FIG_P1 = { id: "P1", image_id: "scn_beach_pier",
 const FIG_P1_IMGS = ["fig_p1_bg", "fig_p1_water", "fig_p1_pier", "fig_p1_walk", "fig_p1_bird", "fig_p1_cloud", "fig_p1_bg_blur",
   "fig_p1_btn_glow", "fig_p1_btn_base", "fig_p1_btn_lid", "fig_p1_btn_leak", "fig_p1_shell_closed", "fig_p1_shell_open",
   "fig_p1_gull_a", "fig_p1_gull_b", "fig_p1_gull_c"].map(n => "assets/Images/" + n + ".webp");
-const FIG_P1_AMB = "assets/sfx/sfx_beach_amb.ogg", FIG_P1_WALK = "assets/sfx/sfx_bird_walk.ogg";
+// [p1-v5] the walk's sound: sfx_bird_walk's first 8 steps (0–4.26 s, the same sound to the sample), fading out from 4.16 s (where
+// the bird stops) to its end — it ends by itself, so no 9th step is heard however late the page's frames come
+const FIG_P1_AMB = "assets/sfx/sfx_beach_amb.ogg", FIG_P1_WALK = "assets/sfx/sfx_bird_walk_p1.ogg";
 const FIG_P1_SOUNDS = [FIG_P1_AMB, FIG_P1_WALK, "assets/sfx/sfx_cloud_pop.ogg", "assets/sfx/sfx_glitter_chime.ogg",
   "assets/sfx/sfx_shell_open.ogg", "assets/Audio/vo_p1_intro.mp3"];
 const FIG_P1_AMB_DUCK = 0.18;   // the beach under the line (as the music dips under every spoken clip) — 40 % under the first build's .3
@@ -12727,18 +12769,31 @@ function figBeachRun(wrap, slide){
   pose(0);
   const walkEl = figP1Walk();
   let walking = false, walkT = 0, walkDone = false;
+  // [p1-v5] the bird takes its first step when the walking sound is heard: its clock running (its "playing" can come seconds before
+  // that while the lesson's other sounds are still loading — the walk then ended before its sound came, and the sound went with it).
+  // A blocked sound, or one still not running after S.wait s, does not hold the bird: it walks on the page's clock and the sound,
+  // silent till then, joins it where it is (its steps on the feet again) — or, with the walk nearly over, not at all
+  let waiting = false, waited = 0, late = false, joined = false, clock = false;
+  const sounding = ()=> !walkEl.paused && !walkEl.ended && walkEl.currentTime > 0;
   const walk = ()=>{
     if(!live()) return;
-    let started = false;
-    const go = ()=>{ if(started || !live()) return; started = true; walking = true; walkT = 0; };
     walkEl._p1On = true;
     clearInterval(walkEl._figFade); try{ walkEl.currentTime = 0; walkEl.volume = FIG_P1_WALK_VOL; }catch(e){}
-    walkEl.addEventListener("playing", go, { once: true });
-    const pr = walkEl.play(); if(pr && pr.catch) pr.catch(()=> go());
-    later(0.3, go);   // never wait on a slow or blocked sound
+    const pr = walkEl.play(); if(pr && pr.catch) pr.catch(()=>{ if(waiting) waited = S.wait; });
+    waiting = true; waited = 0;
+  };
+  const waitStep = dt =>{
+    if(sounding()){ waiting = false; walking = true; joined = clock = true; walkT = 0; return; }
+    if((waited += dt) < S.wait && !walkEl.error) return;   // (a sound that cannot load: it walks at once, without it)
+    waiting = false; walking = true; late = true; walkT = 0;
+    try{ walkEl.volume = 0; }catch(e){}
   };
   const walkStep = dt =>{
-    const onAudio = !walkEl.paused && !walkEl.ended && walkEl.currentTime > 0;
+    if(late && !joined && sounding()){ joined = true;
+      if(walkT < TW - 0.3){ clock = true;
+        walkEl.addEventListener("seeked", ()=>{ if(walkEl._p1On) try{ walkEl.volume = FIG_P1_WALK_VOL; }catch(e){} }, { once: true });
+        try{ walkEl.currentTime = walkT; }catch(e){} } }
+    const onAudio = clock && sounding();
     walkT = Math.max(walkT, onAudio ? walkEl.currentTime : walkT + dt);   // the sound's clock (never back); without it, the page's
     pose(Math.min(walkT, TW));
     if(walkT >= TW){ walking = false; walkDone = true; walkEl._p1On = false; later(P.beat.turn, turn);
@@ -12854,6 +12909,7 @@ function figBeachRun(wrap, slide){
     if(!live()){ leave(); return; }
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now; T += dt;
     for(const ev of evs) if(!ev.done && ev.t <= T){ ev.done = true; ev.fn(); }
+    if(waiting) waitStep(dt);
     if(walking) walkStep(dt);
     if(seaOn) sea(T);
     requestAnimationFrame(frame);
@@ -12877,7 +12933,8 @@ function figBeachRun(wrap, slide){
      0. the bird sits on the pier, its line wound in on the rod (the bobber and hook hang just under the rod's tip, swaying a little);
         the sea is alive all the time — its rows sway under the still beach, pier and bird, its four seaweeds (lifted out of the
         picture) bend in the current, soft light shafts come and go, all on the swell of the ocean sound; the bird blinks every
-        11 s (its eyes lifted out of the picture, as page 1's fish blink); the swimming fish breathe out a few small bubbles (page
+        8 s (its eyes lifted out of the picture, as page 1's fish blink; [p2-v10] was 11 s) and, once the game is on, its legs swing
+        a very little now and then and it shuts its beak a moment now and then ([p2-v10]); the swimming fish breathe out a few small bubbles (page
         1's aquarium bubbles) every few seconds
         (sfx_p2_ocean: the supplied soft-ocean-waves, a seamless 64 s loop), which plays all page long; the lesson's music (held on
         page 19) plays on here very low, and is back at its own level for the next page; only the water and the seaweeds move —
@@ -12889,23 +12946,39 @@ function figBeachRun(wrap, slide){
      3. the line goes down (sfx_p2_reel: the supplied fishing reel — its clicks speeding up, the whirr, the clicks slowing to a stop;
         the bobber runs down on the sound's own speed) to 1179:2's level, splashing in; the rod dips as the line is let go, trembles
         with the whirr and settles;
-     4. the fish (1179:2's red, yellow, green and orange) come in from the left and the right, one level each (never above the red
-        fish's level in 1179:2), slowly, their tails beating, apart from each other; they pass behind the seaweeds (round 7);
-     5. the tutorial: "काँटा चलाने के लिए पानी में टैप कीजिए।" (vo_p2_demo) — only the lesson's tapping hand: it rides on the first
-        fish coming towards the line and taps it (its finger touching on "टैप"); nothing moves or is caught by itself (round 2) — the
-        child's turn starts with this line;
-     6. "पानी में टैप करके मछलियाँ पकड़िए।" (vo_p2_tap): the hand taps on — till the child's first tap on a fish (round 8). A tap in the
-        water sends the hook straight up or down (never sideways, a short whirr of the reel) to that level — to the tapped fish's own
-        level when a fish is tapped; any fish that touches the hook is caught (sfx_p2_catch: the supplied fishing-rod whoosh — the rod
-        snaps up on its rush), pulled out of the water with a splash, and flies to its compartment on the board, which lights up and
-        shows its count (1197:141) with the counter's chime (sfx_p2_count: the supplied level-up-03, round 6; every count, the last
-        one too). While the child isn't tapping no new fish comes along the hook's own level (the round never plays
-        itself); after that first tap the hand only comes after 7 s of complete stillness (no tap, the hook still, no fish being
-        caught, flying to the board or swimming into the hook), on a fish for 2 s, then again only after 7 s more of it (round 8);
-     7. now and then a shark swims through, quicker, on a free level: it doesn't count, and if it touches the hook it only bumps it;
-        (round 7) it breathes too, a few more bubbles than the fish, out of its mouth; its picture is image 363 rebuilt clean at 3x
-        and it is drawn so its outline stays even as its tail beats (drawShark);
-     8. once 4 red, 3 yellow, 2 green and 6 orange are on the board, the round's fanfare comes after the last count's chime
+     4. [p2-v10] (2026-12-02) the guided start, a fish at a time; the lesson's tapping hand never rides on a fish now: it stays at the
+        line (where the hook goes up and down), on the fish's level, its finger touching on "टैप":
+        a. as the line goes down a fish (any kind, from either side) swims in on the top level and glides to a stop just short of
+           the line; "काँटा चलाने के लिए पानी में टैप कीजिए।" (vo_p2_demo) with the hand at the line on its level; the child taps
+           there (or on it): the hook comes up to it, the fish swims on into it and is caught (see 5);
+        b. meanwhile a second fish (any kind, either side) has come in on a deeper level and waits a little way off; once the
+           first is on the board it glides up to the line too: "पानी में टैप करके मछलियाँ पकड़िए।" (vo_p2_tap), the hand at the line
+           on its level, till the child taps there;
+        c. "मछलियाँ पकड़ते हुए शार्क मछली से बचके रहिए।" (vo_p2_shark, the user's recording): the shark comes in from either side on a
+           free level; as the line ends the hand taps at the line on its level by itself and the hook goes to it: the shark runs
+           into the hook and is caught on it (the snag, see 6);
+        d. once the shark is off the hook, "कांटा चलाओ!!" in the middle of the sea (the reference's page 9 start) and the game is
+           on: the fish (1179:2's red, yellow, green and orange) come in from the left and the right, one level each (never above
+           the red fish's level in 1179:2), slowly, their tails beating, apart from each other; they pass behind the seaweeds
+           (round 7);
+     5. a tap in the water sends the hook straight up or down (never sideways, a short whirr of the reel) to that level — to the
+        tapped fish's own level when a fish is tapped; any fish that touches the hook is caught (sfx_p2_catch: the supplied
+        fishing-rod whoosh — the rod snaps up on its rush), pulled out of the water with a splash, and flies to its compartment on
+        the board, which lights up and shows its count (1197:141) with the counter's chime (sfx_p2_count: the supplied
+        level-up-03, round 6; every count, the last one too). While the child isn't tapping no new fish comes along the hook's own
+        level (the round never plays itself); the hand only comes after 7 s of complete stillness (no tap, the hook still, no fish
+        being caught, flying to the board or swimming into the hook), for 2 s, then again only after 7 s more of it (round 8) —
+        [p2-v10] at the line, on the level of a fish coming to it (not riding on the fish);
+     6. now and then a shark swims through, quicker, on a free level: it never counts; (round 7) it breathes too, a few more
+        bubbles than the fish, out of its mouth; its picture is image 363 rebuilt clean at 3x and it is drawn so its outline stays
+        even as its tail beats (drawShark). [p2-v10] If it touches the hook (the guided start's, or after the child's tap on its
+        level) it is caught on it — the snag: it drags the hook a little way on and thrashes; the line, pulled aslant, is stuck
+        and shakes on the supplied spring boing (sfx_p2_boing — its shake follows the sound's own loudness); the rod bends and
+        trembles; the board swings and bounces on its ropes; the bird is alarmed and a little stressed (its beak snaps shut with a
+        nervous chatter, its brows go up tilted with worry, its eyes open wide with small trembling irises, a bead of sweat on its
+        temple, a start of its legs: 2 s); 2.1 s in the shark tears free and zooms off, diving away under the hook, and the line springs back, the hook flung
+        up over its back (2.8 s in all);
+     7. once 4 red, 3 yellow, 2 green and 6 orange are on the board, the round's fanfare comes after the last count's chime
         (sfx_p2_done: the supplied level-up, round 6) and a light passes along the board on its four rising notes (a compartment
         on each); the line is wound in, the ocean fades and a sea wave sweeps over the whole stage, bringing the next page (round 9,
         [fig-wave]). The round's catches stay in figP2Data. */
@@ -12936,7 +13009,6 @@ const FIG_P2 = { id: "P2", image_id: "scn_fishing_game",
           shark: { w: 243, h: 97, cx: 121, cy: 46.75, nx: 114.75, ny: -4.38, vw: 230, vh: 91.5, sc: 1,   // 1197:141's shark (its image 363), its size there;
                    mouth: [98, 18.5] } },   // (round 7) just in front of its mouth's corner, under its snout (from its centre)
   speed: [80, 96], sharkSpeed: 210,    // px / s: the fish slow, the shark quicker (across in about 7 s)
-  demoLead: 5.0,                        // the tutorial's line starts when the first fish is 5 s from the hook
   // the four seaweeds, lifted out of the picture (picture px): their box, their root's row; how far their tips sway (px), how fast, phase
   weeds: [{ x: 54, y: 706, w: 93, h: 187, base: 886, a: 11.5, f: 1.25, ph: 0 }, { x: 298, y: 751, w: 46, h: 112, base: 866, a: 8, f: 1.5, ph: 1.7 },
           { x: 938, y: 750, w: 45, h: 97, base: 843, a: 8, f: 1.4, ph: 3.1 }, { x: 1524, y: 729, w: 95, h: 175, base: 898, a: 11.5, f: 1.15, ph: 4.4 }],
@@ -12947,10 +13019,33 @@ const FIG_P2 = { id: "P2", image_id: "scn_fishing_game",
   // the ocean loop's swell, 10 per s on its own clock (a = calm … z = a wave breaking)
   swell: "rqqrqrtsrrqppsvxxzwronkihhiijiifgehfiiiggecglpvwuqpkggheddcacacdggijmlljihlorsvxxzzzzzvsoppprqvxzzxspprusromlprrtuqnlihimotsrnlmlllpnqqqnnkjjkjihgeecbbaabcegffgdehhhnrsvxtokigiklmlkmmljmjjkkijklopoomifebdcedebeehhhklnrvvvussrtrspqnnnnlmmoonlieebabbaadcdcbaaadfeeddefeecaaaaaaaaacgikkljjhhhihgeghhgfcaadgjlnnomnruxzyvtqptromjdccejmmnnkklmkhdcaadeccbaehlmrrrsuuvuwvsooljhihkknpspsrprvzzzzzzzzzyusqonoprsvtrqqpqrpnmlkkhfcaaaaabfgiiddfggijlkmkhdbaaaaaaaaaabfiijhhhikomopoknonnoiecacgikmlkmoponnjhhhffkllllgecdehlqsqooopsutststsspnlmlmmqtvyzxxwuvspnlfeeeefffdcbaabcdffgfhhhgffecdfgjmnoponmjhfdfggeecdegfgghilosuxyvvsrqqmmkkkmnpqqssruzzzzzyyyywus",
   // the lines' word onsets (s into each clip: vo_p2_recipe.py); the hand's finger touches on "टैप"
-  vo: { intro: { tap: 3.19, phir: 5.1 }, demo: { tap: 1.84 }, tap: { tap: 0.91 } },
+  vo: { intro: { tap: 3.19, phir: 5.1 }, demo: { tap: 1.84 }, tap: { tap: 0.91 }, shark: { shark: 1.81, end: 3.85 } },   // ([p2-v10] the shark's line: "शार्क", its end)
   // beats (s): the line after the page is in; the board after the line; the cast after the board; the fish after the cast; ...
   beat: { say: 0.6, board: 0.25, cast: 0.75, fish: 0.35, nudge: 2.0, idle: 7.0, end: 0.45 },
-  blink: { first: 3.0, every: 11 },     // the bird blinks 3 s after the page is in, then every 11 s
+  blink: { first: 3.0, every: 8 },      // the bird blinks 3 s after the page is in, then every 8 s ([p2-v10]: was 11; page 27 keeps 11)
+  // [p2-v10] (2026-12-02) page 20's own (page 27: p20 null). The guided start: its fish swim at `cruise` px/s, glide to a stop at
+  // `dec` px/s² and are off again at `acc`. The 1st, on the top level, stops with its nose `gap` px short of the line (more when it
+  // comes from the right, so the hand at the line leaves its head clear), its line ("demo") starting `lead` s before it is there;
+  // the 2nd, on a deeper level, waits `wait` px off till the 1st is on the board, its line ("tap") `lead` s before it is at the line.
+  // The shark's line ("shark") `after` s after that: the shark comes in `start` s into it, timed to be at the line `press` + `eta` s
+  // into it; the hand there `show` s before it taps (`eta` s before the shark gets there: the hook goes down to it in time); the
+  // shark comes again `next` s after the game's start
+  p20: { cruise: 100, dec: 60, acc: 90,
+    a: { lane: 0, gap: [28, 44], lead: 1.9 },
+    b: { lanes: [2, 3], gap: [28, 44], wait: 190, lead: 1.0 },
+    shark: { lanes: [1, 2], after: 0.6, start: 0.5, press: 3.8, eta: 0.55, show: 0.6, next: 13 },
+    // the snag: the shark runs on `stop` s, slowing to a stop (dragging the hook with it), and thrashes; it tears free at `hold` s,
+    // darting off at `dart` x its speed (`acc` px/s²), diving `dive` px in 0.8 s (its centre no lower than 600: on the lowest level the
+    // hook is flung up the more); the line springs back in `back` s, the hook flung up `lift` px at once and back to its level. The line shakes `amp` px x the boing's loudness (env: every 20 ms, its peak 1) and `trem` px more while
+    // stuck, at `hz` (its two shapes); the rod bends `rod`° (kicked `kick`); the board swings `board[0]` on the hit and `board[1]`
+    // more on the boing's second swell (`kick2` s into it)
+    snag: { stop: 0.5, hold: 2.1, back: 0.7, dart: 2.4, acc: 1400, dive: 60, lift: 44, amp: 5.5, trem: 0.8, hz: [11, 17], rod: 3.0, kick: 42,
+      board: [2.0, 1.2], kick2: 0.34,
+      env: [0, .8, 1, .66, .33, .73, .47, .3, .31, .25, .23, .21, .25, .27, .26, .28, .35, .54, .54, .57, .52, .48, .36, .24, .22, .24, .18,
+            .19, .11, .1, .08, .07, .06, .05, .05, .04, .04, .03, .02, .02, .02, .02, 0] },
+    // the legs: once the game is on, a very little swing (±amp°, dur s) the first time `first` s in, then every `every` s
+    feet: { first: [4, 6], every: [9, 15], amp: 2.2, dur: 1.7 },
+    go: "कांटा चलाओ!!" },
   fanfare: [0, 0.068, 0.135, 0.205],    // the round's fanfare: its four rising notes (s after its first) — a compartment lights up on each
   breath: { first: [0.8, 2.6], every: [3.4, 5.8], n: [2, 3],   // a swimming fish breathes out 2–3 small bubbles every 3.4–5.8 s,
             gap: 0.19, sz: [7.6, 5.9, 4.5], rise: [40, 7], dur: 2700, carry: 0.5, tau: 0.35 },   // .19 s apart (page 1's, 1.4x), at its lips .5 s
@@ -12959,10 +13054,12 @@ const FIG_P2 = { id: "P2", image_id: "scn_fishing_game",
   sharkBreath: { first: [0.7, 1.5], every: [2.2, 3.4], n: [3, 4], gap: 0.16, sz: [8.8, 7.4, 6.0, 4.8], rise: [46, 8], dur: 2900, carry: 0.3, tau: 0.3 } };
 const FIG_P2_IMGS = ["fig_p2_bg", "fig_p2_front", "fig_p2_rod", "fig_p2_hook", "fig_p2_board", "fig_p2_fish_r", "fig_p2_fish_y",
   "fig_p2_fish_g", "fig_p2_fish_o", "fig_p2_shark", "fig_p2_weed_0", "fig_p2_weed_1", "fig_p2_weed_2", "fig_p2_weed_3",
-  "fig_p2_eye_l", "fig_p2_eye_r", "fig_p2_caustic_a", "fig_p2_caustic_b"].map(n => "assets/Images/" + n + ".webp");
-const FIG_P2_SFX = ["sfx_p2_board", "sfx_p2_reel", "sfx_p2_reel_s", "sfx_p2_reel_up", "sfx_p2_catch", "sfx_p2_count", "sfx_p2_done"];
+  "fig_p2_eye_l", "fig_p2_eye_r", "fig_p2_caustic_a", "fig_p2_caustic_b",
+  "fig_p2_front_fill", "fig_p2_leg_l", "fig_p2_leg_r", "fig_p2_brow_l", "fig_p2_brow_r",
+  "fig_p2_beak", "fig_p2_eye_l_w", "fig_p2_eye_l_i", "fig_p2_eye_r_w", "fig_p2_eye_r_i"].map(n => "assets/Images/" + n + ".webp");   // ([p2-v10] the last ten)
+const FIG_P2_SFX = ["sfx_p2_board", "sfx_p2_reel", "sfx_p2_reel_s", "sfx_p2_reel_up", "sfx_p2_catch", "sfx_p2_count", "sfx_p2_done", "sfx_p2_boing"];
 const FIG_P2_AMB = "assets/sfx/sfx_p2_ocean.ogg";
-const FIG_P2_VO = ["assets/Audio/vo_p2_intro.mp3", "assets/Audio/vo_p2_demo.mp3", "assets/Audio/vo_p2_tap.mp3"];
+const FIG_P2_VO = ["assets/Audio/vo_p2_intro.mp3", "assets/Audio/vo_p2_demo.mp3", "assets/Audio/vo_p2_tap.mp3", "assets/Audio/vo_p2_shark.mp3"];
 // the ocean at page 19's beach level (.30, under the voice .18); the cues
 // (round 2: the ocean 20 % down from page 19's .30 / .18; the rod's sounds — its reel and its whoosh — 25 % down)
 const FIG_P2_AMB_VOL = 0.24, FIG_P2_AMB_DUCK = 0.144;
@@ -12972,6 +13069,8 @@ const FIG_P2_BOARD_VOL = 0.8, FIG_P2_REEL_VOL = 0.64, FIG_P2_REEL_S_VOL = 0.24, 
 // (round 6) the counter's chime with each new count (the supplied level-up-03) and the round's fanfare after the last count (the supplied
 // level-up): both levelled with the lesson's own success chime (sfx_correct_feedback), the fanfare a little fuller than the chime
 const FIG_P2_COUNT_VOL = 0.5, FIG_P2_DONE_VOL = 0.5;
+// [p2-v10] the shark caught on the hook: the supplied spring boing (universfield's, its lead-in trimmed, 2 dB down), with the cues
+const FIG_P2_BOING_VOL = 0.63;
 let figP2Data = null;   // the round's catches: { counts: {r, y, g, o}, catches: [{ kind, t }] }
 function figFishing(slide){   // page 20; [fig-p9] page 27
   return !!figFishCfg(slide);
@@ -13054,7 +13153,9 @@ const FIG_P9 = Object.assign({}, FIG_P2, { id: "P9", image_id: "scn_sea_creature
           shark: FIG_P2.fish.shark },
   // (2026-11-30) no tutorial (its two lines and its hand are gone): the turn starts with the creatures; the shark first comes 18 s after the
   // first one, about when it came with the lines (the 1st creature 5 s from the hook + vo_p2_demo 2.84 s + .35 s + 13 s)
-  noTutorial: true, sharkFirst: 18 });
+  noTutorial: true, sharkFirst: 18,
+  // [p2-v10] page 20's guided start, shark's snag, legs and brows are not this page's; it blinks every 11 s as before
+  p20: null, blink: { first: 3.0, every: 11 } });
 const FIG_FISH = [FIG_P2, FIG_P9];
 function figFishCfg(slide){   // page 20 / page 27: the page's game (null: not one of them)
   if(!(slide && slide.type === "STORY_SCENE" && slide.data)) return null;
@@ -13334,10 +13435,27 @@ function figFishingHTML(d, P){
       (P.rocks ? '<img class="p9-rocks" src="' + I(P.rocks) + '" alt="" draggable="false">' : '') +   // [fig-p9] the stones in front of the crabs
       weedBox("p2-weed", P.frontWeeds) +
       '<img class="p2-front" src="' + I("fig_p2_front") + '" alt="" draggable="false">' +
-      '<div class="p2-eye p2-eye-l"><img src="' + I("fig_p2_eye_l") + '" alt="" draggable="false"></div>' +
-      '<div class="p2-eye p2-eye-r"><img src="' + I("fig_p2_eye_r") + '" alt="" draggable="false"></div>' +
+      // [p2-v10] page 20: the pier and the face filled in where the legs and brows were, the legs over that
+      (P.p20 ? '<img class="p2-fill" src="' + I("fig_p2_front_fill") + '" alt="" draggable="false">' +
+        '<img class="p2-leg p2-leg-l" src="' + I("fig_p2_leg_l") + '" alt="" draggable="false">' +
+        '<img class="p2-leg p2-leg-r" src="' + I("fig_p2_leg_r") + '" alt="" draggable="false">' +
+        '<div class="p2-beak" aria-hidden="true"><img src="' + I("fig_p2_beak") + '" alt="" draggable="false"></div>' : '') +   // ([p2-v10] 12-03 the beak's frames)
+      (P.p20 ? ["l", "r"].map(k => '<div class="p2-eye p2-eye-' + k + '"><img src="' + I("fig_p2_eye_" + k) + '" alt="" draggable="false">' +
+          '<img class="p2-sclera" src="' + I("fig_p2_eye_" + k + "_w") + '" alt="" draggable="false">' +
+          '<img class="p2-iris" src="' + I("fig_p2_eye_" + k + "_i") + '" alt="" draggable="false"></div>').join("") :   // ([p2-v10] 12-03 the eye; its white, its iris: the alarm's)
+        '<div class="p2-eye p2-eye-l"><img src="' + I("fig_p2_eye_l") + '" alt="" draggable="false"></div>' +
+        '<div class="p2-eye p2-eye-r"><img src="' + I("fig_p2_eye_r") + '" alt="" draggable="false"></div>') +
+      (P.p20 ? '<img class="p2-brow p2-brow-l" src="' + I("fig_p2_brow_l") + '" alt="" draggable="false">' +   // [p2-v10] the brows
+        '<img class="p2-brow p2-brow-r" src="' + I("fig_p2_brow_r") + '" alt="" draggable="false">' +
+        // ([p2-v10] 12-03) a bead of sweat (the alarm's): light blue, the picture's navy outline
+        '<svg class="p2-sweat" viewBox="0 0 24 32" aria-hidden="true"><defs><linearGradient id="p2SweatG" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#F2FBFF"/><stop offset="1" stop-color="#8FD6FF"/></linearGradient></defs>' +
+        '<path d="M12 2.5C12 2.5 3.5 14.5 3.5 20.5a8.5 8.5 0 0 0 17 0C20.5 14.5 12 2.5 12 2.5Z" fill="url(#p2SweatG)" stroke="#14295E" stroke-width="2.6" stroke-linejoin="round"/>' +
+        '<ellipse cx="8.6" cy="19.5" rx="1.9" ry="3.1" fill="#FFFFFF" opacity=".9" transform="rotate(18 8.6 19.5)"/></svg>' : '') +
       '<svg class="p2-line" viewBox="0 0 1280 720" aria-hidden="true"><line class="l0" stroke="rgba(52,86,112,.32)" stroke-width="3.1" stroke-linecap="round"/>' +
-        '<line class="l1" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/></svg>' +
+        '<line class="l1" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>' +
+        (P.p20 ? '<path class="p0" stroke="rgba(52,86,112,.32)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>' +   // [p2-v10] the snag's
+          '<path class="p1" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' : '') + '</svg>' +
       '<div class="p2-hook"><img src="' + I("fig_p2_hook") + '" alt="" draggable="false"></div>' +
       '<div class="p2-rod"><img src="' + I("fig_p2_rod") + '" alt="" draggable="false"></div>' +
       '<div class="p2-board"><img src="' + I("fig_p2_board") + '" alt="" draggable="false">' + slots + '</div>' +
@@ -13345,6 +13463,7 @@ function figFishingHTML(d, P){
       '<div class="p2-fxl"></div>' +
       '<div class="p2-hand" aria-hidden="true"><span class="nh-tapfx"><i class="fx-ro"></i><i class="fx-ri"></i><i class="fx-sp"></i></span>' +
         '<img class="nh-img" src="assets/UI/nudge_hand_new.svg" alt="" draggable="false"></div>' +
+      (P.p20 ? '<div class="p2-go" aria-hidden="true">' + esc(P.p20.go) + '</div>' : '') +   // [p2-v10] the game's start
     '</div>';
 }
 function figFishingRun(wrap, slide){
@@ -13359,6 +13478,13 @@ function figFishingRun(wrap, slide){
   const lines = [q(".p2-line .l0"), q(".p2-line .l1")], fxl = q(".p2-fxl"), brl = q(".p2-breathl");
   const fishCv = q(".p2-fish"), fxCv = q(".p2-fx"), fctx = fishCv.getContext("2d"), xctx = fxCv.getContext("2d");
   const crabCv = q(".p9-crabs"), cctx = crabCv ? crabCv.getContext("2d") : fctx;   // [fig-p9] the crabs' own (over the middle seaweeds)
+  // [p2-v10] page 20's own: its guided start, the shark's snag, the bird's brows and legs (page 27: none of it)
+  const G = P.p20 || null;
+  const lineSvg = q(".p2-line"), paths = G ? [q(".p2-line .p0"), q(".p2-line .p1")] : [], goEl = G ? q(".p2-go") : null;
+  const legEls = G ? [q(".p2-leg-l"), q(".p2-leg-r")] : [], browEls = G ? [q(".p2-brow-l"), q(".p2-brow-r")] : [];
+  const eyeImgs = G ? [q(".p2-eye-l .p2-sclera"), q(".p2-eye-r .p2-sclera")] : [];
+  const irisEls = G ? [q(".p2-eye-l .p2-iris"), q(".p2-eye-r .p2-iris")] : [];   // ([p2-v10] 12-03) the irises, the beak's frames, the sweat
+  const beakEl = G ? q(".p2-beak") : null, beakImg = beakEl ? beakEl.querySelector("img") : null, sweatEl = G ? q(".p2-sweat") : null;
   const slotEl = {}; wrap.querySelectorAll(".p2-slot").forEach((e, i)=> slotEl[P.slots[i]] = e);
   const pic = k =>{ const i = new Image(); i.decoding = "async"; i.src = "assets/Images/fig_p2_" + k + ".webp"; return i; };
   const IMG = P.sprites ? {} : { r: pic("fish_r"), y: pic("fish_y"), g: pic("fish_g"), o: pic("fish_o"), shark: pic("shark") };
@@ -13482,6 +13608,7 @@ function figFishingRun(wrap, slide){
   const drawRig = ()=>{
     rodEl.style.transform = "rotate(" + rodAngle().toFixed(3) + "deg)";
     const tp = tipAt();
+    if(snag.on){ drawSnag(tp); return; }   // [p2-v10] the line caught on the shark
     let ax, ay, phi;
     if(phase < 2){   // wound in: the bobber hangs from the tip on a short line, swaying a little
       phi = hook.sway;
@@ -13559,7 +13686,7 @@ function figFishingRun(wrap, slide){
   const laneFree = i => !swimmers.some(f => f.lane === i);
   const etaToHook = f =>{   // s till its nose reaches the hook (Infinity once past it)
     const M = P.fish[f.kind], nose = f.x + f.dir * (M.fx != null ? M.fx : M.nx), d = (P.hookX - nose) * f.dir;   // ([fig-p9] a creature: its front)
-    return d < -8 ? Infinity : Math.max(0, d) / f.v;
+    return d < -8 ? Infinity : Math.max(0, d) / Math.max(1e-3, f.v);   // ([p2-v10] a fish stopped short of the line: still coming)
   };
   const spawn = (kind, lane, dir, v, demo)=>{
     const M = P.fish[kind], cr = !!M.crawl, L = cr ? P.floor.y : P.lanes[lane];   // [fig-p9] a crab: on the seabed
@@ -13578,6 +13705,17 @@ function figFishingRun(wrap, slide){
     return ks[ks.length - 1];
   };
   let nextSpawn = Infinity, spawning = false;
+  // [p2-v10] the guided start's fish: on to its stop (f.hold: its centre's x there), gliding to a stop; let go (f.hold null) it swims
+  // on, back up to its speed (f.vmax) — the shark let go off the hook too (it darts off)
+  const holdStep = (f, dt)=>{
+    if(f.hold == null){ if(f.v < f.vmax) f.v = Math.min(f.vmax, f.v + (f.acc || G.acc) * dt); return; }
+    const d = (f.hold - f.x) * f.dir, want = d <= 0.3 ? 0 : Math.min(f.vmax, Math.sqrt(2 * G.dec * d));
+    f.v = want < f.v ? Math.max(want, f.v - 3 * G.dec * dt) : Math.min(want, f.v + G.acc * dt);
+  };
+  const etaHold = f =>{   // s till it is at its stop
+    const d = Math.max(0, (f.hold - f.x) * f.dir), dd = f.vmax * f.vmax / (2 * G.dec);
+    return d > dd ? (d - dd) / f.vmax + f.vmax / G.dec : Math.sqrt(2 * d / G.dec);
+  };
   // [fig-p9] page 27: the swimmers keep to the four levels as page 20's fish do (one to a level, never two reaching the hook together);
   // the crabs walk on the seabed: at most two at once, both the same way (the second well behind the first and never quicker, so they
   // never pass through each other), in from either side at random; while the child isn't tapping none comes along the hook's own level
@@ -13646,14 +13784,24 @@ function figFishingRun(wrap, slide){
   const fishStep = dt =>{
     for(let i = swimmers.length - 1; i >= 0; i--){
       const f = swimmers[i], M = P.fish[f.kind];
-      f.t += dt; f.ph += f.wag * dt; f.x += f.dir * f.v * dt;
+      f.t += dt;
+      if(f.snagged) f.ph += f.wag * 2.6 * dt;   // [p2-v10] the shark caught on the hook: where it is is the snag's (snagStep)
+      else if(f.vmax){ holdStep(f, dt);         // [p2-v10] the guided start's fish (its tail slower as it stops), the shark let go
+        f.ph += f.wag * (f.hold != null ? 0.55 + 0.45 * Math.min(1, f.v / f.vmax) : 1) * dt; f.x += f.dir * f.v * dt;
+        if(f.hold != null && (f.hold - f.x) * f.dir < 0){ f.x = f.hold; f.v = 0; } }
+      else { f.ph += f.wag * dt; f.x += f.dir * f.v * dt; }
       if(f.kind !== "shark" && T >= f.nb){ f.nb = T + rr(P.breath.every[0], P.breath.every[1]); if(f.x > 40 && f.x < 1240) breathe(f); }
       if(f.kind === "shark" && T >= f.nb){ const B = P.sharkBreath, mx = f.x + f.dir * M.mouth[0];   // (round 7) the shark's breath
         f.nb = T + B.every[0] + (B.every[1] - B.every[0]) * rnd2(); if(mx > 30 && mx < 1250) breathe(f); }
-      const b = 0.85 * f.t + f.bp;
-      f.y = f.ly + 3.6 * Math.sin(b);
-      f.rot = f.dir * (3.6 * 0.85 * Math.cos(b)) / f.v;   // its nose follows its gentle rise and fall
-      if(M.crawl){ f.y = f.ly - 1.5 * Math.abs(Math.sin(f.ph)); f.rot = 0.03 * Math.sin(f.ph); }   // [fig-p9] a crab: up a little on each step, rocking
+      if(f.dive){ const D = f.dive; D.t += dt; const u = Math.min(1, D.t / 0.8); f.ly = D.y0 + D.dy * ease.out3(u);   // [p2-v10] the shark off the hook: diving away (0.8 s)
+        D.vy = 3 * D.dy * (1 - u) * (1 - u) / 0.8 * Math.min(1, D.t / 0.08); if(u >= 1) f.dive = null; }
+      if(!f.snagged){
+        const b = 0.85 * f.t + f.bp;
+        f.y = f.ly + 3.6 * Math.sin(b);
+        f.rot = f.dir * (3.6 * 0.85 * Math.cos(b)) / (f.vmax || f.v);   // its nose follows its gentle rise and fall ([p2-v10] stopped: as at its speed)
+        if(f.dive) f.rot += f.dir * 0.4 * Math.atan2(f.dive.vy, Math.max(f.v, 120));   // ([p2-v10] its nose down as it dives)
+        if(M.crawl){ f.y = f.ly - 1.5 * Math.abs(Math.sin(f.ph)); f.rot = 0.03 * Math.sin(f.ph); }   // [fig-p9] a crab: up a little on each step, rocking
+      }
       if((f.dir > 0 && f.x > 1280 + M.vw * 0.7) || (f.dir < 0 && f.x < -M.vw * 0.7)){
         swimmers.splice(i, 1); if(f.kind !== "shark") inWater[f.kind]--;
         if(f.kind !== "shark" && spawning) nextSpawn = Math.min(nextSpawn, T + rr(0.8, 1.8));
@@ -13754,6 +13902,7 @@ function figFishingRun(wrap, slide){
     if(!catching || hook.busy || phase < 3) return;
     for(const f of swimmers){
       if(f.kind === "shark"){
+        if(G){ if(!f.bumped && touches(f)){ snagStart(f); return; } continue; }   // [p2-v10] page 20: caught on the hook (the snag)
         if(!f.bumped && touches(f)){ f.bumped = true; hook.wobV += f.dir * 95; bubbles(P.hookX, hook.y); }
         continue;
       }
@@ -13763,6 +13912,7 @@ function figFishingRun(wrap, slide){
   const takeHook = f =>{
     swimmers.splice(swimmers.indexOf(f), 1); inWater[f.kind]--; caught[f.kind]++;
     if(!fishTapped){ fishTapped = true; if(nudge.on) handHide(); }   // (round 8) a first catch ends the tutorial's hand too
+    if(nudge.on && guiding()) handHide();   // [p2-v10] the guided start's hand: done once its fish is caught
     hook.busy = true; hook.moving = false; hook.done = null; hook.tug = 5;
     const M = P.fish[f.kind];
     // where its nose was, and how it lay
@@ -13815,17 +13965,21 @@ function figFishingRun(wrap, slide){
     el.classList.remove("cue"); void el.offsetWidth; el.classList.add("cue");
     boardSway(0.7);
     if(P.slots.every(s => counts[s] >= P.quota[s])) later(P.beat.end, finishRound);
+    if(G) guideLanded(f);   // [p2-v10] the guided start: on to its next step
   };
   const flyStep = dt =>{
     for(let i = flying.length - 1; i >= 0; i--){ const fl = flying[i]; fl.t += dt; if(fl.t >= fl.dur) flying.splice(i, 1); }
   };
   // ---- the board: down on its ropes (with the whoosh), swinging to rest; it sways a little when a fish lands on it ----
-  let boardA = 0, boardV = 0, boardIn = false;
+  let boardA = 0, boardV = 0, boardIn = false, boardY = 0, boardYV = 0;
   const boardSway = s =>{ boardV += s * (rnd() < 0.5 ? -1 : 1) * 9; };
   const boardStep = dt =>{
     if(!boardIn) return;
     boardV += (-60 * boardA - 3.2 * boardV) * dt; boardA += boardV * dt;
-    boardEl.style.transform = "rotate(" + boardA.toFixed(3) + "deg)";
+    if(boardY || boardYV){   // [p2-v10] a bounce on its ropes (the shark's snag)
+      boardYV += (-150 * boardY - 6 * boardYV) * dt; boardY += boardYV * dt;
+      if(Math.abs(boardY) < 0.01 && Math.abs(boardYV) < 0.05){ boardY = 0; boardYV = 0; } }
+    boardEl.style.transform = (boardY ? "translateY(" + boardY.toFixed(2) + "px) " : "") + "rotate(" + boardA.toFixed(3) + "deg)";
   };
   const boardDown = ()=>{
     if(!live()) return;
@@ -13848,7 +14002,8 @@ function figFishingRun(wrap, slide){
     if(!live()) return;
     let went = false;
     const go = ()=>{ if(went || !live()) return; went = true; castOn = true; castT = 0; phase = 2;
-      hook.from = P.reeled; hook.y = P.reeled; hook.sway = 0; kick(34); rod.to = 1.2; };
+      hook.from = P.reeled; hook.y = P.reeled; hook.sway = 0; kick(34); rod.to = 1.2;
+      if(G) guideA(); };   // [p2-v10] page 20: its first fish sets off as the line goes down
     castEl = figP2Sfx("sfx_p2_reel", FIG_P2_REEL_VOL, go);
     later(0.25, go);
   };
@@ -13868,23 +14023,37 @@ function figFishingRun(wrap, slide){
     }
   };
   // ---- the hand: on a fish (it rides along with it), tapping; shown and hidden at once, as the lesson's hand is ----
-  const nudge = { on: false, f: null, until: 0 };
+  const nudge = { on: false, f: null, until: 0, pt: null };
   const handAt = f =>{
     const M = P.fish[f.kind], px = f.x + f.dir * 0.12 * M.vw, py = f.y + 4;
     handEl.style.transform = "translate(" + (px - 34.2).toFixed(1) + "px," + (py - 15.8).toFixed(1) + "px)";
   };
   const handShow = (f, pressIn)=>{   // pressIn: s till the finger's first touch (its press is .585 s into the lesson's 1.3 s beat)
-    nudge.on = true; nudge.f = f; handAt(f);
+    nudge.on = true; nudge.f = f; nudge.pt = null; handAt(f);
     handEl.style.setProperty("--hd", (pressIn - 0.585).toFixed(3) + "s");
     handEl.classList.remove("tap"); handEl.classList.add("show"); void handEl.offsetWidth; handEl.classList.add("tap");
   };
-  const handHide = ()=>{ nudge.on = false; nudge.f = null; handEl.classList.remove("show", "tap"); };
+  const handHide = ()=>{ nudge.on = false; nudge.f = null; nudge.pt = null; handEl.classList.remove("show", "tap"); };
+  // [p2-v10] page 20: the hand still, at the line (where the hook goes up and down) on a fish's level — it never rides on the fish
+  const handShowAt = (x, y, pressIn)=>{
+    nudge.on = true; nudge.f = null; nudge.pt = [x, y];
+    handEl.style.transform = "translate(" + (x - 34.2).toFixed(1) + "px," + (y - 15.8).toFixed(1) + "px)";
+    handEl.style.setProperty("--hd", (pressIn - 0.585).toFixed(3) + "s");
+    handEl.classList.remove("tap"); handEl.classList.add("show"); void handEl.offsetWidth; handEl.classList.add("tap");
+  };
+  const pickLineFish = ()=>{   // [p2-v10] a fish coming to the line soon (1–4.5 s; else any coming), off the hook's own level
+    const fish = swimmers.filter(f => f.kind !== "shark" && Math.abs(f.ly - hook.y) > 30 && etaToHook(f) >= 1 && etaToHook(f) < 9);
+    const soon = fish.filter(f => etaToHook(f) <= 4.5);
+    return (soon.length ? soon : fish).sort((a, b)=> etaToHook(a) - etaToHook(b))[0] || null;
+  };
   const pickNudgeFish = ()=>{   // a fish coming towards the hook (on the screen, some way off); else any fish on the screen
     const fish = swimmers.filter(f => f.kind !== "shark" && f.x > 70 && f.x < 1210);
     const coming = fish.filter(f =>{ const e = etaToHook(f); return e > 1.6 && e < 8; }).sort((a, b)=> etaToHook(a) - etaToHook(b));
     return coming[0] || fish.sort((a, b)=> Math.abs(a.x - 640) - Math.abs(b.x - 640))[0] || null;
   };
   const nudgeFor = (dur, pressIn)=>{
+    if(G){ const g = pickLineFish(); if(!g) return false;   // [p2-v10] page 20: at the line, on the level of a fish coming to it
+      handShowAt(P.lineX, g.ly + 4, pressIn == null ? 0.35 : pressIn); nudge.until = T + dur; return true; }
     const f = pickNudgeFish(); if(!f) return false;
     handShow(f, pressIn == null ? 0.35 : pressIn); nudge.until = T + dur;
     return true;
@@ -13892,6 +14061,7 @@ function figFishingRun(wrap, slide){
   const handStep = ()=>{
     if(!nudge.on) return;
     if(T >= nudge.until){ handHide(); return; }
+    if(nudge.pt) return;   // [p2-v10] the hand at the line: it stays where it is
     if(nudge.f && (swimmers.indexOf(nudge.f) < 0 || etaToHook(nudge.f) === Infinity)){   // its fish went by the hook: the next one coming
       const g = pickNudgeFish(); if(g && g !== nudge.f) nudge.f = g; else if(swimmers.indexOf(nudge.f) < 0){ handHide(); return; }
     }
@@ -13915,10 +14085,15 @@ function figFishingRun(wrap, slide){
     let y = p[1];
     const hit = swimmers.filter(f =>{ const M = P.fish[f.kind]; return Math.abs(p[0] - f.x) < M.vw * 0.5 + 18 && Math.abs(p[1] - f.y) < M.vh * 0.5 + 16; })
                         .sort((a, b)=> Math.abs(p[1] - a.y) - Math.abs(p[1] - b.y))[0];
-    if(hit && hit.kind !== "shark") fishTapped = true;   // (round 8) the first tap on a fish: the tutorial's hand is done
-    if(nudge.on && fishTapped) handHide();               // (before it, the hand stays on its fish)
     if(hit) y = hit.y;
     else { const L = (P.floor ? P.lanes.concat([P.floor.y]) : P.lanes).reduce((a, b)=> Math.abs(b - y) < Math.abs(a - y) ? b : a); if(Math.abs(L - y) < 26) y = L; }   // ([fig-p9] the seabed's level too)
+    if(guiding()){   // [p2-v10] the guided start: its hand goes once a tap brings the hook to its fish's level
+      const F = gd.step === "a" ? gd.A : gd.step === "b" ? gd.B : null, yy = Math.max(P.range[0], Math.min(P.range[1], y));
+      if(F && nudge.on && Math.abs(yy - F.ly) <= 0.3 * P.fish[F.kind].vh + 8) handHide();
+    } else {
+      if(hit && hit.kind !== "shark") fishTapped = true;   // (round 8) the first tap on a fish: the tutorial's hand is done
+      if(nudge.on && fishTapped) handHide();               // (before it, the hand stays on its fish)
+    }
     if(hook.busy){ hook.queued = Math.max(P.range[0], Math.min(P.range[1], y)); return; }
     sendHook(y);
   };
@@ -13926,10 +14101,10 @@ function figFishingRun(wrap, slide){
   // (round 8) the hand: before the child's first tap on a fish it stays on (the tutorial's), on the next fish coming whenever its own
   // goes by; after that it only comes after 7 s of complete stillness — no tap, the hook still, no fish hooked or flying to the board,
   // no fish swimming into the hook — on a fish for 2 s, then again only after 7 s more of it
-  const stirring = ()=> hook.busy || hook.moving || !!hooked || flying.length > 0 ||
+  const stirring = ()=> hook.busy || hook.moving || !!hooked || flying.length > 0 || snag.on ||
     swimmers.some(f => f.kind !== "shark" && etaToHook(f) < Infinity && Math.abs(f.y - hook.y) < 32);
   const idleStep = ()=>{
-    if(!playing || nudge.on) return;
+    if(!playing || nudge.on || guiding()) return;   // ([p2-v10] the guided start has its own hand)
     if(!fishTapped){ if(tutorial && T >= nextHand) nextHand = nudgeFor(Infinity) ? T : T + 0.3; return; }
     if(!idleOn) return;
     if(stirring()){ nextNudge = Math.max(nextNudge, T + P.beat.idle); return; }   // something going on: the 7 s start once it is over
@@ -13949,23 +14124,262 @@ function figFishingRun(wrap, slide){
     spawn("shark", free[Math.floor(rnd() * free.length)], rnd() < 0.5 ? 1 : -1, P.sharkSpeed, false);
     nextShark = T + rr(15, 22);
   };
-  // ---- the bird blinks (both eyes together), every 11 s ----
+  // ---- the bird blinks (both eyes together), every P.blink.every s (page 20: 8, [p2-v10]; page 27: 11) ----
   const eyes = [q(".p2-eye-l"), q(".p2-eye-r")];
+  const blinkOnce = ()=> eyes.forEach(e =>{ if(e && e.animate) e.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.1)", offset: .45 },
+      { transform: "scaleY(.1)", offset: .58 }, { transform: "scaleY(1)" }], { duration: 240, easing: "ease-in-out" }); });
   const blink = ()=>{
     if(!live()) return;
-    eyes.forEach(e =>{ if(e && e.animate) e.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.1)", offset: .45 },
-      { transform: "scaleY(.1)", offset: .58 }, { transform: "scaleY(1)" }], { duration: 240, easing: "ease-in-out" }); });
+    if(!alarmOn) blinkOnce();   // ([p2-v10] not while the bird is alarmed: it blinks as it calms down)
     later(P.blink.every, blink);
+  };
+  // ---- [p2-v10] (2026-12-02) page 20: the shark caught on the hook (the snag), the bird's alarm, its legs ----
+  const snag = { on: false, f: null, t: 0, ts: 0, el: null, v0: 0, x0: 0, y0: 0, r0: 0, hx0: 0, hy0: 0, bx: 0, by: 0, rbx: 0, rby: 0,
+                 A: 0, A2: 0, s1: 0, s2: 0, jig: 0, phi: 0, kick2: false, released: false, nextBub: 0, lift: 0 };
+  let alarmOn = false, legsBusy = 0, nextFeet = Infinity;
+  const boingEnv = t =>{   // the boing's loudness at t s into it (its peak 1)
+    const E = G.snag.env, f = t / 0.02, i = Math.floor(f);
+    return i < 0 || i >= E.length - 1 ? 0 : E[i] + (E[i + 1] - E[i]) * (f - i);
+  };
+  const snagStart = f =>{   // the shark has run into the hook: it is caught on its snout
+    f.bumped = true; f.snagged = true;
+    Object.assign(snag, { on: true, f, t: 0, ts: 0, v0: f.v, x0: f.x, y0: f.y, r0: f.rot, hx0: P.hookX, hy0: hook.y, bx: P.hookX, by: hook.y,
+                          A: 0, A2: 0, jig: 0, kick2: false, released: false, nextBub: 0.55 });
+    hook.busy = true; hook.moving = false; hook.done = null; hook.tug = 0;
+    snag.el = figP2Sfx("sfx_p2_boing", FIG_P2_BOING_VOL);
+    lineSvg.classList.add("snag");
+    kick(G.snag.kick); rod.to = G.snag.rod;             // the rod's tip pulled down, held bent
+    boardSway(G.snag.board[0]); boardYV += 65;          // the board jolts on its ropes
+    alarm(); legKick();
+    bubbles(P.hookX, hook.y);
+    if(nudge.on) handHide();
+    if(guiding()){ gd.step = "snag"; if(!spawning){ spawning = true; nextSpawn = T + 0.8; } }   // (the guided start's: the sea fills for the game meanwhile)
+  };
+  const snagStep = dt =>{
+    if(!snag.on) return;
+    const S = G.snag, f = snag.f, M = P.fish.shark;
+    snag.t += dt;
+    // the boing's own clock (never back; up to .15 s for it to start, then the page's)
+    const el = snag.el, on = el && !el.paused && !el.ended && el.currentTime > 0;
+    if(on) snag.ts = Math.max(snag.ts, el.currentTime); else if(snag.t > 0.15 || (el && el.ended)) snag.ts += dt;
+    const env = boingEnv(snag.ts), t = snag.t;
+    if(t < S.hold){
+      // the shark: on a little way, slowing to a stop (the hook dragged with it), then thrashing where it is; still again at the end
+      const u = Math.min(1, t / S.stop), run = snag.v0 * S.stop * (u - u * u / 2);
+      const w = Math.max(0, Math.min(1, (t - 0.1) / 0.3, (S.hold - t) / 0.25)), ph = 2 * Math.PI * 2.4 * t;
+      f.v = snag.v0 * (1 - u);
+      f.x = snag.x0 + f.dir * (run - 4 * w * Math.sin(ph));
+      f.y = snag.y0 + 3 * w * Math.sin(2 * Math.PI * 1.6 * t + 0.7);
+      f.rot = snag.r0 * (1 - Math.min(1, t / 0.3)) + 0.075 * w * Math.sin(ph + 1.2);
+      // the hook: onto its snout in .12 s, then with it
+      const e = ease.out3(Math.min(1, t / 0.12)), ca = Math.cos(f.rot), sa = Math.sin(f.rot), ax = f.dir * (M.nx - 6), ay = M.ny + 5;
+      const sx = f.x + ca * ax - sa * ay, sy = f.y + sa * ax + ca * ay;
+      snag.bx = snag.hx0 + (sx - snag.hx0) * e; snag.by = snag.hy0 + (sy - snag.hy0) * e;
+      snag.A = S.amp * env + S.trem * Math.min(1, t / 0.1); snag.A2 = 0.35 * snag.A;
+      rod.trem = 0.2 + 0.5 * env;
+      if(!snag.kick2 && snag.ts >= S.kick2){ snag.kick2 = true; boardV += S.board[1] * 9 * (boardV < 0 ? -1 : 1); kick(14); }   // the boing's second swell (along its swing)
+      if(t >= snag.nextBub){ snag.nextBub = t + rr(0.45, 0.7); bubbles(sx, sy); }
+    } else {
+      if(!snag.released){   // it tears free and darts off; the line springs back to the hook's level
+        snag.released = true; snag.rbx = snag.bx; snag.rby = snag.by;
+        rod.to = 0; rod.trem = 0; kick(-30);
+        f.snagged = false; f.vmax = snag.v0 * S.dart; f.v = snag.v0 * 0.35; f.acc = S.acc;
+        f.ly = f.y - 3.6 * Math.sin(0.85 * f.t + f.bp);   // (its bob goes on from where it is)
+        const dy = Math.max(0, Math.min(S.dive, 600 - f.ly));   // down and away under the hook (less on the lowest level: the seabed) …
+        f.dive = { t: 0, y0: f.ly, dy, vy: 0 }; snag.lift = S.lift + (S.dive - dy);   // … and the hook flung up over its back
+        bubbles(snag.bx, snag.by);
+      }
+      const tt = t - S.hold, ub = Math.min(1, tt / S.back);
+      snag.bx = P.hookX + (snag.rbx - P.hookX) * Math.exp(-7 * tt) * Math.cos(15 * tt);
+      const up = (1 - Math.exp(-tt / 0.06)) * (ub < 0.35 ? 1 : 1 - ease.io3((ub - 0.35) / 0.65));   // flung up at once, held, back to its level
+      snag.by = hook.y + (snag.rby - hook.y) * Math.exp(-9 * tt) - snag.lift * up;
+      snag.A = 2.6 * Math.exp(-7 * tt); snag.A2 = 0.3 * snag.A;
+      if(tt >= S.back){ snagEnd(); return; }
+    }
+    snag.s1 = Math.sin(2 * Math.PI * S.hz[0] * t); snag.s2 = Math.sin(2 * Math.PI * S.hz[1] * t + 1.1);
+    snag.jig = 2.5 * (snag.released ? Math.exp(-7 * (t - S.hold)) : env) * Math.sin(2 * Math.PI * S.hz[0] * t + 1.3);
+  };
+  const snagEnd = cut =>{   // the line back to itself (cut: the round is over under it — nothing more)
+    if(!snag.on) return;
+    const f = snag.f;
+    snag.on = false; snag.f = null; lineSvg.classList.remove("snag"); lastLine = "";
+    hook.wob = snag.phi; hook.wobV = 0;   // the bobber goes on from the line's slant
+    if(cut){ if(f && f.snagged){ f.snagged = false; f.vmax = snag.v0 * G.snag.dart; f.v = snag.v0; f.ly = f.y; } rod.to = 0; rod.trem = 0; return; }
+    hook.busy = false;
+    if(gd.step === "snag"){ goStart(); return; }   // the guided start: the game now
+    if(hook.queued != null){ const y = hook.queued; hook.queued = null; sendHook(y); }   // a tap while it was stuck
+    else if(Math.abs(hook.y - hook.work) > 1.5) sendHook(hook.work);                     // (caught while going to a level)
+  };
+  const drawSnag = tp =>{   // the line from the rod's tip to the bobber caught on the shark: aslant along its pull, shaking
+    const L = P.hook.cy - P.hook.ay;
+    let ux = snag.bx - tp[0], uy = snag.by - tp[1]; const n0 = Math.hypot(ux, uy) || 1; ux /= n0; uy /= n0;
+    const kx = snag.bx - L * ux, ky = snag.by - L * uy;
+    snag.phi = Math.atan2(-ux, uy) * 180 / Math.PI + snag.jig;
+    hookEl.style.transform = "translate(" + (kx - P.hook.ax).toFixed(2) + "px," + (ky - P.hook.ay).toFixed(2) + "px) rotate(" + snag.phi.toFixed(2) + "deg)";
+    const ex = kx + 0.6 * ux - tp[0], ey = ky + 0.6 * uy - tp[1], ln = Math.hypot(ex, ey) || 1, nx = -ey / ln, ny = ex / ln;
+    let d = "M" + tp[0].toFixed(2) + " " + tp[1].toFixed(2);
+    for(let i = 1; i <= 20; i++){
+      const u = i / 20, o = snag.A * Math.sin(Math.PI * u) * snag.s1 + snag.A2 * Math.sin(2 * Math.PI * u) * snag.s2;
+      d += " L" + (tp[0] + ex * u + nx * o).toFixed(2) + " " + (tp[1] + ey * u + ny * o).toFixed(2);
+    }
+    paths.forEach(p => p.setAttribute("d", d));
+  };
+  // the bird's alarm (2 s) — frightened and a little stressed ([p2-v10] 12-03): its beak snaps shut (a nervous chatter, then held tight:
+  // no more happy smile), its brows shoot up and tilt with worry (their inner ends most), its eyes open wide with their irises shrunk
+  // small and trembling, a bead of sweat on its temple; all back as it calms down, with a blink
+  const IRIS_DC = [[-0.1, 1.525], [-2.159, 2.41]];   // each iris's centre from its eye's (frame px): it stays put as the eye widens
+  const alarm = ()=>{
+    if(alarmOn || !browEls[0] || !browEls[0].animate) return;
+    alarmOn = true;
+    eyes.forEach(e =>{ if(e) e.classList.add("p2-split"); });   // (each eye as its white and its iris till it calms down)
+    const us = [0, .04, .085, .12]; for(let u = .1428; u < .76; u += .02275) us.push(+u.toFixed(4)); us.push(.8, .93, 1);
+    const lvl = u => u === 0 || u === 1 ? 0 : u === .04 ? 1.3 : u === .085 ? .82 : u === .12 ? 1.06 : u === .93 ? -.08 : 1;
+    const eyeS = u => u === 0 || u === 1 ? 1 : u === .04 ? 1.22 : u === .085 ? 1.13 : u === .93 ? .97 : 1.17;
+    const irisK = (u, k)=> u === 0 || u === 1 ? 1 : u === .04 ? .56 : u === .085 ? .7 : u === .12 ? .6 : u === .8 ? .68 : u === .93 ? 1.04 : (k % 2 ? .64 : .62);
+    const jit = (u, k)=>{ if(u <= .12 || u >= .78) return [0, 0]; const a = .5 - .35 * (u - .12) / .66, sg = k % 2 ? 1 : -1; return [a * sg, -.6 * a * sg]; };
+    const shake = (u, k)=> u <= .12 || u >= .78 ? [0, 0] : [[.35, 0], [-.3, .25], [.1, -.3], [-.35, -.1]][k % 4];   // the small irises tremble
+    eyeImgs.forEach(e =>{ if(e && e.animate) e.animate(us.map((u, k)=>{ const j = jit(u, k);
+      return { offset: u, transform: "translate(" + j[0].toFixed(2) + "px," + j[1].toFixed(2) + "px) scale(" + eyeS(u) + ")" }; }), { duration: 2000 }); });
+    irisEls.forEach((e, i)=>{ if(e && e.animate) e.animate(us.map((u, k)=>{ const j = jit(u, k), sh = shake(u, k), S = eyeS(u), dc = IRIS_DC[i];
+      return { offset: u, transform: "translate(" + ((S - 1) * dc[0] + j[0] + sh[0]).toFixed(2) + "px," + ((S - 1) * dc[1] + j[1] + sh[1]).toFixed(2) + "px) scale(" +
+        (S * irisK(u, k)).toFixed(3) + ")" }; }), { duration: 2000 }); });
+    browEls.forEach((e, i)=>{ const R = i ? 3.4 : 4.6, A = i ? 15 : -15;   // the right one nearer the head's outline: a little less
+      e.animate(us.map((u, k)=>{ const j = jit(u, k), l = lvl(u);
+        return { offset: u, transform: "translate(" + j[0].toFixed(2) + "px," + (j[1] - R * l).toFixed(2) + "px) rotate(" + (A * l).toFixed(2) + "deg) scaleY(" +
+          (1 - .14 * Math.max(0, l)).toFixed(3) + ")" }; }), { duration: 2000 }); });   // (flatter: worried)
+    if(sweatEl && sweatEl.animate) sweatEl.animate([
+      { offset: 0, opacity: 0, transform: "translate(0px,-1px) rotate(-14deg) scale(.3)", easing: "ease-out" },
+      { offset: .09, opacity: 1, transform: "translate(0px,0px) rotate(-14deg) scale(1.12)", easing: "ease-in-out" },
+      { offset: .15, opacity: 1, transform: "translate(0px,0px) rotate(-14deg) scale(1)" },
+      { offset: .78, opacity: 1, transform: "translate(.8px,5px) rotate(-9deg) scale(1)", easing: "ease-in" },
+      { offset: 1, opacity: 0, transform: "translate(1.1px,7.5px) rotate(-7deg) scale(.9)" }], { duration: 2000 });
+    if(beakEl){ beakTo(1, 0.09); beak.trem = { t0: T + 0.12, len: 0.3 }; later(1.72, ()=>{ if(live()){ beak.trem = null; beakTo(0, 0.26); } }); }
+    later(2.0, ()=>{ alarmOn = false; eyes.forEach(e =>{ if(e) e.classList.remove("p2-split"); }); later(0.05, blinkOnce); });
+  };
+  // the legs: a start as the shark is caught (both feet kick out, swing back, settle), and — once the game is on — a very little
+  // swing now and then, one leg against the other (from the hems of the shorts)
+  const legSwing = (a, dur, lag)=>{
+    legEls.forEach((e, i)=>{ if(!e || !e.animate) return; const s = i ? -1 : 1;
+      e.animate([{ transform: "rotate(0deg)", easing: "ease-out" }, { transform: "rotate(" + (a[0] * s).toFixed(2) + "deg)", offset: .2, easing: "ease-in-out" },
+                 { transform: "rotate(" + (a[1] * s).toFixed(2) + "deg)", offset: .46, easing: "ease-in-out" },
+                 { transform: "rotate(" + (a[2] * s).toFixed(2) + "deg)", offset: .7, easing: "ease-in-out" },
+                 { transform: "rotate(" + (a[3] * s).toFixed(2) + "deg)", offset: .86, easing: "ease-in-out" }, { transform: "rotate(0deg)" }],
+        { duration: dur * 1000, delay: i * lag * 1000 }); });
+    legsBusy = T + dur + lag + 0.1;
+  };
+  const legKick = ()=> legSwing([4.5, -2.8, 1.4, -0.5], 1.1, 0.03);
+  const feetStep = ()=>{
+    if(!G || T < nextFeet) return;
+    if(snag.on || T < legsBusy){ nextFeet = T + 1; return; }
+    const a = G.feet.amp * (0.8 + 0.4 * Math.random());
+    legSwing([a, -0.8 * a, 0.45 * a, -0.15 * a], G.feet.dur, 0.08);
+    nextFeet = T + G.feet.every[0] + (G.feet.every[1] - G.feet.every[0]) * Math.random();
+  };
+  // ---- [p2-v10] (2026-12-03) the beak: its frames over the picture (a sixth more shut each; frame 0, open, is the picture itself) ----
+  // in the game it shuts a moment now and then (8–14 s apart, shut 0.7–1.4 s), then smiles again; in the alarm it snaps shut (above)
+  const BEAK_N = 6, BEAK_W = 50.596;   // its frames, a frame's width (frame px)
+  const beak = { c: 0, from: 0, to: 0, t0: 0, dur: 0, shown: 0, next: Infinity, trem: null };
+  const beakTo = (to, dur)=>{ beak.from = beak.c; beak.to = to; beak.t0 = T; beak.dur = Math.max(0.01, dur); };
+  const beakStep = ()=>{
+    if(!beakEl) return;
+    if(beak.dur){ const u = Math.min(1, (T - beak.t0) / beak.dur); beak.c = beak.from + (beak.to - beak.from) * ease.io2(u); if(u >= 1) beak.dur = 0; }
+    if(beak.trem && !beak.dur && T >= beak.trem.t0){   // the alarm's chatter: a hair open and shut again, quick
+      const tt = T - beak.trem.t0;
+      if(tt < beak.trem.len) beak.c = 1 - 0.17 * (0.5 - 0.5 * Math.cos(2 * Math.PI * 10 * tt)); else { beak.trem = null; beak.c = 1; } }
+    const k = Math.max(0, Math.min(BEAK_N, Math.round(beak.c * BEAK_N)));
+    if(k !== beak.shown){ beak.shown = k;
+      if(!k) beakEl.style.visibility = "hidden";
+      else { beakImg.style.transform = "translateX(" + (-(k - 1) * BEAK_W).toFixed(3) + "px)"; beakEl.style.visibility = "visible"; } }
+    if(gd.step !== "done" || !playing || T < beak.next) return;
+    if(alarmOn || snag.on || beak.dur || beak.trem || beak.c > 0){ beak.next = T + 1.5; return; }
+    const hold = 0.7 + 0.7 * Math.random();
+    beakTo(1, 0.18); later(0.18 + hold, ()=>{ if(live() && !alarmOn && !snag.on && !beak.trem) beakTo(0, 0.22); });
+    beak.next = T + 8 + 6 * Math.random();
+  };
+  // ---- [p2-v10] page 20: the guided start (the header, 4) ----
+  const gd = { step: "", ready: false, A: null, B: null, S: null, aSaid: false, bSaid: false, tapEnded: false, bLanded: false,
+               hand: false, pressAt: 0, pressed: false };
+  const guiding = ()=> !!G && gd.step !== "" && gd.step !== "done";
+  const rndU = ()=> Math.random();   // its choices (which fish, which side, which level) differ each time
+  const pickAny = ()=>{ const ks = P.slots.filter(k => wanted(k) > 0); return ks[Math.floor(rndU() * ks.length)] || P.slots[0]; };
+  const stopAt = (f, gap)=> P.lineX - f.dir * (P.fish[f.kind].nx + gap[f.dir > 0 ? 0 : 1]);   // its centre, its nose `gap` px short of the line
+  const guideFish = (lane, gap)=>{
+    const f = spawn(pickAny(), lane, rndU() < 0.5 ? 1 : -1, G.cruise, true);
+    f.vmax = G.cruise; f.hold = stopAt(f, gap);
+    return f;
+  };
+  const onLevel = f => !hook.moving && !hook.busy && Math.abs(hook.y - f.ly) <= 0.3 * P.fish[f.kind].vh + 8;   // the hook is on its level
+  const guideA = ()=>{ if(gd.step) return; gd.step = "a"; gd.A = guideFish(G.a.lane, G.a.gap); };
+  const sayA = ()=>{   // "काँटा चलाने के लिए पानी में टैप कीजिए।" — the hand at the line on the first fish's level, touching on "टैप"
+    gd.aSaid = true; playing = true; catching = true;
+    say("demo", [], null, ()=>{
+      if(gd.step === "a" && gd.A.hold != null){ handShowAt(P.lineX, gd.A.ly + 4, Math.max(0.6, P.vo.demo.tap - voEl.currentTime)); nudge.until = Infinity; }
+    });
+    // the second fish sets off now, on a deeper level, to wait a little way off
+    gd.B = guideFish(G.b.lanes[Math.floor(rndU() * G.b.lanes.length)], G.b.gap);
+    gd.B.hold = P.lineX - gd.B.dir * (P.fish[gd.B.kind].nx + G.b.wait);
+  };
+  const sayB = ()=>{   // "पानी में टैप करके मछलियाँ पकड़िए।" — the hand at the line on the second fish's level
+    gd.bSaid = true;
+    say("tap", [], ()=>{ gd.tapEnded = true; toShark(); }, ()=>{
+      if(gd.step === "b" && gd.B.hold != null){ handShowAt(P.lineX, gd.B.ly + 4, Math.max(0.6, P.vo.tap.tap - voEl.currentTime)); nudge.until = Infinity; }
+    });
+  };
+  const toShark = ()=>{   // the second fish on the board and its line over: the shark's line
+    if(gd.step !== "b" || !gd.bLanded || !gd.tapEnded) return;
+    gd.step = "shark"; playing = false;   // (the hand shows this one: no taps till the game is on)
+    later(G.shark.after, ()=>{ if(live()) say("shark", [], null, ()=> later(G.shark.start, sharkIn)); });
+  };
+  const sharkIn = ()=>{   // from either side, on a free level, timed to be at the line as its line ends
+    if(!live() || gd.S) return;
+    const M = P.fish.shark, dir = rndU() < 0.5 ? 1 : -1, ok = i => Math.abs(P.lanes[i] - hook.y) > 40;
+    let ls = G.shark.lanes.filter(ok); if(!ls.length) ls = [0, 1, 2, 3].filter(ok);
+    const x0 = dir > 0 ? -M.vw * 0.62 : 1280 + M.vw * 0.62, d = Math.abs(P.lineX - (x0 + dir * M.nx));
+    gd.S = spawn("shark", ls[Math.floor(rndU() * ls.length)], dir, d / (G.shark.press + G.shark.eta - G.shark.start), true);
+  };
+  const guideLanded = f =>{   // a guided fish on the board
+    if(gd.step === "a" && f === gd.A){ gd.step = "b"; gd.B.hold = stopAt(gd.B, G.b.gap); }   // the second comes up to the line
+    else if(gd.step === "b" && f === gd.B){ gd.bLanded = true; toShark(); }
+  };
+  const guideStep = ()=>{
+    if(!guiding()) return;
+    if(gd.step === "a"){
+      const A = gd.A;
+      if(!gd.aSaid && gd.ready && etaHold(A) <= G.a.lead) sayA();
+      if(gd.aSaid && A.hold != null && onLevel(A)) A.hold = null;   // the hook is on its level: it swims on into it
+    } else if(gd.step === "b"){
+      const B = gd.B;
+      if(!gd.bSaid && (B.hold == null || etaHold(B) <= G.b.lead)) sayB();
+      if(B.hold != null && onLevel(B)) B.hold = null;
+    } else if(gd.step === "shark" && gd.S){
+      const S = gd.S, e = (P.lineX - (S.x + S.dir * P.fish.shark.nx)) * S.dir / S.v;   // s till its nose is at the line
+      if(!gd.hand && e <= G.shark.eta + G.shark.show){ gd.hand = true; gd.pressAt = T + G.shark.show;
+        handShowAt(P.lineX, S.ly + 4, G.shark.show); nudge.until = Infinity; }
+      if(gd.hand && !gd.pressed && T >= gd.pressAt){ gd.pressed = true; tapRing(P.lineX, S.ly); sendHook(S.ly); }   // its tap: the hook to the shark's level
+      if(swimmers.indexOf(S) < 0 || e < -1.2) goStart();   // (it never reached the hook: the game all the same)
+    }
+  };
+  const goStart = ()=>{   // "कांटा चलाओ!!" — and the game is on
+    if(!live() || gd.step === "done") return;
+    gd.step = "done"; if(nudge.on) handHide();
+    if(goEl){ goEl.classList.remove("show"); void goEl.offsetWidth; goEl.classList.add("show"); }
+    playing = true; catching = true; fishTapped = true;
+    if(!spawning){ spawning = true; nextSpawn = T + 0.3; }
+    idleOn = true; nextNudge = T + P.beat.idle;
+    nextShark = T + G.shark.next;
+    nextFeet = T + G.feet.first[0] + (G.feet.first[1] - G.feet.first[0]) * Math.random();
+    beak.next = T + 6.5 + 2.5 * Math.random();   // ([p2-v10] 12-03) its beak shut a moment now and then from here
   };
   // ---- the beats ----
   let phase = 0;   // 0 wound in, 1 board, 2 casting, 3 fishing
-  const fishIn = ()=>{   // the first fish (the tutorial's: the hand rides on it) and its fellows; the tutorial once it is well on its way
+  const fishIn = ()=>{   // [fig-p9] page 27: the first creature and its fellows, the child's turn at once; [p2-v10] page 20: its guided start
     if(!live()) return;
+    if(G){ gd.ready = true; return; }   // (its first fish on its way since the line went down)
     const kinds = P.slots.filter(k => wanted(k) > 0);
     const dk = kinds[Math.floor(rnd() * kinds.length)];
     demoFish = P.fish[dk].crawl ? spawn(dk, 99, 1, P.crawlSpeed[1], true) : spawn(dk, 3, 1, 92, true);   // ([fig-p9] a crab: on the seabed)
     spawning = true; nextSpawn = T + 1.4;
-    if(P.noTutorial) turnOn(); else waitDemo = true;   // ([fig-p9] page 27: no tutorial)
+    turnOn();   // ([fig-p9] page 27: no tutorial)
   };
   // [fig-p9] page 27 (2026-11-30): no tutorial — the child's turn starts as the creatures come in; from then the hand only comes after 7 s of
   // complete stillness (page 20's idle hand: on a creature then on the screen for 2 s, then again only after 7 s more of it)
@@ -13975,32 +14389,10 @@ function figFishingRun(wrap, slide){
     idleOn = true; nextNudge = T + P.beat.idle;
     nextShark = T + P.sharkFirst;
   };
-  let waitDemo = false, demoStarted = false;
-  const demoStep = ()=>{   // the line once the first fish is well on its way (5 s from the hook: time for the child to tap it)
-    if(!waitDemo || demoStarted) return;
-    if(etaToHook(demoFish) <= P.demoLead){ demoStarted = true; demo(); }
-  };
-  const demo = ()=>{   // "काँटा चलाने के लिए पानी में टैप कीजिए।" — only the hand: it rides on the first fish and taps it (its finger touching
-    if(!live()) return;   // on "टैप"); nothing is caught by itself — the child's turn starts with the line
-    catching = true; playing = true;
-    const tapAt = P.vo.demo.tap;
-    say("demo", [], ()=> later(0.35, tapLine), ()=>{
-      if(fishTapped) return;   // the child has tapped a fish already
-      const f = swimmers.indexOf(demoFish) >= 0 && etaToHook(demoFish) < Infinity ? demoFish : pickNudgeFish();
-      if(f){ handShow(f, Math.max(0.6, tapAt - voEl.currentTime)); nudge.until = Infinity; }
-      tutorial = true;   // (round 8) from here the hand stays on till the child's first tap on a fish
-    });
-  };
-  const tapLine = ()=>{   // "पानी में टैप करके मछलियाँ पकड़िए।" — the hand taps on, till the child's first tap on a fish (round 8)
-    if(!live()) return;
-    const tapAt = P.vo.tap.tap;
-    say("tap", [{ at: tapAt, done: false, fn: ()=>{ if(!fishTapped && !nudge.on) nudgeFor(Infinity, 0.585); } }],
-      ()=>{ idleOn = true; nextNudge = Math.max(lastTap, T) + P.beat.idle; });
-    nextShark = T + 13;
-  };
   const finishRound = ()=>{   // the fanfare and the light along the board, on its notes; the line wound in; the ocean out; the next page
     if(!live() || leaving) return;
     playing = false; idleOn = false; spawning = false; handHide();
+    if(snag.on) snagEnd(true);   // ([p2-v10] a shark still on the hook as the last fish lands: let go at once)
     figWaveSound(true);   // (round 9) a fresh player for the wave, loaded while the board lights and the line comes in
     let lit = false;
     const light = ()=>{ if(lit || !live()) return; lit = true;   // the compartments light up one after another, each on its note
@@ -14054,11 +14446,11 @@ function figFishingRun(wrap, slide){
     swellStep(dt); rodStep(dt);
     if(phase < 2) hook.sway = 2.6 * Math.sin(T * 2.4) + 0.8 * Math.sin(T * 1.3 + 1);
     castStep(dt); hookStep(dt);
-    fishStep(dt);
+    fishStep(dt); snagStep(dt);   // ([p2-v10] the shark on the hook)
     if(hooked){ hooked.t += dt; hooked.f.ph += hooked.f.wag * 2.6 * (P.fish[hooked.f.kind].flapK || 1) * dt; }
     for(const fl of flying) fl.f.ph += fl.f.wag * 1.6 * (P.fish[fl.f.kind].flapK || 1) * dt;
     flyStep(dt); boardStep(dt);
-    catchStep(); demoStep(); handStep(); idleStep(); sharkStep();
+    catchStep(); guideStep(); handStep(); idleStep(); sharkStep(); feetStep(); beakStep();   // ([p2-v10] the guided start; the legs; the beak)
     if(sea) sea(T);
     if(weeds) weeds(T);
     if(weedsBack) weedsBack(T);
@@ -14095,7 +14487,7 @@ function figFishingRun(wrap, slide){
   };
   // QA only (?p2dbg): a read-only look at the round
   if(/[?&]p2dbg/.test(location.search)) window.__p2 = { get T(){ return T; }, get phase(){ return phase; }, get playing(){ return playing; },
-    get fishTapped(){ return fishTapped; }, get stirring(){ return stirring(); },
+    get fishTapped(){ return fishTapped; }, get stirring(){ return stirring(); }, get guide(){ return gd.step; }, get snag(){ return snag.on; },
     swimmers, hook, counts, caught, get busy(){ return hook.busy; }, get hooked(){ return !!hooked; }, get nudge(){ return nudge.on; } };
   drawRig();
   const pics = Array.from(wrap.querySelectorAll("img")).concat(Object.values(IMG));
