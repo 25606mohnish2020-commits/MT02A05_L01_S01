@@ -2838,6 +2838,16 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-t14.t14-q .t12-bar .tb-text{opacity:0;}
 .fig-t14.t14-q.tq-on .t12-bar .tb-text{animation:t14QTextIn .6s cubic-bezier(.2,.8,.3,1) both;}
 @keyframes t14QTextIn{0%{opacity:0;transform:translateY(20px) scale(.94);}60%{opacity:1;transform:translateY(-3px) scale(1.01);}100%{opacity:1;transform:none;}}   /* = figQTextIn (page 1), without its centring */
+/* [pc-soft] (2026-12-02) pages 6 → 7 → 8 as one screen (the user's: no new page between them). A page over, its question's text and
+   its cards leave together by their own entrances played backwards (page 1's q-out between its two questions: t14QTextIn / figOptPop
+   in reverse); then the next page opens on the same screen as it stands — the title bar and the table where they are, no entrance —
+   its text rising into the title bar page 1's way, with its text pop, as its question is said, then its cards popping in as before */
+.fig-t12.fig-t14.t15-n.pc-out .t12-bar .tb-text{animation:t14QTextBack .6s cubic-bezier(.2,.8,.3,1) reverse both;}
+@keyframes t14QTextBack{0%{opacity:0;transform:translateY(20px) scale(.94);}60%{opacity:1;transform:translateY(-3px) scale(1.01);}100%{opacity:1;transform:none;}}   /* = t14QTextIn */
+.fig-t12.fig-t14.t15-n.pc-out .t14-opt.in{animation:figOptBack .5s cubic-bezier(.2,.7,.3,1) reverse both;}   /* = figOptPop, backwards */
+.fig-t14.t15-n.pc-soft.tb-go .t12-bar, .fig-t14.t15-n.pc-soft.tb-go .t11-tw{animation:none;opacity:1;}   /* already in (t12In's end) */
+.fig-t14.pc-soft .t12-bar .tb-text{opacity:0;}
+.fig-t14.pc-soft.tq-on .t12-bar .tb-text{animation:t14QTextIn .6s cubic-bezier(.2,.8,.3,1) both;}
 /* [fig-g1n] PAGE 8 (G1) on the Figma frame 1316:846 (2026-11-29): page 7's screen (the same table, its title and divider, the
    cards at the same places — 1316:856–861 / 869–902) with page 8's question and its word cards (1316:863 / 865 / 903: कम SemiBold
    48 centred at 132.5,59.5 in its card; अधिक and बराबर SemiBold 45 at 137.5,61), no key. Page 8's moves as before: its 2nd wrong
@@ -10885,6 +10895,9 @@ const FIG_T14_TURN_MS = 1500;   // the turn (the title bar in by 1.5 s) → the 
 // [t14-q] (2026-12-02) page 6 without its bird (the user's): the ready line on the question screen itself
 const FIG_T14_REL_MS = 300;    // "चित्रलेख तैयार है! …" over → the pictograph lets go (.5 s; the bird's exit gap before)
 const FIG_T14_ASK_MS = 1150;   // … over → the question's text and line (the let-go over and FIG_PC_READY_GAP_MS)
+// [pc-soft] (2026-12-02) pages 6 → 7 → 8 on one screen: the mount (page 7 / 8) that opens on the screen as the page before left it
+// (its timings page 1's between its two questions: FIG_AQ_QOUT_MS the leaving, FIG_AQ_ASK_MS → the next question)
+let figPcSoftSeq = 0;
 const FIG_PC_IMGS = ["fig_t14_car", "fig_t14_ball", "fig_t14_teddy", "fig_t14_smiley"].map(n => "assets/Images/" + n + ".webp")   // ([t14-q] no bird sheet)
   .concat([7, 12, 11].map(n => "assets/UI/fig_t14_line" + n + ".svg"));
 const FIG_PC_SOUNDS = ["vo_t14_ready", "vo_t14_ask", "vo_t14_retry", "vo_t14_hint", "vo_t14_show", "vo_t14_correct",
@@ -10959,6 +10972,15 @@ function figPictoHTML(d, P){
 function figPictoRun(wrap, slide){
   const P = figPictoPage(slide);   // this page's own values (page 6: the cars, the most; page 7: the teddies, the fewest)
   if(P.rq) wrap.classList.add("t14-q");   // [t14-q] page 6: its question's text waits for its line
+  // [pc-soft] opened straight from page 6's / 7's end: its title bar and table already stand where that page left them (no entrance);
+  // its question's text and its cards not in yet
+  const soft = !!P.nt && figPcSoftSeq === state.mountSeq;
+  figPcSoftSeq = 0;
+  if(soft) wrap.classList.add("pc-soft", "tb-go");
+  const qWait = !!P.rq || soft;   // its question's text comes in with its line
+  // … and at its own end the next page on this same screen, if it has it (page 6 → 7 → 8: 1316:481's screen, .t15-n)
+  const nextP = figPictoPage(CARD.slides[state.idx + 1]);
+  const softNext = !!P.nt && !!nextP && !!nextP.nt;
   state.ownsAudio = true;
   setNavActive(false);
   $("navBtn").style.display = "none";   // no आगे: the page moves on by itself after the right tap (as pages 4–5)
@@ -11038,7 +11060,7 @@ function figPictoRun(wrap, slide){
   state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) say(LINE[level], [], null); };
   // 1. "चित्रलेख तैयार है! …", then the question; then the cards pop in
   const ask = ()=>{ if(!live()) return;
-    if(P.rq && !wrap.classList.contains("tq-on")){ wrap.classList.add("tq-on"); figTextPop(); }   // [t14-q] its text rises in with page 1's text pop as it is said
+    if(qWait && !wrap.classList.contains("tq-on")){ wrap.classList.add("tq-on"); figTextPop(); }   // [t14-q] its text rises in with page 1's text pop as it is said ([pc-soft] pages 7–8 too)
     say("ask", [], ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };
   // page 6: once its bird has gone, the card's screen turns into the title bar's (style [fig-t14n] B: the card and the key go, the
   // title bar comes, the table and its title glide to their places)
@@ -11196,6 +11218,19 @@ function figPictoRun(wrap, slide){
                        { at: P.at.pic, fn: ()=>{ if(goodPic && !solved){ goodPic.classList.remove("rel"); restart(goodPic, "ph"); } } },
                        { at: P.at.hand, fn: ()=>{ if(hand && !solved) hand.classList.add("show"); } }], null);
   };
+  // [pc-soft] the page over and its confetti landed: its question's text and its cards leave together (page 1's q-out), the title
+  // bar's bird back to its still head; then the next page, on this same screen. As they leave, the table goes back to its plain
+  // state and the title bar and table stand as the next page's will (no held entrance; the lights' released ends draw a hair
+  // differently from a fresh table's — unseen, under the leaving), so the next page takes over without a pixel changing
+  const leaveSoft = ok => afterConfetti(()=>{
+    if(!live()) return;
+    setBird("talk");
+    wrap.classList.add("pc-out", "pc-soft");
+    wrap.classList.remove("t14-tpop", "t14-trel");
+    tbl.querySelectorAll(".sm, .ic").forEach(e => e.classList.remove("ph", "rel", "rp", "fade", "pp"));
+    [band, bandB].forEach(b =>{ if(b) b.classList.remove("on"); });
+    slideLater(()=>{ if(!live()) return; figPcSoftSeq = state.mountSeq + 1; completeSlide(ok); }, FIG_AQ_QOUT_MS);
+  });
   // 4. the right tap: page 4's tap, correct sound and confetti; the answer's row lit briefly (its light, its picture, its faces) —
   // the table's values stay as they are; "शाबाश! …" before a 3rd wrong (the row lit until "आठ कारें हैं" / "चार टेडी हैं" is said)
   const right = o =>{
@@ -11216,7 +11251,7 @@ function figPictoRun(wrap, slide){
     else { if(icGood){ icGood.classList.remove("rel"); restart(icGood, "ph"); } lightGoodRow(); }
     const unlight = ()=>{ if(!live()) return; [band, bandB].forEach(b =>{ if(b) b.classList.remove("on"); });
       [icGood].concat(P.cmp ? extra : goodRow).forEach(f =>{ if(f && f.classList.contains("ph")) f.classList.add("rel"); }); };
-    const finish = ()=>{ if(live()) slideLater(()=> completeSlide(praise), FIG_TB_DONE_MS); };
+    const finish = ()=>{ if(live()) slideLater(()=> softNext ? leaveSoft(praise) : completeSlide(praise), FIG_TB_DONE_MS); };   // [pc-soft]
     if(praise) slideLater(()=> say("praise", [{ at: P.at.unlight, fn: unlight }], ()=> slideLater(finish, 500)), FIG_TB_PRAISE_MS);
     else { slideLater(unlight, FIG_PC_HOLD_MS); slideLater(finish, FIG_PC_DONE_AT_MS); }
   };
@@ -11233,8 +11268,10 @@ function figPictoRun(wrap, slide){
     wrap.classList.add("tb-go");
     faceClock();
     if(P.v2){ slideLater(()=> zoomBird(false, ()=> slideLater(ready, B6.voGap)), B6.at); return; }   // page 6: its bird glides in, then the line
+    if(soft){ slideLater(ask, FIG_AQ_ASK_MS); return; }   // [pc-soft] already in: a beat (page 1's), then its question
     slideLater(P.ready ? ready : ask, FIG_TB_SAY_MS);   // page 7: straight to its question
   };
+  if(soft) enter();   // [pc-soft] nothing to wait for: its pictures are the ones on the screen
   const pics = Array.from(wrap.querySelectorAll("img"));
   Promise.all(pics.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(()=>{}))).then(()=> slideLater(enter, FIG_CB_ENTRY_DELAY_MS));
   slideLater(enter, 1500);
@@ -11242,7 +11279,7 @@ function figPictoRun(wrap, slide){
   // entrance and exit make its way to the cards ~4 s longer)
   slideLater(()=>{ if(live() && !qOpen && !solved && !opts[0].classList.contains("in")){
     if(P.v2){ if(bird6) bird6.style.visibility = "hidden"; wrap.classList.remove("t14-tpop"); turn(); }
-    if(P.rq) wrap.classList.add("tq-on");   // [t14-q] its question's text in the title bar
+    if(qWait) wrap.classList.add("tq-on");   // [t14-q] its question's text in the title bar
     showOpt(0); } }, P.v2 ? 40000 : 30000);
 }
 
