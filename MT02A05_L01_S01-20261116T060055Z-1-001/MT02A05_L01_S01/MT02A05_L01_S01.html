@@ -3523,6 +3523,14 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 /* [fig-p9] page 27: the two middle seaweeds in a box of their own (as the seaweeds' box), under the crabs' own canvas */
 .fig-p2 .p9-weed-back{left:-1px;top:193.718px;width:1281px;height:526.659px;pointer-events:none;}
 .fig-p2 .p9-crabs{left:0;top:0;width:1280px;height:720px;pointer-events:none;}
+/* [p9-jelly] (2026-12-03) page 27: the jellyfish's shock on the bird — a flash of light over it (screen-blended: it lights the bird up and
+   lets its own colours through), its strength set every frame on the zapper's own loudness (shown only then); the puffs of smoke off
+   its head afterwards (in .p2-fxl) */
+.fig-p2 .p9-zglow{left:265px;top:-40px;width:280px;height:320px;display:none;opacity:0;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,236,120,.78) 0%,rgba(255,218,72,.5) 32%,rgba(255,196,40,.16) 58%,rgba(255,190,40,0) 76%);}
+.fig-p2 .p9-zglow.on{display:block;}
+.fig-p2 .p9-puff{width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 40% 36%,rgba(246,246,248,.96) 0%,rgba(190,194,204,.92) 34%,rgba(132,138,152,.66) 64%,rgba(118,124,138,0) 100%);}
 .fig-p2 svg.p2-line{left:0;top:0;width:1280px;height:720px;overflow:visible;pointer-events:none;}
 /* [p2-v10] the line caught on the shark: drawn as two paths instead (the same two strokes), so it can bend and shake */
 .fig-p2 svg.p2-line path{fill:none;display:none;}
@@ -4538,15 +4546,16 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "phase": "practice",
       "eis": "iconic",
       "type": "STORY_SCENE",
-      "prompt_hi": "बहुत बढ़िया! अब अलग-अलग समुद्री जीव पकड़िए। फिर चित्रलेख देखकर जवाब दीजिए।",
+      "prompt_hi": "चलिए, अब कुछ और मछलियाँ पकड़ें।",
       "audio": {
-        "intro": "vo_p9_intro"
+        "intro": "vo_p9_more",
+        "jelly": "vo_p9_jelly"
       },
       "data": {
         "image_id": "scn_sea_creatures",
-        "emoji": "🦀",
-        "title_hi": "पानी में टैप करके समुद्री जीव पकड़िए।",
-        "alt_hi": "समुद्र के ऊपर लकड़ी के पुल पर बैठी चिड़िया समुद्री जीव पकड़ रही है। पानी में तारा मछलियाँ, जेलीफ़िश और समुद्री घोड़े तैर रहे हैं और समुद्र के तल पर केकड़े चल रहे हैं। पानी में टैप करने पर काँटा उसी गहराई तक जाता है और उसे छूने वाला जीव पकड़ा जाता है। ऊपर लटके बोर्ड पर हर जीव की गिनती दिखती है।"
+        "emoji": "🐟",
+        "title_hi": "पानी में टैप करके मछलियाँ पकड़िए।",
+        "alt_hi": "समुद्र के ऊपर लकड़ी के पुल पर बैठी चिड़िया मछली पकड़ रही है। पानी में लाल, बैंगनी, भूरी और हरी मछलियाँ तैर रही हैं। कभी-कभी बिजली वाली जेलीफ़िश और शार्क मछली भी आती हैं, उनसे बचना है: जेलीफ़िश काँटे को छू ले तो डोरी में करंट दौड़ता है और चिड़िया को हल्का झटका लगता है। पानी में टैप करने पर काँटा उसी गहराई तक जाता है और उसे छूने वाली मछली पकड़ी जाती है। ऊपर लटके बोर्ड पर हर रंग की पकड़ी गई मछलियों की गिनती दिखती है।"
       }
     },
     {
@@ -4848,6 +4857,8 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_p8_hint": "assets/Audio/vo_p8_hint.mp3",
       "vo_p9_intro": "assets/Audio/vo_p9_intro.mp3",
       "vo_p9_tap": "assets/Audio/vo_p9_tap.mp3",
+      "vo_p9_more": "assets/Audio/vo_p9_more.mp3",
+      "vo_p9_jelly": "assets/Audio/vo_p9_jelly.mp3",
       "vo_p10_intro": "assets/Audio/vo_p10_intro.mp3",
       "vo_p10_ask": "assets/Audio/vo_p10_ask.mp3",
       "vo_p10_hint": "assets/Audio/vo_p10_hint.mp3",
@@ -5049,6 +5060,8 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_p8_hint": "छह नारंगी और तीन पीली मछलियाँ हैं। तुलना करके सही विकल्प चुनिए।",
       "vo_p9_intro": "बहुत बढ़िया! अब अलग-अलग समुद्री जीव पकड़िए। फिर चित्रलेख देखकर जवाब दीजिए।",
       "vo_p9_tap": "पानी में टैप करके समुद्री जीव पकड़िए।",
+      "vo_p9_more": "चलिए, अब कुछ और मछलियाँ पकड़ें।",
+      "vo_p9_jelly": "मछली पकड़ते हुए इस जेलीफ़िश से बचके रहिए।",
       "vo_p10_ask": "कौन-से समुद्री जीव सबसे ज़्यादा हैं?",
       "vo_p10_hint": "सबसे बड़ी संख्या देखिए। उसके सामने कौन-सा समुद्री जीव है? सही चित्र चुनिए।",
       "vo_p10_correct": "बहुत बढ़िया! केकड़े सबसे ज़्यादा हैं।",
@@ -13117,70 +13130,94 @@ document.addEventListener("visibilitychange", ()=>{
   if(document.hidden){ if(!a.paused){ a.pause(); a._p2Hid = true; } }
   else if(a._p2Hid){ a._p2Hid = false; if(a._p2On){ const pr = a.play(); if(pr && pr.catch) pr.catch(()=>{}); } }
 });
-/* ---------- [fig-p9] PAGE 27 (P9) = the Figma frame 1223:595 (page 20's game with other sea creatures) (style [fig-p2]) ----------
+/* ---------- [fig-p9] PAGE 27 (P9) = the Figma frame 1223:595 (page 20's game; since [p9-fish] / [p9-jelly] 2026-12-03 with four other
+   fish and an electric jellyfish) (style [fig-p2]) ----------
    Page 26 goes into it on page 20's sea wave (the same wave on the same sound, [fig-wave]); then page 20's game, run by the same code
    (figFishingRun) with the same beats, sounds, feedback and hand, but:
-     1. "बहुत बढ़िया! अब अलग-अलग समुद्री जीव पकड़िए। फिर चित्रलेख देखकर जवाब दीजिए।" (vo_p9_intro, spliced from the lesson's own voice:
-        vo_p9_recipe.py) comes first, once the wave has drained away; (2026-11-30) then no other line and no tutorial hand (page 20's
-        "काँटा चलाने के लिए पानी में टैप कीजिए।" / its tap line, and the hand riding on the first creature, are gone from this page): the
-        child's turn starts as the creatures come in, and the hand only comes after 7 s of complete stillness (no tap, the hook still,
-        nothing caught or flying to the board, nothing swimming into the hook), on a creature then on the screen, for 2 s — then again
-        only after 7 s more of it (page 20's idle hand);
-     2. four sea creatures in place of the fish (the supplied glossy stickers): crabs, starfish, jellyfish and seahorses; the board's four
-        compartments show them and count them as page 20's count its fish; the round: 6 crabs, 4 starfish, 2 jellyfish, 4 seahorses;
-     3. the starfish, jellyfish and seahorses swim as page 20's fish do (the same levels, speeds and bobbing, behind the seaweeds,
-        breathing out the same bubbles, from their mouths): the starfish's arms flex one after another, the jellyfish's bell pulses and
-        its tentacles ripple, the seahorse's back fin flutters and its tail curls (each a cycle of frames warped from its sticker, 3x:
-        build_p9_sprites.py);
-     4. the crabs walk only on the seabed (a level of their own below the fish's), in from either side at random, their legs stepping
-        three at a time, their claws bobbing; at most two at once, the same way, so they never pass through each other; behind the
-        seaweeds in the corners, but in front of the two in the middle (those on a canvas of their own, under the crabs'), and behind
-        the stones nearer than them (the rocks in the corners and the pebbles at the front: fig_p9_rocks, cut out of the picture,
-        over them), a soft shadow under each on the sand; a tap on one sends the hook down to it;
-     5. a caught creature hangs upright from the hook, wriggling, is pulled out with page 20's whoosh and splash and flies to its
-        compartment; the shark comes now and then as on page 20; once the round is done, page 20's fanfare and the light along the
-        board, the line wound in, and the sea wave brings the next page. The round's catches stay in figP9Data. */
+     1. [p9-fish] "चलिए, अब कुछ और मछलियाँ पकड़ें।" (vo_p9_more, the user's recording) comes first, once the wave has drained away (in place
+        of vo_p9_intro "बहुत बढ़िया! अब अलग-अलग समुद्री जीव पकड़िए। …", kept unwired); the board comes down and the line goes down as on
+        page 20;
+     2. [p9-fish] the user's four fish in place of the sea creatures, each where its creature was — the red fish for the crabs, the purple
+        for the starfish, the brown for the jellyfish, the green for the seahorses — in the water and on the board; they swim as page
+        20's fish do (the same levels, speeds and bobbing, their tails beating, their breath, behind the seaweeds; mirrored to face their
+        way; since v2 (12-03) each exactly page 20's fishes' length: build_fish.py); the round the creatures' numbers: 6 red, 4 purple, 2 brown, 4 green;
+     3. [p9-jelly] the guided start, as page 20's shark's: as the line goes down the electric jellyfish (the user's sticker: its bell beats,
+        its tentacles ripple and trail, a faint crackle of light runs round its head) drifts in from either side on a free level and
+        hovers short of the line; "मछली पकड़ते हुए इस जेलीफ़िश से बचके रहिए।" (vo_p9_jelly, the user's recording); the hand at the line
+        on its level, tapping as the line ends: the hook goes to it and it drifts on into the hook — the shock (5); then the game, with
+        no text and no line (page 20's "कांटा चलाओ!!" is not this page's);
+     4. [p9-jelly] the child's turn as before (no tutorial hand: the idle hand only, after 7 s of complete stillness, on a fish); the
+        jellyfish comes now and then (a distractor as page 20's shark: from either side, on a free level, never with the shark) — the
+        more the child pokes it (a tap on it, a shock from it), the more seldom it comes (at most 3x as seldom: it never stops coming);
+        the shark comes a very few times, and caught on the hook it is page 20's snag exactly (its boing, the line, the rod, the board,
+        the bird's alarm — page 20's bird layers are this page's too: at rest they give the picture back exactly);
+     5. [p9-jelly] the shock (2 s, whenever the jellyfish touches the hook): the supplied bug zapper (sfx_p9_zap, its buzz from the first
+        moment); a burst of sparks where it touches; the current runs up the line from the hook to the rod's tip and along the rod to
+        the bird's hand (0.2 s), a kink running up the line with it; while the buzz lasts a crackling arc over the whole line and rod,
+        the line shivering, the bobber shaking; the bird is hit — a flicker of light on it, crackles over its head and body and little
+        bolts round it, its eyes wide with tiny shaking irises, its brows shot up, its beak chattering, its legs kicking; as the buzz
+        dies the jellyfish lets go and drifts on, a puff of smoke rises off the bird's head and it is dazed a moment (its irises rolling
+        round, its brows askew, its beak half shut), then blinks and is itself again (the whole of it on the zapper's own clock);
+     6. once the round is done, page 20's fanfare and the light along the board, the line wound in, and the sea wave brings the next
+        page. The round's catches stay in figP9Data.
+   (The creatures' own machinery — the crabs' walk on the seabed, the stones and the split seaweeds, the frame cycles — is no page's now.) */
 const FIG_P9 = Object.assign({}, FIG_P2, { id: "P9", image_id: "scn_sea_creatures", cls: "fig-p9", seed: 57,
-  rocks: "fig_p9_rocks",                             // the stones nearer than the crabs (they walk behind them)
-  backWeeds: [1, 2], frontWeeds: [0, 3],             // the seaweeds the crabs walk in front of (the middle two) / behind (the corner two)
-  quota: { crab: 6, star: 4, jelly: 2, horse: 4 },   // the round
-  slots: ["crab", "star", "jelly", "horse"],         // the board's compartments, left to right
-  floor: { y: 662, max: 2, gap: 260 },               // the crabs' level on the seabed (frame px); at most 2 at once, the 2nd 260 px behind
-  range: [338, 668],                                 // the hook goes no higher, no lower (down to the seabed)
-  crawlSpeed: [72, 84],                              // px / s: a crab walks a little slower than the fish swim
-  iconScale: 0.6, iconScales: { crab: 0.56, star: 0.6, jelly: 0.56, horse: 0.52 },   // the board's icons (of the swimming size)
-  icons: { crab: "fig_p9_crab", star: "fig_p9_star", jelly: "fig_p9_jelly", horse: "fig_p9_horse" },
-  sprites: { crab: "fig_p9_crab_cyc", star: "fig_p9_star_cyc", jelly: "fig_p9_jelly_cyc", horse: "fig_p9_horse_cyc", shark: "fig_p2_shark" },
-  // each creature's frames (frame px at 1x): its box, its centre in it, its hook point from the centre (it hangs from it), its front (for
-  // its way to the hook), its visible size, the frames in its cycle; the swimmers' cycles a second; the crab's stride (px a cycle); its
-  // wriggle on the hook against the fish's; the seahorse's mouth = the tip of its snout
-  fish: { crab:  { w: 112, h: 94.333, cx: 56, cy: 47.167, nx: 0.46, ny: -9.29, fx: 44, vw: 92, vh: 74.4, cyc: 12, crawl: true, stride: 26,
-                   flapK: 0.55, hang: 0, noBreath: true, shadow: { w: 80, h: 14, dy: 34.5 } },
-          star:  { w: 96, h: 88.333, cx: 48, cy: 44.167, nx: 0, ny: -32.19, fx: 38, vw: 80, vh: 72.3, cyc: 20, wag: [0.95, 1.15], hang: 0,
-                   mouth: [0, 8.68] },
-          jelly: { w: 88, h: 91.167, cx: 44, cy: 45.583, nx: 0, ny: -34.34, fx: 35, vw: 74, vh: 77.1, cyc: 24, wag: [0.8, 0.95], hang: 0,
-                   mouth: [-0.37, -9.65] },
-          horse: { w: 62.5, h: 106, cx: 31.25, cy: 53, nx: 0.97, ny: -37.72, fx: 24, vw: 48.5, vh: 92, cyc: 16, wag: [0.9, 1.1], hang: 0,
-                   mouth: [23.52, -14.26] },
-          shark: FIG_P2.fish.shark },
-  // (2026-11-30) no tutorial (its two lines and its hand are gone): the turn starts with the creatures; the shark first comes 18 s after the
-  // first one, about when it came with the lines (the 1st creature 5 s from the hook + vo_p2_demo 2.84 s + .35 s + 13 s)
-  noTutorial: true, sharkFirst: 18,
-  // [p2-v10] page 20's guided start, shark's snag, legs and brows are not this page's; it blinks every 11 s as before
+  // [p9-fish] the round: the creatures' numbers on the fish that took their places (crabs 6 → red, starfish 4 → purple, jellyfish 2 →
+  // brown, seahorses 4 → green), each in its creature's compartment, left to right
+  quota: { red: 6, purple: 4, brown: 2, green: 4 },
+  slots: ["red", "purple", "brown", "green"],
+  icons: { red: "fig_p9_fish_red", purple: "fig_p9_fish_purple", brown: "fig_p9_fish_brown", green: "fig_p9_fish_green" },
+  // (v2, 12-03: the board's icons at page 20's .6 of the swimming fish, P.iconScale, every one)
+  sprites: { red: "fig_p9_fish_red", purple: "fig_p9_fish_purple", brown: "fig_p9_fish_brown", green: "fig_p9_fish_green",
+             shark: "fig_p2_shark", jelly: "fig_p9_jellyfish" },
+  // the fish as page 20's (frame px at 1x): the sprite's box, its centre, the hook's point (the lip corner) and the breath's start (just
+  // in front of the face, at the mouth) from it, the visible size — (v2, 12-03) each exactly page 20's fishes' length, 80 px (red and
+  // green their height too; the purple and the brown, slimmer fish, a little less tall). The jellyfish: its sprite (3x), its own point in it (the bell's centre:
+  // its level, where the hook goes), the rim's row (the bell above, the tentacles below), the bell's half width, its front (to the hook),
+  // the box the taps and the hook find it in (about its point), its bell's beats (per s)
+  fish: { red:    { w: 81, h: 64, cx: 40.5, cy: 32, nx: 33.39, ny: 5.12, mouth: [42.41, 7.89], vw: 80, vh: 62 },
+          purple: { w: 81, h: 53, cx: 40.5, cy: 26.5, nx: 35, ny: 5.94, mouth: [42.31, 8.07], vw: 80, vh: 52 },
+          brown:  { w: 81, h: 47, cx: 40.5, cy: 23.5, nx: 34.07, ny: 3.65, mouth: [42.37, 5.9], vw: 80, vh: 46 },
+          green:  { w: 81, h: 63, cx: 40.5, cy: 31.5, nx: 36.5, ny: 5.64, mouth: [41.21, 7.67], vw: 80, vh: 61.5 },
+          shark: FIG_P2.fish.shark,
+          jelly:  { w: 89, h: 92.333, cx: 45.815, cy: 27.625, rim: 48.025, half: 34.4, nx: 0, ny: 0, fx: 30, vw: 89, vh: 92,
+                    box: [-37, -27, 37, 62], wag: [0.92, 1.08], noBreath: true } },
+  bird: true,                 // [p9-jelly] page 20's bird layers: the shark's alarm, the jellyfish's shock
+  snag: FIG_P2.p20.snag,      // [p9-jelly] the shark caught on the hook: page 20's snag exactly
+  noTutorial: true,
+  sharkFirst: 30, sharkEvery: [38, 52],   // [p9-jelly] the shark a very few times: 30 s into the game, then every 38–52 s (never with the jellyfish)
+  // [p9-jelly] the jellyfish. Its guided start: in from either side as the line goes down, on one of `lanes` (off the hook's), at `cruise`
+  // px/s, gliding (`dec` px/s²) to a stop with its front `gap` px short of the line (from the left, from the right: the hand's room);
+  // its line (vo_p9_jelly) once it is `lead` s from its stop; the hand at the line `show` s before the line's end, tapping at its end:
+  // the hook to its level and the jellyfish on into it (`acc` px/s², up to `go` px/s). Its visits in the game: the first `first` s in,
+  // then every `every` s (from one's coming to the next's), at `speed` px/s; each poke — a tap on it `tapK`, a shock it gives `zapK` —
+  // makes them `perHit` x more seldom, at most `maxK` x
+  jelly: { lanes: [0, 2], cruise: 118, dec: 70, gap: [34, 60], lead: 2.0, show: 0.6, acc: 300, go: 130,
+           first: 9, every: [20, 28], speed: [105, 125], tapK: 1, zapK: 0.5, perHit: 0.5, maxK: 3 },
+  // [p9-jelly] the shock (s on the zapper's own clock): the current up the line (`line`) and along the rod (`rod`): the bird hit; the
+  // jellyfish lets go (`hold`); the line itself again (`calm`); the bird itself again, the hook free (`len`); the zapper's loudness every
+  // 20 ms (its peak 1)
+  zap: { line: 0.15, rod: 0.05, hold: 0.5, calm: 0.56, len: 2.0,
+         env: [.40, .66, .67, .60, .75, .59, .68, .59, .65, .84, .53, .73, 1, .88, .48, .68, .72, .78, .60, .67, .64, .65, .25, .15, .10, .05,
+               .03, .02, .02, .02, .02, .02, .02] },
+  vo: Object.assign({}, FIG_P2.vo, { jelly: { jelly: 1.59, end: 3.11 } }),   // [p9-jelly] its line: "जेलीफ़िश", the voice's end
+  // [p2-v10] page 20's guided start, legs swinging and beak shutting in play are not this page's; it blinks every 11 s as before
   p20: null, blink: { first: 3.0, every: 11 } });
 const FIG_FISH = [FIG_P2, FIG_P9];
 function figFishCfg(slide){   // page 20 / page 27: the page's game (null: not one of them)
   if(!(slide && slide.type === "STORY_SCENE" && slide.data)) return null;
   return FIG_FISH.find(P => slide.id === P.id && slide.data.image_id === P.image_id) || null;
 }
-let figP9Data = null;   // page 27's catches: { counts: {crab, star, jelly, horse}, catches: [{ kind, t }] }
-const FIG_P9_IMGS = ["fig_p9_crab_cyc", "fig_p9_star_cyc", "fig_p9_jelly_cyc", "fig_p9_horse_cyc", "fig_p9_crab", "fig_p9_star", "fig_p9_jelly",
-  "fig_p9_horse", "fig_p9_rocks"].map(n => "assets/Images/" + n + ".webp");
-const FIG_P9_VO = ["assets/Audio/vo_p9_intro.mp3"];   // (2026-11-30: its only line)
-/* warm page 27's pictures and lines while the pages before it play */
+let figP9Data = null;   // page 27's catches: { counts: {red, purple, brown, green}, catches: [{ kind, t }] }
+const FIG_P9_IMGS = ["fig_p9_fish_red", "fig_p9_fish_purple", "fig_p9_fish_brown", "fig_p9_fish_green", "fig_p9_jellyfish"]
+  .map(n => "assets/Images/" + n + ".webp");
+const FIG_P9_VO = ["assets/Audio/vo_p9_more.mp3", "assets/Audio/vo_p9_jelly.mp3"];   // ([p9-fish] / [p9-jelly] its two lines)
+const FIG_P9_ZAP_VOL = 0.85;   // [p9-jelly] the bug zapper (≈ −21 LUFS max momentary: page 20's boing's level)
+/* warm page 27's pictures, lines and the zapper while the pages before it play */
 window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_P9_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
   FIG_P9_VO.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  try{ figP2SfxEls("sfx_p9_zap"); }catch(e){}
 }, 4200));
 /* ---------- [fig-wave] (round 9) page 20 → page 21: a sea wave over the whole stage ----------
    Once page 20's round is over (its board lit, its line wound in), the ocean fades and a big wave comes up from below to the supplied
@@ -13448,25 +13485,26 @@ function figFishingHTML(d, P){
       weedBox("p2-weed", P.frontWeeds) +
       '<img class="p2-front" src="' + I("fig_p2_front") + '" alt="" draggable="false">' +
       // [p2-v10] page 20: the pier and the face filled in where the legs and brows were, the legs over that
-      (P.p20 ? '<img class="p2-fill" src="' + I("fig_p2_front_fill") + '" alt="" draggable="false">' +
+      (P.p20 || P.bird ? '<img class="p2-fill" src="' + I("fig_p2_front_fill") + '" alt="" draggable="false">' +
         '<img class="p2-leg p2-leg-l" src="' + I("fig_p2_leg_l") + '" alt="" draggable="false">' +
         '<img class="p2-leg p2-leg-r" src="' + I("fig_p2_leg_r") + '" alt="" draggable="false">' +
         '<div class="p2-beak" aria-hidden="true"><img src="' + I("fig_p2_beak") + '" alt="" draggable="false"></div>' : '') +   // ([p2-v10] 12-03 the beak's frames)
-      (P.p20 ? ["l", "r"].map(k => '<div class="p2-eye p2-eye-' + k + '"><img src="' + I("fig_p2_eye_" + k) + '" alt="" draggable="false">' +
+      (P.p20 || P.bird ? ["l", "r"].map(k => '<div class="p2-eye p2-eye-' + k + '"><img src="' + I("fig_p2_eye_" + k) + '" alt="" draggable="false">' +
           '<img class="p2-sclera" src="' + I("fig_p2_eye_" + k + "_w") + '" alt="" draggable="false">' +
           '<img class="p2-iris" src="' + I("fig_p2_eye_" + k + "_i") + '" alt="" draggable="false"></div>').join("") :   // ([p2-v10] 12-03 the eye; its white, its iris: the alarm's)
         '<div class="p2-eye p2-eye-l"><img src="' + I("fig_p2_eye_l") + '" alt="" draggable="false"></div>' +
         '<div class="p2-eye p2-eye-r"><img src="' + I("fig_p2_eye_r") + '" alt="" draggable="false"></div>') +
-      (P.p20 ? '<img class="p2-brow p2-brow-l" src="' + I("fig_p2_brow_l") + '" alt="" draggable="false">' +   // [p2-v10] the brows
+      (P.p20 || P.bird ? '<img class="p2-brow p2-brow-l" src="' + I("fig_p2_brow_l") + '" alt="" draggable="false">' +   // [p2-v10] the brows
         '<img class="p2-brow p2-brow-r" src="' + I("fig_p2_brow_r") + '" alt="" draggable="false">' +
         // ([p2-v10] 12-03) a bead of sweat (the alarm's): light blue, the picture's navy outline
         '<svg class="p2-sweat" viewBox="0 0 24 32" aria-hidden="true"><defs><linearGradient id="p2SweatG" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0" stop-color="#F2FBFF"/><stop offset="1" stop-color="#8FD6FF"/></linearGradient></defs>' +
         '<path d="M12 2.5C12 2.5 3.5 14.5 3.5 20.5a8.5 8.5 0 0 0 17 0C20.5 14.5 12 2.5 12 2.5Z" fill="url(#p2SweatG)" stroke="#14295E" stroke-width="2.6" stroke-linejoin="round"/>' +
         '<ellipse cx="8.6" cy="19.5" rx="1.9" ry="3.1" fill="#FFFFFF" opacity=".9" transform="rotate(18 8.6 19.5)"/></svg>' : '') +
+      (P.zap ? '<div class="p9-zglow" aria-hidden="true"></div>' : '') +   // [p9-jelly] the shock's flash on the bird
       '<svg class="p2-line" viewBox="0 0 1280 720" aria-hidden="true"><line class="l0" stroke="rgba(52,86,112,.32)" stroke-width="3.1" stroke-linecap="round"/>' +
         '<line class="l1" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>' +
-        (P.p20 ? '<path class="p0" stroke="rgba(52,86,112,.32)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>' +   // [p2-v10] the snag's
+        (P.p20 || P.bird ? '<path class="p0" stroke="rgba(52,86,112,.32)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>' +   // [p2-v10] the snag's
           '<path class="p1" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' : '') + '</svg>' +
       '<div class="p2-hook"><img src="' + I("fig_p2_hook") + '" alt="" draggable="false"></div>' +
       '<div class="p2-rod"><img src="' + I("fig_p2_rod") + '" alt="" draggable="false"></div>' +
@@ -13490,13 +13528,16 @@ function figFishingRun(wrap, slide){
   const lines = [q(".p2-line .l0"), q(".p2-line .l1")], fxl = q(".p2-fxl"), brl = q(".p2-breathl");
   const fishCv = q(".p2-fish"), fxCv = q(".p2-fx"), fctx = fishCv.getContext("2d"), xctx = fxCv.getContext("2d");
   const crabCv = q(".p9-crabs"), cctx = crabCv ? crabCv.getContext("2d") : fctx;   // [fig-p9] the crabs' own (over the middle seaweeds)
-  // [p2-v10] page 20's own: its guided start, the shark's snag, the bird's brows and legs (page 27: none of it)
-  const G = P.p20 || null;
-  const lineSvg = q(".p2-line"), paths = G ? [q(".p2-line .p0"), q(".p2-line .p1")] : [], goEl = G ? q(".p2-go") : null;
-  const legEls = G ? [q(".p2-leg-l"), q(".p2-leg-r")] : [], browEls = G ? [q(".p2-brow-l"), q(".p2-brow-r")] : [];
-  const eyeImgs = G ? [q(".p2-eye-l .p2-sclera"), q(".p2-eye-r .p2-sclera")] : [];
-  const irisEls = G ? [q(".p2-eye-l .p2-iris"), q(".p2-eye-r .p2-iris")] : [];   // ([p2-v10] 12-03) the irises, the beak's frames, the sweat
-  const beakEl = G ? q(".p2-beak") : null, beakImg = beakEl ? beakEl.querySelector("img") : null, sweatEl = G ? q(".p2-sweat") : null;
+  // [p2-v10] page 20's own: its guided start, the shark's snag, the bird's brows and legs; [p9-jelly] (2026-12-03) page 27 has the bird's
+  // layers and the shark's snag too (P.bird, P.snag), and a guided start and a shock of its own (the jellyfish: P.jelly, P.zap)
+  const G = P.p20 || null, BIRD = !!(G || P.bird), SN = G ? G.snag : (P.snag || null), JZ = P.jelly || null, ZP = P.zap || null;
+  const lineSvg = q(".p2-line"), paths = BIRD ? [q(".p2-line .p0"), q(".p2-line .p1")] : [], goEl = G ? q(".p2-go") : null;
+  const legEls = BIRD ? [q(".p2-leg-l"), q(".p2-leg-r")] : [], browEls = BIRD ? [q(".p2-brow-l"), q(".p2-brow-r")] : [];
+  const eyeImgs = BIRD ? [q(".p2-eye-l .p2-sclera"), q(".p2-eye-r .p2-sclera")] : [];
+  const irisEls = BIRD ? [q(".p2-eye-l .p2-iris"), q(".p2-eye-r .p2-iris")] : [];   // ([p2-v10] 12-03) the irises, the beak's frames, the sweat
+  const beakEl = BIRD ? q(".p2-beak") : null, beakImg = beakEl ? beakEl.querySelector("img") : null, sweatEl = BIRD ? q(".p2-sweat") : null;
+  const zglowEl = ZP ? q(".p9-zglow") : null;          // [p9-jelly] the shock's flash on the bird
+  const foe = k => k === "shark" || k === "jelly";     // [p9-jelly] the ones that never count: the shark, the jellyfish
   const slotEl = {}; wrap.querySelectorAll(".p2-slot").forEach((e, i)=> slotEl[P.slots[i]] = e);
   const pic = k =>{ const i = new Image(); i.decoding = "async"; i.src = "assets/Images/fig_p2_" + k + ".webp"; return i; };
   const IMG = P.sprites ? {} : { r: pic("fish_r"), y: pic("fish_y"), g: pic("fish_g"), o: pic("fish_o"), shark: pic("shark") };
@@ -13526,6 +13567,7 @@ function figFishingRun(wrap, slide){
   window.addEventListener("resize", fitCanvases);
   // ---- sounds: the ocean (its swell drives the sea), the voice; the lesson's music held while the page is up ----
   const amb = figP2Amb();
+  if(ZP) try{ figP2SfxEls("sfx_p9_zap"); }catch(e){}   // [p9-jelly] the zapper ready
   const ambIn = ()=>{ amb._p2On = true; try{ amb.currentTime = 0; amb.volume = 0; }catch(e){}
     const pr = amb.play(); if(pr && pr.catch) pr.catch(()=>{}); figAqFade(amb, FIG_P2_AMB_VOL, 1200); };
   const ambOut = ms =>{ amb._p2On = false; figAqFade(amb, 0, ms, ()=>{ if(!amb._p2On) amb.pause(); }); };
@@ -13621,6 +13663,7 @@ function figFishingRun(wrap, slide){
     rodEl.style.transform = "rotate(" + rodAngle().toFixed(3) + "deg)";
     const tp = tipAt();
     if(snag.on){ drawSnag(tp); return; }   // [p2-v10] the line caught on the shark
+    if(zap.on && zap.wire){ drawZapLine(tp); return; }   // [p9-jelly] the line with the current in it
     let ax, ay, phi;
     if(phase < 2){   // wound in: the bobber hangs from the tip on a short line, swaying a little
       phi = hook.sway;
@@ -13707,7 +13750,7 @@ function figFishingRun(wrap, slide){
                 wag: (cr ? v / M.stride : M.wag ? rr(M.wag[0], M.wag[1]) : (kind === "shark" ? 1.4 : rr(1.7, 2.1))) * 2 * Math.PI,   // ([fig-p9] a crab's legs step with its walk)
                 demo: !!demo, bumped: false, nb: T + rr(P.breath.first[0], P.breath.first[1]) };
     if(kind === "shark") f.nb = T + P.sharkBreath.first[0] + (P.sharkBreath.first[1] - P.sharkBreath.first[0]) * rnd2();   // (round 7) it breathes too
-    swimmers.push(f); if(kind !== "shark") inWater[kind]++;
+    swimmers.push(f); if(!foe(kind)) inWater[kind]++;
     return f;
   };
   const pickKind = ()=>{
@@ -13752,7 +13795,7 @@ function figFishingRun(wrap, slide){
       return true;
     }
     const cands = [];   // a swimmer: a free level and a side, as page 20 chooses them
-    const sharkLane = (swimmers.find(f => f.kind === "shark") || { lane: -9 }).lane;
+    const sharkLane = (swimmers.find(f => foe(f.kind)) || { lane: -9 }).lane;
     for(let i = 0; i < 4; i++){ if(!laneFree(i) || (idle && Math.abs(P.lanes[i] - hook.work) < 40) || Math.abs(i - sharkLane) <= 1) continue;
       for(const dir of [1, -1]){
         const M = P.fish[kind], v = rr(P.speed[0], P.speed[1]);
@@ -13768,8 +13811,9 @@ function figFishingRun(wrap, slide){
   };
   const trySpawn = ()=>{
     if(playing && T >= nextShark && T - nextShark < 5) return false;   // the shark is due: a moment without new fish
-    if(P.floor) return trySpawnMixed();   // [fig-p9] page 27
-    const fishNow = swimmers.filter(f => f.kind !== "shark").length;
+    if(playing && T >= nextJelly && T - nextJelly < 5) return false;   // ([p9-jelly] the jellyfish too)
+    if(P.floor) return trySpawnMixed();   // [fig-p9] page 27's crabs (no page's now)
+    const fishNow = swimmers.filter(f => !foe(f.kind)).length;
     if(fishNow >= 4) return false;
     const kind = pickKind(); if(!kind) return false;
     // a free level and a side from which it won't reach the hook together with a fish on a level next to it
@@ -13777,7 +13821,7 @@ function figFishingRun(wrap, slide){
     // before the child's turn, and while the child isn't tapping, no new fish comes along the hook's own level (the round never plays
     // itself — the hand shows which fish to tap); once the child is tapping, any level
     const idle = !playing || T - lastTap > 6;
-    const sharkLane = (swimmers.find(f => f.kind === "shark") || { lane: -9 }).lane;
+    const sharkLane = (swimmers.find(f => foe(f.kind)) || { lane: -9 }).lane;
     // (round 8) the hook's own level is the one it works at (hook.work): while a caught fish is lifted out the hook is up out of the
     // water, and a new fish must not slip onto its level then
     for(let i = 0; i < 4; i++){ if(!laneFree(i) || (idle && Math.abs(P.lanes[i] - hook.work) < 40) || Math.abs(i - sharkLane) <= 1) continue;
@@ -13797,17 +13841,18 @@ function figFishingRun(wrap, slide){
     for(let i = swimmers.length - 1; i >= 0; i--){
       const f = swimmers[i], M = P.fish[f.kind];
       f.t += dt;
-      if(f.snagged) f.ph += f.wag * 2.6 * dt;   // [p2-v10] the shark caught on the hook: where it is is the snag's (snagStep)
+      if(f.kind === "jelly") jellyMove(f, dt);   // [p9-jelly] the jellyfish: on its bell's beats (where it is, too)
+      else if(f.snagged) f.ph += f.wag * 2.6 * dt;   // [p2-v10] the shark caught on the hook: where it is is the snag's (snagStep)
       else if(f.vmax){ holdStep(f, dt);         // [p2-v10] the guided start's fish (its tail slower as it stops), the shark let go
         f.ph += f.wag * (f.hold != null ? 0.55 + 0.45 * Math.min(1, f.v / f.vmax) : 1) * dt; f.x += f.dir * f.v * dt;
         if(f.hold != null && (f.hold - f.x) * f.dir < 0){ f.x = f.hold; f.v = 0; } }
       else { f.ph += f.wag * dt; f.x += f.dir * f.v * dt; }
-      if(f.kind !== "shark" && T >= f.nb){ f.nb = T + rr(P.breath.every[0], P.breath.every[1]); if(f.x > 40 && f.x < 1240) breathe(f); }
+      if(!foe(f.kind) && T >= f.nb){ f.nb = T + rr(P.breath.every[0], P.breath.every[1]); if(f.x > 40 && f.x < 1240) breathe(f); }
       if(f.kind === "shark" && T >= f.nb){ const B = P.sharkBreath, mx = f.x + f.dir * M.mouth[0];   // (round 7) the shark's breath
         f.nb = T + B.every[0] + (B.every[1] - B.every[0]) * rnd2(); if(mx > 30 && mx < 1250) breathe(f); }
       if(f.dive){ const D = f.dive; D.t += dt; const u = Math.min(1, D.t / 0.8); f.ly = D.y0 + D.dy * ease.out3(u);   // [p2-v10] the shark off the hook: diving away (0.8 s)
         D.vy = 3 * D.dy * (1 - u) * (1 - u) / 0.8 * Math.min(1, D.t / 0.08); if(u >= 1) f.dive = null; }
-      if(!f.snagged){
+      if(!f.snagged && f.kind !== "jelly"){
         const b = 0.85 * f.t + f.bp;
         f.y = f.ly + 3.6 * Math.sin(b);
         f.rot = f.dir * (3.6 * 0.85 * Math.cos(b)) / (f.vmax || f.v);   // its nose follows its gentle rise and fall ([p2-v10] stopped: as at its speed)
@@ -13815,8 +13860,8 @@ function figFishingRun(wrap, slide){
         if(M.crawl){ f.y = f.ly - 1.5 * Math.abs(Math.sin(f.ph)); f.rot = 0.03 * Math.sin(f.ph); }   // [fig-p9] a crab: up a little on each step, rocking
       }
       if((f.dir > 0 && f.x > 1280 + M.vw * 0.7) || (f.dir < 0 && f.x < -M.vw * 0.7)){
-        swimmers.splice(i, 1); if(f.kind !== "shark") inWater[f.kind]--;
-        if(f.kind !== "shark" && spawning) nextSpawn = Math.min(nextSpawn, T + rr(0.8, 1.8));
+        swimmers.splice(i, 1); if(!foe(f.kind)) inWater[f.kind]--;
+        if(!foe(f.kind) && spawning) nextSpawn = Math.min(nextSpawn, T + rr(0.8, 1.8));
       }
     }
     if(spawning && T >= nextSpawn){ nextSpawn = trySpawn() ? T + rr(1.3, 2.6) : T + 0.5; }
@@ -13906,6 +13951,7 @@ function figFishingRun(wrap, slide){
   let catching = false, demoFish = null;
   const touches = f =>{
     const M = P.fish[f.kind], k = M.sc || 1;
+    if(M.box){ const b = M.box; return P.hookX + 9 > f.x + b[0] && P.hookX - 9 < f.x + b[2] && hook.y + 14 > f.y + b[1] && hook.y - 14 < f.y + b[3]; }   // [p9-jelly]
     const fx0 = f.x - (f.dir > 0 ? 0.42 : 0.48) * M.vw * k, fx1 = f.x + (f.dir > 0 ? 0.48 : 0.42) * M.vw * k;
     const fy0 = f.y - 0.3 * M.vh * k, fy1 = f.y + 0.3 * M.vh * k;
     return fx0 < P.hookX + 9 && fx1 > P.hookX - 9 && fy0 < hook.y + 14 && fy1 > hook.y - 14;
@@ -13913,8 +13959,9 @@ function figFishingRun(wrap, slide){
   const catchStep = ()=>{
     if(!catching || hook.busy || phase < 3) return;
     for(const f of swimmers){
+      if(f.kind === "jelly"){ if(!f.bumped && touches(f)){ zapStart(f); return; } continue; }   // [p9-jelly] page 27: the jellyfish's shock
       if(f.kind === "shark"){
-        if(G){ if(!f.bumped && touches(f)){ snagStart(f); return; } continue; }   // [p2-v10] page 20: caught on the hook (the snag)
+        if(SN){ if(!f.bumped && touches(f)){ snagStart(f); return; } continue; }   // [p2-v10] page 20 ([p9-jelly] and 27): caught on the hook (the snag)
         if(!f.bumped && touches(f)){ f.bumped = true; hook.wobV += f.dir * 95; bubbles(P.hookX, hook.y); }
         continue;
       }
@@ -14015,7 +14062,7 @@ function figFishingRun(wrap, slide){
     let went = false;
     const go = ()=>{ if(went || !live()) return; went = true; castOn = true; castT = 0; phase = 2;
       hook.from = P.reeled; hook.y = P.reeled; hook.sway = 0; kick(34); rod.to = 1.2;
-      if(G) guideA(); };   // [p2-v10] page 20: its first fish sets off as the line goes down
+      if(G) guideA(); else if(JZ) jellyIn(); };   // [p2-v10] page 20: its first fish sets off as the line goes down ([p9-jelly] page 27: its jellyfish)
     castEl = figP2Sfx("sfx_p2_reel", FIG_P2_REEL_VOL, go);
     later(0.25, go);
   };
@@ -14054,12 +14101,12 @@ function figFishingRun(wrap, slide){
     handEl.classList.remove("tap"); handEl.classList.add("show"); void handEl.offsetWidth; handEl.classList.add("tap");
   };
   const pickLineFish = ()=>{   // [p2-v10] a fish coming to the line soon (1–4.5 s; else any coming), off the hook's own level
-    const fish = swimmers.filter(f => f.kind !== "shark" && Math.abs(f.ly - hook.y) > 30 && etaToHook(f) >= 1 && etaToHook(f) < 9);
+    const fish = swimmers.filter(f => !foe(f.kind) && Math.abs(f.ly - hook.y) > 30 && etaToHook(f) >= 1 && etaToHook(f) < 9);
     const soon = fish.filter(f => etaToHook(f) <= 4.5);
     return (soon.length ? soon : fish).sort((a, b)=> etaToHook(a) - etaToHook(b))[0] || null;
   };
   const pickNudgeFish = ()=>{   // a fish coming towards the hook (on the screen, some way off); else any fish on the screen
-    const fish = swimmers.filter(f => f.kind !== "shark" && f.x > 70 && f.x < 1210);
+    const fish = swimmers.filter(f => !foe(f.kind) && f.x > 70 && f.x < 1210);
     const coming = fish.filter(f =>{ const e = etaToHook(f); return e > 1.6 && e < 8; }).sort((a, b)=> etaToHook(a) - etaToHook(b));
     return coming[0] || fish.sort((a, b)=> Math.abs(a.x - 640) - Math.abs(b.x - 640))[0] || null;
   };
@@ -14095,7 +14142,9 @@ function figFishingRun(wrap, slide){
     lastTap = T; nextNudge = T + P.beat.idle;
     tapRing(p[0], p[1]);
     let y = p[1];
-    const hit = swimmers.filter(f =>{ const M = P.fish[f.kind]; return Math.abs(p[0] - f.x) < M.vw * 0.5 + 18 && Math.abs(p[1] - f.y) < M.vh * 0.5 + 16; })
+    const hit = swimmers.filter(f =>{ const M = P.fish[f.kind], b = M.box;   // ([p9-jelly] the jellyfish: its own box)
+      return b ? p[0] > f.x + b[0] - 14 && p[0] < f.x + b[2] + 14 && p[1] > f.y + b[1] - 12 && p[1] < f.y + b[3] + 8 :
+        Math.abs(p[0] - f.x) < M.vw * 0.5 + 18 && Math.abs(p[1] - f.y) < M.vh * 0.5 + 16; })
                         .sort((a, b)=> Math.abs(p[1] - a.y) - Math.abs(p[1] - b.y))[0];
     if(hit) y = hit.y;
     else { const L = (P.floor ? P.lanes.concat([P.floor.y]) : P.lanes).reduce((a, b)=> Math.abs(b - y) < Math.abs(a - y) ? b : a); if(Math.abs(L - y) < 26) y = L; }   // ([fig-p9] the seabed's level too)
@@ -14103,7 +14152,8 @@ function figFishingRun(wrap, slide){
       const F = gd.step === "a" ? gd.A : gd.step === "b" ? gd.B : null, yy = Math.max(P.range[0], Math.min(P.range[1], y));
       if(F && nudge.on && Math.abs(yy - F.ly) <= 0.3 * P.fish[F.kind].vh + 8) handHide();
     } else {
-      if(hit && hit.kind !== "shark") fishTapped = true;   // (round 8) the first tap on a fish: the tutorial's hand is done
+      if(hit && !foe(hit.kind)) fishTapped = true;   // (round 8) the first tap on a fish: the tutorial's hand is done
+      if(hit && hit.kind === "jelly") jellyPoke += JZ.tapK;   // [p9-jelly] a poke at the jellyfish: it comes more seldom
       if(nudge.on && fishTapped) handHide();               // (before it, the hand stays on its fish)
     }
     if(hook.busy){ hook.queued = Math.max(P.range[0], Math.min(P.range[1], y)); return; }
@@ -14113,8 +14163,8 @@ function figFishingRun(wrap, slide){
   // (round 8) the hand: before the child's first tap on a fish it stays on (the tutorial's), on the next fish coming whenever its own
   // goes by; after that it only comes after 7 s of complete stillness — no tap, the hook still, no fish hooked or flying to the board,
   // no fish swimming into the hook — on a fish for 2 s, then again only after 7 s more of it
-  const stirring = ()=> hook.busy || hook.moving || !!hooked || flying.length > 0 || snag.on ||
-    swimmers.some(f => f.kind !== "shark" && etaToHook(f) < Infinity && Math.abs(f.y - hook.y) < 32);
+  const stirring = ()=> hook.busy || hook.moving || !!hooked || flying.length > 0 || snag.on || zap.on ||
+    swimmers.some(f => !foe(f.kind) && etaToHook(f) < Infinity && Math.abs(f.y - hook.y) < 32);
   const idleStep = ()=>{
     if(!playing || nudge.on || guiding()) return;   // ([p2-v10] the guided start has its own hand)
     if(!fishTapped){ if(tutorial && T >= nextHand) nextHand = nudgeFor(Infinity) ? T : T + 0.3; return; }
@@ -14127,14 +14177,14 @@ function figFishingRun(wrap, slide){
   let nextShark = Infinity;
   const sharkStep = ()=>{
     if(!playing || T < nextShark) return;
-    if(swimmers.some(f => f.kind === "shark")){ nextShark = T + 4; return; }
+    if(swimmers.some(f => foe(f.kind)) || zap.on){ nextShark = T + 4; return; }   // ([p9-jelly] never with the jellyfish)
     // a free level, off the hook's, with free levels beside it (while it waits, no new fish come — see trySpawn); after 5 s one free
     // level beside it will do; after 10 s it comes another time
     const strict = T - nextShark < 5, nb = i => (i === 0 || laneFree(i - 1)) + (i === 3 || laneFree(i + 1));
     const free = [0, 1, 2, 3].filter(i => laneFree(i) && Math.abs(P.lanes[i] - hook.y) > 40 && nb(i) >= (strict ? 2 : 1));
     if(!free.length){ if(T - nextShark > 10) nextShark = T + rr(8, 12); return; }
     spawn("shark", free[Math.floor(rnd() * free.length)], rnd() < 0.5 ? 1 : -1, P.sharkSpeed, false);
-    nextShark = T + rr(15, 22);
+    nextShark = T + (P.sharkEvery ? rr(P.sharkEvery[0], P.sharkEvery[1]) : rr(15, 22));   // ([p9-jelly] page 27: a very few times)
   };
   // ---- the bird blinks (both eyes together), every P.blink.every s (page 20: 8, [p2-v10]; page 27: 11) ----
   const eyes = [q(".p2-eye-l"), q(".p2-eye-r")];
@@ -14150,7 +14200,7 @@ function figFishingRun(wrap, slide){
                  A: 0, A2: 0, s1: 0, s2: 0, jig: 0, phi: 0, kick2: false, released: false, nextBub: 0, lift: 0 };
   let alarmOn = false, legsBusy = 0, nextFeet = Infinity;
   const boingEnv = t =>{   // the boing's loudness at t s into it (its peak 1)
-    const E = G.snag.env, f = t / 0.02, i = Math.floor(f);
+    const E = SN.env, f = t / 0.02, i = Math.floor(f);
     return i < 0 || i >= E.length - 1 ? 0 : E[i] + (E[i + 1] - E[i]) * (f - i);
   };
   const snagStart = f =>{   // the shark has run into the hook: it is caught on its snout
@@ -14160,8 +14210,8 @@ function figFishingRun(wrap, slide){
     hook.busy = true; hook.moving = false; hook.done = null; hook.tug = 0;
     snag.el = figP2Sfx("sfx_p2_boing", FIG_P2_BOING_VOL);
     lineSvg.classList.add("snag");
-    kick(G.snag.kick); rod.to = G.snag.rod;             // the rod's tip pulled down, held bent
-    boardSway(G.snag.board[0]); boardYV += 65;          // the board jolts on its ropes
+    kick(SN.kick); rod.to = SN.rod;                     // the rod's tip pulled down, held bent
+    boardSway(SN.board[0]); boardYV += 65;              // the board jolts on its ropes
     alarm(); legKick();
     bubbles(P.hookX, hook.y);
     if(nudge.on) handHide();
@@ -14170,7 +14220,7 @@ function figFishingRun(wrap, slide){
   };
   const snagStep = dt =>{
     if(!snag.on) return;
-    const S = G.snag, f = snag.f, M = P.fish.shark;
+    const S = SN, f = snag.f, M = P.fish.shark;
     snag.t += dt;
     // the boing's own clock (never back; up to .15 s for it to start, then the page's)
     const el = snag.el, on = el && !el.paused && !el.ended && el.currentTime > 0;
@@ -14217,7 +14267,7 @@ function figFishingRun(wrap, slide){
     const f = snag.f;
     snag.on = false; snag.f = null; lineSvg.classList.remove("snag"); lastLine = "";
     hook.wob = snag.phi; hook.wobV = 0;   // the bobber goes on from the line's slant
-    if(cut){ if(f && f.snagged){ f.snagged = false; f.vmax = snag.v0 * G.snag.dart; f.v = snag.v0; f.ly = f.y; } rod.to = 0; rod.trem = 0; return; }
+    if(cut){ if(f && f.snagged){ f.snagged = false; f.vmax = snag.v0 * SN.dart; f.v = snag.v0; f.ly = f.y; } rod.to = 0; rod.trem = 0; return; }
     hook.busy = false;
     if(gd.step === "snag"){ gd.step = "away"; return; }   // the guided start: [p2-v12] "कांटा चलाओ!!" once the shark is off the screen (guideStep)
     if(hook.queued != null){ const y = hook.queued; hook.queued = null; sendHook(y); }   // a tap while it was stuck
@@ -14414,11 +14464,340 @@ function figFishingRun(wrap, slide){
     nextFeet = T + G.feet.first[0] + (G.feet.first[1] - G.feet.first[0]) * Math.random();
     beak.next = T + 6.5 + 2.5 * Math.random();   // ([p2-v10] 12-03) its beak shut a moment now and then from here
   };
+  // ---- [p9-jelly] (2026-12-03) page 27: the electric jellyfish (the user's sticker) — how it swims and looks, its visits, its guided
+  // start, its shock (the header [fig-p9], 3–5) ----
+  // its bell's beat on its phase: 0 let out … 1 drawn in (quickly in, slowly out)
+  const jellyBeat = ph =>{ const u = ((ph / (2 * Math.PI)) % 1 + 1) % 1;
+    return u < 0.3 ? Math.sin(u / 0.3 * Math.PI / 2) : Math.cos((u - 0.3) / 0.7 * Math.PI / 2); };
+  const hr = s =>{ const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };   // a fixed random for a seed (the crackles' shapes)
+  // it swims on its beats: each pushes it on (its speed swells and ebbs about f.v: as far in all as at f.v) and lifts it a little; it
+  // leans a little into its way. The guided one glides to a stop (f.hold: its point's x there) and waits there, beating, then (f.hold
+  // null) goes on, back up to f.vmax (as one let go after its shock does); in the shock (f.zapped) zapStep holds it
+  const jellyMove = (f, dt)=>{
+    f.ph += f.wag * (f.zapped ? 2.4 : 1) * dt;
+    if(f.zapped) return;
+    if(f.vmax){
+      if(f.hold != null){ const d = (f.hold - f.x) * f.dir, want = d <= 0.3 ? 0 : Math.min(f.vmax, Math.sqrt(2 * JZ.dec * d));
+        f.v = want < f.v ? Math.max(want, f.v - 3 * JZ.dec * dt) : Math.min(want, f.v + JZ.dec * dt); }
+      else if(f.v < f.vmax) f.v = Math.min(f.vmax, f.v + JZ.acc * dt);
+    }
+    const c = jellyBeat(f.ph);
+    f.x += f.dir * f.v * (0.45 + 0.86 * c) * dt;
+    if(f.vmax && f.hold != null && (f.hold - f.x) * f.dir < 0){ f.x = f.hold; f.v = 0; }
+    f.y = f.ly - 3.2 * c + 1.5 * Math.sin(0.55 * f.t + f.bp);
+    f.rot = f.dir * 0.07 * Math.min(1, f.v / 110) + 0.022 * Math.sin(f.ph - 0.8);
+  };
+  const jellyEtaHold = f =>{   // s till the guided one is at its stop
+    const d = Math.max(0, (f.hold - f.x) * f.dir), dd = f.vmax * f.vmax / (2 * JZ.dec);
+    return d > dd ? (d - dd) / f.vmax + f.vmax / JZ.dec : Math.sqrt(2 * d / JZ.dec);
+  };
+  // its light: a soft round glow (drawn once: yellow at its heart, a pink rim), lines of light (a soft glow, a halo, a white-hot core)
+  let jellyGlowCv = null;
+  const jellyGlow = ()=>{
+    if(!jellyGlowCv){ jellyGlowCv = document.createElement("canvas"); jellyGlowCv.width = jellyGlowCv.height = 64;
+      const c = jellyGlowCv.getContext("2d"), g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, "rgba(255,246,176,.62)"); g.addColorStop(.42, "rgba(255,216,96,.3)"); g.addColorStop(.74, "rgba(255,160,214,.09)");
+      g.addColorStop(1, "rgba(255,160,214,0)"); c.fillStyle = g; c.fillRect(0, 0, 64, 64); }
+    return jellyGlowCv;
+  };
+  const litStroke = (ctx, al, w)=>{
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(255,206,28," + (0.34 * al).toFixed(3) + ")"; ctx.lineWidth = 7 * w; ctx.stroke();
+    ctx.strokeStyle = "rgba(255,230,70," + (0.78 * al).toFixed(3) + ")"; ctx.lineWidth = 3.2 * w; ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,246," + al.toFixed(3) + ")"; ctx.lineWidth = 1.4 * w; ctx.stroke();
+  };
+  // a jagged little line of light along an ellipse (centre cx, cy; radii rx, ry) from angle a over span, in n steps, off it by up to amp
+  // (seed: which way each step goes)
+  const ellArc = (ctx, cx, cy, rx, ry, a, span, n, amp, seed, al, w)=>{
+    if(al <= 0.01) return;
+    ctx.beginPath();
+    for(let i = 0; i <= n; i++){ const th = a + span * i / n, o = i && i < n ? (hr(seed + i * 1.7) - 0.5) * 2 * amp : 0;
+      const x = cx + (rx + o) * Math.cos(th), y = cy + (ry + 0.8 * o) * Math.sin(th); if(i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    litStroke(ctx, Math.min(1, al), w || 1);
+  };
+  const jagLine = (ctx, x0, y0, x1, y1, n, amp, seed)=>{   // a jagged path from one point to another (its ends kept)
+    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+    ctx.beginPath(); ctx.moveTo(x0, y0);
+    for(let i = 1; i < n; i++){ const u = i / n, o = (hr(seed + i * 2.3) - 0.5) * 2 * amp; ctx.lineTo(x0 + dx * u + nx * o, y0 + dy * u + ny * o); }
+    ctx.lineTo(x1, y1);
+  };
+  const BOLT = [[0.4, -8], [-3.6, 0.8], [-0.6, 0.8], [-2.6, 8.2], [3.8, -1.4], [0.8, -1.4], [2.6, -8]];   // a little lightning bolt (its outline)
+  const boltGlyph = (ctx, x, y, s, r, al)=>{
+    if(al <= 0.01) return;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.scale(s, s); ctx.globalAlpha = Math.min(1, al);
+    ctx.beginPath(); BOLT.forEach((p, i)=> i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
+    ctx.fillStyle = "#FFE14D"; ctx.fill(); ctx.lineWidth = 1.1; ctx.lineJoin = "round"; ctx.strokeStyle = "#8A4B00"; ctx.stroke();
+    ctx.restore();
+  };
+  // the jellyfish drawn: a soft glow round its head, beating with it; its bell (the sprite above the rim) drawn in a little and taller
+  // as it beats; its tentacles (below the rim) in 22 strips, each swaying on a wave running down them, drawn in with the bell at the
+  // top and trailing behind as it swims (the tips the most); a faint crackle of light running round its head — two short jagged arcs
+  // going round it opposite ways, flickering (zf: the shock's flicker, 0 … 1: it flashes, its crackle the brighter, four arcs)
+  const drawJelly = (ctx, f, x, y, rot, zf)=>{
+    const M = P.fish.jelly, img = IMG.jelly; if(!img || !img.complete || !img.naturalWidth) return;
+    const iw = img.naturalWidth, k = iw / M.w, c = jellyBeat(f.ph), sxB = 1 - 0.06 * c, syB = 1 + 0.05 * c, rimY = M.rim - M.cy;
+    ctx.save(); ctx.translate(x, y); if(rot) ctx.rotate(rot);
+    const gR = M.half * (1.5 + 0.08 * c);
+    ctx.globalAlpha = Math.min(1, 0.5 + 0.25 * c + 0.6 * zf); ctx.drawImage(jellyGlow(), -gR, -3 - 0.86 * gR, 2 * gR, 1.72 * gR); ctx.globalAlpha = 1;
+    const body = ()=>{
+      ctx.save(); ctx.translate(0, rimY); ctx.scale(sxB, syB);
+      ctx.drawImage(img, 0, 0, iw, M.rim * k, -M.cx, -M.rim, M.w, M.rim);   // the bell, about its rim's middle
+      ctx.restore();
+      const N = 22, th = M.h - M.rim, trail = -f.dir * Math.min(1, f.v / 110) * 5.5;
+      for(let i = 0; i < N; i++){
+        const u0 = i / N, u1 = (i + 1) / N, um = (u0 + u1) / 2;
+        const sx = sxB + (1 - 0.02 * c - sxB) * Math.min(1, um * 2.5);
+        const dx = 2.8 * Math.pow(um, 1.25) * Math.sin(f.ph - 4.6 * um) + trail * um * um, dy = -2.2 * c * um;
+        ctx.drawImage(img, 0, (M.rim + u0 * th) * k, iw, (u1 - u0) * th * k, -M.cx * sx + dx, rimY + u0 * th + dy, M.w * sx, (u1 - u0) * th + 0.6);
+      }
+    };
+    body();
+    if(zf > 0.01){ ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.min(1, 0.55 * zf); body(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; }
+    const fl = Math.floor(T * 15), na = zf > 0.01 ? 4 : 2;
+    for(let a = 0; a < na; a++){
+      if(!zf && hr(fl * 0.77 + a * 3 + f.bp) < 0.22) continue;   // (now and then it flickers out)
+      const s0 = (a % 2 ? -1 : 1) * T * (1.7 + 0.3 * a) + f.bp * (a + 1) + a * 2.4, span = 0.7 + 0.4 * hr(fl + a * 17 + f.bp);
+      ellArc(ctx, 0, -1, M.half * 1.16, M.half * 0.62, s0, span, 6, 1.6 + 2.4 * zf, fl * 3.7 + a * 31 + f.bp,
+        (0.32 + 0.38 * hr(fl * 1.31 + a * 5 + f.bp)) * (1 + 1.2 * zf), 0.8 + 0.5 * zf);
+    }
+    ctx.restore();
+  };
+  // its visits: now and then (never with the shark, in a snag or in a shock), from either side on a free level (off the hook's, with free
+  // levels beside it: no fish come onto them while it is in the water — trySpawn); the more the child has poked it, the more seldom (never gone)
+  let nextJelly = Infinity, jellyPoke = 0;
+  const jellyStep = ()=>{
+    if(!JZ || !playing || T < nextJelly) return;
+    if(swimmers.some(f => foe(f.kind)) || snag.on || zap.on){ nextJelly = T + 3; return; }
+    const strict = T - nextJelly < 5, nb = i => (i === 0 || laneFree(i - 1)) + (i === 3 || laneFree(i + 1));
+    const free = [0, 1, 2, 3].filter(i => laneFree(i) && Math.abs(P.lanes[i] - hook.y) > 40 && Math.abs(P.lanes[i] - hook.work) > 40 && nb(i) >= (strict ? 2 : 1));
+    if(!free.length){ if(T - nextJelly > 10) nextJelly = T + 6; return; }
+    spawn("jelly", free[Math.floor(Math.random() * free.length)], Math.random() < 0.5 ? 1 : -1, JZ.speed[0] + (JZ.speed[1] - JZ.speed[0]) * Math.random(), false);
+    nextJelly = T + Math.min(JZ.maxK, 1 + JZ.perHit * jellyPoke) * (JZ.every[0] + (JZ.every[1] - JZ.every[0]) * Math.random());
+  };
+  // its guided start (the header, 3): in as the line goes down, to wait short of the line; its line once it is nearly there; the hand at
+  // the line on its level before the line's end, tapping as it ends: the hook to its level and the jellyfish on into it — the shock; then
+  // the game (no text, no line)
+  const jg = { step: "", J: null, ready: false, said: false, pressed: false };
+  const jellyIn = ()=>{
+    if(!JZ || jg.step) return; jg.step = "in";
+    const M = P.fish.jelly, dir = Math.random() < 0.5 ? 1 : -1, ok = i => Math.abs(P.lanes[i] - P.rest) > 40;
+    let ls = JZ.lanes.filter(ok); if(!ls.length) ls = [0, 1, 2, 3].filter(ok);
+    const f = spawn("jelly", ls[Math.floor(Math.random() * ls.length)], dir, JZ.cruise, true);
+    f.vmax = JZ.cruise; f.hold = P.lineX - dir * (M.fx + JZ.gap[dir > 0 ? 0 : 1]);
+    jg.J = f;
+  };
+  const jellyPress = ()=>{   // the hand's tap at the line: the hook to its level, and it goes on into the hook
+    if(!live() || jg.step !== "in" || jg.pressed) return;
+    jg.pressed = true;
+    const J = jg.J; tapRing(P.lineX, J.ly); sendHook(J.ly);
+    later(0.1, ()=>{ if(J.hold != null) J.hold = null; });
+  };
+  const jellyGuideStep = ()=>{
+    if(!JZ || jg.step !== "in") return;
+    const J = jg.J;
+    if(!jg.said && jg.ready && (J.hold == null || jellyEtaHold(J) <= JZ.lead)){
+      jg.said = true; catching = true;
+      const E = P.vo.jelly.end;
+      say("jelly", [{ at: E - JZ.show, fn: ()=>{ if(jg.step === "in" && !jg.pressed){ handShowAt(P.lineX, J.ly + 4, JZ.show); nudge.until = Infinity; } } },
+                    { at: E, fn: jellyPress }], null);
+    }
+    if(swimmers.indexOf(J) < 0 || (jg.pressed && J.hold == null && etaToHook(J) === Infinity)) jellyGuideDone();   // (it never reached the hook: the game all the same)
+  };
+  const jellyGuideDone = ()=>{   // the game on — no text, no line
+    if(!live() || jg.step === "done") return;
+    jg.step = "done"; if(nudge.on) handHide();
+    spawning = true; nextSpawn = T + 0.3;
+    turnOn();
+    nextJelly = T + JZ.first;
+  };
+  // the shock (the header, 5), on the zapper's own clock (zap.ts: never back; its first .15 s waited for, then the page's): the current up
+  // the line and the rod (ZP.line, ZP.rod), the bird hit, the jellyfish let go (ZP.hold), the line itself again (ZP.calm), all over (ZP.len)
+  const zap = { on: false, f: null, t: 0, ts: 0, el: null, guided: false, wire: false, hit: false, kick2: false, puffed: false,
+                beakHalf: false, beakBack: false, glowOn: false, hx: 0, hy: 0, x0: 0, v0: 0, seed: 0 };
+  const zapEnv = t =>{ const E = ZP.env, f = t / 0.02, i = Math.floor(f); return i < 0 || i >= E.length - 1 ? 0 : E[i] + (E[i + 1] - E[i]) * (f - i); };
+  const zapFlash = ()=>{ const ts = zap.ts; return ts >= ZP.calm ? 0 : (0.35 + 0.65 * zapEnv(ts)) * (Math.floor(ts * 26) % 3 ? 1 : 0.35); };
+  const zapStart = f =>{   // it has touched the hook
+    f.bumped = true; f.zapped = true;
+    Object.assign(zap, { on: true, f, t: 0, ts: 0, guided: jg.step === "in", wire: true, hit: false, kick2: false, puffed: false,
+                         beakHalf: false, beakBack: false, glowOn: false, hx: P.hookX, hy: hook.y, x0: f.x, v0: Math.max(30, f.v), seed: Math.random() * 100 });
+    if(zap.guided) jg.step = "zap"; else jellyPoke += JZ.zapK;   // (the child's: it comes more seldom)
+    hook.busy = true; hook.moving = false; hook.done = null; hook.tug = 0;
+    alarmOn = true;   // (no blink now: the bird is about to be shocked)
+    zap.el = figP2Sfx("sfx_p9_zap", FIG_P9_ZAP_VOL);
+    lineSvg.classList.add("snag");
+    kick(9);
+    if(nudge.on) handHide();
+  };
+  const zapStep = dt =>{
+    if(!zap.on) return;
+    zap.t += dt;
+    const el = zap.el, on = el && !el.paused && !el.ended && el.currentTime > 0;
+    if(on) zap.ts = Math.max(zap.ts, el.currentTime); else if(zap.t > 0.15 || (el && el.ended)) zap.ts += dt;
+    const ts = zap.ts, env = ts < ZP.calm ? zapEnv(ts) : 0, f = zap.f, th = ZP.line + ZP.rod;
+    if(f && f.zapped){   // the jellyfish: on a little way as it stops at the hook, shaking with the buzz, its bell beating fast; then it lets go
+      const u = Math.min(1, zap.t / 0.18), J = 1.6 * env;
+      f.x = zap.x0 + f.dir * zap.v0 * 0.18 * (u - u * u / 2) + (Math.random() - 0.5) * J;
+      f.y = f.ly - 3.2 * jellyBeat(f.ph) + 1.5 * Math.sin(0.55 * f.t + f.bp) + (Math.random() - 0.5) * J;
+      f.rot = f.dir * 0.05 + (Math.random() - 0.5) * 0.05 * env;
+      if(ts >= ZP.hold){ f.zapped = false; f.vmax = Math.max(zap.v0, JZ.go); f.v = 0.3 * f.vmax; f.hold = null; }
+    }
+    if(zap.wire){   // the bobber shaking on the current, the rod trembling with the buzz; the line itself again as the buzz dies
+      hook.wob = (Math.random() - 0.5) * 8 * env; hook.wobV = 0; rod.trem = 0.1 + 0.4 * env;
+      if(ts >= ZP.calm){ zap.wire = false; lineSvg.classList.remove("snag"); lastLine = ""; hook.wob = 0; rod.trem = 0; }
+    }
+    if(!zap.hit && ts >= th){ zap.hit = true; shock(); legShake(Math.max(0.2, ZP.calm - th)); kick(-12); }   // the bird: the current in it
+    if(zap.hit && !zap.kick2 && ts >= ZP.calm){ zap.kick2 = true; legSwing([3.2, -2, 1.1, -0.4], 0.5, 0.03); }   // (a last kick as it ends)
+    if(!zap.puffed && ts >= ZP.calm - 0.04){ zap.puffed = true; puffs(); }
+    if(beakEl && zap.hit){   // its beak chattering with the buzz, then half shut (dazed), then open again
+      if(ts < ZP.calm){ beak.dur = 0; beak.trem = null; beak.c = 0.62 * (0.5 - 0.5 * Math.cos(2 * Math.PI * 13 * (ts - th))); }
+      else if(!zap.beakHalf){ zap.beakHalf = true; beakTo(0.45, 0.1); }
+      else if(!zap.beakBack && ts >= ZP.len - 0.4){ zap.beakBack = true; beakTo(0, 0.25); }
+    }
+    if(zglowEl){   // the flash on the bird: flickering with the buzz while the current is in it
+      let o = 0;
+      if(ts >= th - 0.02 && ts < ZP.calm) o = (0.3 + 0.55 * env) * (Math.floor(ts * 28) % 3 ? 1 : 0.35);
+      else if(ts >= ZP.calm && ts < ZP.calm + 0.18) o = 0.3 * (1 - (ts - ZP.calm) / 0.18);
+      if(o > 0.005){ if(!zap.glowOn){ zap.glowOn = true; zglowEl.classList.add("on"); } zglowEl.style.opacity = o.toFixed(3); }
+      else if(zap.glowOn){ zap.glowOn = false; zglowEl.classList.remove("on"); zglowEl.style.opacity = "0"; }
+    }
+    if(ts >= ZP.len || zap.t >= ZP.len + 1) zapEnd();
+  };
+  const zapEnd = cut =>{   // the shock over (cut: the round is over under it — nothing more)
+    if(!zap.on) return;
+    const f = zap.f;
+    zap.on = false; zap.f = null;
+    if(zap.wire){ zap.wire = false; lineSvg.classList.remove("snag"); lastLine = ""; }
+    hook.wob = 0; hook.wobV = 0; rod.trem = 0;
+    if(zglowEl){ zap.glowOn = false; zglowEl.classList.remove("on"); zglowEl.style.opacity = "0"; }
+    if(f && f.zapped){ f.zapped = false; f.vmax = Math.max(zap.v0, JZ.go); f.v = 0.3 * f.vmax; f.hold = null; }
+    if(beakEl && !zap.beakBack){ zap.beakBack = true; beakTo(0, 0.2); }
+    if(!zap.hit) alarmOn = false;   // (over before the current reached the bird)
+    if(cut) return;
+    hook.busy = false;
+    if(zap.guided){ jellyGuideDone(); return; }
+    if(hook.queued != null){ const y = hook.queued; hook.queued = null; sendHook(y); }   // a tap while it lasted
+    else if(Math.abs(hook.y - hook.work) > 1.5) sendHook(hook.work);                     // (it touched as the hook went to a level)
+  };
+  const drawZapLine = tp =>{   // the line from the rod's tip to the bobber (where it is): a kink running up it with the current's front, then
+    // shivering while the buzz lasts
+    const ax = P.lineX, ay = hook.y + hook.tug - (P.hook.cy - P.hook.ay), phi = hook.wob;
+    hookEl.style.transform = "translate(" + (ax - P.hook.ax).toFixed(2) + "px," + (ay - P.hook.ay).toFixed(2) + "px) rotate(" + phi.toFixed(2) + "deg)";
+    const ts = zap.ts, env = zapEnv(ts), sf = Math.min(1.2, ts / ZP.line), fade = Math.max(0, Math.min(1, (ZP.calm - ts) / 0.12));
+    const ex = ax - tp[0], ey = ay + 0.6 - tp[1], ln = Math.hypot(ex, ey) || 1, nx = -ey / ln, ny = ex / ln;
+    let d = "M" + tp[0].toFixed(2) + " " + tp[1].toFixed(2);
+    for(let i = 1; i <= 28; i++){
+      const u = i / 28, sb = 1 - u;   // u: from the tip; sb: from the bobber
+      const kink = sf < 1.15 ? 4.2 * Math.exp(-Math.pow((sb - sf) / 0.07, 2)) * Math.sin((sb - sf) / 0.045 * Math.PI) : 0;
+      const shiv = (sb <= sf ? 1 : 0) * fade * (0.5 + 1.1 * env) * Math.sin(Math.PI * u) * Math.sin(2 * Math.PI * 27 * T + u * 11);
+      const o = kink + shiv;
+      d += " L" + (tp[0] + ex * u + nx * o).toFixed(2) + " " + (tp[1] + ey * u + ny * o).toFixed(2);
+    }
+    paths.forEach(p => p.setAttribute("d", d));
+  };
+  const BIRD_HEAD = [399, 74, 53, 49], BIRD_BODY = [408, 150, 46, 34];   // the bird's head and body (frame px: centre, radii)
+  const drawZap = ()=>{   // the shock's light, over everything (the top canvas)
+    const ctx = xctx, ts = zap.ts, env = zapEnv(ts), th = ZP.line + ZP.rod, fl = Math.floor(ts * 24);
+    const tp = tipAt(), pv = P.pivot, kx = P.lineX, ky = hook.y + hook.tug - (P.hook.cy - P.hook.ay) + 2;   // the rod's tip, the hand, the bobber's top
+    const cur = ts < ZP.calm ? Math.max(0.35, env) * Math.min(1, (ZP.calm - ts) / 0.1) : 0;   // the current's strength
+    // 1. a burst of sparks where it touched (its first .3 s)
+    if(ts < 0.3){ const u = ts / 0.3, R = 26 * (0.45 + u);
+      ctx.globalAlpha = 1 - u; ctx.drawImage(jellyGlow(), zap.hx - R, zap.hy - R, 2 * R, 2 * R); ctx.globalAlpha = 1;
+      ctx.beginPath();
+      for(let i = 0; i < 9; i++){ const a = (i + 0.6 * hr(i * 3.3 + zap.seed)) / 9 * 2 * Math.PI, r0 = 5 + 12 * u, r1 = r0 + (6 + 10 * hr(i * 7.1 + zap.seed)) * (1 - 0.6 * u);
+        ctx.moveTo(zap.hx + r0 * Math.cos(a), zap.hy + r0 * Math.sin(a)); ctx.lineTo(zap.hx + r1 * Math.cos(a), zap.hy + r1 * Math.sin(a)); }
+      litStroke(ctx, 1 - u, 0.8); }
+    if(cur > 0){
+      // 2. the current up the line (lit from the bobber to its front, then all of it), then along the rod to the hand; its bright front
+      const fu = Math.min(1, ts / ZP.line), fx = kx + (tp[0] - kx) * fu, fy = ky + (tp[1] - ky) * fu;
+      jagLine(ctx, kx, ky, fx, fy, Math.max(2, Math.round(18 * fu)), 3.2 + 2.4 * env, fl * 1.9); litStroke(ctx, cur, 1);
+      if(fu >= 1){ jagLine(ctx, kx, ky, tp[0], tp[1], 14, 3.4, fl * 2.7 + 50);   // (a second one, bluish white)
+        ctx.strokeStyle = "rgba(120,220,255," + (0.5 * cur).toFixed(3) + ")"; ctx.lineWidth = 3.4; ctx.stroke();
+        ctx.strokeStyle = "rgba(236,252,255," + (0.95 * cur).toFixed(3) + ")"; ctx.lineWidth = 1.2; ctx.stroke(); }
+      let ex = fx, ey = fy;
+      if(ts >= ZP.line){ const ru = Math.min(1, (ts - ZP.line) / ZP.rod); ex = tp[0] + (pv[0] - tp[0]) * ru; ey = tp[1] + (pv[1] - tp[1]) * ru;
+        jagLine(ctx, tp[0], tp[1], ex, ey, Math.max(2, Math.round(9 * ru)), 2.6 + 1.4 * env, fl * 4.3 + 9); litStroke(ctx, cur, 1); }
+      if(ts < th + 0.05){ const r = 9 + 3 * env; ctx.drawImage(jellyGlow(), ex - r, ey - r, 2 * r, 2 * r); ctx.drawImage(jellyGlow(), ex - r / 2, ey - r / 2, r, r); }
+    }
+    // 3. the bird with the current in it: crackles over its head and body, little bolts round its head
+    if(ts >= th && ts < ZP.calm + 0.1){
+      const a = ts < ZP.calm ? Math.max(0.45, env) : (ZP.calm + 0.1 - ts) / 0.1;
+      for(let i = 0; i < 5; i++){ const E = i < 3 ? BIRD_HEAD : BIRD_BODY, sd = fl * 5.1 + i * 13 + zap.seed;
+        ellArc(ctx, E[0], E[1], E[2], E[3], hr(sd) * 2 * Math.PI, 0.5 + 0.6 * hr(sd + 1), 8, 4.2, sd + 2, a * (0.6 + 0.4 * hr(sd + 3)), 1.15); }
+      const fb = Math.floor(ts * 9);
+      for(let i = 0; i < 4; i++){ const sd = fb * 7 + i * 11 + zap.seed, ang = -Math.PI * (0.04 + 0.92 * hr(sd)), R = 1.2 + 0.25 * hr(sd + 1);
+        boltGlyph(ctx, BIRD_HEAD[0] + BIRD_HEAD[2] * R * Math.cos(ang), BIRD_HEAD[1] + BIRD_HEAD[3] * R * Math.sin(ang), 1 + 0.5 * hr(sd + 2), (hr(sd + 3) - 0.5) * 0.9, a); }
+    }
+    // 4. after it, a few sparks fizzling off its head
+    if(ts >= ZP.calm && ts < ZP.calm + 0.55){ const u = (ts - ZP.calm) / 0.55;
+      for(let i = 0; i < 5; i++){ const sd = i * 9.7 + zap.seed, ang = -Math.PI * (0.12 + 0.76 * hr(sd)), r = 1.06 + 0.45 * u * hr(sd + 1);
+        if(hr(sd + Math.floor(ts * 22)) < 0.35) continue;
+        const x = BIRD_HEAD[0] + BIRD_HEAD[2] * r * Math.cos(ang), y = BIRD_HEAD[1] + BIRD_HEAD[3] * r * Math.sin(ang) - 12 * u;
+        ctx.globalAlpha = 0.95 * (1 - u); ctx.drawImage(jellyGlow(), x - 6, y - 6, 12, 12); ctx.globalAlpha = 1; } }
+    // 5. dazed: three little stars going round over its head
+    const s0 = ZP.calm + 0.05, s1 = ZP.len - 0.2;
+    if(ts >= s0 && ts < s1){ const fa = Math.min(1, (ts - s0) / 0.15, (s1 - ts) / 0.25);
+      for(let i = 0; i < 3; i++){ const q = 2 * Math.PI * (1.15 * (ts - s0) + i / 3);
+        starGlyph(ctx, BIRD_HEAD[0] + 2 + 34 * Math.cos(q), BIRD_HEAD[1] - BIRD_HEAD[3] - 4 + 8 * Math.sin(q), 5.2 + 0.8 * Math.sin(q), fa * (0.78 + 0.22 * Math.sin(q))); } }
+  };
+  const starGlyph = (ctx, x, y, r, al)=>{   // a little five-pointed star (the dizzy ones)
+    if(al <= 0.01) return;
+    ctx.save(); ctx.translate(x, y); ctx.globalAlpha = Math.min(1, al); ctx.beginPath();
+    for(let i = 0; i < 10; i++){ const q = -Math.PI / 2 + i * Math.PI / 5, rr2 = i % 2 ? r * 0.45 : r; ctx.lineTo(rr2 * Math.cos(q), rr2 * Math.sin(q)); }
+    ctx.closePath(); ctx.fillStyle = "#FFE14D"; ctx.fill(); ctx.lineWidth = 1.1; ctx.lineJoin = "round"; ctx.strokeStyle = "#8A4B00"; ctx.stroke();
+    ctx.restore();
+  };
+  // the bird's shock (from the current's coming to the end; its keyframes in seconds): its eyes wide (their whites and irises: the alarm's
+  // layers) with tiny irises shaking with the buzz, its brows shot up and shaking; then dazed — its irises rolling round (one against the
+  // other), its brows askew — and back with a blink
+  const shock = ()=>{
+    if(!browEls[0] || !browEls[0].animate){ alarmOn = false; return; }
+    alarmOn = true;
+    eyes.forEach(e =>{ if(e){ if(e.getAnimations) e.getAnimations().forEach(a => a.cancel()); e.classList.add("p2-split"); } });   // (a blink cut off)
+    const D = Math.max(1.2, ZP.len - ZP.line - ZP.rod), bz = Math.max(0.2, ZP.calm - ZP.line - ZP.rod), ms = { duration: D * 1000 };
+    const ts = [0, .05]; for(let t = .085; t < bz - .015; t += .035) ts.push(+t.toFixed(3));
+    for(let t = bz; t < D - .23; t += .07) ts.push(+t.toFixed(3));
+    ts.push(+(D - .2).toFixed(3), D);
+    const us = ts.map(t => Math.min(1, +(t / D).toFixed(4)));
+    const ph = t => t === 0 || t === D ? 0 : t < bz ? 1 : t < D - .2 - 1e-6 ? 2 : 3;   // rest, the buzz, dazed, nearly back
+    const jit = (t, k, sd, a)=> ph(t) === 1 && t > .04 ? [(hr(k * 3.1 + sd) - .5) * 2 * a, (hr(k * 5.7 + sd) - .5) * 2 * a] : [0, 0];
+    const roll = (t, i)=>{ if(ph(t) !== 2) return [0, 0]; const r = 2.2 * Math.min(1, (t - bz) / .15, (D - .2 - t) / .2), q = 2 * Math.PI * 1.6 * (t - bz) + (i ? Math.PI : 0);
+      return [r * Math.cos(q), 0.8 * r * Math.sin(q)]; };
+    const eyeS = t =>{ const p = ph(t); return p === 0 ? 1 : p === 1 ? 1.3 : p === 2 ? 1.2 - .1 * (t - bz) / (D - .2 - bz) : 1.02; };
+    const irisK = t => [1, .42, .74, .95][ph(t)];
+    eyeImgs.forEach((e, i)=>{ if(e && e.animate) e.animate(ts.map((t, k)=>{ const j = jit(t, k, i * 9, .7);
+      return { offset: us[k], transform: "translate(" + j[0].toFixed(2) + "px," + j[1].toFixed(2) + "px) scale(" + eyeS(t).toFixed(3) + ")" }; }), ms); });
+    irisEls.forEach((e, i)=>{ if(e && e.animate) e.animate(ts.map((t, k)=>{ const j = jit(t, k, i * 13 + 4, 1.1), r = roll(t, i), S = eyeS(t), dc = IRIS_DC[i];
+      return { offset: us[k], transform: "translate(" + ((S - 1) * dc[0] + j[0] + r[0]).toFixed(2) + "px," + ((S - 1) * dc[1] + j[1] + r[1]).toFixed(2) + "px) scale(" +
+        (S * irisK(t)).toFixed(3) + ")" }; }), ms); });
+    browEls.forEach((e, i)=>{ const R = i ? 3.4 : 4.6, A = i ? 15 : -15;
+      e.animate(ts.map((t, k)=>{ const j = jit(t, k, i * 7 + 2, .8), p = ph(t), l = [0, 1.5, i ? .25 : .95, .08][p], rt = p === 1 ? .4 * A : p === 2 ? (i ? -.3 : .7) * A : 0;
+        return { offset: us[k], transform: "translate(" + j[0].toFixed(2) + "px," + (j[1] - R * l).toFixed(2) + "px) rotate(" + rt.toFixed(2) + "deg) scaleY(" +
+          (1 - .1 * Math.min(1, l)).toFixed(3) + ")" }; }), ms); });
+    later(D, ()=>{ alarmOn = false; eyes.forEach(e =>{ if(e) e.classList.remove("p2-split"); }); later(0.05, blinkOnce); });
+  };
+  const legShake = d =>{   // its legs jittering with the buzz (d s): kicked out, shaking against each other
+    legEls.forEach((e, i)=>{ if(!e || !e.animate) return; const s = i ? -1 : 1, kf = [{ transform: "rotate(0deg)" }];
+      for(let k = 1; k < 12; k++) kf.push({ transform: "rotate(" + (s * (k % 2 ? 5.2 : -1.6) * (1 - 0.35 * k / 12)).toFixed(2) + "deg)", offset: k / 12 });
+      kf.push({ transform: "rotate(0deg)" }); e.animate(kf, { duration: d * 1000, delay: i * 18 }); });
+    legsBusy = T + d + 0.1;
+  };
+  const puffs = ()=>{   // a puff of smoke off its head as the buzz dies: small grey clouds rising, growing, fading
+    if(!fxl.animate) return;
+    [[390, 30, 18, 0], [404, 23, 22, 0.08], [418, 31, 17, 0.16], [398, 20, 15, 0.26]].forEach(p =>{
+      const e = document.createElement("i"); e.className = "p9-puff"; e.style.left = p[0] + "px"; e.style.top = p[1] + "px"; e.style.setProperty("--s", p[2] + "px");
+      fxl.appendChild(e);
+      const dx = (Math.random() - 0.5) * 8;
+      e.animate([{ transform: "translate(0,0) scale(.35)", opacity: 0 }, { transform: "translate(" + (dx * .3).toFixed(1) + "px,-8px) scale(.85)", opacity: .75, offset: .22 },
+                 { transform: "translate(" + dx.toFixed(1) + "px,-34px) scale(1.35)", opacity: 0 }],
+        { duration: 1100, delay: p[3] * 1000, easing: "ease-out", fill: "both" }).onfinish = ()=> e.remove();
+    });
+  };
   // ---- the beats ----
   let phase = 0;   // 0 wound in, 1 board, 2 casting, 3 fishing
   const fishIn = ()=>{   // [fig-p9] page 27: the first creature and its fellows, the child's turn at once; [p2-v10] page 20: its guided start
     if(!live()) return;
     if(G){ gd.ready = true; return; }   // (its first fish on its way since the line went down)
+    if(JZ){ jg.ready = true; return; }  // [p9-jelly] page 27: its guided start (its jellyfish on its way since the line went down)
     const kinds = P.slots.filter(k => wanted(k) > 0);
     const dk = kinds[Math.floor(rnd() * kinds.length)];
     demoFish = P.fish[dk].crawl ? spawn(dk, 99, 1, P.crawlSpeed[1], true) : spawn(dk, 3, 1, 92, true);   // ([fig-p9] a crab: on the seabed)
@@ -14437,6 +14816,7 @@ function figFishingRun(wrap, slide){
     if(!live() || leaving) return;
     playing = false; idleOn = false; spawning = false; handHide();
     if(snag.on) snagEnd(true);   // ([p2-v10] a shark still on the hook as the last fish lands: let go at once)
+    if(zap.on) zapEnd(true);     // ([p9-jelly] the jellyfish's shock: over at once)
     figWaveSound(true);   // (round 9) a fresh player for the wave, loaded while the board lights and the line comes in
     let lit = false;
     const light = ()=>{ if(lit || !live()) return; lit = true;   // the compartments light up one after another, each on its note
@@ -14467,7 +14847,8 @@ function figFishingRun(wrap, slide){
     if(crabCv){ cctx.setTransform(res, 0, 0, res, 0, 0); cctx.clearRect(0, 0, 1280, 720); }   // [fig-p9]
     for(const f of swimmers) if(f.kind === "shark") drawShark(fctx, f, f.x, f.y, f.rot, f.dir, P.fish.shark.sc || 1);
     if(P.floor) crabShadows();   // [fig-p9] under the crabs, on the sand
-    for(const f of swimmers) if(f.kind !== "shark") drawBody(P.fish[f.kind].crawl ? cctx : fctx, f, f.x, f.y, f.rot, f.dir, 1, 1, false);   // ([fig-p9] a crab on its own)
+    for(const f of swimmers) if(!foe(f.kind)) drawBody(P.fish[f.kind].crawl ? cctx : fctx, f, f.x, f.y, f.rot, f.dir, 1, 1, false);   // ([fig-p9] a crab on its own)
+    for(const f of swimmers) if(f.kind === "jelly") drawJelly(fctx, f, f.x, f.y, f.rot, zap.on && zap.f === f ? zapFlash() : 0);   // [p9-jelly]
     // the hooked fish and the flying ones, over everything
     xctx.setTransform(res, 0, 0, res, 0, 0); xctx.clearRect(0, 0, 1280, 720);
     if(hooked){
@@ -14484,17 +14865,18 @@ function figFishingRun(wrap, slide){
       drawBody(xctx, fl.f, x, y, fl.r0 * (1 - u), Math.abs(sx) < 0.04 ? 0.04 * Math.sign(sx || 1) : sx, 1 - (1 - isc) * u, 1.6, false);
       xctx.globalAlpha = 1;
     }
+    if(zap.on) drawZap();   // [p9-jelly] the shock's light
     drawRig();
   };
   const step = dt =>{
     swellStep(dt); rodStep(dt);
     if(phase < 2) hook.sway = 2.6 * Math.sin(T * 2.4) + 0.8 * Math.sin(T * 1.3 + 1);
     castStep(dt); hookStep(dt);
-    fishStep(dt); snagStep(dt);   // ([p2-v10] the shark on the hook)
+    fishStep(dt); snagStep(dt); zapStep(dt);   // ([p2-v10] the shark on the hook; [p9-jelly] the jellyfish's shock)
     if(hooked){ hooked.t += dt; hooked.f.ph += hooked.f.wag * 2.6 * (P.fish[hooked.f.kind].flapK || 1) * dt; }
     for(const fl of flying) fl.f.ph += fl.f.wag * 1.6 * (P.fish[fl.f.kind].flapK || 1) * dt;
     flyStep(dt); boardStep(dt);
-    catchStep(); guideStep(); handStep(); idleStep(); sharkStep(); feetStep(); beakStep();   // ([p2-v10] the guided start; the legs; the beak)
+    catchStep(); guideStep(); jellyGuideStep(); handStep(); idleStep(); sharkStep(); jellyStep(); feetStep(); beakStep();   // ([p2-v10] the guided start; the legs; the beak; [p9-jelly] page 27's)
     if(sea) sea(T);
     if(weeds) weeds(T);
     if(weedsBack) weedsBack(T);
@@ -14532,7 +14914,9 @@ function figFishingRun(wrap, slide){
   // QA only (?p2dbg): a read-only look at the round
   if(/[?&]p2dbg/.test(location.search)) window.__p2 = { get T(){ return T; }, get phase(){ return phase; }, get playing(){ return playing; },
     get fishTapped(){ return fishTapped; }, get stirring(){ return stirring(); }, get guide(){ return gd.step; }, get snag(){ return snag.on; },
-    swimmers, hook, counts, caught, get busy(){ return hook.busy; }, get hooked(){ return !!hooked; }, get nudge(){ return nudge.on; } };
+    swimmers, hook, counts, caught, get busy(){ return hook.busy; }, get hooked(){ return !!hooked; }, get nudge(){ return nudge.on; },
+    get zap(){ return zap.on; }, get zts(){ return zap.ts; }, get jelly(){ return jg.step; }, get poke(){ return jellyPoke; },   // ([p9-jelly])
+    get nextJelly(){ return nextJelly; }, get nextShark(){ return nextShark; } };
   drawRig();
   const pics = Array.from(wrap.querySelectorAll("img")).concat(Object.values(IMG));
   const decoded = Promise.all(pics.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(()=>{})));
