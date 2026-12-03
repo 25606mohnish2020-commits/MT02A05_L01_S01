@@ -13140,7 +13140,7 @@ document.addEventListener("visibilitychange", ()=>{
      2. [p9-fish] the user's four fish in place of the sea creatures, each where its creature was — the red fish for the crabs, the purple
         for the starfish, the brown for the jellyfish, the green for the seahorses — in the water and on the board; they swim as page
         20's fish do (the same levels, speeds and bobbing, their tails beating, their breath, behind the seaweeds; mirrored to face their
-        way; since v2 (12-03) each exactly page 20's fishes' length: build_fish.py); the round the creatures' numbers: 6 red, 4 purple, 2 brown, 4 green;
+        way; since v3 (12-03) a little bigger than page 20's fish, each as heavy as the others: build_fish.py); the round the creatures' numbers: 6 red, 4 purple, 2 brown, 4 green;
      3. [p9-jelly] the guided start, as page 20's shark's: as the line goes down the electric jellyfish (the user's sticker: its bell beats,
         its tentacles ripple and trail, a faint crackle of light runs round its head) drifts in from either side on a free level and
         hovers short of the line; "मछली पकड़ते हुए इस जेलीफ़िश से बचके रहिए।" (vo_p9_jelly, the user's recording); the hand at the line
@@ -13167,18 +13167,19 @@ const FIG_P9 = Object.assign({}, FIG_P2, { id: "P9", image_id: "scn_sea_creature
   quota: { red: 6, purple: 4, brown: 2, green: 4 },
   slots: ["red", "purple", "brown", "green"],
   icons: { red: "fig_p9_fish_red", purple: "fig_p9_fish_purple", brown: "fig_p9_fish_brown", green: "fig_p9_fish_green" },
-  // (v2, 12-03: the board's icons at page 20's .6 of the swimming fish, P.iconScale, every one)
+  // (v3, 12-03) the board's icons as heavy as page 20's (.6 of its fish: .526 of these, the bigger ones), the long brown one no longer than 52 px
+  iconScales: { red: 0.526, purple: 0.526, brown: 0.481, green: 0.526 },
   sprites: { red: "fig_p9_fish_red", purple: "fig_p9_fish_purple", brown: "fig_p9_fish_brown", green: "fig_p9_fish_green",
              shark: "fig_p2_shark", jelly: "fig_p9_jellyfish" },
   // the fish as page 20's (frame px at 1x): the sprite's box, its centre, the hook's point (the lip corner) and the breath's start (just
-  // in front of the face, at the mouth) from it, the visible size — (v2, 12-03) each exactly page 20's fishes' length, 80 px (red and
-  // green their height too; the purple and the brown, slimmer fish, a little less tall). The jellyfish: its sprite (3x), its own point in it (the bell's centre:
+  // in front of the face, at the mouth) from it, the visible size — (v3, 12-03) a little bigger than page 20's fish (the user: "still
+  // looking small"), each as heavy as the others: its area 1.3x page 20's fishes' (the slim purple and brown ones longer). The jellyfish: its sprite (3x), its own point in it (the bell's centre:
   // its level, where the hook goes), the rim's row (the bell above, the tentacles below), the bell's half width, its front (to the hook),
   // the box the taps and the hook find it in (about its point), its bell's beats (per s)
-  fish: { red:    { w: 81, h: 64, cx: 40.5, cy: 32, nx: 33.39, ny: 5.12, mouth: [42.41, 7.89], vw: 80, vh: 62 },
-          purple: { w: 81, h: 53, cx: 40.5, cy: 26.5, nx: 35, ny: 5.94, mouth: [42.31, 8.07], vw: 80, vh: 52 },
-          brown:  { w: 81, h: 47, cx: 40.5, cy: 23.5, nx: 34.07, ny: 3.65, mouth: [42.37, 5.9], vw: 80, vh: 46 },
-          green:  { w: 81, h: 63, cx: 40.5, cy: 31.5, nx: 36.5, ny: 5.64, mouth: [41.21, 7.67], vw: 80, vh: 61.5 },
+  fish: { red:    { w: 90, h: 71, cx: 45, cy: 35.5, nx: 37.07, ny: 5.68, mouth: [46.74, 8.76], vw: 89, vh: 69 },
+          purple: { w: 99, h: 64, cx: 49.5, cy: 32, nx: 42.46, ny: 7.21, mouth: [50.69, 9.79], vw: 97, vh: 63 },
+          brown:  { w: 109, h: 63, cx: 54.5, cy: 31.5, nx: 45.83, ny: 4.92, mouth: [55.95, 7.93], vw: 108, vh: 61 },
+          green:  { w: 92, h: 71, cx: 46, cy: 35.5, nx: 41.21, ny: 6.37, mouth: [46.15, 8.66], vw: 90, vh: 69 },
           shark: FIG_P2.fish.shark,
           jelly:  { w: 89, h: 92.333, cx: 45.815, cy: 27.625, rim: 48.025, half: 34.4, nx: 0, ny: 0, fx: 30, vw: 89, vh: 92,
                     box: [-37, -27, 37, 62], wag: [0.92, 1.08], noBreath: true } },
