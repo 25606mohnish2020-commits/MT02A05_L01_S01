@@ -2464,9 +2464,11 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .t3-tbl .dash.guide.next{animation:t3nDashBlink 2.4s ease-in-out infinite;}
 /* a row switched off (the rows not being filled): faded and greyed, as one; the cupboard's other toys with it */
 .fig-t12.t3n .t3-tbl .row.dim, .fig-t12.t3n .t3-cb .grp.dim{opacity:.32;filter:grayscale(.9);}
-/* the key bar: it rises in from below as the table glides in (the same 1.5 s, the same curve; with the text pop) */
+/* the key bar: it rises in from below (the table's glide: the same 1.5 s, the same curve; with the text pop) — [t11-key] (2026-12-03,
+   the user's) page 3: only for its own line ("एक स्माइली का मतलब है एक खिलौना।"), no longer with the table; pages 4–5 opened on their
+   own: with the table, as before (.s3-kin) */
 .fig-t12.t3n .t3-key{left:0;top:0;width:1280px;height:720px;pointer-events:none;opacity:0;}
-.fig-t12.t3n.s3-tbl .t3-key{animation:t3nKeyUp 1.5s cubic-bezier(.22,.61,.36,1) both;}
+.fig-t12.t3n.s3-kin .t3-key{animation:t3nKeyUp 1.5s cubic-bezier(.22,.61,.36,1) both;}
 @keyframes t3nKeyUp{0%{opacity:0;transform:translateY(150px);}60%{opacity:1;}100%{opacity:1;transform:none;}}   /* = figAqTblIn, upward */
 .t3-key > *{position:absolute;}
 .t3-key .k-pop{left:0;top:0;width:1280px;height:720px;transform-origin:844px 640px;}   /* the key as one (its pop and hold) */
@@ -4151,7 +4153,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "data": {
         "image_id": "scn_toys_full",
         "emoji": "📊",
-        "title_hi": "सबसे ज़्यादा कौन-से खिलौने हैं?",
+        "title_hi": "कौन-से खिलौने सबसे ज़्यादा हैं ?",
         "alt_hi": "चित्रलेख: कारों की पंक्ति में आठ चेहरे, गेंदों की पंक्ति में छह और टेडी की पंक्ति में चार। सबसे ज़्यादा कौन-से खिलौने हैं?"
       }
     },
@@ -4171,7 +4173,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "data": {
         "image_id": "scn_toys_pair",
         "emoji": "📊",
-        "title_hi": "सबसे कम कौन-से खिलौने हैं?",
+        "title_hi": "कौन-से खिलौने सबसे कम हैं ?",
         "alt_hi": "चित्रलेख: कारों की पंक्ति में आठ चेहरे, गेंदों की पंक्ति में छह और टेडी की पंक्ति में चार। सबसे कम कौन-से खिलौने हैं?"
       }
     },
@@ -4191,7 +4193,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "data": {
         "image_id": "scn_toys_full",
         "emoji": "📊",
-        "title_hi": "चित्रलेख में कारें, गेंदों से अधिक हैं, कम हैं या बराबर हैं?",
+        "title_hi": "गाड़ियाँ गेंदों से कम हैं , ज़्यादा हैं या बराबर हैं ?",
         "alt_hi": "चित्रलेख: कारों की पंक्ति में आठ चेहरे, गेंदों की पंक्ति में छह और टेडी की पंक्ति में चार। कारें, गेंदों से अधिक हैं, कम हैं या बराबर हैं?"
       }
     },
@@ -10418,6 +10420,14 @@ const FIG_SH_DEMO_TO_TICK_MS = 600;   // the 8th press → the hand moves to the
 const FIG_SH_DEMO_GLIDE_MS   = 550;   // … over this long (.fig-q-hand.glide)
 const FIG_SH_DEMO_TAP_S      = 1.3;   // its tap on the ✓: one of its own beats
 const FIG_SH_DEMO_OUT_MS     = 250;   // that tap over → the buttons, the ✓ and the hand go
+// [t11-key] (2026-12-03, the user's) the hand's tap on the ✓ sounds: the user's "correct" sound (koiroylers-correct-356013: its 46 ms
+// of silence and its faint noise tail cut, so it starts on the press), at the level of the page's own correct sound
+const FIG_SH_DEMO_OK = "sfx_t11_demo_tick", FIG_SH_DEMO_OK_VOL = 0.25;
+/* [t11-key] (2026-12-03, the user's) page 3: the key "😊 = 1 खिलौना" is not on the screen from the start any more — the smiley line
+   over and a moment, it rises in from below (t3nKeyUp, as it did with the table) with the text pop; nearly settled, its own line
+   starts with its pop and hold, "1 खिलौना" orange on "एक खिलौना" (as before); its smiley's blinks / winks from its rise */
+const FIG_SH_KEY_GAP_MS  = 300;    // "हम हर खिलौने के लिए एक स्माइली बनाएँगे।" over → the key rises
+const FIG_SH_KEY_LINE_MS = 1250;   // its rise (1.5 s) under 2 px from its place → its line (whose first sound, 0.29 s in, comes as the rise ends)
 /* [t4-5g3] (2026-12-02, the user's point for pages 4–5): the third wrong check's line shown as it is said — "गेंदों की संख्या छह
    है।": from "गेंदों" the six balls light up (pop and hold) one after another, left to right, each with its number circle over it
    (the count), the sixth on "छह" (the table's ball pops once with the first); on "छह" the row's smileys (up to six) pop a little
@@ -10527,7 +10537,7 @@ window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_SH_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
   FIG_SH_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
   try{ figCbPlayer("sfx_t12n_btn_in", FIG_SH_BTN_VOL); figCbPlayer("sfx_t12n_plus", FIG_SH_PLUS_VOL); figCbPlayer("sfx_t12n_minus", FIG_SH_MINUS_VOL);
-       figCbPlayer("sfx_t12n_tick_in", FIG_SH_TICK_VOL); }catch(e){}
+       figCbPlayer("sfx_t12n_tick_in", FIG_SH_TICK_VOL); figCbPlayer(FIG_SH_DEMO_OK, FIG_SH_DEMO_OK_VOL); }catch(e){}   // ([t11-key] the demo ✓'s sound, loaded ahead)
 }, 1200));
 function figShelfRun(wrap, slide0){
   state.ownsAudio = true;
@@ -10602,7 +10612,8 @@ function figShelfRun(wrap, slide0){
     hand.style.left = (x - 34.2 / fs).toFixed(2) + "px"; hand.style.top = (y - 15.8 / fs).toFixed(2) + "px";
     hand.classList.add("show");
   };
-  const handOff = ()=>{ if(hand) hand.classList.remove("show", "drive", "tap", "glide"); };   // ([t3-5c] its driven taps and glide too)
+  let handAt = null, nudgeOn = null;   // [t4-5hand] the button pages 4–5's hand is on; the button the stillness nudge points at
+  const handOff = ()=>{ handAt = null; if(hand) hand.classList.remove("show", "drive", "tap", "glide"); };   // ([t3-5c] its driven taps and glide too)
 
   /* ---- page 3: the cars (page 3's own beats) ---- */
   const lightCar = c =>{ if(!c) return; c.classList.remove("unhit", "pulse"); restart(c, "hit"); };
@@ -10625,9 +10636,15 @@ function figShelfRun(wrap, slide0){
   const carPart = ()=>{
     if(!live()) return;
     setBusy(true);
-    say("narration", [{ at: FIG_TS_AT.smiley, fn: peek }], ()=> slideLater(meaning, FIG_TS_BEAT_MS));
+    say("narration", [{ at: FIG_TS_AT.smiley, fn: peek }], ()=> slideLater(keyIn, FIG_SH_KEY_GAP_MS));   // [t11-key] (was: its line, the key already in)
   };
-  // 3. (the key already in) "एक स्माइली का मतलब है एक खिलौना।": the key pops and holds, "1 खिलौना" orange on "एक खिलौना"; the line
+  // [t11-key] 3a. the key rises in from below with the text pop (its smiley tappable, its blinks / winks from now); nearly settled, its line
+  const keyIn = ()=>{
+    if(!live()) return;
+    wrap.classList.add("s3-kin", "s3-key"); figTextPop(); faceClock();
+    slideLater(meaning, FIG_SH_KEY_LINE_MS);
+  };
+  // 3. (the key just risen) "एक स्माइली का मतलब है एक खिलौना।": the key pops and holds, "1 खिलौना" orange on "एक खिलौना"; the line
   // over and a beat: it lets go, "1 खिलौना" navy again
   const meaning = ()=>{
     if(!live()) return;
@@ -10699,7 +10716,8 @@ function figShelfRun(wrap, slide0){
     slideLater(()=>{
       if(!live()) return;
       handTap(FIG_SH_DEMO_TAP_S, 0);
-      slideLater(()=>{ if(live()) figShFx(bTick, "press"); }, FIG_SH_DEMO_PRESS * FIG_SH_DEMO_TAP_S * 1000);
+      slideLater(()=>{ if(!live()) return; figShFx(bTick, "press"); figCbPlay(FIG_SH_DEMO_OK, FIG_SH_DEMO_OK_VOL); },   // [t11-key] its sound on the press
+        FIG_SH_DEMO_PRESS * FIG_SH_DEMO_TAP_S * 1000);
       slideLater(done, FIG_SH_DEMO_TAP_S * 1000 + FIG_SH_DEMO_OUT_MS);
     }, FIG_SH_DEMO_GLIDE_MS);
   };
@@ -10781,6 +10799,21 @@ function figShelfRun(wrap, slide0){
       else { p = (!!P.guide || level >= 2) && count < P.n; m = level >= 2 && count > P.n; }
     }
     bPlus.classList.toggle("gp", p); bMinus.classList.toggle("gp", m); bTick.classList.toggle("gp", t);
+    placeHand();   // [t4-5hand]
+  };
+  /* [t4-5hand] (2026-12-03, the user's) pages 4–5: the reference's tapping hand comes with the help's pulses — after the 2nd wrong check
+     on the + or the − that pulses, in the 3rd's turn on its one button and then on the ✓ (not with the balls' own + pulse before any
+     help) — and with the 12 s stillness nudge on the button it pulses (the balls with no smiley yet: on the +, as before); from one
+     button to the next it glides (page 3's glide). One hand: the help's button keeps it */
+  const helpBtn = ()=> P && level >= 2 && qOpen && !qLock && !solved ? [bPlus, bMinus, bTick].find(b => b && b.classList.contains("gp")) || null : null;
+  const placeHand = ()=>{
+    if(!hand || !live()) return;
+    const b = helpBtn() || nudgeOn;
+    if(b === handAt && (!b || hand.classList.contains("show"))) return;
+    if(!b){ handOff(); return; }
+    hand.classList.remove("drive", "tap");
+    hand.classList.toggle("glide", !!handAt && hand.classList.contains("show"));
+    handOn(b); handAt = b;
   };
   // [t2-5fb] (2026-12-02) the row at its answer (6 / 4 smileys): those toys and smileys softly lit; off as soon as the count changes
   // (and when the row is done)
@@ -11010,16 +11043,16 @@ function figShelfRun(wrap, slide0){
   // way now (no 🔊 chip). [t3-5c] (2026-12-02) with it, instead of all the buttons pulsing: the balls — no smiley yet → the hand taps
   // the +, else only the ✓ pulses; the teddies — the + pulses while it is on the screen (even past the answer), once it has gone the
   // ✓; the 3rd wrong check's turn — its own button pulses already. The nudge stays until the child touches the screen again
-  let nudgeHand = false;
   const clearNudge = ()=>{
     [bMinus, bPlus, bTick].forEach(b =>{ if(b) b.classList.remove("np"); });
-    if(nudgeHand){ nudgeHand = false; handOff(); }
+    if(nudgeOn){ nudgeOn = null; placeHand(); }   // [t4-5hand] its hand goes (back to the help's button, if one pulses)
   };
   const nudge = ()=>{
     clearNudge();
     if(!P || solved || mode3 || !live()) return;
-    if(P.guide){ if(count === 0){ handOn(bPlus); nudgeHand = true; } else bTick.classList.add("np"); }
-    else (bPlus.classList.contains("in") ? bPlus : bTick).classList.add("np");
+    if(P.guide && count === 0) nudgeOn = bPlus;   // (the + pulsing already: the hand alone, as before)
+    else { nudgeOn = P.guide ? bTick : bPlus.classList.contains("in") ? bPlus : bTick; nudgeOn.classList.add("np"); }
+    placeHand();   // [t4-5hand] the hand on it as it pulses
   };
   const idleSay = ()=>{
     if(!live()) return;
@@ -11037,7 +11070,7 @@ function figShelfRun(wrap, slide0){
     if(glide){
       // [t2-t3] no landing, no thump: the cupboard glides left to its place as the table glides in and the key rises, together;
       // then page 3's own part, the same beat after the table as before
-      wrap.classList.add("s3-slide", "s3-tbl", "s3-key"); figTextPop(); faceClock();
+      wrap.classList.add("s3-slide", "s3-tbl"); figTextPop();   // [t11-key] (the key later, for its own line)
       slideLater(()=>{ if(shU && shU.parentNode) shU.parentNode.removeChild(shU); }, FIG_AQ_TBL_MS + 100);   // handed over: put away
       slideLater(()=>{ if(live()) carPart(); }, FIG_AQ_TBL_MS + FIG_TS_SAY_MS);
       return;
@@ -11050,7 +11083,8 @@ function figShelfRun(wrap, slide0){
       const wait = st != null ? st + FIG_CB_THUD_AT_MS - document.timeline.currentTime : FIG_CB_THUD_AT_MS;
       slideLater(()=> figCbPlay("sfx_cb_land", FIG_CB_THUD_VOL), Math.max(0, wait)); };
     requestAnimationFrame(()=> requestAnimationFrame(thud));
-    slideLater(()=>{ if(!live()) return; wrap.classList.add("s3-tbl", "s3-key"); figTextPop(); faceClock(); }, FIG_TS_TBL_AT_MS);
+    slideLater(()=>{ if(!live()) return; wrap.classList.add("s3-tbl"); figTextPop();
+      if(part > 0){ wrap.classList.add("s3-kin", "s3-key"); faceClock(); } }, FIG_TS_TBL_AT_MS);   // [t11-key] page 3: the key later, for its own line
     slideLater(()=>{ if(!live()) return; if(part === 0) carPart(); else startPart(); },
       FIG_TS_TBL_AT_MS + FIG_AQ_TBL_MS + (part === 0 ? FIG_TS_SAY_MS : FIG_SH_PART_MS));
   };
@@ -11105,7 +11139,8 @@ FIG_PC_PAGES.G1 = { image_id: "scn_toys_full", right: "more", row: 0, ready: fal
   at: { rows: 0.29, pairs: 1.88,        // vo_g1_hint (5.44 s): "दोनों (पंक्तियों)" — both rows lit; "मिलाकर" — the pairs, one at a time
         extra: 1.49, hand: 5.45,         // vo_g1_show (6.96 s): "चेहरे ज़्यादा" — the two extra faces; the 2nd "अधिक" (अधिक पर टैप) — the hand
         unlight: 4.26,                   // vo_g1_correct (6.60 s): the 2nd "कारें" (after "… छह गेंदें हैं।")
-        askCar: 1.56 },                  // [g1-pop] vo_g1_ask (6.08 s): "कारें" (its क, after the pause behind "में") — the car and its row pop
+        askCar: 1.56,                    // [g1-pop] vo_g1_ask (6.08 s): "कारें" (its क, after the pause behind "में") — the car row lights
+        askBall: 2.48 },                 // [g1-rows] vo_g1_ask: "गेंदों" (its ग burst, after the pause behind "कारें,") — the ball row lights
   idleMs: FIG_SH_IDLE_MS };   // [g1-pop] (2026-12-02) 12 s of complete stillness → the question again (pages 6–7: 7 s, IDLE_ASK_MS)
 // [g1-pop] (2026-12-02, the user's) page 8: each time its question is said (first, again after 12 s of stillness, from the chip), on
 // "कारें" the table's car and the eight faces in front of it give one pop together — laid over whatever they show (a held
@@ -11258,13 +11293,31 @@ function figPictoRun(wrap, slide){
   const chip = wrap.querySelector(".t12-chip");
   const kSmw = wrap.querySelector(".t12-key .k-smw");
   const restart = (el, c)=>{ if(!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
-  // [g1-pop] page 8: the question's "कारें" → the table's car and its row's faces pop once, together, lit (added to what they show)
-  const icCar = tbl.querySelector(".ic-car");
-  const carPop = ()=>{ if(!live()) return;
-    [icCar].concat(rows[0]).forEach(e =>{ if(!e || !e.animate) return;
-      e.animate(FIG_G1_POP, { duration: FIG_G1_POP_MS, composite: "add" });
-      e.animate(figG1Glow(e), { duration: FIG_G1_POP_MS, composite: "add" }); }); };
-  const lineMarks = key => key === "ask" && P.at.askCar != null ? [{ at: P.at.askCar, fn: carPop }] : [];   // (fresh marks each time)
+  // [g1-rows] (2026-12-03, the user's; in place of [g1-pop]'s one pop of the car row) page 8: each time its question is said (first,
+  // again after 12 s of complete stillness, from the chip), on "कारें" the whole car row lights up — its light, the table's car and its
+  // eight faces pop and hold — then on "गेंदों" the whole ball row the same (its light, the ball, its six faces); both held to the line's
+  // end, then they let go together (whatever another help holds stays as it is) — as pages 16–17's question rows ([g9-qrow])
+  const icCar = tbl.querySelector(".ic-car"), icBall = tbl.querySelector(".ic-ball");
+  const held = e => e.classList.contains("ph") && !e.classList.contains("rel");
+  let qLit = [];
+  const qLight = (b, els)=>{
+    if(!live() || solved || !voSounding()) return;   // (a word the clip never reached: no light at its end)
+    if(b && !b.classList.contains("on")){ b.classList.add("on"); qLit.push(b); }
+    els.forEach(e =>{ if(!e || held(e)) return; e.classList.remove("rel", "rp", "fade", "pp"); restart(e, "ph"); qLit.push(e); });
+  };
+  const qUnlight = ()=>{
+    const els = qLit; qLit = [];
+    els.forEach(e =>{
+      if(e.classList.contains("band")){ e.classList.remove("on"); return; }   // its fade (.35 s)
+      if(e.classList.contains("rel")) return;
+      e.classList.add("rel");                                                  // its pop and hold backwards (.4 s)
+      slideLater(()=>{ if(e.classList.contains("rel")) e.classList.remove("ph", "rel"); }, 450);
+    });
+  };
+  const qRowsOn = key => key === "ask" && P.at.askCar != null;
+  const lineMarks = key => qRowsOn(key) ? [{ at: P.at.askCar, fn: ()=> qLight(band, [icCar].concat(rows[0])) },
+                                           { at: P.at.askBall, fn: ()=> qLight(bandB, [icBall].concat(rows[1])) }] : [];   // (fresh marks each time)
+  const sayLine = (key, then)=> say(key, lineMarks(key), qRowsOn(key) ? ()=>{ qUnlight(); if(then) then(); } : then);   // [g1-rows] the lights let go at its end
   let busy = true, qOpen = false, qLock = false, solved = false, wrongs = 0, level = 0;
   const setBusy = v =>{ busy = v; if(chip) chip.classList.toggle("busy", v || solved); };
   // the title bar's bird (pages 4–5's): each reaction clip from its first frame, swapped in once loaded; the talking head is still
@@ -11321,13 +11374,13 @@ function figPictoRun(wrap, slide){
     if(busy || solved || !qOpen || qLock || isPlaying || !live()) return;
     state.audioReplays++;
     SwiftPAL.emit("audio_replay", { slide_id: slide.id, phase: slide.phase, count: state.audioReplays, src: "t14_chip", ignored_while_playing: false });
-    say(LINE[level], lineMarks(LINE[level]), null);   // [g1-pop]
+    sayLine(LINE[level], null);   // [g1-pop] / [g1-rows]
   });
-  state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) say(LINE[level], lineMarks(LINE[level]), null); };
+  state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) sayLine(LINE[level], null); };
   // 1. "चित्रलेख तैयार है! …", then the question; then the cards pop in
   const ask = ()=>{ if(!live()) return;
     if(qWait && !wrap.classList.contains("tq-on")){ wrap.classList.add("tq-on"); figTextPop(); }   // [t14-q] its text rises in with page 1's text pop as it is said ([pc-soft] pages 7–8 too)
-    say("ask", lineMarks("ask"), ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };   // [g1-pop]
+    sayLine("ask", ()=> slideLater(()=> showOpt(0), FIG_TB_OPT_IN_MS)); };   // [g1-pop] / [g1-rows]
   // page 6: once its bird has gone, the card's screen turns into the title bar's (style [fig-t14n] B: the card and the key go, the
   // title bar comes, the table and its title glide to their places)
   const turn = ()=>{ if(live()) wrap.classList.add("t14-b"); };
@@ -11410,7 +11463,7 @@ function figPictoRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
-  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", lineMarks("ask"), null), P.idleMs);   // [idle-ask] 7 s still → the question again ([g1-pop] page 8: 12 s)
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> sayLine("ask", null), P.idleMs);   // [idle-ask] 7 s still → the question again ([g1-pop] page 8: 12 s)
   // 3. a wrong tap: page 4's (its sound, one wiggle, no tap while its sound plays); then the next help
   const wrongSelect = o =>{
     const tok = o._wgTok = (o._wgTok || 0) + 1;
