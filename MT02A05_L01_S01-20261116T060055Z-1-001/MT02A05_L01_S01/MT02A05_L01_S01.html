@@ -3713,7 +3713,18 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 .fig-p3.fig-p3n .p3-hl.h3{top:434.5px;height:84.4px;border-radius:3px 3px 25px 25px;}
 .fig-p3.fig-p3n .p3-cn{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:15px;line-height:19px;}
 .fig-p3.fig-p3n .p3-sum{left:895.5px;top:48.5px;}   /* on the top board, centred between the question's end (869.5) and the board's inside (1017.5) */
-.fig-p3.fig-p3n .p3-chip{left:1072.43px;top:468.78px;width:60.14px;height:58.2px;}   /* its circle on the frame's 43x44 at 1081,472 (the ring outside it) */
+/* [bird-left] (2026-12-03, Figma 1358:1170) pages 21–26 and 28–32: the standing bird and the speaker chip on the table's left, as the frame
+   has them — the bird (234x234) at 147,307 and its shadow at 206,512, both over the board (the rod's end crosses its edge), drawn into
+   fig_p3n_bg (rebuilt from the same layers); the chip on the frame's 43x44 at 317,493. Before: 1347:1095's bird at 913,296 under the
+   board, its shadow at 977,503, the chip at 1081,472 (left 1072.43px, top 468.78px). The bird's hand, reel and rod end (the part next to
+   the table, 316–378 x 384–446) are also a layer over the table's lights — the picture itself in a window there, masked to the bird
+   (fig_p3n_birdfront's alpha), shown while page 30's whole-table light is on — so that it does not colour the bird: the bird is in front
+   of the board. That light is the only one that reaches the bird (its glow spreads 50 px); the rows' lights touch the rod's end only
+   faintly as a row comes on, and at rest the page is the picture itself (the browser scales the window a hair differently from it) */
+.fig-p3.fig-p3n .p3-chip{left:308.43px;top:489.78px;width:60.14px;height:58.2px;}   /* its circle on the frame's 43x44 at 317,493 (the ring outside it) */
+.fig-p3 .p3-front{overflow:hidden;pointer-events:none;visibility:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;}
+.fig-p3 .p3-scene:has(.p3-tbl.on) .p3-front{visibility:visible;}
+.fig-p3 .p3-front img{position:absolute;width:1280px;height:720px;}
 /* [fig-p5n] pages 22–26 on page 21's board (Figma 1358:1217 / 1261 / 1305 / 1349 / 1430, 2026-11-29): each page's question on the top
    board (pages 22/23 in page 21's box; 24/25 in 1358:1325's 584 px box; 26's long one in 1358:1450's 1005 px box at Bold 31px); pages
    24/25's four cards (image 372 in 431.5x143.8 boxes) with a fish (page 20's sprite, its 0 2px 2px shadow) and its colour (Bold 42px),
@@ -3725,8 +3736,25 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
    929 px); the names each at its own size (inline); pages 28/32's four cards in pages 24/25's places, 29–31's three */
 .fig-p3.fig-sea.fig-p3n.fig-sean .p3-fish{filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));}
 .fig-p3.fig-p3n.fig-p10 .p3-title,.fig-p3.fig-p3n.fig-p11 .p3-title,.fig-p3.fig-p3n.fig-p14 .p3-title{left:348px;top:48px;width:584px;}
-.fig-p3.fig-p3n.fig-p12 .p3-title{left:245px;top:53px;width:790px;font-size:38px;}
+.fig-p3.fig-p3n.fig-p12 .p3-title{left:245px;top:57px;width:790px;font-size:33px;}   /* [p10-fish] its longer question at 33px: as wide as the old one at 38 */
 .fig-p3.fig-p3n.fig-p13 .p3-title{left:176px;top:59px;width:929px;font-size:30px;}
+/* [p10-fish] pages 28–32 with page 27's fish (2026-12-03). [p12-table] page 30's hint: the whole table's light (the panel the rows' lights
+   fill: 381.8–890.5 x 174.8–518.9, its round corners) glowing twice as "तालिका" is said, then softer under the rows' lights; a lit row's
+   fish glow (a warm halo round each) */
+.fig-p3.fig-sean .p3-fish{transition:filter .4s ease;}
+.fig-p3.fig-sea.fig-p3n.fig-sean .p3-fish.glow{filter:drop-shadow(0 1px 1px rgba(0,0,0,.3)) drop-shadow(0 0 6px rgba(255,150,0,1));}
+.fig-p3 .p3-tbl{left:381.8px;top:174.8px;width:508.7px;height:344.1px;box-sizing:border-box;border-radius:25px;overflow:hidden;opacity:0;
+  pointer-events:none;background:rgba(255,226,110,.36);box-shadow:inset 0 0 0 5px rgba(255,150,0,.95),0 0 22px 4px rgba(255,170,0,.75);
+  transition:opacity .3s ease;}
+.fig-p3 .p3-tbl::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;opacity:0;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 100%);}
+.fig-p3 .p3-tbl.on{opacity:1;animation:p12TblGlow 1.4s ease-in-out both;}
+.fig-p3 .p3-tbl.on::after{animation:p12TblSweep 1.1s ease-in-out .1s both;}   /* the sheen across the table, once */
+.fig-p3 .p3-tbl.on.dim{opacity:.5;transition:opacity .45s ease;}
+.fig-p3 .p3-tbl.on.out{opacity:0;transition:opacity .45s ease;}
+@keyframes p12TblGlow{0%,50%,100%{box-shadow:inset 0 0 0 5px rgba(255,150,0,.95),0 0 22px 4px rgba(255,170,0,.75);background:rgba(255,226,110,.36);}
+  25%,75%{box-shadow:inset 0 0 0 7px rgba(255,128,0,1),0 0 40px 10px rgba(255,160,0,.95);background:rgba(255,214,70,.56);}}
+@keyframes p12TblSweep{0%{opacity:1;transform:translateX(0);}100%{opacity:1;transform:translateX(350%);}}
 /* [fig-qflow] pages 21–26 and 28–32 (2026-11-30): a question no longer changes at once. When it is over the cards leave together (each
    its pop played backwards, figOptPop in reverse, all at once — as page 1's options leave), then the question on the top board (its rise
    played backwards); the next page's question rises in on the top board as page 1's does (figQTextIn's motion: up 20px from .94, a touch over,
@@ -4563,18 +4591,18 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "phase": "practice",
       "eis": "iconic",
       "type": "STORY_SCENE",
-      "prompt_hi": "कौन-से समुद्री जीव सबसे ज़्यादा हैं?",
+      "prompt_hi": "कौन-सी मछली सबसे ज़्यादा है?",
       "audio": {
-        "intro": "vo_p10_intro",
-        "ask": "vo_p10_ask",
-        "hint": "vo_p10_hint",
-        "praise": "vo_p10_correct"
+        "intro": "vo_p10_fish_intro",
+        "ask": "vo_p10_fish_ask",
+        "hint": "vo_p10_fish_hint",
+        "praise": "vo_p10_fish_correct"
       },
       "data": {
         "image_id": "scn_sea_total",
-        "emoji": "🦀",
-        "title_hi": "कौन-से समुद्री जीव सबसे ज़्यादा हैं?",
-        "alt_hi": "समुद्र तट पर रस्सियों से लटके लकड़ी के बोर्ड पर पकड़े गए समुद्री जीवों का चित्रलेख है: केकड़े छह, समुद्री घोड़े चार, स्टारफिश चार और जेलीफ़िश दो। बोर्ड के पास मछली पकड़ने की छड़ी लिए चिड़िया खड़ी है। नीचे समुद्री घोड़े, केकड़े, स्टारफिश और जेलीफ़िश के चित्र विकल्प हैं।",
+        "emoji": "🐟",
+        "title_hi": "कौन-सी मछली सबसे ज़्यादा है?",
+        "alt_hi": "समुद्र तट पर रस्सियों से लटके लकड़ी के बोर्ड पर पकड़ी गई मछलियों का चित्रलेख है: लाल छह, हरी चार, बैंगनी चार और भूरी दो। बोर्ड के पास मछली पकड़ने की छड़ी लिए चिड़िया खड़ी है। नीचे लाल, हरी, बैंगनी और भूरी मछलियों के चित्र विकल्प हैं।",
         "signal_name": "data_read_first_try"
       },
       "signals": {
@@ -4588,17 +4616,17 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "phase": "practice",
       "eis": "iconic",
       "type": "STORY_SCENE",
-      "prompt_hi": "कितनी जेलीफ़िश हैं?",
+      "prompt_hi": "कितनी भूरी मछलियाँ हैं?",
       "audio": {
-        "ask": "vo_p11_ask",
-        "hint": "vo_p11_hint",
-        "praise": "vo_p11_correct"
+        "ask": "vo_p11_fish_ask",
+        "hint": "vo_p11_fish_hint",
+        "praise": "vo_p11_fish_correct"
       },
       "data": {
         "image_id": "scn_sea_total",
-        "emoji": "🪼",
-        "title_hi": "कितनी जेलीफ़िश हैं?",
-        "alt_hi": "समुद्र तट पर रस्सियों से लटके लकड़ी के बोर्ड पर पकड़े गए समुद्री जीवों का चित्रलेख है: केकड़े छह, समुद्री घोड़े चार, स्टारफिश चार और जेलीफ़िश दो। बोर्ड के पास मछली पकड़ने की छड़ी लिए चिड़िया खड़ी है। नीचे 3, 2 और 4 के विकल्प हैं।",
+        "emoji": "🐟",
+        "title_hi": "कितनी भूरी मछलियाँ हैं?",
+        "alt_hi": "समुद्र तट पर रस्सियों से लटके लकड़ी के बोर्ड पर पकड़ी गई मछलियों का चित्रलेख है: लाल छह, हरी चार, बैंगनी चार और भूरी दो। बोर्ड के पास मछली पकड़ने की छड़ी लिए चिड़िया खड़ी है। नीचे 3, 2 और 4 के विकल्प हैं।",
         "signal_name": "data_read_first_try"
       },
       "signals": {
@@ -4612,17 +4640,17 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "phase": "practice",
       "eis": "iconic",
       "type": "STORY_SCENE",
-      "prompt_hi": "केकड़े, समुद्री घोड़ों से कम हैं, अधिक हैं या बराबर हैं?",
+      "prompt_hi": "किसकी संख्या ज़्यादा है? लाल मछलियाँ या हरी मछलियाँ?",
       "audio": {
-        "ask": "vo_p12_ask",
-        "hint": "vo_p12_hint",
-        "praise": "vo_p12_correct"
+        "ask": "vo_p12_fish_ask",
+        "hint": "vo_p12_fish_hint",
+        "praise": "vo_p12_fish_correct"
       },
       "data": {
         "image_id": "scn_sea_total",
-        "emoji": "🦀",
-        "title_hi": "केकड़े, समुद्री घोड़ों से कम हैं, अधिक हैं या बराबर हैं?",
-        "alt_hi": "समुद्र तट पर रस्सियों से लटके लकड़ी के बोर्ड पर पकड़े गए समुद्री जीवों का चित्रलेख है: केकड़े छह, समुद्री घोड़े चार, स्टारफिश चार और जेलीफ़िश दो। बोर्ड के पास मछली पकड़ने की छड़ी लिए चिड़िया खड़ी है। नीचे कम, अधिक और बराबर के विकल्प हैं।",
+        "emoji": "🐟",
+        "title_hi": "किसकी संख्या ज़्यादा है? लाल मछलियाँ या हरी मछलियाँ?",
+        "alt_hi": "समुद्र तट पर रस्सियों से लटके लकड़ी के बोर्ड पर पकड़ी गई मछलियों का चित्रलेख है: लाल छह, हरी चार, बैंगनी चार और भूरी दो। बोर्ड के पास मछली पकड़ने की छड़ी लिए चिड़िया खड़ी है। नीचे लाल और हरी मछलियों के चित्र विकल्प हैं।",
         "signal_name": "data_read_first_try"
       },
       "signals": {
@@ -4636,17 +4664,17 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "phase": "practice",
       "eis": "iconic",
       "type": "STORY_SCENE",
-      "prompt_hi": "समुद्री घोड़ों और स्टारफिश की संख्या कम है, अधिक है या बराबर है?",
+      "prompt_hi": "हरी मछलियाँ बैंगनी मछलियों से कम हैं, ज़्यादा हैं या बराबर हैं?",
       "audio": {
-        "ask": "vo_p13_ask",
-        "hint": "vo_p13_hint",
+        "ask": "vo_p13_fish_ask",
+        "hint": "vo_p13_fish_hint",
         "praise": "vo_p13_correct"
       },
       "data": {
         "image_id": "scn_sea_total",
-        "emoji": "🐴",
-        "title_hi": "समुद्री घोड़ों और स्टारफिश की संख्या कम है, अधिक है या बराबर है?",
-        "alt_hi": "समुद्र तट पर रस्सियों से लटके लकड़ी के बोर्ड पर पकड़े गए समुद्री जीवों का चित्रलेख है: केकड़े छह, समुद्री घोड़े चार, स्टारफिश चार और जेलीफ़िश दो। बोर्ड के पास मछली पकड़ने की छड़ी लिए चिड़िया खड़ी है। नीचे कम, अधिक और बराबर के विकल्प हैं।",
+        "emoji": "🐟",
+        "title_hi": "हरी मछलियाँ बैंगनी मछलियों से कम हैं, ज़्यादा हैं या बराबर हैं?",
+        "alt_hi": "समुद्र तट पर रस्सियों से लटके लकड़ी के बोर्ड पर पकड़ी गई मछलियों का चित्रलेख है: लाल छह, हरी चार, बैंगनी चार और भूरी दो। बोर्ड के पास मछली पकड़ने की छड़ी लिए चिड़िया खड़ी है। नीचे कम, अधिक और बराबर के विकल्प हैं।",
         "signal_name": "data_read_first_try"
       },
       "signals": {
@@ -4660,18 +4688,18 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "phase": "practice",
       "eis": "iconic",
       "type": "STORY_SCENE",
-      "prompt_hi": "कौन-से समुद्री जीव सबसे कम हैं?",
+      "prompt_hi": "कौन-सी मछलियाँ सबसे कम हैं?",
       "audio": {
-        "ask": "vo_p14_ask",
-        "hint": "vo_p14_hint",
-        "praise": "vo_p14_correct",
+        "ask": "vo_p14_fish_ask",
+        "hint": "vo_p14_fish_hint",
+        "praise": "vo_p14_fish_correct",
         "done": "vo_game_done"
       },
       "data": {
         "image_id": "scn_sea_total",
-        "emoji": "🪼",
-        "title_hi": "कौन-से समुद्री जीव सबसे कम हैं?",
-        "alt_hi": "समुद्र तट पर रस्सियों से लटके लकड़ी के बोर्ड पर पकड़े गए समुद्री जीवों का चित्रलेख है: केकड़े छह, समुद्री घोड़े चार, स्टारफिश चार और जेलीफ़िश दो। बोर्ड के पास मछली पकड़ने की छड़ी लिए चिड़िया खड़ी है। नीचे समुद्री घोड़े, केकड़े, स्टारफिश और जेलीफ़िश के चित्र विकल्प हैं।",
+        "emoji": "🐟",
+        "title_hi": "कौन-सी मछलियाँ सबसे कम हैं?",
+        "alt_hi": "समुद्र तट पर रस्सियों से लटके लकड़ी के बोर्ड पर पकड़ी गई मछलियों का चित्रलेख है: लाल छह, हरी चार, बैंगनी चार और भूरी दो। बोर्ड के पास मछली पकड़ने की छड़ी लिए चिड़िया खड़ी है। नीचे लाल, हरी, बैंगनी और भूरी मछलियों के चित्र विकल्प हैं।",
         "signal_name": "data_read_first_try"
       },
       "signals": {
@@ -4876,6 +4904,21 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_p14_hint": "assets/Audio/vo_p14_hint.mp3",
       "vo_p14_correct": "assets/Audio/vo_p14_correct.mp3",
       "vo_game_done": "assets/Audio/vo_game_done.mp3",
+      "vo_p10_fish_intro": "assets/Audio/vo_p10_fish_intro.mp3",
+      "vo_p10_fish_ask": "assets/Audio/vo_p10_fish_ask.mp3",
+      "vo_p10_fish_hint": "assets/Audio/vo_p10_fish_hint.mp3",
+      "vo_p10_fish_correct": "assets/Audio/vo_p10_fish_correct.mp3",
+      "vo_p11_fish_ask": "assets/Audio/vo_p11_fish_ask.mp3",
+      "vo_p11_fish_hint": "assets/Audio/vo_p11_fish_hint.mp3",
+      "vo_p11_fish_correct": "assets/Audio/vo_p11_fish_correct.mp3",
+      "vo_p12_fish_ask": "assets/Audio/vo_p12_fish_ask.mp3",
+      "vo_p12_fish_hint": "assets/Audio/vo_p12_fish_hint.mp3",
+      "vo_p12_fish_correct": "assets/Audio/vo_p12_fish_correct.mp3",
+      "vo_p13_fish_ask": "assets/Audio/vo_p13_fish_ask.mp3",
+      "vo_p13_fish_hint": "assets/Audio/vo_p13_fish_hint.mp3",
+      "vo_p14_fish_ask": "assets/Audio/vo_p14_fish_ask.mp3",
+      "vo_p14_fish_hint": "assets/Audio/vo_p14_fish_hint.mp3",
+      "vo_p14_fish_correct": "assets/Audio/vo_p14_fish_correct.mp3",
       "vo_g4_prompt": "assets/Audio/vo_g4_prompt.mp3",
       "vo_g5_prompt": "assets/Audio/vo_g5_prompt.mp3",
       "vo_g6_prompt": "assets/Audio/vo_g6_prompt.mp3",
@@ -5077,6 +5120,21 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_p14_ask": "कौन-से समुद्री जीव सबसे कम हैं?",
       "vo_p14_hint": "संख्याओं को देखिए। सबसे छोटी संख्या के सामने कौन-सा समुद्री जीव है? उसका चित्र चुनिए।",
       "vo_p14_correct": "बहुत बढ़िया! जेलीफ़िश सबसे कम हैं।",
+      "vo_p10_fish_intro": "मछलियाँ पकड़ ली हैं! अब तालिका देखिए।",
+      "vo_p10_fish_ask": "कौन-सी मछली सबसे ज़्यादा है?",
+      "vo_p10_fish_hint": "सबसे बड़ी संख्या देखिए। उसके सामने कौन-सी मछली है? सही चित्र चुनिए।",
+      "vo_p10_fish_correct": "बहुत बढ़िया! लाल मछलियाँ सबसे ज़्यादा हैं।",
+      "vo_p11_fish_ask": "कितनी भूरी मछलियाँ हैं?",
+      "vo_p11_fish_hint": "भूरी मछलियों की संख्या देखिए और सही उत्तर चुनिए।",
+      "vo_p11_fish_correct": "बहुत बढ़िया! दो भूरी मछलियाँ हैं।",
+      "vo_p12_fish_ask": "किसकी संख्या ज़्यादा है? लाल मछलियाँ या हरी मछलियाँ?",
+      "vo_p12_fish_hint": "तालिका में लाल और हरी मछलियों की संख्या देखिए फिर उत्तर दीजिए।",
+      "vo_p12_fish_correct": "बहुत बढ़िया! लाल मछलियाँ, हरी मछलियों से ज़्यादा हैं।",
+      "vo_p13_fish_ask": "हरी मछलियाँ बैंगनी मछलियों से कम हैं, ज़्यादा हैं या बराबर हैं?",
+      "vo_p13_fish_hint": "चार हरी मछलियाँ और चार बैंगनी मछलियाँ हैं। दोनों की संख्या देखकर सही विकल्प चुनिए।",
+      "vo_p14_fish_ask": "कौन-सी मछलियाँ सबसे कम हैं?",
+      "vo_p14_fish_hint": "सबसे छोटी संख्या देखिए। उसके सामने किस रंग की मछली है? सही चित्र चुनिए।",
+      "vo_p14_fish_correct": "बहुत बढ़िया! भूरी मछलियाँ सबसे कम हैं।",
       "vo_g4_prompt": "अलमारी में 3 गेंदें हैं। गेंद की पंक्ति के लिए 3 बिंदु डालो।",
       "vo_g5_prompt": "अलमारी में 2 टेडी हैं। टेडी की पंक्ति के लिए 2 बिंदु डालो।",
       "vo_g6_prompt": "चित्रालेख में कारें कितनी हैं? कार की पंक्ति के हर बिंदु पर टैप करके गिनो।",
@@ -14971,8 +15029,11 @@ const FIG_P3N = { bg: "fig_p3n_bg", card: "fig_p3n_card", pic: "fig_p2_fish_", t
   // 1 px out all round so that it meets the rim with no cream between: left, top, width, height (of the card's w / h), the corners' radii
   // (top-left, top-right, bottom-right, bottom-left, of its h)
   ok: [0.0478, 0.1578, 0.90513, 0.69571, [0.27198, 0.27747, 0.27885, 0.2761]],
-  // [fig-blink] the bird's eyes (build_board_eyes.py: each cut out of fig_p3n_bg with 7 px round it; o = the squash's centre, % of its height)
-  eyes: [{ k: "l", x: 996, y: 341, w: 32, h: 36, o: 49.4 }, { k: "r", x: 1043, y: 337, w: 27, h: 33, o: 53.7 }] };
+  // [fig-blink] the bird's eyes (build_board_eyes.py: each cut out of fig_p3n_bg with 7 px round it; o = the squash's centre, % of its height);
+  // [bird-left] re-cut where the bird stands now, left of the table (it moved -766, +11; before: 996,341 / 1043,337)
+  eyes: [{ k: "l", x: 230, y: 352, w: 32, h: 36, o: 49.4 }, { k: "r", x: 277, y: 348, w: 27, h: 33, o: 53.7 }],
+  // [bird-left] the bird's hand, reel and rod end over the table's lights (build_front.py: the picture's own pixels where the bird is)
+  front: { pic: "fig_p3n_birdfront", x: 316, y: 384, w: 62, h: 62 } };
 const FIG_P3 = { id: "P3", image_id: "scn_fish_total",
   // the table's rows (top to bottom), their counts; the fish (page 20's sprites): scale, the first one's box (frame px), the step
   // (pages 22–26's board; page 21 itself has its own since 2026-11-29: FIG_P3N)
@@ -15121,34 +15182,47 @@ const FIG_P8 = { id: "P8", image_id: "scn_fish_total", cls: "fig-sea fig-p3n fig
   // the hint line's words (s into vo_p8_hint, from its recipe): the orange row (3) on छह, the yellow row (2) on तीन
   vo: { hint: { steps: [{ at: 0.36, row: 3 }, { at: 1.95, row: 2 }] } },
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
-/* ---------- [fig-sea] PAGES 28–30 (P10–P12) = the Figma frames 1223:635, 1223:688, 1223:790 (page 27's catch on the board) (style [fig-p3] +
-   [fig-sea]) ----------
-   Page 21's board with page 27's creatures (6 crabs, 4 seahorses, 4 starfish, 2 jellyfish), run by the same code (figTotalRun) with these
-   configs; the board drawn from the frames' own layers (figSeaHTML). Page 28 comes in under page 27's sea wave (it starts once the water
-   has gone); 29 and 30 follow it straight on; after page 30 pages 31 and 32 ([fig-p13], [fig-p14], the same board), then the celebration.
+/* ---------- [fig-sea] PAGES 28–32 (P10–P14) = page 27's catch on the board (style [fig-p3] + [fig-sea]) ----------
+   Page 21's board with page 27's catch, run by the same code (figTotalRun) with these configs; the board built by figSeaHTML. Page 28
+   comes in under page 27's sea wave (it starts once the water has gone); 29–32 follow it straight on, then the celebration.
+   [p10-fish] since 2026-12-03 (the user's request) the catch is page 27's four fish, each where its creature was and as many: red 6
+   (the crabs), green 4 (the seahorses), purple 4 (the starfish), brown 2 (the jellyfish) — FIG_SEAF; the lines are the user's new
+   recordings (Downloads "audio_1 (23)…(38).wav"); every flow, sound and light as before but page 30's (two cards, a new hint):
      0. the lesson's music plays on (at its own level) and the supplied questions.mp3 (the lake waves, sfx_p3_bed) plays low under it all
-        page long, lower still under the voice — one player, running on from page 28 through page 30 (opened on its own, a page starts
-        them as page 21 does); the board with its names and creatures, the bird and the speaker chip are all there at once;
-     1. the question with the chip greyed and its waves moving while it is said (as on pages 4–26): page 28 "कौन-से समुद्री जीव सबसे
-        ज़्यादा हैं?" (vo_p10_ask), page 29 "कितनी जेलीफ़िश हैं?" (vo_p11_ask), page 30 "केकड़े, समुद्री घोड़ों से कम हैं, अधिक हैं या
-        बराबर हैं?" (vo_p12_ask); then the cards pop in one by one, each with the lesson's option pop;
+        page long, lower still under the voice — one player, running on from page 28 through page 32 (opened on its own, a page starts
+        them as page 21 does); the board with its names and fish, the bird and the speaker chip are all there at once;
+     1. page 28 first: "मछलियाँ पकड़ ली हैं! अब तालिका देखिए।" (vo_p10_fish_intro) with the top board empty; then on every page the
+        question rises on the top board and is said with the chip greyed and its waves moving: page 28 "कौन-सी मछली सबसे ज़्यादा है?"
+        (vo_p10_fish_ask), page 29 "कितनी भूरी मछलियाँ हैं?" (vo_p11_fish_ask), page 30 "किसकी संख्या ज़्यादा है? लाल मछलियाँ या हरी
+        मछलियाँ?" (vo_p12_fish_ask), page 31 "हरी मछलियाँ बैंगनी मछलियों से कम हैं, ज़्यादा हैं या बराबर हैं?" (vo_p13_fish_ask), page
+        32 "कौन-सी मछलियाँ सबसे कम हैं?" (vo_p14_fish_ask); then the cards pop in one by one, each with the lesson's option pop: pages
+        28/32 four (a fish and its colour on each: लाल / हरी / बैंगनी / भूरी, in pages 24/25's places), page 29 three (3 / 2 / 4), page 30
+        two bigger ones (the red fish, the green fish), page 31 three (कम / अधिक / बराबर);
      2. the right card before a 3rd wrong one: it presses in and turns the correct green with page 1's (T1's) correct bubble, the lesson's
-        confetti with its own sound, then the page's own line: "बहुत बढ़िया! केकड़े सबसे ज़्यादा हैं।" (vo_p10_correct) / "बहुत
-        बढ़िया! दो जेलीफ़िश हैं।" (vo_p11_correct) / "बहुत बढ़िया! केकड़े, समुद्री घोड़ों से अधिक हैं।" (vo_p12_correct); then the next page;
+        confetti with its own sound, then the page's own line: "बहुत बढ़िया! लाल मछलियाँ सबसे ज़्यादा हैं।" (vo_p10_fish_correct) /
+        "बहुत बढ़िया! दो भूरी मछलियाँ हैं।" (vo_p11_fish_correct) / "बहुत बढ़िया! लाल मछलियाँ, हरी मछलियों से ज़्यादा हैं।"
+        (vo_p12_fish_correct) / "बहुत बढ़िया! दोनों की संख्या बराबर है।" (vo_p13_correct, as before) / "बहुत बढ़िया! भूरी मछलियाँ सबसे
+        कम हैं।" (vo_p14_fish_correct, then "शाबाश! खेल पूरा हुआ!"); then the next page;
      3. a 1st or 2nd wrong card: the lesson's wrong sound and wiggle, nothing else — every card stays active, the board unchanged;
      4. a 3rd wrong card (and any after it): the wiggle and the wrong sound, then the page's hint (taps wait while it shows):
-        page 28 "सबसे बड़ी संख्या देखिए। उसके सामने कौन-सा समुद्री जीव है? सही चित्र चुनिए।" (vo_p10_hint): every row's creatures get
-          their counting numbers over them, one row on each word of "सबसे बड़ी संख्या देखिए"; on "उसके" the crab row lights and glows in
-          and out, its six crabs pulsing with it (page 24's); about 5 s from then it all goes;
-        page 29 "जेलीफ़िश की संख्या देखिए और सही उत्तर चुनिए।" (vo_p11_hint): on "जेलीफ़िश" the whole jellyfish row lights; 1 and 2
-          come over its two jellyfish one after the other (page 23's pace); held about 5 s from the 2, then it goes;
-        page 30 "छह केकड़े और चार समुद्री घोड़े हैं। तुलना करके सही विकल्प चुनिए।" (vo_p12_hint): on "छह" the crab row lights and its
-          crabs get 1–6; on "चार" the seahorse row lights and its seahorses get 1–4; nothing paired or set apart; a beat after the
-          line it goes (page 26's);
+        page 28 "सबसे बड़ी संख्या देखिए। उसके सामने कौन-सी मछली है? सही चित्र चुनिए।" (vo_p10_fish_hint): every row's fish get their
+          counting numbers over them, one row on each word of "सबसे बड़ी संख्या देखिए"; on "उसके" the red row lights and glows in and
+          out, its six fish pulsing with it (page 24's); about 5 s from then it all goes;
+        page 29 "भूरी मछलियों की संख्या देखिए और सही उत्तर चुनिए।" (vo_p11_fish_hint): on "भूरी" the whole brown row lights; 1 and 2
+          come over its two fish one after the other from "मछलियों" (page 23's pace); held about 5 s from the 2, then it goes;
+        page 30 "तालिका में लाल और हरी मछलियों की संख्या देखिए फिर उत्तर दीजिए।" (vo_p12_fish_hint): [p12-table] (hintTable): on
+          "तालिका" the whole table lights and glows twice; on "लाल" the red row lights and its fish glow, bobbing up one after another;
+          on "हरी" the green row the same; over "मछलियों की संख्या देखिए" the two rows are counted column by column (1 and 1 … 4 and 4,
+          then the red 5 and 6 alone); on "फिर" the two counts (6, 4) pulse; held about 5 s from the last number, then it all goes;
+        page 31 "चार हरी मछलियाँ और चार बैंगनी मछलियाँ हैं। दोनों की संख्या देखकर सही विकल्प चुनिए।" (vo_p13_fish_hint): on the first
+          "चार" the green row lights and its fish get 1–4, on the second the purple row and 1–4; a beat after the line it goes (page 26's);
+        page 32 "सबसे छोटी संख्या देखिए। उसके सामने किस रंग की मछली है? सही चित्र चुनिए।" (vo_p14_fish_hint = page 25's own recording:
+          the user sent no new page-32 hint, and its old one named "समुद्री जीव"): every row's fish numbered, a row on each word of
+          "सबसे छोटी संख्या देखिए"; on "उसके" the brown row lights and glows and its 1, 2 labels pulse; held about 5 s from then;
         then the cards take taps again;
      5. the right card after the hint: the bubble and the confetti with its sound (no line); then the next page.
-   The chip says the question again (after the hint: the hint again, with its lights). The lines are spliced from the lesson's own
-   voice (vo_p10_recipe.py; केकड़े, जेलीफ़िश, घोड़ों/घोड़े are built from parts). */
+   The chip says the question again (after the hint: the hint again, with its lights). The creature version (2026-11-26 … 12-03: the
+   creatures of FIG_SEAN, vo_p10_ask … vo_p14_correct, still on disk) is …/_backup_before_reference_update/MT02A05_L01_S01_before_pages28_32_fish.html. */
 const FIG_SEA = {   // Figma 1223:635's board (page 28); pages 29/30 have it 1 px right and 1 px up (P.off)
   rows: [{ k: "crab", word: "केकड़ा", n: 6 }, { k: "horse", word: "समुद्री घोड़ा", n: 4 }, { k: "star", word: "स्टारफिश", n: 4 }, { k: "jelly", word: "जेलीफ़िश", n: 2 }],
   words: [[342, 84, 131], [319, 194, 177], [333, 299, 150], [326, 413, 164]],   // each name's text box: left, top, width (centred in it)
@@ -15171,94 +15245,91 @@ const FIG_SEAN = { bg: "fig_p3n_bg", card: "fig_p3n_card",
           star: [[521.78, 363.64, 57.15, 51.99], [585.78, 363.64, 57.15, 51.99], [648.78, 363.64, 57.15, 51.99], [712.78, 363.64, 57.15, 51.99]],
           jelly: [[527.78, 452.9, 51.11, 53.39], [587.78, 452.9, 51.11, 53.39]] },
   cnUp: 6,
-  lines: FIG_P3N.lines, ok: FIG_P3N.ok, eyes: FIG_P3N.eyes };   // ([fig-okfit] page 21's card, page 21's green; [fig-blink] its bird's eyes)
+  lines: FIG_P3N.lines, ok: FIG_P3N.ok, eyes: FIG_P3N.eyes, front: FIG_P3N.front };   // ([fig-okfit] page 21's card, page 21's green; [fig-blink] its bird's eyes; [bird-left] its hand and rod in front)
+/* [p10-fish] pages 28–32's table since 2026-12-03: page 27's four fish (fig_p9_fish_*) in place of the creatures, as many as they were;
+   the names the colours as the cards say them, where page 21's colour names are (Bold 36px); every fish at 0.52 of its page-27 size, so
+   each is as heavy as the others (as in page 27's game) and about as heavy as page 21's table fish; in columns 62 px apart (page 21's
+   orange row), each fish centred in its column and its row; its counting circle 6 px over it (FIG_SEAN's). [p10-fishbig] since
+   2026-12-03 a little bigger (the user's): 1.12 x (brown 1.02 x) in columns 62.5 px apart — see pics */
+const FIG_SEAF = Object.assign({}, FIG_SEAN, { pic: "fig_p9_fish_",
+  rows: [{ k: "red", word: "लाल", n: 6 }, { k: "green", word: "हरी", n: 4 }, { k: "purple", word: "बैंगनी", n: 4 }, { k: "brown", word: "भूरी", n: 2 }],
+  words: FIG_P3N.words,
+  // [p10-fishbig] (2026-12-03) a little bigger: red / green / purple 1.12 x (k .5824 of the page-27 size), brown 1.02 x (k .5304: the
+  // longest, its two would touch in the shared columns at 1.12); the columns 62.5 px apart from the same first one (x 545); same rows
+  pics: { red: [[518.79, 197.32, 52.42, 41.35], [581.29, 197.32, 52.42, 41.35], [643.79, 197.32, 52.42, 41.35], [706.29, 197.32, 52.42, 41.35], [768.79, 197.32, 52.42, 41.35], [831.29, 197.32, 52.42, 41.35]],
+          green: [[518.21, 283.32, 53.58, 41.35], [580.71, 283.32, 53.58, 41.35], [643.21, 283.32, 53.58, 41.35], [705.71, 283.32, 53.58, 41.35]],
+          purple: [[516.17, 371.36, 57.66, 37.27], [578.67, 371.36, 57.66, 37.27], [641.17, 371.36, 57.66, 37.27], [703.67, 371.36, 57.66, 37.27]],
+          brown: [[516.09, 463.29, 57.81, 33.42], [578.59, 463.29, 57.81, 33.42]] } });
 const FIG_P10 = { id: "P10", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p10", sea: true, hintKind: "most",
-  rows: FIG_SEA.rows, off: [0, 0],
-  // [fig-p10n] Figma 1365:1562: the new board with this page's question (1365:1575); the four cards (image 372's visible card in 1365:1617–1620's
-  // boxes: pages 24/25's places), each creature where 1365:1625–1628 show theirs, its name Bold 32px centred where 1365:1621–1624 have it
-  board: Object.assign({}, FIG_SEAN, { title: "कौन-से समुद्री जीव सबसे ज़्यादा हैं?" }),
+  rows: FIG_SEAF.rows, off: [0, 0],
+  // [p10-fish] the fish board with this page's question; four cards in pages 24/25's places (image 372's visible card), on each a fish (page
+  // 27's sprite at 0.65 of its size, centred 74 px in from the card's left) and its colour (Bold 42px, page 24's) centred in the room right of it
+  board: Object.assign({}, FIG_SEAF, { title: "कौन-सी मछली सबसे ज़्यादा है?" }),
   cards: FIG_P6.cards,
-  opts: [{ k: "horse", text: "समुद्री घोड़े", pic: [92.27, 580.55, 41.55, 78.89], cx: 223.5, top: 600, size: 32 },
-         { k: "crab", text: "केकड़ा", pic: [398.88, 593.28, 68.42, 55.28], cx: 534.5, top: 600, size: 32 },
-         { k: "star", text: "स्टारफिश", pic: [690.06, 591.89, 64.42, 58.12], cx: 830.5, top: 600, size: 32 },
-         { k: "jelly", text: "जेलीफ़िश", pic: [987.23, 593.75, 54.13, 56.54], cx: 1128.5, top: 600, size: 32 }], right: "crab",
-  row: 0,   // the crab row (the most: 6)
-  emph: { fish: true },   // on उसके: the row lights, glows in and out, its crabs pulse
-  // the hint line's words (s into vo_p10_hint, from its recipe, a few ms early): rows[i] = row i's numbers (सबसे, बड़ी, संख्या, देखिए); pulse = उसके
-  vo: { hint: { rows: [0.42, 0.7, 1.2, 1.68], pulse: 2.7 } },
+  opts: [{ k: "red", label: "लाल मछली", text: "लाल", pic: [102.6, 597.84, 58.5, 46.15], cx: 236.7, top: 588.92, size: 42 },
+         { k: "green", label: "हरी मछली", text: "हरी", pic: [400.83, 597.84, 59.8, 46.15], cx: 535.9, top: 588.92, size: 42 },
+         { k: "purple", label: "बैंगनी मछली", text: "बैंगनी", pic: [697.43, 600.12, 64.35, 41.6], cx: 835.91, top: 588.92, size: 42 },
+         { k: "brown", label: "भूरी मछली", text: "भूरी", pic: [992.67, 600.44, 70.85, 40.95], cx: 1136.03, top: 588.92, size: 42 }], right: "red",
+  row: 0,   // the red row (the most: 6)
+  emph: { fish: true },   // on उसके: the row lights, glows in and out, its fish pulse
+  // the hint line's words (s into vo_p10_fish_hint): rows[i] = row i's numbers (सबसे, बड़ी, संख्या, देखिए); pulse = उसके
+  vo: { hint: { rows: [0.32, 0.9, 1.23, 1.68], pulse: 2.57 } },
   hold: 5.0,   // s the emphasised hint stays (from उसके) before it goes
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
 const FIG_P11 = { id: "P11", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p11", sea: true, hintKind: "row",
-  rows: FIG_SEA.rows, off: [0, 0],
-  // [fig-p10n] Figma 1365:1697: page 28's new board with this page's question (1365:1710); page 21's three cards, 3 / 2 / 4 (Bold 64px) centred
-  // where 1365:1756–1758 have them
-  board: Object.assign({}, FIG_SEAN, { title: "कितनी जेलीफ़िश हैं?" }),
+  rows: FIG_SEAF.rows, off: [0, 0],
+  // [fig-p10n] Figma 1365:1697's three cards, 3 / 2 / 4 (Bold 64px) centred where 1365:1756–1758 have them; [p10-fish] the fish board with
+  // this page's question
+  board: Object.assign({}, FIG_SEAF, { title: "कितनी भूरी मछलियाँ हैं?" }),
   cards: FIG_P3.cards,
   opts: [{ k: 3, text: "3", top: 573, size: 64, cx: 307.5 }, { k: 2, text: "2", top: 573, size: 64, cx: 640.5 },
          { k: 4, text: "4", top: 573, size: 64, cx: 973.5 }], right: 2,
-  row: 3,   // the jellyfish row
-  // the hint line's words (s into vo_p11_hint): the row on जेलीफ़िश; 1 and 2 from की at page 22's pace
-  vo: { hint: { word: 0.3, n: [1.11, 1.497] } },
+  row: 3,   // the brown row
+  // the hint line's words (s into vo_p11_fish_hint): the row on भूरी; 1 and 2 from मछलियों at page 22's pace (as page 23's)
+  vo: { hint: { word: 0.34, n: [0.8, 1.187] } },
   hold: 5.0,   // s the finished hint (both numbers) stays before it goes
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
-const FIG_P12 = { id: "P12", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p12", sea: true, hintKind: "steps",
-  rows: FIG_SEA.rows, off: [0, 0],
-  // [fig-p10n] Figma 1365:1759: page 28's new board with this page's question (1365:1772, Bold 38px); three cards 1 px left of page 21's
-  // (1365:1805–1807), the words Bold 45px centred where 1365:1808–1810 have them
-  board: Object.assign({}, FIG_SEAN, { title: "केकड़े, समुद्री घोड़ों से कम हैं, अधिक हैं या बराबर हैं?" }),
+const FIG_P12 = { id: "P12", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p12", sea: true, hintKind: "table",
+  rows: FIG_SEAF.rows, off: [0, 0],
+  // [p10-fish] the fish board with this page's question (Bold 33px in page 30's box); [p12-table] two cards (the question names two fish),
+  // each 1.2 × pages 24/25's card with its fish and its word (Bold 50px) at the same places, 110 px apart, centred under the board on the
+  // other pages' cards' middle line
+  board: Object.assign({}, FIG_SEAF, { title: "किसकी संख्या ज़्यादा है? लाल मछलियाँ या हरी मछलियाँ?" }),
+  cards: { x: [264.59, 695], y: 567.04, w: 320.41, h: 107.76 },
+  opts: [{ k: "red", label: "लाल मछलियाँ", text: "लाल", pic: [318.29, 593.23, 70.2, 55.38], cx: 479.2, top: 582.52, size: 50 },
+         { k: "green", label: "हरी मछलियाँ", text: "हरी", pic: [747.92, 593.23, 71.76, 55.38], cx: 910.01, top: 582.52, size: 50 }], right: "red",
+  // [p12-table] the hint line's words (s into vo_p12_fish_hint): tbl = तालिका (the whole table); rows lit on लाल / हरी; count[j] = column j
+  // counted in both rows (even steps from मछलियों to देखिए); em = फिर (the two counts pulse)
+  vo: { hint: { tbl: 0.31, rows: [{ at: 1.0, row: 0 }, { at: 1.72, row: 1 }], count: [2, 2.216, 2.432, 2.648, 2.864, 3.08], em: 3.84 } },
+  hold: 5.0,   // s the finished count stays (from the last number) before it all goes
+  beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
+/* ---------- [fig-p13] PAGE 31 (P13): page 30's board (now page 28's fish board), the three word cards (कम / अधिक / बराबर; the right one:
+   बराबर), run by the same code with this config; it follows page 30 straight on (the lake waves run on), and page 32 follows it — see
+   [fig-sea] above for its lines and its hint */
+const FIG_P13 = { id: "P13", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p13", sea: true, hintKind: "steps",
+  rows: FIG_SEAF.rows, off: [0, 0],
+  // [fig-p10n] Figma 1365:1811 (= 1365:1759's cards): three cards 1 px left of page 21's, the words Bold 45px centred where 1365:1808–1810 have
+  // them (1 px over the boxes' 587: the ink where Figma's is, as page 26's); [p10-fish] the fish board with this page's question (Bold 30px)
+  board: Object.assign({}, FIG_SEAF, { title: "हरी मछलियाँ बैंगनी मछलियों से कम हैं, ज़्यादा हैं या बराबर हैं?" }),
   cards: { x: [170.58, 503.58, 836.58], y: 574.43, w: 271.03, h: 91.15 },
   opts: [{ k: "kam", text: "कम", top: 586, size: 45, cx: 302.5 }, { k: "adhik", text: "अधिक", top: 586, size: 45, cx: 639.5 },
-         { k: "barabar", text: "बराबर", top: 586, size: 45, cx: 975.5 }],   // (1 px over the boxes' 587: the ink where Figma's is, as page 26's)
-  right: "adhik",
-  // the hint line's words (s into vo_p12_hint): the crab row (0) on छह, the seahorse row (1) on चार
-  vo: { hint: { steps: [{ at: 0.29, row: 0 }, { at: 1.7, row: 1 }] } },
+         { k: "barabar", text: "बराबर", top: 586, size: 45, cx: 975.5 }], right: "barabar",
+  // the hint line's words (s into vo_p13_fish_hint): the green row (1) on the first चार, the purple row (2) on the second
+  vo: { hint: { steps: [{ at: 0.27, row: 1 }, { at: 1.99, row: 2 }] } },
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
-/* ---------- [fig-p13] PAGE 31 (P13) = the Figma frame 1223:834 — pixel for pixel page 30's frame (1223:790): page 30's board, the same three word
-   cards (कम / अधिक / बराबर; the right one: बराबर), run by the same code with this config; it follows page 30 straight on (the lake waves run
-   on), and page 32 follows it:
-     1. "समुद्री घोड़ों और स्टारफिश की संख्या कम है, अधिक है या बराबर है?" (vo_p13_ask) with the chip's waves; the three cards pop in one
-        by one with the option pop;
-     2. the right card before a 3rd wrong one: page 1's correct bubble, the confetti with its sound, then "बहुत बढ़िया! दोनों की संख्या
-        बराबर है।" (vo_p13_correct); then the next page;
-     3. a 1st or 2nd wrong card: the wrong sound and the wiggle only (every card active, the board unchanged);
-     4. a 3rd wrong card (and any after it): the wiggle and the wrong sound, then "चार समुद्री घोड़े और चार स्टारफिश हैं। दोनों की
-        संख्या देखकर सही विकल्प चुनिए।" (vo_p13_hint): on the first "चार" the whole seahorse row lights and its seahorses get 1–4; on the
-        second "चार" the whole starfish row lights and its starfish get 1–4 — both rows lit together from then on; every picture stays
-        where it is (nothing paired); a beat after the line the lights and numbers go and the cards take taps again (page 30's);
-     5. the right card after the hint: the bubble and the confetti with its sound (no line); then the next page. */
-const FIG_P13 = { id: "P13", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p13", sea: true, hintKind: "steps",
-  rows: FIG_SEA.rows, off: [0, 0],
-  // [fig-p10n] Figma 1365:1811: page 30's new board and cards with this page's question (1365:1824, Bold 30px)
-  board: Object.assign({}, FIG_SEAN, { title: "समुद्री घोड़ों और स्टारफिश की संख्या कम है, अधिक है या बराबर है?" }),
-  cards: FIG_P12.cards,
-  opts: FIG_P12.opts, right: "barabar",
-  // the hint line's words (s into vo_p13_hint, from its recipe): the seahorse row (1) on the first चार, the starfish row (2) on the second
-  vo: { hint: { steps: [{ at: 0.31, row: 1 }, { at: 2.15, row: 2 }] } },
-  beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
-/* ---------- [fig-p14] PAGE 32 (P14) = the Figma frame 1223:878 — pixel for pixel page 28's frame (1223:635): page 28's board and its four
-   picture cards (the right one: जेलीफ़िश), run by the same code with this config; it follows page 31 straight on (the lake waves run on),
-   and the celebration follows it:
-     1. "कौन-से समुद्री जीव सबसे कम हैं?" (vo_p14_ask) with the chip's waves; the four cards pop in one by one with the option pop;
-     2. the right card before a 3rd wrong one: page 1's correct bubble, the confetti with its sound, then "बहुत बढ़िया! जेलीफ़िश सबसे कम
-        हैं।" (vo_p14_correct); then the next page;
-     3. a 1st or 2nd wrong card: the wrong sound and the wiggle only (every card active, the board unchanged);
-     4. a 3rd wrong card (and any after it): the wiggle and the wrong sound, then "संख्याओं को देखिए। सबसे छोटी संख्या के सामने कौन-सा
-        समुद्री जीव है? उसका चित्र चुनिए।" (vo_p14_hint): every row's creatures get their counting numbers over them, row by row over
-        "संख्याओं को देखिए"; on "सबसे" (the smallest number) the whole jellyfish row lights and glows in and out and its 1, 2 labels pulse,
-        bigger and warm-edged; held about 5 s from then, then it all goes and the cards take taps again;
-     5. the right card after the hint: the bubble and the confetti with its sound (no line); then the next page. */
+/* ---------- [fig-p14] PAGE 32 (P14): page 28's fish board and its four cards (the right one: भूरी), run by the same code with this config;
+   it follows page 31 straight on (the lake waves run on), and the celebration follows it — see [fig-sea] above */
 const FIG_P14 = { id: "P14", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fig-sean fig-p14", sea: true, hintKind: "least",
-  rows: FIG_SEA.rows, off: [0, 0],   // page 28's board
-  // [fig-p10n] Figma 1365:1856: page 28's new board and cards with this page's question (1365:1869)
-  board: Object.assign({}, FIG_SEAN, { title: "कौन-से समुद्री जीव सबसे कम हैं?" }),
+  rows: FIG_SEAF.rows, off: [0, 0],   // page 28's board
+  board: Object.assign({}, FIG_SEAF, { title: "कौन-सी मछलियाँ सबसे कम हैं?" }),
   cards: FIG_P10.cards,
-  opts: FIG_P10.opts, right: "jelly",   // page 28's four picture cards
-  row: 3,   // the jellyfish row (the fewest: 2)
-  emph: { labels: true },   // on सबसे: the row lights and glows, its 1, 2 labels pulse
-  // the hint line's words (s into vo_p14_hint, from its recipe): rows[i] = row i's numbers, at even steps from संख्याओं (0.06) into देखिए
-  // (0.864); pulse = सबसे (1.884)
-  vo: { hint: { rows: [0.27, 0.582, 0.894, 1.206], pulse: 1.91 } },
-  hold: 5.0,   // s the emphasised hint stays (from सबसे) before it goes
+  opts: FIG_P10.opts, right: "brown",   // page 28's four cards
+  row: 3,   // the brown row (the fewest: 2)
+  emph: { labels: true },   // on उसके: the row lights and glows, its 1, 2 labels pulse
+  // the hint line's words (s into vo_p14_fish_hint = page 25's recording, so page 25's marks): rows[i] = row i's numbers (सबसे, छोटी,
+  // संख्या, देखिए); pulse = उसके
+  vo: { hint: FIG_P7.vo.hint },
+  hold: 5.0,   // s the emphasised hint stays (from उसके) before it goes
   beat: { say: 0.6, ask: 0.45, unhint: 0.5 } };
 const FIG_TOTALS = [FIG_P3, FIG_P4, FIG_P5, FIG_P6, FIG_P7, FIG_P8, FIG_P10, FIG_P11, FIG_P12, FIG_P13, FIG_P14];
 function figTotalCfg(slide){   // pages 21–26, [fig-sea] 28–32: the page's config (null: not one of them)
@@ -15266,7 +15337,7 @@ function figTotalCfg(slide){   // pages 21–26, [fig-sea] 28–32: the page's c
   return FIG_TOTALS.find(P => slide.id === P.id && slide.data.image_id === P.image_id) || null;
 }
 let figTotalBedEl = null;   // the lake waves' player: made when page 21 (or 22) opens, it runs on from one board page into the other
-const FIG_P3_IMGS = ["fig_p3n_bg", "fig_p3n_card", "fig_p3n_eye_l", "fig_p3n_eye_r", "fig_p3n_eyefill_l", "fig_p3n_eyefill_r", "fig_p2_fish_r", "fig_p2_fish_g", "fig_p2_fish_y", "fig_p2_fish_o"].map(n => "assets/Images/" + n + ".webp");   // ([fig-p5n] pages 21–26 all on fig_p3n_bg now)
+const FIG_P3_IMGS = ["fig_p3n_bg", "fig_p3n_card", "fig_p3n_eye_l", "fig_p3n_eye_r", "fig_p3n_eyefill_l", "fig_p3n_eyefill_r", "fig_p3n_birdfront", "fig_p2_fish_r", "fig_p2_fish_g", "fig_p2_fish_y", "fig_p2_fish_o"].map(n => "assets/Images/" + n + ".webp");   // ([fig-p5n] pages 21–26 all on fig_p3n_bg now)
 const FIG_P3_VO = ["vo_p3_intro", "vo_p3_ask", "vo_p3_hint", "vo_p3_great", "vo_correct_read", "vo_p4_ask", "vo_p4_hint", "vo_p5_ask", "vo_p5_hint", "vo_p6_ask", "vo_p6_hint", "vo_p7_ask", "vo_p7_hint", "vo_p8_ask", "vo_p8_hint"].map(n => "assets/Audio/" + n + ".mp3");
 const FIG_P3_BED = "assets/sfx/sfx_p3_bed.ogg";
 const FIG_P3_BED_VOL = 0.5, FIG_P3_BED_DUCK = 0.3;   // the lake waves: low under the music (≈ −43 LUFS), lower under the voice
@@ -15301,9 +15372,10 @@ window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_P3_VO.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
 }, 3400));
 /* [fig-sea] warm pages 28–32's pictures and lines while the pages before them play */
-const FIG_SEA_IMGS = ["fig_p3n_bg", "fig_p3n_card", "fig_p3n_eye_l", "fig_p3n_eye_r", "fig_p3n_eyefill_l", "fig_p3n_eyefill_r", "fig_p10_crab", "fig_p10_horse", "fig_p10_star", "fig_p10_jelly"].map(n => "assets/Images/" + n + ".webp");   // ([fig-p10n] page 21's board now)
-const FIG_SEA_VO = ["vo_p10_intro", "vo_p10_ask", "vo_p10_hint", "vo_p10_correct", "vo_p11_ask", "vo_p11_hint", "vo_p11_correct", "vo_p12_ask", "vo_p12_hint",
-  "vo_p12_correct", "vo_p13_ask", "vo_p13_hint", "vo_p13_correct", "vo_p14_ask", "vo_p14_hint", "vo_p14_correct", "vo_game_done"].map(n => "assets/Audio/" + n + ".mp3");
+const FIG_SEA_IMGS = ["fig_p3n_bg", "fig_p3n_card", "fig_p3n_eye_l", "fig_p3n_eye_r", "fig_p3n_eyefill_l", "fig_p3n_eyefill_r", "fig_p3n_birdfront", "fig_p9_fish_red", "fig_p9_fish_green", "fig_p9_fish_purple", "fig_p9_fish_brown"].map(n => "assets/Images/" + n + ".webp");   // ([fig-p10n] page 21's board now; [p10-fish] page 27's fish)
+const FIG_SEA_VO = ["vo_p10_fish_intro", "vo_p10_fish_ask", "vo_p10_fish_hint", "vo_p10_fish_correct", "vo_p11_fish_ask", "vo_p11_fish_hint", "vo_p11_fish_correct",
+  "vo_p12_fish_ask", "vo_p12_fish_hint", "vo_p12_fish_correct", "vo_p13_fish_ask", "vo_p13_fish_hint", "vo_p13_correct", "vo_p14_fish_ask", "vo_p14_fish_hint",
+  "vo_p14_fish_correct", "vo_game_done"].map(n => "assets/Audio/" + n + ".mp3");   // ([p10-fish] the fish lines)
 window.addEventListener("load", ()=> setTimeout(()=>{
   FIG_SEA_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
   FIG_SEA_VO.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
@@ -15321,6 +15393,7 @@ function figSeaHTML(d, P){
     '<svg class="p10-lines" viewBox="0 0 1280 720" aria-hidden="true"><path fill="none" stroke="#6D2000" stroke-width="5" stroke-linecap="round" d="M' +
     (v[0] + o[0]) + ' ' + (v[1] + o[1]) + 'V' + (v[2] + o[1]) + B.lines.h.map(l => 'M' + (l[0] + o[0]) + ' ' + (l[2] + o[1]) + 'H' + (l[1] + o[0])).join("") + '"/></svg>';
   if(B.title) h += '<div class="p3-title">' + B.title + '</div>';   // [fig-p3n] page 21: the question on its top board
+  if(P.hintKind === "table") h += '<i class="p3-tbl"></i>';   // [p12-table] the whole table's light (page 30's hint), under the rows' lights
   B.rows.forEach((r, i)=>{ h += '<i class="p3-hl h' + i + '"></i>'; });
   B.rows.forEach((r, i)=>{ const w = B.words[i];
     h += '<div class="p3-word w' + i + '" style="left:' + (w[0] + o[0]) + 'px;top:' + (w[1] + o[1]) + 'px;width:' + w[2] + 'px' +
@@ -15331,6 +15404,9 @@ function figSeaHTML(d, P){
   B.rows.forEach((r, i)=> B.pics[r.k].forEach((p, j)=>{
     const c = B.cn ? B.cn[r.k][j] : [p[0] + p[2] / 2, p[1] - B.cnUp];   // ([fig-p3n] page 21: over each fish's visible part)
     h += '<b class="p3-cn r' + i + '" style="left:' + f(c[0] + o[0]) + 'px;top:' + f(c[1] + o[1]) + 'px">' + (j + 1) + '</b>'; }));
+  if(B.front){ const F = B.front, mk = 'url(' + I(F.pic) + ')';   // [bird-left] the bird's hand and rod over the table's lights: the picture, masked to the bird
+    h += '<div class="p3-front" style="left:' + F.x + 'px;top:' + F.y + 'px;width:' + F.w + 'px;height:' + F.h + 'px;-webkit-mask-image:' + mk + ';mask-image:' + mk +
+      '"><img src="' + I(B.bg) + '" alt="" draggable="false" style="left:' + (-F.x) + 'px;top:' + (-F.y) + 'px"></div>'; }
   h += '<div class="p3-sum"><span></span></div>';
   h += '<span class="t12-chip p3-chip" role="button" aria-label="फिर से सुनिए">' + FIG_TB_CHIP_SVG + '</span>';
   const C = P.cards, ok = B.ok || FIG_SEA.ok;
@@ -15391,6 +15467,7 @@ function figTotalRun(wrap, slide){
   const q = c => wrap.querySelector(c), qa = c => Array.from(wrap.querySelectorAll(c));
   const hls = qa(".p3-hl"), opts = qa(".p3-opt"), chip = q(".p3-chip"), sum = q(".p3-sum"), sumN = sum ? sum.querySelector("span") : null;
   const title = q(".p3-title");   // [fig-qflow] the question on the top board
+  const tbl = q(".p3-tbl");   // [p12-table] page 30: the whole table's light
   const cns = [0, 1, 2, 3].map(i => qa(".p3-cn.r" + i));
   const restart = (el, c)=>{ if(!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
   let busy = true, qOpen = false, qLock = false, solved = false, wrongs = 0, hinted = false, leaving = false;
@@ -15478,9 +15555,10 @@ function figTotalRun(wrap, slide){
   const sumSet = n =>{ if(!sum || !sumN) return; sumN.textContent = String(n);
     if(!sum.classList.contains("on") || sum.classList.contains("out")){ sum.classList.remove("out", "bump"); restart(sum, "on"); } else restart(sum, "bump"); };
   const clearHint = ()=>{ hintTok++;
-    const lit = hls.concat(cns.flat(), sum ? [sum] : []).filter(e => e.classList.contains("on"));
+    const lit = hls.concat(cns.flat(), sum ? [sum] : [], tbl ? [tbl] : []).filter(e => e.classList.contains("on"));   // ([p12-table] the table's light too)
     lit.forEach(e => e.classList.add("out"));
     pulseOff();   // [fig-p6] the pulsing fish finish their beat and stop
+    qa(".p3-fish.glow").forEach(f => f.classList.remove("glow"));   // [p12-table] the lit fish's glow fades
     const tok = hintTok;
     setTimeout(()=>{ if(tok === hintTok) lit.forEach(e => e.classList.remove("on", "out", "bump", "pulse", "em", "dim")); }, 480);
   };
@@ -15517,6 +15595,7 @@ function figTotalRun(wrap, slide){
     if(P.hintKind === "row"){ hintRow(); return; }   // [fig-p4] page 22's own; [fig-p5] page 23's
     if(P.hintKind === "most" || P.hintKind === "least"){ hintRank(); return; }   // [fig-p6] page 24's; [fig-p7] page 25's
     if(P.hintKind === "steps"){ hintSteps(); return; }   // [fig-p8] page 26's
+    if(P.hintKind === "table"){ hintTable(); return; }   // [p12-table] page 30's
     if(!live() || solved) return;
     hinted = true; qLock = true; if(chip) chip.classList.add("busy");
     clearHint();
@@ -15603,6 +15682,39 @@ function figTotalRun(wrap, slide){
       clearHint();   // the lights and numbers go; the cards take taps again
       qLock = false; if(chip) chip.classList.toggle("busy", busy);
     }, P.beat.unhint * 1000));
+  };
+  // [p12-table] page 30's hint (2026-12-03): "तालिका में लाल और हरी मछलियों की संख्या देखिए फिर उत्तर दीजिए।" — on "तालिका" the whole
+  // table lights and glows twice; on "लाल" the red row lights and its fish glow, bobbing up one after another (the table's own light
+  // softening under the rows); on "हरी" the green row the same; over "मछलियों की संख्या देखिए" the two rows are counted column by column
+  // (1 and 1 … 4 and 4, then the red 5 and 6 alone: six against four); on "फिर" the two counts pulse. Held P.hold s from the last number
+  // (never less than a beat after the line), then it all goes and the cards take taps again.
+  const fishGlow = i => qa(".p3-fish.f" + i).forEach((f, j)=>{ f.classList.add("glow");
+    if(f.animate) f.animate([{ transform: "none" }, { transform: "translateY(-6px) scale(1.18)", offset: .45 }, { transform: "none" }],
+      { duration: 560, delay: j * 70, easing: "ease-in-out" }); });
+  const hintTable = ()=>{
+    if(!live() || solved) return;
+    hinted = true; qLock = true; if(chip) chip.classList.add("busy");
+    clearHint();
+    const tok = ++hintTok, at = P.vo.hint, ok = ()=> live() && tok === hintTok && !solved;
+    state.hintUsed = true; state.scaffoldLevel = 3;
+    SwiftPAL.emit("hint_shown", { slide_id: slide.id, phase: slide.phase, attempts: state.attempts, kind: "table_compare" });
+    let full = 0;
+    const marks = [{ at: at.tbl, fn: ()=>{ if(ok() && tbl){ tbl.classList.remove("out", "dim"); restart(tbl, "on"); } } }];
+    at.rows.forEach(st => marks.push({ at: st.at, fn: ()=>{ if(!ok()) return; hlOn(st.row); fishGlow(st.row); if(tbl) tbl.classList.add("dim"); } }));
+    at.count.forEach((t, j)=> marks.push({ at: t, fn: ()=>{ if(!ok()) return;
+      at.rows.forEach(st =>{ const c = (cns[st.row] || [])[j]; if(c){ c.classList.remove("out"); restart(c, "on"); } });
+      if(j === at.count.length - 1) full = performance.now(); } }));
+    marks.push({ at: at.em, fn: ()=>{ if(!ok()) return;
+      at.rows.forEach(st =>{ const c = (cns[st.row] || []).slice(-1)[0]; if(c && c.classList.contains("on")) c.classList.add("em"); }); } });
+    say("hint", marks, ()=>{
+      if(!ok()) return;
+      const held = full ? performance.now() - full : 0;
+      slideLater(()=>{
+        if(!live() || tok !== hintTok || solved) return;
+        clearHint();   // the table's light, the rows', the glow and the numbers go; the cards take taps again
+        qLock = false; if(chip) chip.classList.toggle("busy", busy);
+      }, Math.max(P.hold * 1000 - held, P.beat.unhint * 1000));
+    });
   };
   // 3./6. the right card: it presses in, the correct green; page 1's correct bubble; the confetti with its sound; "शाबाश!" or
   // "बहुत बढ़िया!" before a 3rd wrong card
