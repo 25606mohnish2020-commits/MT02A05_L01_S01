@@ -1202,7 +1202,10 @@ body.is-end{background:#FDE9A8;}
 /* ---------- (1) cover page: classroom scene inside the card + sun flare + dust ---------- */
 .sg-card{isolation:isolate;}
 .sg-card::before{content:"";position:absolute;inset:9px;border-radius:37px;z-index:-1;pointer-events:none;
-  background:url("assets/background_1st_screen_nolamp.webp") center/100% 100% no-repeat;}
+  background:url("assets/background_1st_screen_toyroom.webp") center/100% 100% no-repeat;}
+/* [title-toyroom] (2026-12-03) the picture is Figma 1473:5's card (frame 1473:7): the toy room, the boy on his toy mat and the easel with
+   its pictograph, built from the frame's own layers at their own places (title_page_tools/build_title_bg.py) — before: the classroom,
+   background_1st_screen_nolamp.webp. The card, the sun glow and the dust over it are unchanged. */
 .sg-fx{position:absolute;inset:9px;border-radius:37px;overflow:hidden;z-index:-1;pointer-events:none;}
 .sg-sun{position:absolute;left:170px;top:70px;width:0;height:0;pointer-events:none;}
 .sg-flare2{position:absolute;left:0;top:0;width:0;height:0;mix-blend-mode:screen;pointer-events:none;
@@ -1255,9 +1258,14 @@ body.is-start .sg-sky{
 }
 
 /* ---------- (1) cover title: lettering tuned for the classroom scene ---------- */
-.sg-content .sg-title{position:relative;top:-10px;}
+/* [title-toyroom] (2026-12-03) "देखिए, गिनिए और जानिए!" on the toy room's pink wall: the same lettering (Baloo 2 800, 64 px, white
+   outline, raised edge, soft shadow) in the room's violet (its wall trim #CA95FE, the stacking rings): fill #7B35E3 (was orange #F85A00),
+   edge #47189A (was blue #2F82DE), a violet shadow (was navy); words 14 px apart (were 28: two words then, four now); its box 41 px
+   inside the card's top (was 94): its letters at 36..112, centred on the wall between the card's top (9) and the easel's clip (138),
+   over the boy and the easel (top -10px -> -63.2px). */
+.sg-content .sg-title{position:relative;top:-63.2px;}
 .sg-title,.sg-title.compact{font-family:"Baloo 2","Noto Sans Devanagari",sans-serif;font-weight:800;
-  font-size:64px;line-height:1.15;color:#F85A00;white-space:nowrap;letter-spacing:.5px;transform:none;
+  font-size:64px;line-height:1.15;color:#7B35E3;white-space:nowrap;letter-spacing:.5px;transform:none;
   text-shadow:
     4.5px 0px 0 #fff,
     4.41px 0.76px 0 #fff,
@@ -1307,57 +1315,57 @@ body.is-start .sg-sky{
     1.38px -1.78px 0 #fff,
     2.06px -1.19px 0 #fff,
     2.43px -0.42px 0 #fff,
-    4.5px 4.8px 0.8px #2F82DE,
-    4.41px 5.56px 0.8px #2F82DE,
-    4.16px 6.29px 0.8px #2F82DE,
-    3.74px 6.97px 0.8px #2F82DE,
-    3.18px 7.56px 0.8px #2F82DE,
-    2.5px 8.04px 0.8px #2F82DE,
-    1.72px 8.4px 0.8px #2F82DE,
-    0.88px 8.63px 0.8px #2F82DE,
-    0px 8.7px 0.8px #2F82DE,
-    -0.88px 8.63px 0.8px #2F82DE,
-    -1.72px 8.4px 0.8px #2F82DE,
-    -2.5px 8.04px 0.8px #2F82DE,
-    -3.18px 7.56px 0.8px #2F82DE,
-    -3.74px 6.97px 0.8px #2F82DE,
-    -4.16px 6.29px 0.8px #2F82DE,
-    -4.41px 5.56px 0.8px #2F82DE,
-    -4.5px 4.8px 0.8px #2F82DE,
-    -4.41px 4.04px 0.8px #2F82DE,
-    -4.16px 3.31px 0.8px #2F82DE,
-    -3.74px 2.63px 0.8px #2F82DE,
-    -3.18px 2.04px 0.8px #2F82DE,
-    -2.5px 1.56px 0.8px #2F82DE,
-    -1.72px 1.2px 0.8px #2F82DE,
-    -0.88px 0.97px 0.8px #2F82DE,
-    0px 0.9px 0.8px #2F82DE,
-    0.88px 0.97px 0.8px #2F82DE,
-    1.72px 1.2px 0.8px #2F82DE,
-    2.5px 1.56px 0.8px #2F82DE,
-    3.18px 2.04px 0.8px #2F82DE,
-    3.74px 2.63px 0.8px #2F82DE,
-    4.16px 3.31px 0.8px #2F82DE,
-    4.41px 4.04px 0.8px #2F82DE,
-    2.43px 5.22px 0 #2F82DE,
-    2.06px 5.99px 0 #2F82DE,
-    1.38px 6.58px 0 #2F82DE,
-    0.48px 6.9px 0 #2F82DE,
-    -0.48px 6.9px 0 #2F82DE,
-    -1.38px 6.58px 0 #2F82DE,
-    -2.06px 5.99px 0 #2F82DE,
-    -2.43px 5.22px 0 #2F82DE,
-    -2.43px 4.38px 0 #2F82DE,
-    -2.06px 3.61px 0 #2F82DE,
-    -1.38px 3.02px 0 #2F82DE,
-    -0.48px 2.7px 0 #2F82DE,
-    0.48px 2.7px 0 #2F82DE,
-    1.38px 3.02px 0 #2F82DE,
-    2.06px 3.61px 0 #2F82DE,
-    2.43px 4.38px 0 #2F82DE,
-    0 4.8px 0 #2F82DE,
-    0 8px 12px rgba(0,40,120,.26);}
-.sg-title,.sg-title.compact{word-spacing:28px;}
+    4.5px 4.8px 0.8px #47189A,
+    4.41px 5.56px 0.8px #47189A,
+    4.16px 6.29px 0.8px #47189A,
+    3.74px 6.97px 0.8px #47189A,
+    3.18px 7.56px 0.8px #47189A,
+    2.5px 8.04px 0.8px #47189A,
+    1.72px 8.4px 0.8px #47189A,
+    0.88px 8.63px 0.8px #47189A,
+    0px 8.7px 0.8px #47189A,
+    -0.88px 8.63px 0.8px #47189A,
+    -1.72px 8.4px 0.8px #47189A,
+    -2.5px 8.04px 0.8px #47189A,
+    -3.18px 7.56px 0.8px #47189A,
+    -3.74px 6.97px 0.8px #47189A,
+    -4.16px 6.29px 0.8px #47189A,
+    -4.41px 5.56px 0.8px #47189A,
+    -4.5px 4.8px 0.8px #47189A,
+    -4.41px 4.04px 0.8px #47189A,
+    -4.16px 3.31px 0.8px #47189A,
+    -3.74px 2.63px 0.8px #47189A,
+    -3.18px 2.04px 0.8px #47189A,
+    -2.5px 1.56px 0.8px #47189A,
+    -1.72px 1.2px 0.8px #47189A,
+    -0.88px 0.97px 0.8px #47189A,
+    0px 0.9px 0.8px #47189A,
+    0.88px 0.97px 0.8px #47189A,
+    1.72px 1.2px 0.8px #47189A,
+    2.5px 1.56px 0.8px #47189A,
+    3.18px 2.04px 0.8px #47189A,
+    3.74px 2.63px 0.8px #47189A,
+    4.16px 3.31px 0.8px #47189A,
+    4.41px 4.04px 0.8px #47189A,
+    2.43px 5.22px 0 #47189A,
+    2.06px 5.99px 0 #47189A,
+    1.38px 6.58px 0 #47189A,
+    0.48px 6.9px 0 #47189A,
+    -0.48px 6.9px 0 #47189A,
+    -1.38px 6.58px 0 #47189A,
+    -2.06px 5.99px 0 #47189A,
+    -2.43px 5.22px 0 #47189A,
+    -2.43px 4.38px 0 #47189A,
+    -2.06px 3.61px 0 #47189A,
+    -1.38px 3.02px 0 #47189A,
+    -0.48px 2.7px 0 #47189A,
+    0.48px 2.7px 0 #47189A,
+    1.38px 3.02px 0 #47189A,
+    2.06px 3.61px 0 #47189A,
+    2.43px 4.38px 0 #47189A,
+    0 4.8px 0 #47189A,
+    0 8px 12px rgba(60,20,120,.24);}
+.sg-title,.sg-title.compact{word-spacing:14px;}
 
 /* ---------- (5) gate: the frosted backdrop does the blurring (the stage itself stays sharp) ---------- */
 .stage.gating.blurred .stage-inner{filter:none;}
@@ -3878,7 +3886,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       <img class="sg-mascot" data-src="assets/gif/new_landing_swiftee_anim.webp" alt="Swiftee"
            onerror="this.style.display='none'">
       <div class="sg-content">
-        <div class="sg-title" id="sgTitle">जानकारी खोजी</div>
+        <div class="sg-title" id="sgTitle">देखिए, गिनिए और जानिए!</div>
         <!-- r4/#2: concept strip is now DATA-DRIVEN — the engine fills #sgHero from
              CARD.landing_hero (kind:"concept_strip"). Each tile is a visual example of the
              ordering task (no words); a new game just declares its cells in card.json. -->
@@ -3925,7 +3933,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
   "skill_type": "CORE",
   "part_label": "",
   "title": {
-    "hi": "जानकारी खोजी",
+    "hi": "देखिए, गिनिए और जानिए!",
     "en": "Reading simple tables and unit pictographs"
   },
   "subtitle_hi": "तालिका और चित्रालेख से जवाब खोजो",
