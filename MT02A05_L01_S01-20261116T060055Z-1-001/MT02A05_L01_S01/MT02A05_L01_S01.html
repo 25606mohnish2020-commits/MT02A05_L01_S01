@@ -13283,8 +13283,11 @@ const FIG_P2 = { id: "P2", image_id: "scn_fishing_game",
   // never move). A swimming fish's first blink `first` s after it comes in, then every `every` s (about one on the screen every 3-4 s,
   // as in page 1's tank), on a seeded random of their own (the round goes as before). Each eye in the sprite's px: the eye layer's
   // box [x, y, w, h] and the squash's centre [cx, cy] (the eye's middle)
-  fishBlink: { dur: 0.24, first: [2, 5], every: [8, 14],
-    eyes: { r: [[107, 41, 38, 35, 126, 58.5]], y: [[120, 52, 38, 37, 139, 70.5]], g: [[109, 42, 38, 37, 128, 60.5]], o: [[107, 40, 36, 37, 125, 58.5]] } },
+  // [fish-blink2] (2026-12-05, user request) the shark blinks too, the same way: its eye (with its outline) closes under its brow, which
+  // never moves (the brow's own layer, <sprite>_brow — the sprite's own pixels, soft-edged — is laid over the eye mid-blink: `brow`)
+  fishBlink: { dur: 0.24, first: [2, 5], every: [8, 14], brow: ["shark"],
+    eyes: { r: [[107, 41, 38, 35, 126, 58.5]], y: [[120, 52, 38, 37, 139, 70.5]], g: [[109, 42, 38, 37, 128, 60.5]], o: [[107, 40, 36, 37, 125, 58.5]],
+            shark: [[531, 107, 70, 58, 566, 136]] } },
   // [p2-v10] (2026-12-02) page 20's own (page 27: p20 null). The guided start: its fish swim at `cruise` px/s, glide to a stop at
   // `dec` px/s² and are off again at `acc`. The 1st, on the top level, stops with its nose `gap` px short of the line (more when it
   // comes from the right, so the hand at the line leaves its head clear), its line ("demo") starting `lead` s before it is there;
@@ -13323,7 +13326,8 @@ const FIG_P2_IMGS = ["fig_p2_bg", "fig_p2_front", "fig_p2_rod", "fig_p2_hook", "
   "fig_p2_front_fill", "fig_p2_leg_l", "fig_p2_leg_r", "fig_p2_brow_l", "fig_p2_brow_r",
   "fig_p2_beak", "fig_p2_eye_l_w", "fig_p2_eye_l_i", "fig_p2_eye_r_w", "fig_p2_eye_r_i",   // ([p2-v10] these ten)
   "fig_p2_fish_r_eye", "fig_p2_fish_r_shut", "fig_p2_fish_y_eye", "fig_p2_fish_y_shut",   // [fish-blink] the fish's eyes, their places filled
-  "fig_p2_fish_g_eye", "fig_p2_fish_g_shut", "fig_p2_fish_o_eye", "fig_p2_fish_o_shut"].map(n => "assets/Images/" + n + ".webp");
+  "fig_p2_fish_g_eye", "fig_p2_fish_g_shut", "fig_p2_fish_o_eye", "fig_p2_fish_o_shut",
+  "fig_p2_shark_eye", "fig_p2_shark_shut", "fig_p2_shark_brow"].map(n => "assets/Images/" + n + ".webp");   // ([fish-blink2] the shark's)
 const FIG_P2_SFX = ["sfx_p2_board", "sfx_p2_reel", "sfx_p2_reel_s", "sfx_p2_reel_up", "sfx_p2_catch", "sfx_p2_count", "sfx_p2_done", "sfx_p2_boing"];
 const FIG_P2_AMB = "assets/sfx/sfx_p2_ocean.ogg";
 const FIG_P2_VO = ["assets/Audio/vo_p2_intro.mp3", "assets/Audio/vo_p2_demo.mp3", "assets/Audio/vo_p2_tap.mp3", "assets/Audio/vo_p2_shark.mp3",
@@ -13425,7 +13429,8 @@ const FIG_P9 = Object.assign({}, FIG_P2, { id: "P9", image_id: "scn_sea_creature
           green:  { w: 92, h: 71, cx: 46, cy: 35.5, nx: 41.21, ny: 6.37, mouth: [46.15, 8.66], vw: 90, vh: 69 },
           shark: FIG_P2.fish.shark,
           jelly:  { w: 89, h: 92.333, cx: 45.815, cy: 27.625, rim: 48.025, half: 34.4, nx: 0, ny: 0, fx: 30, vw: 89, vh: 92,
-                    box: [-37, -27, 37, 62], wag: [0.92, 1.08], noBreath: true } },
+                    box: [-37, -27, 37, 62], wag: [0.92, 1.08],
+                    mouth: [-0.67, 7.6] } },   // [jelly-breath] (2026-12-05) its mouth (its point's px, the bell at rest): its breath's bubbles leave it (was noBreath)
   bird: true,                 // [p9-jelly] page 20's bird layers: the shark's alarm, the jellyfish's shock
   snag: FIG_P2.p20.snag,      // [p9-jelly] the shark caught on the hook: page 20's snag exactly
   noTutorial: true,
@@ -13454,7 +13459,9 @@ const FIG_P9 = Object.assign({}, FIG_P2, { id: "P9", image_id: "scn_sea_creature
     red:    [[121, 57, 30, 31, 136, 72.5], [153, 53, 20, 27, 164.5, 66]],
     purple: [[132, 50, 33, 33, 148.5, 66.5], [167, 47, 25, 31, 180, 61.5]],
     brown:  [[151, 47, 34, 33, 168, 63.5], [187, 44, 24, 28, 199, 58]],
-    green:  [[138, 56, 32, 33, 154, 72.5]] } }) });
+    green:  [[138, 56, 32, 33, 154, 72.5]],
+    shark:  FIG_P2.fishBlink.eyes.shark,   // [fish-blink2] page 20's shark, and the jellyfish's two eyes (their lid lines close with them)
+    jelly:  [[75, 63, 50, 40, 101, 83.5], [146, 63, 47, 39, 169, 83.5]] } }) });
 const FIG_FISH = [FIG_P2, FIG_P9];
 function figFishCfg(slide){   // page 20 / page 27: the page's game (null: not one of them)
   if(!(slide && slide.type === "STORY_SCENE" && slide.data)) return null;
@@ -13463,7 +13470,8 @@ function figFishCfg(slide){   // page 20 / page 27: the page's game (null: not o
 let figP9Data = null;   // page 27's catches: { counts: {red, purple, brown, green}, catches: [{ kind, t }] }
 const FIG_P9_IMGS = ["fig_p9_fish_red", "fig_p9_fish_purple", "fig_p9_fish_brown", "fig_p9_fish_green", "fig_p9_jellyfish",
   "fig_p9_fish_red_eye", "fig_p9_fish_red_shut", "fig_p9_fish_purple_eye", "fig_p9_fish_purple_shut",   // [fish-blink] the fish's eyes,
-  "fig_p9_fish_brown_eye", "fig_p9_fish_brown_shut", "fig_p9_fish_green_eye", "fig_p9_fish_green_shut"]   // their places filled
+  "fig_p9_fish_brown_eye", "fig_p9_fish_brown_shut", "fig_p9_fish_green_eye", "fig_p9_fish_green_shut",   // their places filled
+  "fig_p9_jellyfish_eye", "fig_p9_jellyfish_shut"]   // ([fish-blink2] the jellyfish's)
   .map(n => "assets/Images/" + n + ".webp");
 const FIG_P9_VO = ["assets/Audio/vo_p9_more.mp3", "assets/Audio/vo_p9_jelly.mp3"];   // ([p9-fish] / [p9-jelly] its two lines)
 const FIG_P9_ZAP_VOL = 0.85;   // [p9-jelly] the bug zapper (≈ −21 LUFS max momentary: page 20's boing's level)
@@ -13798,9 +13806,9 @@ function figFishingRun(wrap, slide){
   if(P.sprites) Object.keys(P.sprites).forEach(k =>{ const i = new Image(); i.decoding = "async"; i.src = "assets/Images/" + P.sprites[k] + ".webp"; IMG[k] = i; });   // [fig-p9] its creatures' cycles (and page 20's shark)
   // [fish-blink] each fish's blink layers (its eye(s); their place filled with its skin), and a canvas of its own to lay them on
   const FB = P.fishBlink || null, BLK = {};
-  if(FB) Object.keys(FB.eyes).forEach(k =>{ const nm = P.sprites ? P.sprites[k] : "fig_p2_fish_" + k;
+  if(FB) Object.keys(FB.eyes).forEach(k =>{ const nm = P.sprites ? P.sprites[k] : k === "shark" ? "fig_p2_shark" : "fig_p2_fish_" + k;
     const ld = x =>{ const i = new Image(); i.decoding = "async"; i.src = "assets/Images/" + nm + x + ".webp"; return i; };
-    BLK[k] = { eye: ld("_eye"), shut: ld("_shut"), cv: null, cx: null }; });
+    BLK[k] = { eye: ld("_eye"), shut: ld("_shut"), brow: FB.brow && FB.brow.indexOf(k) >= 0 ? ld("_brow") : null, cv: null, cx: null }; });
   // ---- the page's own clock (s): it runs on animation frames, so it stands still while the tab is hidden; its beats ----
   let T = 0, last = 0, leaving = false;
   let evs = [];
@@ -13972,10 +13980,11 @@ function figFishingRun(wrap, slide){
   const breathe = f =>{
     const sh = f.kind === "shark", B = sh ? P.sharkBreath : P.breath, M = P.fish[f.kind];
     if(M.noBreath) return;   // [fig-p9] the crabs walk on the seabed without the swimmers' bubbles
-    const n = B.n[0] + Math.floor((sh ? rnd2() : rnd()) * (B.n[1] - B.n[0] + 1));
+    const n = B.n[0] + Math.floor((sh ? rnd2() : f.kind === "jelly" ? rr3(0, 1) : rnd()) * (B.n[1] - B.n[0] + 1));   // ([jelly-breath] its own random)
     for(let k = 0; k < n; k++) later(k * B.gap, ()=>{
       if(!live() || swimmers.indexOf(f) < 0) return;   // caught or gone by then: no more
-      if(sh || M.mouth) breathBubble(f.x + f.dir * M.mouth[0], f.y + M.mouth[1], k, n, f.dir * f.v, B);   // out of the shark's mouth ([fig-p9] and the creatures')
+      if(f.kind === "jelly"){ const p = jellyMouth(f); breathBubble(p[0], p[1], k, n, f.dir * f.v, B); }   // [jelly-breath] out of its mouth, where it is now
+      else if(sh || M.mouth) breathBubble(f.x + f.dir * M.mouth[0], f.y + M.mouth[1], k, n, f.dir * f.v, B);   // out of the shark's mouth ([fig-p9] and the creatures')
       else breathBubble(f.x + f.dir * (M.nx + 4), f.y + M.ny - 3, k, n, f.dir * f.v, B);   // just out of its lips
     });
   };
@@ -14111,6 +14120,7 @@ function figFishingRun(wrap, slide){
         if(f.hold != null && (f.hold - f.x) * f.dir < 0){ f.x = f.hold; f.v = 0; } }
       else { f.ph += f.wag * dt; f.x += f.dir * f.v * dt; }
       if(!foe(f.kind) && T >= f.nb){ f.nb = T + rr(P.breath.every[0], P.breath.every[1]); if(f.x > 40 && f.x < 1240) breathe(f); }
+      if(f.kind === "jelly" && T >= f.nb){ f.nb = T + rr3(P.breath.every[0], P.breath.every[1]); if(!f.zapped && f.x > 40 && f.x < 1240) breathe(f); }   // [jelly-breath] (not in its shock)
       if(f.kind === "shark" && T >= f.nb){ const B = P.sharkBreath, mx = f.x + f.dir * M.mouth[0];   // (round 7) the shark's breath
         f.nb = T + B.every[0] + (B.every[1] - B.every[0]) * rnd2(); if(mx > 30 && mx < 1250) breathe(f); }
       if(f.dive){ const D = f.dive; D.t += dt; const u = Math.min(1, D.t / 0.8); f.ly = D.y0 + D.dy * ease.out3(u);   // [p2-v10] the shark off the hook: diving away (0.8 s)
@@ -14144,13 +14154,15 @@ function figFishingRun(wrap, slide){
   // atop it, the eye(s) atop that, each squashed about its middle
   const fishFace = (f, img0)=>{
     const k = blinkOpen(f), B = BLK[f.kind]; if(k >= 1 || !B) return img0;
-    const E = B.eye, S = B.shut; if(!E.complete || !E.naturalWidth || !S.complete || !S.naturalWidth) return img0;
+    const E = B.eye, S = B.shut, Bw = B.brow; if(!E.complete || !E.naturalWidth || !S.complete || !S.naturalWidth) return img0;
+    if(Bw && (!Bw.complete || !Bw.naturalWidth)) return img0;   // ([fish-blink2] the shark: never without its brow)
     if(!B.cv){ B.cv = document.createElement("canvas"); B.cv.width = img0.naturalWidth; B.cv.height = img0.naturalHeight;
       B.cx = B.cv.getContext("2d"); B.cx.imageSmoothingQuality = "high"; }
     const c = B.cx;
     c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, B.cv.width, B.cv.height); c.drawImage(img0, 0, 0);
     c.globalCompositeOperation = "source-atop"; c.drawImage(S, 0, 0);
     FB.eyes[f.kind].forEach(e => c.drawImage(E, e[0], e[1], e[2], e[3], e[0], e[5] + (e[1] - e[5]) * k, e[2], e[3] * k));
+    if(Bw) c.drawImage(Bw, 0, 0);   // [fish-blink2] the shark's brow over its closing eye (at rest it is the sprite itself)
     c.globalCompositeOperation = "source-over";
     return B.cv;
   };
@@ -14178,8 +14190,9 @@ function figFishingRun(wrap, slide){
   // seams, nothing drawn twice along its rim), which is then copied onto the fish's canvas pixel for pixel
   const sharkCv = document.createElement("canvas"), sctx = sharkCv.getContext("2d");
   const drawShark = (ctx, f, x, y, rot, sx, sc)=>{
-    const M = P.fish.shark, img = IMG.shark; if(!img.complete || !img.naturalWidth) return;
-    const N = 96, iw = img.naturalWidth, ih = img.naturalHeight, w = M.w, h = M.h, ph = f.ph, amp = f.amp;
+    const M = P.fish.shark, img0 = IMG.shark; if(!img0.complete || !img0.naturalWidth) return;
+    const img = FB ? fishFace(f, img0) : img0;   // [fish-blink2]
+    const N = 96, iw = img0.naturalWidth, ih = img0.naturalHeight, w = M.w, h = M.h, ph = f.ph, amp = f.amp;
     // its box on the screen (device px), with room for the beat and the tilt
     const hw = (w / 2 + 14) * sc, hh = (h / 2 + amp * 1.3 + 14) * sc, cr = Math.abs(Math.cos(rot)), sr = Math.abs(Math.sin(rot));
     const bw = cr * hw + sr * hh, bh = sr * hw + cr * hh;
@@ -14774,6 +14787,12 @@ function figFishingRun(wrap, slide){
     f.y = f.ly - 3.2 * c + 1.5 * Math.sin(0.55 * f.t + f.bp);
     f.rot = f.dir * 0.07 * Math.min(1, f.v / 110) + 0.022 * Math.sin(f.ph - 0.8);
   };
+  // [jelly-breath] its mouth where it is now: on its bell (drawn in and taller as it beats, about its rim's middle), turned with it
+  const jellyMouth = f =>{
+    const M = P.fish.jelly, c = jellyBeat(f.ph), rimY = M.rim - M.cy, lx = M.mouth[0] * (1 - 0.06 * c), ly = rimY + (M.mouth[1] - rimY) * (1 + 0.05 * c);
+    const r = f.rot || 0, cs = Math.cos(r), sn = Math.sin(r);
+    return [f.x + lx * cs - ly * sn, f.y + lx * sn + ly * cs];
+  };
   const jellyEtaHold = f =>{   // s till the guided one is at its stop
     const d = Math.max(0, (f.hold - f.x) * f.dir), dd = f.vmax * f.vmax / (2 * JZ.dec);
     return d > dd ? (d - dd) / f.vmax + f.vmax / JZ.dec : Math.sqrt(2 * d / JZ.dec);
@@ -14821,8 +14840,9 @@ function figFishingRun(wrap, slide){
   // top and trailing behind as it swims (the tips the most); a faint crackle of light running round its head — two short jagged arcs
   // going round it opposite ways, flickering (zf: the shock's flicker, 0 … 1: it flashes, its crackle the brighter, four arcs)
   const drawJelly = (ctx, f, x, y, rot, zf)=>{
-    const M = P.fish.jelly, img = IMG.jelly; if(!img || !img.complete || !img.naturalWidth) return;
-    const iw = img.naturalWidth, k = iw / M.w, c = jellyBeat(f.ph), sxB = 1 - 0.06 * c, syB = 1 + 0.05 * c, rimY = M.rim - M.cy;
+    const M = P.fish.jelly, img0 = IMG.jelly; if(!img0 || !img0.complete || !img0.naturalWidth) return;
+    const img = FB ? fishFace(f, img0) : img0;   // [fish-blink2]
+    const iw = img0.naturalWidth, k = iw / M.w, c = jellyBeat(f.ph), sxB = 1 - 0.06 * c, syB = 1 + 0.05 * c, rimY = M.rim - M.cy;
     ctx.save(); ctx.translate(x, y); if(rot) ctx.rotate(rot);
     const gR = M.half * (1.5 + 0.08 * c);
     ctx.globalAlpha = Math.min(1, 0.5 + 0.25 * c + 0.6 * zf); ctx.drawImage(jellyGlow(), -gR, -3 - 0.86 * gR, 2 * gR, 1.72 * gR); ctx.globalAlpha = 1;
