@@ -3838,6 +3838,11 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
 .tut-audio.spk-hold{pointer-events:none !important;cursor:default;}
 .tut-card.fig-aq .tut-audio.spk-hold{opacity:.58;}
 .sg-vo.spk-hold{pointer-events:none !important;cursor:default;filter:grayscale(1) opacity(.5);}
+/* [t1-spk-grey] (2026-12-04, user request) page 1's 🔊 while it takes no taps (a line sounding, its own line / the page busy, held till
+   its lines are heard) wears exactly every other page's off look (.t12-chip.busy / body.vo-speaking .t12-chip): grey, 50 %, a little
+   brighter, and without its drop shadow (their grey filter takes the place of theirs). Was its own blue at 58 %. */
+body.vo-speaking .tut-card.fig-aq .tut-audio, .tut-card.fig-aq .tut-audio.playing, .tut-card.fig-aq .tut-audio.spk-hold{opacity:.5;filter:grayscale(1) brightness(1.2);}
+body.vo-speaking .tut-card.fig-aq .tut-audio svg, .tut-card.fig-aq .tut-audio.playing svg, .tut-card.fig-aq .tut-audio.spk-hold svg{filter:none;}
 /* [gate-h04] (2026-11-30) the transition screens = the reference HI02H04_L03_S01's ([L02-GATE-REF]), rule for rule: the frosted screen at a
    10 px blur; the bird bottom-anchored, centred, square, 52.8 % of the screen's height (never over 624 px or wider than 92 % of it),
    lifted in over .3 s from 28 % below; on the first screen it sinks back down (.34 s) before the screen clears; the headline (its look
@@ -5495,7 +5500,7 @@ const voEl = new Audio(); voEl.preload = "auto";
 ["playing", "pause", "ended", "emptied", "abort", "error"].forEach(t => voEl.addEventListener(t, ()=>{
   document.body.classList.toggle("vo-on", t === "playing" && isVoClip(srcOf(voEl)) && !voEl.paused); }));
 /* [vo-lock] (2026-11-30) while a line of the voice is sounding nothing on the screen takes a tap (the dev navigator excepted); every touch
-   is still noted (_lastInputT) for the 7 s stillness rules */
+   is still noted (_lastInputT) for the 12 s stillness rules ([idle-12]; were 7 s) */
 let _lastInputT = 0;
 function voSounding(){ return isPlaying && currentAudio === voEl && isVoClip(srcOf(voEl)); }
 ["pointerdown", "pointerup", "mousedown", "mouseup", "click", "dblclick", "touchstart", "touchend", "contextmenu"].forEach(type =>
@@ -5505,10 +5510,10 @@ function voSounding(){ return isPlaying && currentAudio === voEl && isVoClip(src
     const t = e.target; if(t && t.closest && t.closest(".dev-nav, #devNav, #dlResults")) return;
     e.stopImmediatePropagation(); if(e.cancelable) e.preventDefault();
   }, { capture: true, passive: false }));
-/* [idle-ask] (2026-11-30) an MCQ page waiting for its answer: 7 s of complete stillness from the child (no tap anywhere, no line
-   sounding) and its question is said again; the 7 s count afresh from that line's end and from any tap. (A page may pass its own
-   wait: page 1's second question waits 12 s — [fig-t1n].) */
-const IDLE_ASK_MS = 7000;
+/* [idle-ask] (2026-11-30) an MCQ page waiting for its answer: 12 s of complete stillness from the child (no tap anywhere, no line
+   sounding) and its question is said again; the 12 s count afresh from that line's end and from any tap. [idle-12] (2026-12-04, user
+   request) 12 s everywhere (was 7 s; pages 1's second question, 3–5, 8 and 16–17 already waited 12 s). */
+const IDLE_ASK_MS = 12000;   // [idle-12] (2026-12-04, user request: every inactivity nudge only after 12 s of complete inactivity) was 7000
 function idleAsk(live, isOpen, ask, waitMs){
   const wait = waitMs || IDLE_ASK_MS;
   let idle = 0, prev = performance.now(), seen = _lastInputT;
@@ -8911,7 +8916,7 @@ const FIG_AQ_DO_AT       = 1.79;   // s into vo_t1_pink_conclude where the first
 const FIG_AQ_PURPLE = [5, 6, 7, 8];   // the aquarium's purple fish (FIG_AQ_LAYERS.fish, the bottom row), left → right
 const FIG_AQ_PURPLE_MS   = 300;    // the pink fish released → "अब आपकी बारी! …"
 const FIG_AQ_TAP_OPEN_MS = 9000;   // the purple fish take taps once that line is over — or, if it stalls, after this long
-const FIG_AQ_IDLE_MS = 7000;   // [t1-nudge] after a tap, this long of complete stillness → the hand on the next fish still to count
+const FIG_AQ_IDLE_MS = 12000;   // [t1-nudge] after a tap, this long of complete stillness → the hand on the next fish still to count ([idle-12] was 7000)
 const FIG_AQ_TAP_STEP_MS = 5000;   // a tapped fish's count never waits longer than this on its number's clip
 const FIG_AQ_CHAR_AT     = 1.56;   // s into vo_t1_purple_conclude where the first "चार" starts (its च, after "शाबाश!")
 const FIG_AQ_END_WATCH_MS = 20000; // after the 4th tap: if the last line stalls, show the 4 and move on anyway
@@ -8962,7 +8967,7 @@ const FIG_AQ_MOVE_MS       = 1500;   // every glide of the aquarium and of the t
 const FIG_AQ_DOWN_MS       = 700;    // the table at the card's middle → it settles a little down to 1373:861's place (CSS t1TbDown)
 const FIG_AQ_Q_HAND_MS     = 800;    // the first question's line over → the hand shows on the table's purple fish
 const FIG_AQ_PULSE_IDLE_MS = 12000;  // the second question: this long of complete stillness from the child → its line again, and
-                                     // with it the three fish pulse ([idle-ask]'s wait here, not 7 s)
+                                     // with it the three fish pulse ([idle-ask]'s wait: 12 s, as on every page since [idle-12])
 const FIG_AQ_UP_MS         = 1000;   // after the second question the table rises a little (to 1373:1275's place) …
 const FIG_AQ_ROW_MS        = 900;    // … then its कुल row grows in under the last row
 /* [fig-t1n] a table fish's own small moves, on top of its CSS pop and hold: Web Animations on the separate scale / translate
@@ -9171,7 +9176,7 @@ function figAquariumRun(wrap, slide){
     // take taps, each one once, and each tap counts that fish as the yellow and pink ones were counted (1 → 2 → 3 → 4 in
     // the purple row, in the order they are tapped). [t1-nudge] (2026-11-30) the line over, the tapping hand shows on the first
     // fish till the child's first tap; a tap counts its fish at once (taken as the finger touches; while a number is being said
-    // no tap is taken — the lesson's rule for every line); after a tap, 7 s of complete stillness bring the hand back on the
+    // no tap is taken — the lesson's rule for every line); after a tap, 12 s ([idle-12]) of complete stillness bring the hand back on the
     // next fish still to count, till the next tap
     let tapOpen = false, tapBusy = 0, tapCount = 0, tapDone = 0, tappedOnce = false;
     const purpleTurn = ()=>{
@@ -9215,7 +9220,7 @@ function figAquariumRun(wrap, slide){
       countOne(ROW_U, f, n, finish);
       slideLater(finish, FIG_AQ_TAP_STEP_MS);   // never wait on a stalled clip
     };
-    // [t1-nudge] after a tap: 7 s of complete stillness (no tap anywhere, no fish being counted, no line sounding) → the hand on the
+    // [t1-nudge] after a tap: 12 s ([idle-12]) of complete stillness (no tap anywhere, no fish being counted, no line sounding) → the hand on the
     // next fish still to count (left → right), till the next tap
     const idleHand = ()=>{
       let idle = 0, prev = performance.now(), seen = _lastInputT;
@@ -9347,7 +9352,7 @@ function figAquariumRun(wrap, slide){
     // the reference's wrong-answer sound and its wiggle, on that fish only (no tap is taken while that sound plays); the right
     // one (गुलाबी): the same bubble pop as the first question's tap, and its row answered as the purple row was. While the page
     // waits, the 🔊 chip says the question's line again; and (2026-12-01 b) 12 s of complete stillness from the child (no tap
-    // anywhere, no line sounding: [idle-ask] waiting 12 s here, not 7 s) say it again too, the table's three fish starting to
+    // anywhere, no line sounding: [idle-ask] waiting 12 s, as on every page) say it again too, the table's three fish starting to
     // pulse as the line starts — the cover's play button's idle pulse — until the child's next touch
     const chipFreeQ = ()=>{ if(chip && live() && qOpen && !qLock && !isPlaying) chip.classList.remove("playing"); };
     let pulsing = false;
@@ -9390,7 +9395,7 @@ function figAquariumRun(wrap, slide){
       };
       tapReplay = ()=>{ if(!qLock && live()) play(audioFor(slide, "least_prompt"), ()=>{ if(live()) chipFreeQ(); }); };
       chipFreeQ();
-      // [idle-ask] (2026-11-30) complete stillness → the question again: (2026-12-01 b) here after 12 s, not 7 s, the fish pulsing with it
+      // [idle-ask] (2026-11-30) complete stillness → the question again: (2026-12-01 b) here after 12 s (every page's wait since [idle-12]), the fish pulsing with it
       idleAsk(live, ()=> qOpen && !qLock, askAgain, FIG_AQ_PULSE_IDLE_MS);
       pulseWatch();
     };
@@ -10243,7 +10248,7 @@ function figBallsRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
-  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 12 s still → the question again
   // 3. a wrong tap: the reference's wrong select (page 1's: its sound, one wiggle), no tap taken while its sound plays; then the
   // next help by the count of wrong taps
   const wrongSelect = o =>{
@@ -10444,7 +10449,7 @@ const FIG_SH_CHIP_HTML = '<span class="tut-audio t3-chip" role="button" aria-lab
      "चार स्माइली"); right: vo_t13_correct before a third wrong check, then page 5's "हमारा चित्रलेख तैयार है!" (vo_t13_done:
      the table lit round its edge, every face pulsing), then page 6.
    A page opened on its own (4 or 5) shows the earlier rows filled and starts with page 3's entrance. The 🔊 chip (pages 1–3's,
-   at their place) says the current instruction again whenever the page waits for the child; so do 7 s of stillness ([idle-ask]). */
+   at their place) says the current instruction again whenever the page waits for the child; so do 12 s of stillness ([idle-ask]). */
 function figShelfPart(slide){ const p = slide ? ({ T11: 0, T12: 1, T13: 2 })[slide.id] : undefined; return p === undefined ? -1 : p; }
 function figShelf(slide){ return figToys(slide) || figBalls(slide); }
 // the open cupboard's toys in the frame 1404:2450 (frame px), in its paint order (cars 1, 5, 2, 6, 3, 7, 4, 9; their shadows over
@@ -11125,7 +11130,7 @@ function figShelfRun(wrap, slide0){
     if(!b || b.classList.contains("off") || !b.classList.contains("in")) return;   // ([t4-5btn] never a button that is gone)
     if(b === bPlus) plus(); else if(b === bMinus) minus(); else if(b === bTick) check();
   });
-  // the line the chip says again: the current instruction; 7 s of stillness say it too ([idle-ask])
+  // the line the chip says again: the current instruction; 12 s of stillness say it too ([idle-ask])
   const LINE = ()=>{
     if(level === 2 && P) return count < P.n ? "less" : count > P.n ? "more" : "retry";   // [t3-5c] the 2nd wrong check's line, as the row stands now
     return [P && P.howto ? "howto" : "ask", "retry", "glow_hint", "show_right"][level];
@@ -11235,7 +11240,7 @@ FIG_PC_PAGES.G1 = { image_id: "scn_toys_full", right: "more", row: 0, ready: fal
         unlight: 4.49,                   // vo_g1_correct (6.88 s; [g1-correct3] 2026-12-04 the user's audio_1 (43), now "गाड़ियाँ"): the 2nd "गाड़ियाँ" (its ग burst, after the pause behind "… छह गेंदें हैं।"; was 4.55 on the "कारें" take)
         askCar: 1.18,                    // [g1-pop] vo_g1_ask (5.80 s; 2026-12-04): "गाड़ियाँ" (its ग burst, straight after "में") — the car row lights
         askBall: 2.11 },                 // [g1-rows] vo_g1_ask: "गेंदों" (its ग burst, after the pause behind "गाड़ियाँ") — the ball row lights
-  idleMs: FIG_SH_IDLE_MS };   // [g1-pop] (2026-12-02) 12 s of complete stillness → the question again (pages 6–7: 7 s, IDLE_ASK_MS)
+  idleMs: FIG_SH_IDLE_MS };   // [g1-pop] (2026-12-02) 12 s of complete stillness → the question again (pages 6–7: IDLE_ASK_MS, 12 s too since [idle-12])
 // [g1-pop] (2026-12-02, the user's) page 8: each time its question is said (first, again after 12 s of stillness, from the chip), on
 // "गाड़ियाँ" (2026-12-04; "कारें" before) the table's car and the eight faces in front of it give one pop together — laid over whatever they show (a held
 // face stays held), no sound. v2 (the user's, the same day): a little more (the table's own pop peak, t14nPh's 1.22) and lit as it
@@ -11557,7 +11562,7 @@ function figPictoRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
-  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> sayLine("ask", null), P.idleMs);   // [idle-ask] 7 s still → the question again ([g1-pop] page 8: 12 s)
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> sayLine("ask", null), P.idleMs);   // [idle-ask] 12 s still → the question again ([g1-pop] page 8: 12 s)
   // 3. a wrong tap: page 4's (its sound, one wiggle, no tap while its sound plays); then the next help
   const wrongSelect = o =>{
     const tok = o._wgTok = (o._wgTok || 0) + 1;
@@ -11976,7 +11981,7 @@ function figSweetQRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
-  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 12 s still → the question again
   // 2. a wrong tap: page 4's (its sound, one wiggle, no tap while its sound plays); then the next help
   const wrongSelect = o =>{
     const tok = o._wgTok = (o._wgTok || 0) + 1;
@@ -12169,7 +12174,7 @@ const FIG_G9 = { id: "G9", image_id: "scn_sweet_compare", right: "ad", row: "jl"
   askRows: [{ k: "ld", at: 0.31 }, { k: "jl", at: 1.67 }],
   // [g9-hrow] (2026-12-04) vo_g9_hint (8.52 s): "जलेबी" (its ज burst), "लड्डू" (after "और") — the 2nd wrong lights only these two rows
   hintRows: [{ k: "jl", at: 0.32 }, { k: "ld", at: 1.11 }],
-  idleMs: FIG_SH_IDLE_MS };   // [g9-qrow] 12 s of complete stillness → the question again (pages 14–15: 7 s, IDLE_ASK_MS)
+  idleMs: FIG_SH_IDLE_MS };   // [g9-qrow] 12 s of complete stillness → the question again (pages 14–15: IDLE_ASK_MS, 12 s too since [idle-12])
 /* [fig-g10] PAGE 17 (G10) = the Figma frame 1058:1089: page 16's page for "लड्डू … काजू कतली … कम, ज़्यादा या बराबर?" — the same table,
    at the middle from the start, the same word cards; the answer is बराबर (3 = 3). 2nd wrong: on "दोनों मिठाइयों" the laddoo and kaju
    katli rows light up, from "संख्याएँ" the 3 in each row pulses, one after the other; the line over, the lights fade (all cards stay
@@ -12345,7 +12350,7 @@ function figSweetMostRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
-  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> sayLine("ask"), P.idleMs);   // [idle-ask] 7 s still → the question again ([g9-qrow] pages 16–17: 12 s, its rows lit)
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> sayLine("ask"), P.idleMs);   // [idle-ask] 12 s still → the question again ([g9-qrow] pages 16–17: 12 s, its rows lit)
   // 3. a wrong tap: pages 4–13's (its sound, one wiggle, no tap while its sound plays); then the next help
   const wrongSelect = o =>{
     const tok = o._wgTok = (o._wgTok || 0) + 1;
@@ -12628,7 +12633,7 @@ function figSweetCountRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
-  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 12 s still → the question again
   // children: light one up (and pulse it), let one go (its light fades, its cut-out goes once faded)
   const kidOn = k =>{ k.classList.remove("out", "pp"); k.classList.add("on"); restart(k, "pp"); };
   const kidOff = k =>{ if(!k.classList.contains("on")) return; k.classList.add("out");
@@ -13214,8 +13219,8 @@ function figBeachRun(wrap, slide){
         fishing-rod whoosh — the rod snaps up on its rush), pulled out of the water with a splash, and flies to its compartment on
         the board, which lights up and shows its count (1197:141) with the counter's chime (sfx_p2_count: the supplied
         level-up-03, round 6; every count, the last one too). While the child isn't tapping no new fish comes along the hook's own
-        level (the round never plays itself); the hand only comes after 7 s of complete stillness (no tap, the hook still, no fish
-        being caught, flying to the board or swimming into the hook), for 2 s, then again only after 7 s more of it (round 8) —
+        level (the round never plays itself); the hand only comes after 12 s ([idle-12]) of complete stillness (no tap, the hook still, no fish
+        being caught, flying to the board or swimming into the hook), for 2 s, then again only after 12 s more of it (round 8) —
         [p2-v10] at the line, on the level of a fish coming to it (not riding on the fish);
      6. now and then a shark swims through, quicker, on a free level: it never counts; (round 7) it breathes too, a few more
         bubbles than the fish, out of its mouth; its picture is image 363 rebuilt clean at 3x and it is drawn so its outline stays
@@ -13269,7 +13274,7 @@ const FIG_P2 = { id: "P2", image_id: "scn_fishing_game",
   // the lines' word onsets (s into each clip: vo_p2_recipe.py); the hand's finger touches on "टैप"
   vo: { intro: { tap: 3.19, phir: 5.1 }, demo: { tap: 1.84 }, tap: { tap: 0.91 }, shark: { shark: 1.81, end: 3.85 } },   // ([p2-v10] the shark's line: "शार्क", its end)
   // beats (s): the line after the page is in; the board after the line; the cast after the board; the fish after the cast; ...
-  beat: { say: 0.6, board: 0.25, cast: 0.75, fish: 0.35, nudge: 2.0, idle: 7.0, end: 0.45 },
+  beat: { say: 0.6, board: 0.25, cast: 0.75, fish: 0.35, nudge: 2.0, idle: 12.0, end: 0.45 },   // ([idle-12] idle was 7.0; page 27 takes it too)
   blink: { first: 3.0, every: 8 },      // the bird blinks 3 s after the page is in, then every 8 s ([p2-v10]: was 11; page 27 keeps 11)
   // [p2-v10] (2026-12-02) page 20's own (page 27: p20 null). The guided start: its fish swim at `cruise` px/s, glide to a stop at
   // `dec` px/s² and are off again at `acc`. The 1st, on the top level, stops with its nose `gap` px short of the line (more when it
@@ -13373,7 +13378,7 @@ document.addEventListener("visibilitychange", ()=>{
         hovers short of the line; "मछली पकड़ते हुए इस जेलीफ़िश से बचके रहिए।" (vo_p9_jelly, the user's recording); the hand at the line
         on its level, tapping as the line ends: the hook goes to it and it drifts on into the hook — the shock (5); then the game, with
         no text and no line (page 20's "मछली पकड़ो!" is not this page's);
-     4. [p9-jelly] the child's turn as before (no tutorial hand: the idle hand only, after 7 s of complete stillness, on a fish); the
+     4. [p9-jelly] the child's turn as before (no tutorial hand: the idle hand only, after 12 s of complete stillness, on a fish); the
         jellyfish comes now and then (a distractor as page 20's shark: from either side, on a free level, never with the shark) — the
         more the child pokes it (a tap on it, a shock from it), the more seldom it comes (at most 3x as seldom: it never stops coming);
         the shark comes a very few times, and caught on the hook it is page 20's snag exactly (its boing, the line, the rod, the board,
@@ -14358,8 +14363,8 @@ function figFishingRun(wrap, slide){
   };
   // ---- the child's taps: in the water the hook goes to that level (a tapped fish's own level; near a level, that level) ----
   let playing = false, lastTap = -1e9, idleOn = false, nextNudge = Infinity;
-  // (round 8) the tutorial's hand stays on till the child's first tap on a fish (or a first catch); after that it only comes after 7 s
-  // of complete stillness
+  // (round 8) the tutorial's hand stays on till the child's first tap on a fish (or a first catch); after that it only comes after 12 s
+  // of complete stillness ([idle-12])
   let fishTapped = false, tutorial = false, nextHand = 0;
   const toFrame = e =>{
     const r = scene.getBoundingClientRect();
@@ -14391,15 +14396,15 @@ function figFishingRun(wrap, slide){
   };
   scene.addEventListener("pointerdown", onTap);
   // (round 8) the hand: before the child's first tap on a fish it stays on (the tutorial's), on the next fish coming whenever its own
-  // goes by; after that it only comes after 7 s of complete stillness — no tap, the hook still, no fish hooked or flying to the board,
-  // no fish swimming into the hook — on a fish for 2 s, then again only after 7 s more of it
+  // goes by; after that it only comes after 12 s of complete stillness — no tap, the hook still, no fish hooked or flying to the board,
+  // no fish swimming into the hook — on a fish for 2 s, then again only after 12 s more of it ([idle-12]; were 7 s)
   const stirring = ()=> hook.busy || hook.moving || !!hooked || flying.length > 0 || snag.on || zap.on ||
     swimmers.some(f => !foe(f.kind) && etaToHook(f) < Infinity && Math.abs(f.y - hook.y) < 32);
   const idleStep = ()=>{
     if(!playing || nudge.on || guiding()) return;   // ([p2-v10] the guided start has its own hand)
     if(!fishTapped){ if(tutorial && T >= nextHand) nextHand = nudgeFor(Infinity) ? T : T + 0.3; return; }
     if(!idleOn) return;
-    if(stirring()){ nextNudge = Math.max(nextNudge, T + P.beat.idle); return; }   // something going on: the 7 s start once it is over
+    if(stirring()){ nextNudge = Math.max(nextNudge, T + P.beat.idle); return; }   // something going on: the 12 s start once it is over
     if(T < nextNudge) return;
     nextNudge = nudgeFor(P.beat.nudge) ? T + P.beat.nudge + P.beat.idle : T + 0.5;
   };
@@ -15037,8 +15042,8 @@ function figFishingRun(wrap, slide){
     spawning = true; nextSpawn = T + 1.4;
     turnOn();   // ([fig-p9] page 27: no tutorial)
   };
-  // [fig-p9] page 27 (2026-11-30): no tutorial — the child's turn starts as the creatures come in; from then the hand only comes after 7 s of
-  // complete stillness (page 20's idle hand: on a creature then on the screen for 2 s, then again only after 7 s more of it)
+  // [fig-p9] page 27 (2026-11-30): no tutorial — the child's turn starts as the creatures come in; from then the hand only comes after 12 s of
+  // complete stillness (page 20's idle hand: on a creature then on the screen for 2 s, then again only after 12 s more of it)
   const turnOn = ()=>{
     catching = true; playing = true;
     fishTapped = true;   // (no tutorial hand to end: a tap hides the idle hand, as on page 20 after its first tap)
@@ -15723,7 +15728,7 @@ function figTotalRun(wrap, slide){
     slideLater(()=> showOpt(i + 1), FIG_AQ_OPT_GAP_MS);
   };
   const openQ = ()=>{ if(!live() || qOpen) return; qOpen = true; wrap.classList.add("q-tapping"); setBusy(false); };
-  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 7 s still → the question again
+  idleAsk(live, ()=> qOpen && !qLock && !solved && !busy, ()=> say("ask", [], null));   // [idle-ask] 12 s still → the question again
   // the hint's lights: on / all gone
   let hintTok = 0;
   const hlOn = i =>{ const h = hls[i]; if(!h) return; h.classList.remove("out"); restart(h, "on"); };
