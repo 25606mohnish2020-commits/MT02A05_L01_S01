@@ -1202,11 +1202,37 @@ body.is-end{background:#FDE9A8;}
 /* ---------- (1) cover page: classroom scene inside the card + sun flare + dust ---------- */
 .sg-card{isolation:isolate;}
 .sg-card::before{content:"";position:absolute;inset:9px;border-radius:37px;z-index:-1;pointer-events:none;
-  background:url("assets/background_1st_screen_toyroom.webp") center/100% 100% no-repeat;}
+  background:url("assets/background_1st_screen_toyroom2_empty.webp") center/100% 100% no-repeat;}
+/* [title-smileys] (2026-12-04) the picture is now the same toy room with the pictograph's 10 smileys taken out (each cell filled from its
+   own flat colour); the smileys come back on .sg-tp as the lights bring them (TITLE_PICTO): once all are in, the card is the full picture
+   (background_1st_screen_toyroom2.webp) again.
+   [title-boy2] (2026-12-04, later the same day, user request) the boy on his toy mat is Figma 1473:5's new one (image 400), in the old
+   boy's own place (padding box 77, 158, 350 x 197, mirrored; Figma has it 2 px lower, at 160); the room, the shadows and the easel with its
+   pictograph are unchanged in Figma and here. Built as before (title_page_tools/build_title_bg.py, then build_smileys.py):
+   background_1st_screen_toyroom2.webp + background_1st_screen_toyroom2_empty.webp (were background_1st_screen_toyroom.webp, kept, and
+   background_1st_screen_toyroom_empty.webp, in title_smileys_tools/v1_pictures). */
 /* [title-toyroom] (2026-12-03) the picture is Figma 1473:5's card (frame 1473:7): the toy room, the boy on his toy mat and the easel with
    its pictograph, built from the frame's own layers at their own places (title_page_tools/build_title_bg.py) — before: the classroom,
    background_1st_screen_nolamp.webp. The card, the sun glow and the dust over it are unchanged. */
 .sg-fx{position:absolute;inset:9px;border-radius:37px;overflow:hidden;z-index:-1;pointer-events:none;}
+/* [title-smileys] the smileys and the little golden lights that bring them: over the picture, under the sun glow (as the picture's own
+   smileys were); each smiley a 22 px window on the full picture itself (drawn as the card drew it: the same pixels), clipped to its own
+   disc (r 10.5 px), popping about its own middle; the lights a saturated gold with an amber glow (a pale gold is lost on the pink wall) */
+.sg-tp{position:absolute;inset:9px;border-radius:37px;overflow:hidden;z-index:-1;pointer-events:none;}
+.sg-tp i{position:absolute;display:block;pointer-events:none;}
+.sg-tp .tp-s{width:22px;height:22px;background:url("assets/background_1st_screen_toyroom2.webp") 0 0/1096px 438px no-repeat;
+  clip-path:circle(10.5px at var(--cx) var(--cy));transform-origin:var(--cx) var(--cy);opacity:0;}
+.sg-tp .tp-s.on{opacity:1;}
+.sg-tp .tp-glint{width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle closest-side,rgba(255,244,190,.95) 0,rgba(255,200,40,.7) 38%,rgba(255,160,0,.25) 70%,rgba(255,160,0,0) 100%);}
+.sg-tp .tp-orb{left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle closest-side,#FFFDF0 0,#FFF0A0 16%,#FFCC1A 34%,rgba(255,158,0,.75) 52%,rgba(255,140,0,.28) 74%,rgba(255,140,0,0) 100%);}
+.sg-tp .tp-dot{left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle closest-side,#FFF4C0 0,#FFC81A 45%,rgba(255,150,0,0) 100%);}
+.sg-tp .tp-dot.d1{width:8px;height:8px;margin:-4px 0 0 -4px;}
+.sg-tp .tp-dot.d2{width:6px;height:6px;margin:-3px 0 0 -3px;}
+.sg-tp .tp-burst{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle closest-side,rgba(255,220,90,0) 48%,rgba(255,190,20,.95) 66%,rgba(255,150,0,0) 100%);}
 .sg-sun{position:absolute;left:170px;top:70px;width:0;height:0;pointer-events:none;}
 .sg-flare2{position:absolute;left:0;top:0;width:0;height:0;mix-blend-mode:screen;pointer-events:none;
   animation:sgFlare2 9s ease-in-out infinite alternate;}
@@ -1264,107 +1290,83 @@ body.is-start .sg-sky{
    inside the card's top (was 94): its letters at 36..112, centred on the wall between the card's top (9) and the easel's clip (138),
    over the boy and the easel (top -10px -> -63.2px). */
 .sg-content .sg-title{position:relative;top:-63.2px;}
+/* [title-gold] (2026-12-04, user request: the heading's colour and effects the clearest and best suited to the picture) the room's warm
+   gold (the easel's wood, the play button, the bird's jacket) on the pale pink wall: a two-tone fill (#FFE680 > #FFC21A > #FF8A00,
+   on a copy of the text over it: ::after, from data-t) inside a dark chocolate outline (4.2 px, #6A2A00) with a raised edge (5 px,
+   #4E1E00) and a soft warm shadow. (Was: violet #7B35E3 in a white outline with a violet edge; the white outline is lost on the pale
+   wall.) Same font, size, spacing and place. Chosen from four (gold / berry pink / royal violet / sky blue: title_smileys_tools/cands).
+   [title-gold2] (2026-12-04, later the same day: the user asked for the outline and the shadow a very little lighter) the outline
+   4.2 -> 3.8 px, the raised edge 5 -> 4 px, the soft shadow 0 11px 10px .32 -> 0 10px 9px .28 (colours, font, size and place the same). */
 .sg-title,.sg-title.compact{font-family:"Baloo 2","Noto Sans Devanagari",sans-serif;font-weight:800;
-  font-size:64px;line-height:1.15;color:#7B35E3;white-space:nowrap;letter-spacing:.5px;transform:none;
+  font-size:64px;line-height:1.15;color:#6A2A00;white-space:nowrap;letter-spacing:.5px;transform:none;
   text-shadow:
-    4.5px 0px 0 #fff,
-    4.41px 0.76px 0 #fff,
-    4.16px 1.49px 0 #fff,
-    3.74px 2.17px 0 #fff,
-    3.18px 2.76px 0 #fff,
-    2.5px 3.24px 0 #fff,
-    1.72px 3.6px 0 #fff,
-    0.88px 3.83px 0 #fff,
-    0px 3.9px 0 #fff,
-    -0.88px 3.83px 0 #fff,
-    -1.72px 3.6px 0 #fff,
-    -2.5px 3.24px 0 #fff,
-    -3.18px 2.76px 0 #fff,
-    -3.74px 2.17px 0 #fff,
-    -4.16px 1.49px 0 #fff,
-    -4.41px 0.76px 0 #fff,
-    -4.5px 0px 0 #fff,
-    -4.41px -0.76px 0 #fff,
-    -4.16px -1.49px 0 #fff,
-    -3.74px -2.17px 0 #fff,
-    -3.18px -2.76px 0 #fff,
-    -2.5px -3.24px 0 #fff,
-    -1.72px -3.6px 0 #fff,
-    -0.88px -3.83px 0 #fff,
-    0px -3.9px 0 #fff,
-    0.88px -3.83px 0 #fff,
-    1.72px -3.6px 0 #fff,
-    2.5px -3.24px 0 #fff,
-    3.18px -2.76px 0 #fff,
-    3.74px -2.17px 0 #fff,
-    4.16px -1.49px 0 #fff,
-    4.41px -0.76px 0 #fff,
-    2.43px 0.42px 0 #fff,
-    2.06px 1.19px 0 #fff,
-    1.38px 1.78px 0 #fff,
-    0.48px 2.1px 0 #fff,
-    -0.48px 2.1px 0 #fff,
-    -1.38px 1.78px 0 #fff,
-    -2.06px 1.19px 0 #fff,
-    -2.43px 0.42px 0 #fff,
-    -2.43px -0.42px 0 #fff,
-    -2.06px -1.19px 0 #fff,
-    -1.38px -1.78px 0 #fff,
-    -0.48px -2.1px 0 #fff,
-    0.48px -2.1px 0 #fff,
-    1.38px -1.78px 0 #fff,
-    2.06px -1.19px 0 #fff,
-    2.43px -0.42px 0 #fff,
-    4.5px 4.8px 0.8px #47189A,
-    4.41px 5.56px 0.8px #47189A,
-    4.16px 6.29px 0.8px #47189A,
-    3.74px 6.97px 0.8px #47189A,
-    3.18px 7.56px 0.8px #47189A,
-    2.5px 8.04px 0.8px #47189A,
-    1.72px 8.4px 0.8px #47189A,
-    0.88px 8.63px 0.8px #47189A,
-    0px 8.7px 0.8px #47189A,
-    -0.88px 8.63px 0.8px #47189A,
-    -1.72px 8.4px 0.8px #47189A,
-    -2.5px 8.04px 0.8px #47189A,
-    -3.18px 7.56px 0.8px #47189A,
-    -3.74px 6.97px 0.8px #47189A,
-    -4.16px 6.29px 0.8px #47189A,
-    -4.41px 5.56px 0.8px #47189A,
-    -4.5px 4.8px 0.8px #47189A,
-    -4.41px 4.04px 0.8px #47189A,
-    -4.16px 3.31px 0.8px #47189A,
-    -3.74px 2.63px 0.8px #47189A,
-    -3.18px 2.04px 0.8px #47189A,
-    -2.5px 1.56px 0.8px #47189A,
-    -1.72px 1.2px 0.8px #47189A,
-    -0.88px 0.97px 0.8px #47189A,
-    0px 0.9px 0.8px #47189A,
-    0.88px 0.97px 0.8px #47189A,
-    1.72px 1.2px 0.8px #47189A,
-    2.5px 1.56px 0.8px #47189A,
-    3.18px 2.04px 0.8px #47189A,
-    3.74px 2.63px 0.8px #47189A,
-    4.16px 3.31px 0.8px #47189A,
-    4.41px 4.04px 0.8px #47189A,
-    2.43px 5.22px 0 #47189A,
-    2.06px 5.99px 0 #47189A,
-    1.38px 6.58px 0 #47189A,
-    0.48px 6.9px 0 #47189A,
-    -0.48px 6.9px 0 #47189A,
-    -1.38px 6.58px 0 #47189A,
-    -2.06px 5.99px 0 #47189A,
-    -2.43px 5.22px 0 #47189A,
-    -2.43px 4.38px 0 #47189A,
-    -2.06px 3.61px 0 #47189A,
-    -1.38px 3.02px 0 #47189A,
-    -0.48px 2.7px 0 #47189A,
-    0.48px 2.7px 0 #47189A,
-    1.38px 3.02px 0 #47189A,
-    2.06px 3.61px 0 #47189A,
-    2.43px 4.38px 0 #47189A,
-    0 4.8px 0 #47189A,
-    0 8px 12px rgba(60,20,120,.24);}
+    3.80px 0px 0 #6A2A00,
+    3.67px 0.98px 0 #6A2A00,
+    3.29px 1.90px 0 #6A2A00,
+    2.69px 2.69px 0 #6A2A00,
+    1.90px 3.29px 0 #6A2A00,
+    0.98px 3.67px 0 #6A2A00,
+    0px 3.80px 0 #6A2A00,
+    -0.98px 3.67px 0 #6A2A00,
+    -1.90px 3.29px 0 #6A2A00,
+    -2.69px 2.69px 0 #6A2A00,
+    -3.29px 1.90px 0 #6A2A00,
+    -3.67px 0.98px 0 #6A2A00,
+    -3.80px 0px 0 #6A2A00,
+    -3.67px -0.98px 0 #6A2A00,
+    -3.29px -1.90px 0 #6A2A00,
+    -2.69px -2.69px 0 #6A2A00,
+    -1.90px -3.29px 0 #6A2A00,
+    -0.98px -3.67px 0 #6A2A00,
+    0px -3.80px 0 #6A2A00,
+    0.98px -3.67px 0 #6A2A00,
+    1.90px -3.29px 0 #6A2A00,
+    2.69px -2.69px 0 #6A2A00,
+    3.29px -1.90px 0 #6A2A00,
+    3.67px -0.98px 0 #6A2A00,
+    3.80px 1.00px 0 #4E1E00,
+    3.51px 2.45px 0 #4E1E00,
+    2.69px 3.69px 0 #4E1E00,
+    1.45px 4.51px 0 #4E1E00,
+    0px 4.80px 0 #4E1E00,
+    -1.45px 4.51px 0 #4E1E00,
+    -2.69px 3.69px 0 #4E1E00,
+    -3.51px 2.45px 0 #4E1E00,
+    -3.80px 1.00px 0 #4E1E00,
+    3.80px 2.00px 0 #4E1E00,
+    3.51px 3.45px 0 #4E1E00,
+    2.69px 4.69px 0 #4E1E00,
+    1.45px 5.51px 0 #4E1E00,
+    0px 5.80px 0 #4E1E00,
+    -1.45px 5.51px 0 #4E1E00,
+    -2.69px 4.69px 0 #4E1E00,
+    -3.51px 3.45px 0 #4E1E00,
+    -3.80px 2.00px 0 #4E1E00,
+    3.80px 3.00px 0 #4E1E00,
+    3.51px 4.45px 0 #4E1E00,
+    2.69px 5.69px 0 #4E1E00,
+    1.45px 6.51px 0 #4E1E00,
+    0px 6.80px 0 #4E1E00,
+    -1.45px 6.51px 0 #4E1E00,
+    -2.69px 5.69px 0 #4E1E00,
+    -3.51px 4.45px 0 #4E1E00,
+    -3.80px 3.00px 0 #4E1E00,
+    3.80px 4.00px 0 #4E1E00,
+    3.51px 5.45px 0 #4E1E00,
+    2.69px 6.69px 0 #4E1E00,
+    1.45px 7.51px 0 #4E1E00,
+    0px 7.80px 0 #4E1E00,
+    -1.45px 7.51px 0 #4E1E00,
+    -2.69px 6.69px 0 #4E1E00,
+    -3.51px 5.45px 0 #4E1E00,
+    -3.80px 4.00px 0 #4E1E00,
+    0 10px 9px rgba(106,42,0,.28);}
+/* [title-matra] (2026-12-04, user report: a brown cut at the top of the matras) the gold copy is painted only inside its own box, and the
+   matras (े ि ौ) rise above the line's box, so their tips showed the brown text under it (and द's left edge a sliver): the box now
+   reaches 24 px up, 12 px each side and 16 px down (padding; the text where it was), the gradient pinned to where it was (the old
+   box's 0 / 42 % / 100 % = 24 px + 0 / .483em / 1.15em; above it its top gold, below it its orange). */
+.sg-title::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:-12px;top:-24px;width:100%;padding:24px 12px 16px;color:transparent;text-shadow:none;
+  background:linear-gradient(180deg,#FFE680 24px,#FFC21A calc(24px + .483em),#FF8A00 calc(24px + 1.15em));-webkit-background-clip:text;background-clip:text;pointer-events:none;}
 .sg-title,.sg-title.compact{word-spacing:14px;}
 
 /* ---------- (5) gate: the frosted backdrop does the blurring (the stage itself stays sharp) ---------- */
@@ -3879,6 +3881,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
   <!-- TAP-TO-START — cover page (reference): classroom scene, sun flare + dust, waving Swiftie, round play button -->
   <div class="start-gate" id="startGate">
     <div class="sg-card">
+      <div class="sg-tp" id="sgTp" aria-hidden="true"></div>   <!-- [title-smileys] the pictograph's smileys + the lights that bring them -->
       <div class="sg-fx" aria-hidden="true">
         <div class="sg-sun"></div>
         <div class="sg-flare2">
@@ -3889,7 +3892,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       <img class="sg-mascot" data-src="assets/gif/new_landing_swiftee_anim.webp" alt="Swiftee"
            onerror="this.style.display='none'">
       <div class="sg-content">
-        <div class="sg-title" id="sgTitle">देखिए, गिनिए और जानिए!</div>
+        <div class="sg-title" id="sgTitle" data-t="देखिए, गिनिए और जानिए!">देखिए, गिनिए और जानिए!</div>
         <!-- r4/#2: concept strip is now DATA-DRIVEN — the engine fills #sgHero from
              CARD.landing_hero (kind:"concept_strip"). Each tile is a visual example of the
              ordering task (no words); a new game just declares its cells in card.json. -->
@@ -4660,7 +4663,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "data": {
         "image_id": "scn_sea_total",
         "emoji": "🐟",
-        "title_hi": "किसकी संख्या ज़्यादा है? लाल मछलियाँ या हरी मछलियाँ?",
+        "title_hi": "किसकी संख्या ज़्यादा है , लाल मछलियाँ या हरी मछलियाँ ?",
         "alt_hi": "समुद्र तट पर रस्सियों से लटके लकड़ी के बोर्ड पर पकड़ी गई मछलियों का चित्रलेख है: लाल छह, हरी चार, बैंगनी चार और भूरी दो। बोर्ड के पास मछली पकड़ने की छड़ी लिए चिड़िया खड़ी है। नीचे लाल और हरी मछलियों के चित्र विकल्प हैं।",
         "signal_name": "data_read_first_try"
       },
@@ -4956,7 +4959,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_t13_done": "हमारा चित्रलेख तैयार है!",
       "vo_game_done": "शाबाश! खेल पूरा हुआ!",
       "vo_g9_retry": "जलेबी खाने वाले बच्चों की संख्या, लड्डू खाने वाले बच्चों से कम है, ज़्यादा है या बराबर है?",
-      "vo_landing": "नमस्ते दोस्त, मैं हूँ स्विफ्टी! आइए, चीज़ों को गिनकर उनकी संख्या तालिका और चित्रलेख में दिखाएँ। फिर इन्हें देखकर जानें—क्या ज़्यादा है, क्या कम है और कुल कितना है!",
+      "vo_landing": "नमस्ते दोस्त, मैं हूँ स्विफ्टी! आज हम चीज़ों को गिनकर उनकी संख्या को तालिका और चित्रलेख से दर्शाना सीखेंगे।",
       "vo_well_done": "शाबाश, जानकारी खोजी! तुमने तालिका और चित्रालेख पढ़ना सीख लिया!",
       "vo_cel_prompt": "बहुत बढ़िया, दोस्त! तुमने कमाल कर दिया!",
       "vo_try_again_read": "फिर से देखो।",
@@ -13326,7 +13329,9 @@ const FIG_P9 = Object.assign({}, FIG_P2, { id: "P9", image_id: "scn_sea_creature
   bird: true,                 // [p9-jelly] page 20's bird layers: the shark's alarm, the jellyfish's shock
   snag: FIG_P2.p20.snag,      // [p9-jelly] the shark caught on the hook: page 20's snag exactly
   noTutorial: true,
-  sharkFirst: 30, sharkEvery: [38, 52],   // [p9-jelly] the shark a very few times: 30 s into the game, then every 38–52 s (never with the jellyfish)
+  // [p9-more] (2026-12-04, user request: the jellyfish and the shark come a little more often) the shark 22 s into the game (was 30), then
+  // every 28–36 s (was 38–52); the jellyfish 6 s in (was 9), then every 12–17 s (was 20–28; its poke rule as before)
+  sharkFirst: 22, sharkEvery: [28, 36],   // [p9-jelly] the shark a very few times: 22 s into the game, then every 28–36 s (never with the jellyfish)
   // [p9-jelly] the jellyfish. Its guided start: in from either side as the line goes down, on one of `lanes` (off the hook's), at `cruise`
   // px/s, gliding (`dec` px/s²) to a stop with its front `gap` px short of the line (from the left, from the right: the hand's room);
   // its line (vo_p9_jelly) once it is `lead` s from its stop; the hand at the line `show` s before the line's end, tapping at its end:
@@ -13334,7 +13339,7 @@ const FIG_P9 = Object.assign({}, FIG_P2, { id: "P9", image_id: "scn_sea_creature
   // then every `every` s (from one's coming to the next's), at `speed` px/s; each poke — a tap on it `tapK`, a shock it gives `zapK` —
   // makes them `perHit` x more seldom, at most `maxK` x
   jelly: { lanes: [0, 2], cruise: 118, dec: 70, gap: [34, 60], lead: 2.0, show: 0.6, acc: 300, go: 130,
-           first: 9, every: [20, 28], speed: [105, 125], tapK: 1, zapK: 0.5, perHit: 0.5, maxK: 3 },
+           first: 6, every: [12, 17], speed: [105, 125], tapK: 1, zapK: 0.5, perHit: 0.5, maxK: 3 },
   // [p9-jelly] the shock (s on the zapper's own clock): the current up the line (`line`) and along the rod (`rod`): the bird hit; the
   // jellyfish lets go (`hold`); the line itself again (`calm`); the bird itself again, the hook free (`len`); the zapper's loudness every
   // 20 ms (its peak 1)
@@ -14709,6 +14714,9 @@ function figFishingRun(wrap, slide){
   const jellyStep = ()=>{
     if(!JZ || !playing || T < nextJelly) return;
     if(swimmers.some(f => foe(f.kind)) || snag.on || zap.on){ nextJelly = T + 3; return; }
+    // [p9-more] (2026-12-04) the shark, when it is due (from 2 s before), goes first: the jellyfish waits for it (with the jellyfish
+    // coming more often it kept slipping in ahead of the shark, and the shark came no more often)
+    if(T >= nextShark - 2){ nextJelly = T + 3; return; }
     const strict = T - nextJelly < 5, nb = i => (i === 0 || laneFree(i - 1)) + (i === 3 || laneFree(i + 1));
     const free = [0, 1, 2, 3].filter(i => laneFree(i) && Math.abs(P.lanes[i] - hook.y) > 40 && Math.abs(P.lanes[i] - hook.work) > 40 && nb(i) >= (strict ? 2 : 1));
     if(!free.length){ if(T - nextJelly > 10) nextJelly = T + 6; return; }
@@ -15376,7 +15384,9 @@ const FIG_P12 = { id: "P12", image_id: "scn_sea_total", cls: "fig-sea fig-p3n fi
   // [p10-fish] the fish board with this page's question (Bold 33px in page 30's box); [p12-table] two cards (the question names two fish),
   // each 1.2 × pages 24/25's card with its fish and its word (Bold 50px) at the same places, 110 px apart, centred under the board on the
   // other pages' cards' middle line
-  board: Object.assign({}, FIG_SEAF, { title: "किसकी संख्या ज़्यादा है? लाल मछलियाँ या हरी मछलियाँ?" }),
+  // [p12-title] (2026-12-04, user request) the title bar's text is now "किसकी संख्या ज़्यादा है , लाल मछलियाँ या हरी मछलियाँ ?" (was "किसकी संख्या ज़्यादा है? लाल मछलियाँ या हरी मछलियाँ?"); the same rise-in and the same
+  // VO (vo_p12_fish_ask) as before
+  board: Object.assign({}, FIG_SEAF, { title: "किसकी संख्या ज़्यादा है , लाल मछलियाँ या हरी मछलियाँ ?" }),
   cards: { x: [264.59, 695], y: 567.04, w: 320.41, h: 107.76 },
   opts: [{ k: "red", label: "लाल मछलियाँ", text: "लाल", pic: [318.29, 593.23, 70.2, 55.38], cx: 479.2, top: 582.52, size: 50 },
          { k: "green", label: "हरी मछलियाँ", text: "हरी", pic: [747.92, 593.23, 71.76, 55.38], cx: 910.01, top: 582.52, size: 50 }], right: "red",
@@ -15651,7 +15661,8 @@ function figTotalRun(wrap, slide){
       { duration: 800, delay: j * 60, iterations: Infinity, easing: "ease-in-out" })); }); };
   const pulseOff = ()=>{ pulses.forEach(a =>{ try{ const run = (a.currentTime || 0) - (a.effect.getTiming().delay || 0);
     if(run <= 0) a.cancel(); else a.effect.updateTiming({ iterations: Math.ceil(run / 800) }); }catch(e){ try{ a.cancel(); }catch(_){} } }); pulses = []; };
-  // 4./5. a wrong card: its sound and one wiggle (no tap while its sound plays); from the 3rd on, then the hint
+  // 4./5. a wrong card: its sound and one wiggle (no tap while its sound plays); from the 2nd on, then the hint ([hint-2nd] 2026-12-04, the
+  // user's request for pages 21–26 and 28–32: the hint that came on the 3rd wrong now comes on the 2nd; the praise rule below is as before)
   const wrongSelect = o =>{
     const tok = o._wgTok = (o._wgTok || 0) + 1;
     o.classList.remove("wg", "wg-rel"); void o.offsetWidth; o.classList.add("wg");
@@ -15668,7 +15679,7 @@ function figTotalRun(wrap, slide){
     const w = wrongs;
     slideLater(()=>{
       if(!live() || solved) return;
-      if(w >= 3) hint();
+      if(w >= 2) hint();
       else { qLock = false; if(chip) chip.classList.toggle("busy", busy); }   // every card stays active, the board unchanged
     }, FIG_AQ_WRONG_LOCK_MS);
   };
@@ -16285,12 +16296,129 @@ function conceptTileHTML(c){
   }
 }
 
+/* [title-smileys] (2026-12-04, user request) the title page: little golden lights carry the smileys from the toys on the boy's mat to
+   the easel's pictograph, a row at a time in the pictograph's order (teddy, ball, car, rings, duck, blocks): each smiley's own toy glows
+   and its light arcs to it, the smiley popping in as the light reaches it (a row of three: its three toys' lights 0.14 s apart), the
+   user's chime (Downloads "36505577-smooth-completed-notify-274735.mp3" = sfx_title_smiley.ogg: its 0.1 s lead cut; the user's 60 %
+   volume is in the file itself, so it holds where a page can't set a sound's volume) as each row's first light lands. It runs once,
+   after the greeting (vo_landing) has ended (or the 18 s watchdog), and the play button comes only after it. The card's picture is the
+   toy room with the pictograph's 10 smileys taken out; each smiley comes back as a round window on the full picture, so once all are in,
+   the card is the full picture. Places in picture px (the card's inner 1096 x 438).
+   [title-boy2] (2026-12-04, later the same day) the boy on his mat is Figma 1473:5's new one (image 400: three teddies, three blue cubes,
+   the beach ball, the car, the rings, the duck and a blue-and-yellow ball, which is not on the pictograph): each smiley's light now
+   leaves from its own toy (was: one light a row, from its toy, gliding on along the row). Same moments, same chimes, same play button.
+   Tools: _backup_before_reference_update/title_smileys_tools. */
+const TITLE_PICTO = {
+  sfx: "assets/sfx/sfx_title_smiley.ogg",
+  beat: 0.35,    // s after the greeting's end: the first toy glows
+  every: 0.5,    // s from one row's toy to the next's
+  glint: 0.22,   // s the toy glows before its light leaves
+  fly: 0.8,      // s the light's arc from the toy to its smiley
+  glide: 0.14,   // s between a row's lights (its next toy's light leaves this much later: the row's smileys pop 0.14 s apart)
+  arc: 95,       // px the arc rises over the higher of its two ends
+  pop: 0.36,     // s a smiley's pop (0 > 1.1 > 1)
+  tail: 0.3,     // s after the last pop: the play button
+  rows: [   // toys: each smiley's own toy's middle on the mat; s: its smileys [left, top, its middle x, y in its 22 px window]
+    { toys: [[287.5, 265], [326, 265], [364, 265]],      s: [[877, 202, 11.25, 10.9], [901, 202, 11.45, 10.95], [925, 202, 11.7, 10.9]] },   // teddy (the 3 teddies)
+    { toys: [[372, 299]],                                s: [[877, 230, 11.25, 10.95]] },    // ball (the beach ball, as on the pictograph)
+    { toys: [[322, 301]],                                s: [[877, 255, 11.25, 11.45]] },    // car
+    { toys: [[216, 293]],                                s: [[877, 280, 11.2, 11.65]] },     // rings
+    { toys: [[270, 329]],                                s: [[877, 304, 11.35, 11.65]] },    // duck
+    { toys: [[272, 298], [324.5, 330.5], [384, 330.5]],  s: [[877, 328, 11.3, 11.4], [901, 328, 11.5, 11.35], [925, 328, 11.05, 11.4]] } ] };  // blocks (the 3 blue cubes)
+const _tp = { state: "", after: [], els: [], snd: [], k: 0 };
+function titlePictoMount(){
+  const host = document.getElementById("sgTp"); if(!host || _tp.els.length) return;
+  let k = 0;
+  TITLE_PICTO.rows.forEach(r => r.s.forEach(s =>{
+    const e = document.createElement("i"); e.className = "tp-s";
+    e.style.cssText = "left:" + s[0] + "px;top:" + s[1] + "px;background-position:-" + s[0] + "px -" + s[1] + "px;--cx:" + s[2] + "px;--cy:" + s[3] + "px";
+    host.appendChild(e); _tp.els.push(e); k++; }));
+  for(let i = 0; i < 3; i++){ const a = new Audio(); a.preload = "auto"; a.src = TITLE_PICTO.sfx; _tp.snd.push(a); }   // (two chimes can overlap)
+}
+const titlePictoDone = ()=> _tp.state === "done";
+// run it (once); then() when it is over (at once if it is over already)
+function titlePictoRun(then){
+  if(_tp.state === "done"){ if(then) then(); return; }
+  if(then && _tp.after.indexOf(then) < 0) _tp.after.push(then);
+  if(_tp.state === "run") return;
+  titlePictoMount();
+  const host = document.getElementById("sgTp");
+  if(!host || !_tp.els.length){ titlePictoFinish(); return; }
+  _tp.state = "run";
+  const C = TITLE_PICTO, still = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let k0 = 0, end = 0;
+  C.rows.forEach((r, i)=>{
+    const first = k0, at = C.beat + i * C.every; k0 += r.s.length;
+    setTimeout(()=> titlePictoRow(host, r, first, still), at * 1000);
+    end = Math.max(end, at + C.glint + C.fly + (r.s.length - 1) * C.glide + C.pop);
+  });
+  setTimeout(titlePictoFinish, (end + C.tail) * 1000);
+}
+function titlePictoFinish(){
+  if(_tp.state === "done") return;
+  _tp.state = "done";
+  _tp.els.forEach(e => e.classList.add("on"));
+  const a = _tp.after; _tp.after = []; a.forEach(f =>{ try{ f(); }catch(e){} });
+}
+function titlePictoChime(){
+  const a = _tp.snd[_tp.k++ % _tp.snd.length]; if(!a) return;
+  try{ a.pause(); a.currentTime = 0; a.volume = 1; const p = a.play(); if(p && p.catch) p.catch(()=>{}); }catch(e){}
+}
+// one row: each of its smileys gets its own toy's light (the row's lights 0.14 s apart); each smiley pops in, a soft golden ring round
+// it, as its light reaches it (the chime with the row's first)
+function titlePictoRow(host, r, k, still){
+  const C = TITLE_PICTO, mk = c =>{ const e = document.createElement("i"); e.className = c; host.appendChild(e); return e; };
+  const ctr = j =>{ const s = r.s[j]; return [s[0] + s[2], s[1] + s[3]]; };
+  const pop = (j, chime)=>{
+    const e = _tp.els[k + j]; if(!e) return;
+    if(chime) titlePictoChime();
+    if(still || !e.animate){ e.classList.add("on"); return; }
+    const a = e.animate([{ opacity: 0, transform: "scale(0)" }, { opacity: 1, transform: "scale(1.1)", offset: .6 }, { opacity: 1, transform: "scale(1)" }],
+      { duration: C.pop * 1000, easing: "cubic-bezier(.3,.7,.4,1)" });
+    a.onfinish = ()=>{ e.classList.add("on"); a.cancel(); };
+    const [x, y] = ctr(j), b = mk("tp-burst");
+    b.style.left = x + "px"; b.style.top = y + "px";
+    b.animate([{ opacity: .95, transform: "scale(.3)" }, { opacity: 0, transform: "scale(1.45)" }], { duration: 450, easing: "ease-out" }).onfinish = ()=> b.remove();
+  };
+  if(still || !host.animate){   // (reduced motion: no lights; the smileys come at the same moments)
+    setTimeout(()=> r.s.forEach((s, j)=> setTimeout(()=> pop(j, j === 0), j * C.glide * 1000)), (C.glint + C.fly) * 1000); return; }
+  r.s.forEach((s, j)=> setTimeout(()=> titlePictoLight(host, r.toys[j] || r.toys[0], ctr(j), ()=> pop(j, j === 0)), j * C.glide * 1000));
+}
+// one light: its toy glows; then a little golden light (with a short trail) arcs from just over the toy to the smiley's middle `to`
+// (a quadratic curve, sampled; the light growing a little mid-way); landed() as it arrives, and it fades there
+function titlePictoLight(host, toy, to, landed){
+  const C = TITLE_PICTO, mk = c =>{ const e = document.createElement("i"); e.className = c; host.appendChild(e); return e; };
+  // the toy's glow
+  const g = mk("tp-glint"); g.style.left = toy[0] + "px"; g.style.top = toy[1] + "px";
+  g.animate([{ opacity: 0, transform: "scale(.4)" }, { opacity: .9, transform: "scale(1)", offset: .4 }, { opacity: 0, transform: "scale(1.25)" }],
+    { duration: (C.glint + 0.45) * 1000, easing: "ease-out" }).onfinish = ()=> g.remove();
+  // the arc
+  const p0 = [toy[0], toy[1] - 8], p2 = to, c = [(p0[0] + p2[0]) / 2, Math.min(p0[1], p2[1]) - C.arc], N = 24, kf = [];
+  for(let i = 0; i <= N; i++){ const t = i / N, u = 1 - t;
+    const x = u * u * p0[0] + 2 * u * t * c[0] + t * t * p2[0], y = u * u * p0[1] + 2 * u * t * c[1] + t * t * p2[1];
+    kf.push({ offset: t, transform: "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + (0.85 + 0.3 * Math.sin(Math.PI * t)).toFixed(3) + ")",
+              opacity: t < .1 ? t / .1 : 1 }); }
+  setTimeout(()=>{
+    const o = mk("tp-orb"), ease = "cubic-bezier(.45,.05,.35,1)";
+    [0, 1, 2].forEach(i =>{ const d = mk("tp-dot d" + i);
+      d.animate(kf.map(f => Object.assign({}, f, { opacity: f.opacity * [.75, .5, .3][i] })),
+        { duration: C.fly * 1000, delay: (i + 1) * 50, easing: ease, fill: "both" }).onfinish = ()=> d.remove(); });
+    const a = o.animate(kf, { duration: C.fly * 1000, easing: ease, fill: "forwards" });
+    a.onfinish = ()=>{
+      landed();
+      o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" }).onfinish = ()=> o.remove();
+    };
+  }, C.glint * 1000);
+}
+
 /* ---------- 15. BOOT ---------- */
 function boot(){
   // god-mode visual theme (opt-in via CARD.theme) — warms the whole stage; scoped CSS under .thm-*
   if(CARD.theme) $("stage").classList.add("thm-" + CARD.theme);
   // banner title = skill name only (strip "(भाग…)" and the ": letters" list)
   $("sgTitle").textContent = (CARD.title.hi || "").split(/[:：(]/)[0].trim();
+  $("sgTitle").dataset.t = $("sgTitle").textContent;   // [title-gold] its two-tone fill is a copy of the text (::after)
+  titlePictoMount();   // [title-smileys] the pictograph's smileys, hidden till the lights bring them
   // VISUAL-FIRST landing hero: SHOW the concept (shapes row / a finger-hand / an image), not just the title text
   (function(){ const hero = CARD.landing_hero, el = $("sgHero"); if(!hero || !el) return;
     if(hero.kind === "concept_strip"){
@@ -16352,6 +16480,7 @@ function boot(){
   let _landBlocked = false, _goAfterGreeting = false, _askedOnTap = false;
   const releaseStart = ()=>{
     clearTimeout(_startWatchT); if(!onLandingNow()) return;
+    if(!titlePictoDone()){ titlePictoRun(releaseStart); return; }   // [title-smileys] the smileys first: the play button only after them
     if(_goAfterGreeting && _greetingHeard){ _goAfterGreeting = false; startGame(true); return; }
     setStartBtnReady(true); };
   const playLanding = ()=>{
@@ -16368,7 +16497,8 @@ function boot(){
   window.addEventListener("pointerdown", ()=>{ if(onLandingNow() && !startWaiting()) armStartPulse(); }, true);
   // [spk-ready] (2026-11-30) the cover's speaker is held off until the welcome has been heard once
   { const v = $("sgVo"); if(v){ v.classList.add("spk-hold");
-      const heard = ()=>{ if(srcOf(voEl) === landSrc){ v.classList.remove("spk-hold"); voEl.removeEventListener("ended", heard); } };
+      // ([title-smileys] and the smileys have come: the greeting can't be heard again over their chimes)
+      const heard = ()=>{ if(srcOf(voEl) === landSrc){ voEl.removeEventListener("ended", heard); titlePictoRun(()=> v.classList.remove("spk-hold")); } };
       voEl.addEventListener("ended", heard); } }
   const sgVo = $("sgVo"); if(sgVo) sgVo.onclick = (e)=>{ e.stopPropagation();
     if(replayTap(null, "landing_chip")) playLanding(); };
