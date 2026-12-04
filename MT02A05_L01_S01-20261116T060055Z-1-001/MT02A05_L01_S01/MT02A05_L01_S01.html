@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="hi">
+<html lang="hi" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">   <!-- [no-translate] (2026-12-04) the lesson is Hindi on purpose: no "Translate this page?" offer -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SwiftPAL · MT02A05_L01_S01 · जानकारी खोजी</title>
 <!-- engine stylesheet (style.css, engine 2026.07.16i-r4-unified) — inlined so this file is self-contained -->
@@ -1233,6 +1234,21 @@ body.is-end{background:#FDE9A8;}
 .sg-tp .tp-dot.d2{width:6px;height:6px;margin:-3px 0 0 -3px;}
 .sg-tp .tp-burst{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;opacity:0;
   background:radial-gradient(circle closest-side,rgba(255,220,90,0) 48%,rgba(255,190,20,.95) 66%,rgba(255,150,0,0) 100%);}
+/* [title-blink] (2026-12-04, user request) the sitting boy blinks: 3 s after the title comes up and then every 12 s, his lids come down
+   and go up again in 0.24 s (half shut 60 ms, shut 120 ms, half shut 60 ms). The two frames are his own eyes with the lids drawn on
+   (title_blink_tools/build_blink.py: only the lids' pixels, the rest clear; the skin under them blended from the face around), laid
+   exactly over his eyes in the picture (picture px 300..386 x 406..458 at 2x = card 159, 212, 43 x 26); under the sun glow like the
+   picture itself. */
+.sg-blink{position:absolute;left:159px;top:212px;width:43px;height:26px;z-index:-1;pointer-events:none;opacity:0;
+  background:url("assets/UI/title_boy_blink.webp") 0 0/100% 200% no-repeat;}
+body.loaded .sg-blink{animation:sgBlink 12s step-end 3s infinite;}
+html.no-anim .sg-blink{animation:none;}
+@keyframes sgBlink{
+  0%{opacity:1;background-position:0 0;}
+  0.5%{opacity:1;background-position:0 100%;}
+  1.5%{opacity:1;background-position:0 0;}
+  2%,100%{opacity:0;background-position:0 0;}
+}
 .sg-sun{position:absolute;left:170px;top:70px;width:0;height:0;pointer-events:none;}
 .sg-flare2{position:absolute;left:0;top:0;width:0;height:0;mix-blend-mode:screen;pointer-events:none;
   animation:sgFlare2 9s ease-in-out infinite alternate;}
@@ -3882,6 +3898,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
   <div class="start-gate" id="startGate">
     <div class="sg-card">
       <div class="sg-tp" id="sgTp" aria-hidden="true"></div>   <!-- [title-smileys] the pictograph's smileys + the lights that bring them -->
+      <div class="sg-blink" aria-hidden="true"></div>   <!-- [title-blink] the sitting boy's blink -->
       <div class="sg-fx" aria-hidden="true">
         <div class="sg-sun"></div>
         <div class="sg-flare2">
@@ -5044,7 +5061,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
       "vo_g1_retry": "फिर से कोशिश कीजिए। गाड़ियाँ, गेंदों से ज़्यादा हैं, कम हैं या बराबर हैं?",
       "vo_g1_hint": "दोनों पंक्तियों के चेहरे मिलाकर देखिए। किस पंक्ति में चेहरे ज़्यादा हैं?",
       "vo_g1_show": "गाड़ियों की पंक्ति में चेहरे ज़्यादा हैं। गाड़ियाँ, गेंदों से ज़्यादा हैं। ज़्यादा पर टैप कीजिए।",
-      "vo_g1_correct": "शाबाश! आठ कारें और छह गेंदें हैं। कारें, गेंदों से ज़्यादा हैं।",
+      "vo_g1_correct": "शाबाश! आठ गाड़ियाँ और छह गेंदें हैं। गाड़ियाँ, गेंदों से ज़्यादा हैं।",
       "vo_t12_story": "गेंदों और टेडी के भी बिंदु लगाए। एक बिंदु मतलब एक खिलौना। चित्र को नहीं गिनते, सिर्फ़ बिंदु गिनते हैं।",
       "vo_t13_story": "गेंदें कितनी हैं? गेंद की पंक्ति के बिंदु गिनो — एक, दो, तीन। 3 बिंदु, यानी 3 गेंदें।",
       "vo_t15_story": "चित्रालेख में भी 3 जोड़ियाँ बनीं, 2 कार-बिंदु अकेले बचे। 5 घटा 3 बराबर 2। कारें 2 ज़्यादा, गेंदें 2 कम।",
@@ -11190,7 +11207,7 @@ FIG_PC_PAGES.G1 = { image_id: "scn_toys_full", right: "more", row: 0, ready: fal
   // word onsets, s into each clip (vo_g1_recipe.py)
   at: { rows: 0.29, pairs: 1.88,        // vo_g1_hint (5.44 s): "दोनों (पंक्तियों)" — both rows lit; "मिलाकर" — the pairs, one at a time
         extra: 1.84, hand: 5.87,         // vo_g1_show (7.68 s; 2026-12-04): "चेहरे ज़्यादा" — the two extra faces; the 3rd "ज़्यादा" (ज़्यादा पर टैप) — the hand
-        unlight: 4.55,                   // vo_g1_correct (6.96 s; 2026-12-04 recording, still "कारें"): the 2nd "कारें" (its क burst, after the pause behind "… छह गेंदें हैं।")
+        unlight: 4.49,                   // vo_g1_correct (6.88 s; [g1-correct3] 2026-12-04 the user's audio_1 (43), now "गाड़ियाँ"): the 2nd "गाड़ियाँ" (its ग burst, after the pause behind "… छह गेंदें हैं।"; was 4.55 on the "कारें" take)
         askCar: 1.18,                    // [g1-pop] vo_g1_ask (5.80 s; 2026-12-04): "गाड़ियाँ" (its ग burst, straight after "में") — the car row lights
         askBall: 2.11 },                 // [g1-rows] vo_g1_ask: "गेंदों" (its ग burst, after the pause behind "गाड़ियाँ") — the ball row lights
   idleMs: FIG_SH_IDLE_MS };   // [g1-pop] (2026-12-02) 12 s of complete stillness → the question again (pages 6–7: 7 s, IDLE_ASK_MS)
