@@ -5284,6 +5284,49 @@ const Assets = (function(){
   return { blobOf: blobOf, blob: s => blobs.get(s) || null, when: when, url: url, fresh: fresh,
            prefetch(list){ list.forEach(s => blobOf(s)); } };
 })();
+/* [load-queue] (2026-12-04) one queue for the lesson's background downloads. Every page used to warm its own pictures and sounds
+   1-5 s after the page's load, all at once (some 450 files, 28 MB, and a new <audio> per sound): on a phone's network the title page's
+   greeting then waited ~10 s behind them, and Android Chrome refuses a page more than ~75 audio players. Now:
+   - nothing is warmed until the title page has what it needs (the greeting's whole file, the title Swiftie's clip), or 10 s
+     after the start at the latest;
+   - then the files go in lesson order (the transition to page 1 first, then page 1, 2, ... the celebration last), 4 at a time,
+     so the next pages are always the ones ready first; past the transition's own files nothing starts before every page has put
+     its files in (4.8 s after the page's load), so the order is the lesson's;
+   - the queue's requests ask the network for low priority: a file a page needs right now goes ahead of them;
+   - sounds are warmed with fetch() into the browser's cache (from file:// as before, an <audio> each); the pages' own players
+     (figCbPlayer, figP2SfxEls, ...) are still made, at their turn in the queue.
+   Warm.img / snd / blob / call (url or fn, order); a file already queued keeps the earliest order asked for. */
+const Warm = (function(){
+  const HTTP = /^https?:$/.test(location.protocol), MAX = 4, SLOT_MS = 30000;
+  const Q = [], byUrl = new Map(); let seq = 0, active = 0, open = false, all = false;
+  function pump(){
+    if(!open) return;
+    while(active < MAX && Q.length && (all || Q[0].o <= 0)){
+      const j = Q.shift(); j.started = true; active++;
+      let fin = false; const end = ()=>{ if(fin) return; fin = true; active--; pump(); };
+      setTimeout(end, SLOT_MS);   // a very slow file frees its place after a while (it goes on loading)
+      try{ Promise.resolve(j.run()).then(end, end); }catch(e){ end(); }
+    }
+  }
+  function put(j){ let k = Q.length; while(k > 0 && (Q[k - 1].o > j.o)) k--; Q.splice(k, 0, j); }
+  function add(o, run, key){
+    if(key && byUrl.has(key)){ const j = byUrl.get(key);
+      if(!j.started && o < j.o){ Q.splice(Q.indexOf(j), 1); j.o = o; put(j); } return; }
+    const j = { o: o, n: seq++, run: run, started: false }; if(key) byUrl.set(key, j); put(j); pump();
+  }
+  function img(u, o, keep){ if(u) add(o, ()=> new Promise(res =>{
+    try{ const i = new Image(); i.decoding = "async"; i.fetchPriority = "low"; i.onload = i.onerror = ()=> res(); i.src = u;
+      if(keep){ if(i.decode) i.decode().catch(()=>{}); (window.__warm = window.__warm || []).push(i); } }catch(e){ res(); } }), "i " + u); }
+  function snd(u, o){ if(u) add(o, ()=> HTTP
+    ? fetch(u, { priority: "low" }).then(r => r.ok ? r.arrayBuffer() : null).catch(()=> null)
+    : new Promise(res =>{ try{ const a = new Audio(); a.preload = "auto"; a.oncanplaythrough = a.onerror = ()=> res(); a.src = u; setTimeout(res, 4000); }catch(e){ res(); } }), "s " + u); }
+  function blob(u, o){ if(u) add(o, ()=> Assets.blobOf(u), "b " + u); }
+  function call(fn, o){ add(o, ()=>{ try{ fn(); }catch(e){} }); }
+  function start(){ if(open) return; open = true; pump(); }
+  (document.readyState === "complete" ? Promise.resolve() : new Promise(res => window.addEventListener("load", res)))
+    .then(()=> setTimeout(()=>{ all = true; pump(); }, 4800));   // (the pages put their files in 0.8-4.6 s after the load)
+  return { img: img, snd: snd, blob: blob, call: call, start: start, get left(){ return Q.length + active; }, get open(){ return open; } };
+})();
 function srcOf(el){ return el ? (el.getAttribute("data-asset") || el.getAttribute("src") || "") : ""; }
 
 /* ---------- 1. SCALE THE 1333x750 STAGE ---------- */
@@ -8596,14 +8639,13 @@ function figAquariumHTML(d){
 }
 /* [gate-h04] [cel-h04] (2026-11-30) the transition bird and the celebration's three sheets decoded while the lesson plays */
 window.addEventListener("load", ()=> setTimeout(()=>{
-  ["assets/UI/peeking_talk_up.webp", "assets/UI/cel_shabaash.webp", "assets/UI/cel_talk.webp", "assets/UI/cel_idle.webp"].forEach(u =>{
-    try{ const i = new Image(); i.decoding = "async"; i.src = u; if(i.decode) i.decode().catch(()=>{}); (window.__warm = window.__warm || []).push(i); }catch(e){} });
-  try{ const a = new Audio(); a.preload = "auto"; a.src = "assets/Audio/sfx_confetti.wav"; }catch(e){}
+  ["assets/UI/peeking_talk_up.webp", "assets/UI/cel_shabaash.webp", "assets/UI/cel_talk.webp", "assets/UI/cel_idle.webp"].forEach((u, k) => Warm.img(u, k ? 15 : 0, true));
+  Warm.snd("assets/Audio/sfx_confetti.wav", 15);
 }, 2000));
 /* warm page 1's pictures while the cover is up, so the page opens complete */
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_AQ_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_AQ_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  FIG_AQ_IMGS.forEach(u => Warm.img(u, 1));
+  FIG_AQ_SOUNDS.forEach(u => Warm.snd(u, 1));
 }, 800));
 
 /* [fig-t1] page 1's timed beats. Page 1 has NO आगे button — it moves on by itself:
@@ -9583,9 +9625,9 @@ function figCbPlay(name, vol){
 }
 /* warm page 2's pictures and sounds too, while page 1 plays */
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_CB_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_CB_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
-  try{ figCbPlayer("sfx_cb_land", FIG_CB_THUD_VOL); figCbPlayer("sfx_cb_doors", FIG_CB_CREAK_VOL); }catch(e){}
+  FIG_CB_IMGS.forEach(u => Warm.img(u, 2));
+  FIG_CB_SOUNDS.forEach(u => Warm.snd(u, 2));
+  Warm.call(()=>{ figCbPlayer("sfx_cb_land", FIG_CB_THUD_VOL); figCbPlayer("sfx_cb_doors", FIG_CB_CREAK_VOL); }, 2);
 }, 900));
 function figCupboardRun(wrap, slide){
   state.ownsAudio = true;
@@ -9748,8 +9790,8 @@ function figTblNHTML(sms, x){
 }
 /* warm page 3's pictures and lines too, while pages 1 and 2 play */
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_TS_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_TS_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  FIG_TS_IMGS.forEach(u => Warm.img(u, 3));
+  FIG_TS_SOUNDS.forEach(u => Warm.snd(u, 3));
 }, 1000));
 function figToysRun(wrap, slide){
   state.ownsAudio = true;
@@ -10056,9 +10098,9 @@ function figBallsHTML(d, P){
 }
 /* warm page 4's pictures and sounds too, while the earlier pages play */
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_TB_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_TB_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
-  try{ Assets.prefetch([FIG_TB_BIRD.tryagain, FIG_TB_BIRD.hint, FIG_TB_BIRD.celebrate]); }catch(e){}   // (over http: each clip restarts from its first frame)
+  FIG_TB_IMGS.forEach(u => Warm.img(u, 4));
+  FIG_TB_SOUNDS.forEach(u => Warm.snd(u, 4));
+  [FIG_TB_BIRD.tryagain, FIG_TB_BIRD.hint, FIG_TB_BIRD.celebrate].forEach(u => Warm.blob(u, 4));   // (over http: each clip restarts from its first frame)
 }, 1100));
 function figBallsRun(wrap, slide){
   const P = figBallsPage(slide);   // this page's own values (page 4: the balls; page 5: the teddies)
@@ -10544,10 +10586,10 @@ const FIG_SH_IMGS = ["assets/Images/fig_t2n_room.webp", "assets/UI/fig_t3n_cb_sh
 const FIG_SH_SOUNDS = ["vo_t12n_ask", "vo_t12n_howto", "vo_t12n_retry", "vo_t12n_hint", "vo_t12n_show", "vo_t12_correct", "vo_t12n_count", "vo_sm_less", "vo_sm_more",
   "vo_t13n_ask", "vo_t13n_retry", "vo_t13n_hint", "vo_t13n_show", "vo_t13_correct", "vo_t13_done"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_SH_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_SH_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
-  try{ figCbPlayer("sfx_t12n_btn_in", FIG_SH_BTN_VOL); figCbPlayer("sfx_t12n_plus", FIG_SH_PLUS_VOL); figCbPlayer("sfx_t12n_minus", FIG_SH_MINUS_VOL);
-       figCbPlayer("sfx_t12n_tick_in", FIG_SH_TICK_VOL); figCbPlayer(FIG_SH_DEMO_OK, FIG_SH_DEMO_OK_VOL); }catch(e){}   // ([t11-key] the demo ✓'s sound, loaded ahead)
+  FIG_SH_IMGS.forEach(u => Warm.img(u, 4));
+  FIG_SH_SOUNDS.forEach(u => Warm.snd(u, 4));
+  Warm.call(()=>{ figCbPlayer("sfx_t12n_btn_in", FIG_SH_BTN_VOL); figCbPlayer("sfx_t12n_plus", FIG_SH_PLUS_VOL); figCbPlayer("sfx_t12n_minus", FIG_SH_MINUS_VOL);
+       figCbPlayer("sfx_t12n_tick_in", FIG_SH_TICK_VOL); figCbPlayer(FIG_SH_DEMO_OK, FIG_SH_DEMO_OK_VOL); }, 4);   // ([t11-key] the demo ✓'s sound, loaded ahead)
 }, 1200));
 function figShelfRun(wrap, slide0){
   state.ownsAudio = true;
@@ -11208,8 +11250,8 @@ const FIG_PC_SOUNDS = ["vo_t14_ready", "vo_t14_ask", "vo_t14_retry", "vo_t14_hin
                        "vo_t15_ask", "vo_t15_retry", "vo_t15_hint", "vo_t15_show", "vo_t15_correct",
                        "vo_g1_ask", "vo_g1_retry", "vo_g1_hint", "vo_g1_show", "vo_g1_correct"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_PC_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_PC_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });   // ([t14-q] no bird whoosh)
+  FIG_PC_IMGS.forEach(u => Warm.img(u, 5));
+  FIG_PC_SOUNDS.forEach(u => Warm.snd(u, 5));   // ([t14-q] no bird whoosh)
 }, 1300));
 function figPictoHTML(d, P){
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -11681,9 +11723,9 @@ const FIG_G3_IMGS = ["assets/Images/fig_g2_shop.webp"].concat(["fig_g3_kid_1", "
 const FIG_G3_SOUNDS = ["vo_g3_ask", "vo_g3_hint", "vo_g3_show", "vo_g3_correct", "vo_g4_ask", "vo_g4_show", "vo_g4_correct", "vo_g5_ask", "vo_g5_show",
   "vo_g5_correct", "vo_g6_ask", "vo_g6_show", "vo_g6_correct"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_G3_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_G3_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
-  try{ figCbPlayer("sfx_key_click", FIG_KP_CLICK_VOL); }catch(e){}   // [g3-kp] the key click, its own player loaded ahead
+  FIG_G3_IMGS.forEach(u => Warm.img(u, 7));
+  FIG_G3_SOUNDS.forEach(u => Warm.snd(u, 7));
+  Warm.call(()=>{ figCbPlayer("sfx_key_click", FIG_KP_CLICK_VOL); }, 7);   // [g3-kp] the key click, its own player loaded ahead
 }, 1700));
 /* [g3-kp] (2026-12-02, the user's) pages 10–13: the number pad 0–9 (1445:1080) in place of the four cards. After the question has
    been said, the keys pop in one after another, 0 → 9, each with its own pop sound — exactly the reference's card appearance
@@ -12123,7 +12165,7 @@ const FIG_G7_SOUNDS = ["vo_g7_ask", "vo_g7_hint", "vo_g7_show", "vo_g7_correct",
                        "vo_g9_ask", "vo_g9_retry", "vo_g9_hint", "vo_g9_show", "vo_g9_correct",
                        "vo_g10_ask", "vo_g10_retry", "vo_g10_hint", "vo_g10_show", "vo_g10_correct"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_G7_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  FIG_G7_SOUNDS.forEach(u => Warm.snd(u, 8));
 }, 1900));
 // [g7-soft] pages 14–18's table: pages 10–13's new one (tn), its gulab jamun row marked — 1056:894 draws it 1 px lower than pages
 // 10–13's (1056:946 at y 298, 1056:947 at y 269): g7-nudge
@@ -12444,7 +12486,7 @@ function figSweetCount(slide){   // page 18
 }
 const FIG_G11_SOUNDS = ["vo_g11_ask", "vo_g11_retry", "vo_g11_hint", "vo_g11_show", "vo_g11_correct"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_G11_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  FIG_G11_SOUNDS.forEach(u => Warm.snd(u, 9));
 }, 1900));
 function figSweetCountHTML(d, P){
   P = P || FIG_G11;
@@ -12715,9 +12757,9 @@ function figBeach(slide){   // page 19
 }
 /* warm page 19's pictures and sounds while the pages before it play */
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_P1_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_P1_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
-  try{ figP1Amb(); figP1Walk(); }catch(e){}
+  FIG_P1_IMGS.forEach(u => Warm.img(u, 10));
+  FIG_P1_SOUNDS.forEach(u => Warm.snd(u, 10));
+  Warm.call(()=>{ figP1Amb(); figP1Walk(); }, 10);
 }, 2300));
 /* its own two sounds (the beach's loop, the walk — its clock drives the walk) and the lesson's music held while it is up */
 let figP1AmbEl = null, figP1WalkEl = null;
@@ -13263,9 +13305,9 @@ function figP2Sfx(name, vol, onPlaying){
 }
 /* warm page 20's pictures, sounds and lines while the pages before it play */
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_P2_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_P2_VO.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
-  try{ figP2Amb(); FIG_P2_SFX.forEach(n => figP2SfxEls(n)); figWaveSound(); }catch(e){}
+  FIG_P2_IMGS.forEach(u => Warm.img(u, 11));
+  FIG_P2_VO.forEach(u => Warm.snd(u, 11));
+  Warm.call(()=>{ figP2Amb(); FIG_P2_SFX.forEach(n => figP2SfxEls(n)); figWaveSound(); }, 11);
 }, 2600));
 /* the ocean pauses with the tab and comes back with it (only while the page is up) */
 document.addEventListener("visibilitychange", ()=>{
@@ -13361,9 +13403,9 @@ const FIG_P9_VO = ["assets/Audio/vo_p9_more.mp3", "assets/Audio/vo_p9_jelly.mp3"
 const FIG_P9_ZAP_VOL = 0.85;   // [p9-jelly] the bug zapper (≈ −21 LUFS max momentary: page 20's boing's level)
 /* warm page 27's pictures, lines and the zapper while the pages before it play */
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_P9_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_P9_VO.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
-  try{ figP2SfxEls("sfx_p9_zap"); }catch(e){}
+  FIG_P9_IMGS.forEach(u => Warm.img(u, 13));
+  FIG_P9_VO.forEach(u => Warm.snd(u, 13));
+  Warm.call(()=>{ figP2SfxEls("sfx_p9_zap"); }, 13);
 }, 4200));
 /* ---------- [fig-wave] (round 9) page 20 → page 21: a sea wave over the whole stage ----------
    Once page 20's round is over (its board lit, its line wound in), the ocean fades and a big wave comes up from below to the supplied
@@ -15460,8 +15502,8 @@ function figTotal(slide){   // pages 21–26; [fig-sea] 28–32
 }
 /* warm page 21's (and 22–26's) pictures and lines while the pages before it play */
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_P3_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_P3_VO.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  FIG_P3_IMGS.forEach(u => Warm.img(u, 12));
+  FIG_P3_VO.forEach(u => Warm.snd(u, 12));
 }, 3400));
 /* [fig-sea] warm pages 28–32's pictures and lines while the pages before them play */
 const FIG_SEA_IMGS = ["fig_p3n_bg", "fig_p3n_card", "fig_p3n_eye_l", "fig_p3n_eye_r", "fig_p3n_eyefill_l", "fig_p3n_eyefill_r", "fig_p3n_birdfront", "fig_p9_fish_red", "fig_p9_fish_green", "fig_p9_fish_purple", "fig_p9_fish_brown"].map(n => "assets/Images/" + n + ".webp");   // ([fig-p10n] page 21's board now; [p10-fish] page 27's fish)
@@ -15469,8 +15511,8 @@ const FIG_SEA_VO = ["vo_p10_fish_intro", "vo_p10_fish_ask", "vo_p10_fish_hint", 
   "vo_p12_fish_ask", "vo_p12_fish_hint", "vo_p12_fish_correct", "vo_p13_fish_ask", "vo_p13_fish_hint", "vo_p13_correct", "vo_p14_fish_ask", "vo_p14_fish_hint",
   "vo_p14_fish_correct", "vo_game_done"].map(n => "assets/Audio/" + n + ".mp3");   // ([p10-fish] the fish lines)
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_SEA_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_SEA_VO.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  FIG_SEA_IMGS.forEach(u => Warm.img(u, 14));
+  FIG_SEA_VO.forEach(u => Warm.snd(u, 14));
 }, 4600));
 /* [fig-sea] pages 28–30: the board drawn from the frames' own layers (FIG_SEA, the page's offset and cards), with page 21's classes, so that
    figTotalRun runs it unchanged */
@@ -15866,8 +15908,8 @@ const FIG_SW_SAY_MS  = 1200;         // the picture in and a beat → the line
 const FIG_SW_NEXT_MS = 1000;         // the line's end → the next page
 /* warm page 9's picture and line too, while the pages before it play */
 window.addEventListener("load", ()=> setTimeout(()=>{
-  FIG_SW_IMGS.forEach(u =>{ try{ const i = new Image(); i.decoding = "async"; i.src = u; }catch(e){} });
-  FIG_SW_SOUNDS.forEach(u =>{ try{ const a = new Audio(); a.preload = "auto"; a.src = u; }catch(e){} });
+  FIG_SW_IMGS.forEach(u => Warm.img(u, 6));
+  FIG_SW_SOUNDS.forEach(u => Warm.snd(u, 6));
 }, 1500));
 function figSweetsHTML(d){
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -16564,9 +16606,12 @@ function boot(){
     return { start, restart, ready };
   })();
   // warm the animated Swiftie clips (transition / title-bar / celebration) so each plays from frame 0
-  Assets.prefetch([GATE_H04.anim, "assets/UI/cel_shabaash.webp", "assets/UI/cel_talk.webp", "assets/UI/cel_idle.webp",   // [gate-h04] [cel-h04]
-    "assets/gif/sw_head_celebrate_anim.webp", "assets/gif/sw_head_hint_anim.webp", "assets/gif/sw_head_tryagain_anim.webp",
-    "assets/last_swifty_end.webp"]);
+  // ([load-queue] through the queue: the transition's bird first, the heads with the first pages, the celebration's clips last)
+  Warm.blob(GATE_H04.anim, 0);   // [gate-h04]
+  ["assets/gif/sw_head_celebrate_anim.webp", "assets/gif/sw_head_hint_anim.webp", "assets/gif/sw_head_tryagain_anim.webp"].forEach(u => Warm.blob(u, 3));
+  ["assets/UI/cel_shabaash.webp", "assets/UI/cel_talk.webp", "assets/UI/cel_idle.webp", "assets/last_swifty_end.webp"].forEach(u => Warm.blob(u, 15));   // [cel-h04]
+  { const A = (CARD.assets && CARD.assets.audio) || {};   // [load-queue] what the play button's tap needs, then each transition's line before its phase
+    Warm.snd(SFX_DIR + "sfx_play.ogg", 0); Warm.snd(A.vo_pt_tutorial, 0); Warm.snd(A.vo_pt_guided, 5); Warm.snd(A.vo_pt_practice, 9); }
 
   // ---- [engine JS] r4/P2 boot loader: loader.gif until assets warm, then it dismisses ITSELF into
   // the landing (NO tap gate). DUAL auto-dismiss (window 'load' + cover Swiftie ready, OR a 2.5s
@@ -16586,6 +16631,16 @@ function boot(){
     Promise.all([loaded, sgMascotPlayer ? sgMascotPlayer.ready : null]).then(ready, ready);
     setTimeout(ready, 2500);   // watchdog: never strand the child on the loader
   })();
+  // [load-queue] the background downloads begin once the title page has what it needs: the greeting's whole file (also when the
+  // browser holds sound until a tap) and the title Swiftie's clip; at the latest 10 s from here
+  { const go = ()=> Warm.start();
+    const greetIn = new Promise(res =>{
+      const T = ["progress", "canplaythrough", "playing"], E = ["ended", "error"];
+      const done = ()=>{ T.forEach(t => voEl.removeEventListener(t, chk)); E.forEach(t => voEl.removeEventListener(t, done)); res(); };
+      function chk(){ try{ const b = voEl.buffered, d = voEl.duration; if(b.length && d && b.end(b.length - 1) >= d - 0.25) done(); }catch(e){} }
+      T.forEach(t => voEl.addEventListener(t, chk)); E.forEach(t => voEl.addEventListener(t, done)); });
+    Promise.all([greetIn, sgMascotPlayer ? sgMascotPlayer.ready : null]).then(go, go);
+    setTimeout(go, 10000); }
 
   window.addEventListener("click", ev =>{
     if(!onLandingNow() || _greetingHeard || isPlaying || !startWaiting()) return;
