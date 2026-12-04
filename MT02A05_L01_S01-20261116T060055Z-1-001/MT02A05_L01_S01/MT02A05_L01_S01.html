@@ -1234,20 +1234,45 @@ body.is-end{background:#FDE9A8;}
 .sg-tp .tp-dot.d2{width:6px;height:6px;margin:-3px 0 0 -3px;}
 .sg-tp .tp-burst{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;opacity:0;
   background:radial-gradient(circle closest-side,rgba(255,220,90,0) 48%,rgba(255,190,20,.95) 66%,rgba(255,150,0,0) 100%);}
-/* [title-blink] (2026-12-04, user request) the sitting boy blinks: 3 s after the title comes up and then every 12 s, his lids come down
-   and go up again in 0.24 s (half shut 60 ms, shut 120 ms, half shut 60 ms). The two frames are his own eyes with the lids drawn on
-   (title_blink_tools/build_blink.py: only the lids' pixels, the rest clear; the skin under them blended from the face around), laid
-   exactly over his eyes in the picture (picture px 300..386 x 406..458 at 2x = card 159, 212, 43 x 26); under the sun glow like the
-   picture itself. */
-.sg-blink{position:absolute;left:159px;top:212px;width:43px;height:26px;z-index:-1;pointer-events:none;opacity:0;
-  background:url("assets/UI/title_boy_blink.webp") 0 0/100% 200% no-repeat;}
-body.loaded .sg-blink{animation:sgBlink 12s step-end 3s infinite;}
-html.no-anim .sg-blink{animation:none;}
-@keyframes sgBlink{
-  0%{opacity:1;background-position:0 0;}
-  0.5%{opacity:1;background-position:0 100%;}
-  1.5%{opacity:1;background-position:0 0;}
-  2%,100%{opacity:0;background-position:0 0;}
+/* [title-blink] (2026-12-04, user request) the sitting boy blinks: 3 s after the title comes up and then every 12 s. Laid exactly over
+   his eyes in the picture (picture px 300..386 x 406..458 at 2x = card 159, 212, 43 x 26); under the sun glow like the picture itself.
+   [title-blink2] (2026-12-04, later: "very smooth and perfect") 12 lid positions instead of 2 (title_blink_tools/build_blink2.py): his
+   upper lids come down along his eyes' own curve, the lower lids rise to meet them, shut is the gentle smile line; each frame only the
+   lids' pixels (the rest clear; the skin under them blended from the face around); frame 0 is empty (eyes open). Timing like a real
+   blink: closing 87 ms (eased in and out), shut 56 ms, opening 138 ms easing out (the last positions slowest); 0.28 s in all. The
+   frames step by a transform on the sprite (not background-position), so the browser's compositor runs it: no missed frame when the
+   page is busy (the title loads its next pages meanwhile). */
+.sg-blink{position:absolute;left:159px;top:212px;width:43px;height:26px;z-index:-1;pointer-events:none;overflow:hidden;}
+.sg-blink img{display:block;width:43px;height:338px;max-width:none;transform:translateY(0);}
+body.loaded .sg-blink img{animation:sgBlink 12s step-end 3s infinite;}
+html.no-anim .sg-blink img{animation:none;}
+@keyframes sgBlink{   /* frame k = translateY(-26k px); the moments from build_blink2.py (closure eased, rounded to the frame) */
+  0%{transform:translateY(0px);}
+  0.1104%{transform:translateY(-26px);}
+  0.1938%{transform:translateY(-52px);}
+  0.2521%{transform:translateY(-78px);}
+  0.3042%{transform:translateY(-104px);}
+  0.35%{transform:translateY(-130px);}
+  0.3958%{transform:translateY(-156px);}
+  0.4396%{transform:translateY(-182px);}
+  0.4854%{transform:translateY(-208px);}
+  0.5312%{transform:translateY(-234px);}
+  0.5833%{transform:translateY(-260px);}
+  0.6417%{transform:translateY(-286px);}
+  0.725%{transform:translateY(-312px);}
+  1.1938%{transform:translateY(-286px);}
+  1.2521%{transform:translateY(-260px);}
+  1.3104%{transform:translateY(-234px);}
+  1.375%{transform:translateY(-208px);}
+  1.4438%{transform:translateY(-182px);}
+  1.5188%{transform:translateY(-156px);}
+  1.6%{transform:translateY(-130px);}
+  1.6917%{transform:translateY(-104px);}
+  1.7958%{transform:translateY(-78px);}
+  1.9229%{transform:translateY(-52px);}
+  2.0854%{transform:translateY(-26px);}
+  2.3438%{transform:translateY(0px);}
+  100%{transform:translateY(0);}
 }
 .sg-sun{position:absolute;left:170px;top:70px;width:0;height:0;pointer-events:none;}
 .sg-flare2{position:absolute;left:0;top:0;width:0;height:0;mix-blend-mode:screen;pointer-events:none;
@@ -3898,7 +3923,7 @@ body.vo-on .t12-chip .wv2,body.vo-on .tut-audio .wv2,body.vo-on .audio-chip .wv2
   <div class="start-gate" id="startGate">
     <div class="sg-card">
       <div class="sg-tp" id="sgTp" aria-hidden="true"></div>   <!-- [title-smileys] the pictograph's smileys + the lights that bring them -->
-      <div class="sg-blink" aria-hidden="true"></div>   <!-- [title-blink] the sitting boy's blink -->
+      <div class="sg-blink" aria-hidden="true"><img src="assets/UI/title_boy_blink_smooth.webp" alt="" decoding="async"></div>   <!-- [title-blink2] the sitting boy's blink -->
       <div class="sg-fx" aria-hidden="true">
         <div class="sg-sun"></div>
         <div class="sg-flare2">
