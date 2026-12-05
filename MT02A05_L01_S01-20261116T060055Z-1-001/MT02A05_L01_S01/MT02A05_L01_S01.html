@@ -11199,12 +11199,15 @@ function figShelfRun(wrap, slide0){
     } else slideLater(finish, FIG_SH_FIN_MS);
   };
   // the taps (on their own buttons, as soon as the finger is down)
+  // [hand-stay] (2026-12-05, the user's) a touch anywhere else keeps the stillness nudge (its hand and its button's pulse): only a tap
+  // on the very button its hand is on takes it away (was [t3-5c]: any touch)
   wrap.addEventListener("pointerdown", e =>{
-    clearNudge();   // [t3-5c] a touch: the stillness nudge goes
     if(!canTap()) return;
     const b = e.target && e.target.closest ? e.target.closest(".t3-btn, .t3-tick") : null;
     if(!b || b.classList.contains("off") || !b.classList.contains("in")) return;   // ([t4-5btn] never a button that is gone)
+    if(b === nudgeOn) clearNudge();   // [hand-stay] its own button tapped: the nudge goes
     if(b === bPlus) plus(); else if(b === bMinus) minus(); else if(b === bTick) check();
+    nudgeMove();   // [hand-stay] its button gone with this tap: on to the one it points at now
   });
   // the line the chip says again: the current instruction; 12 s of stillness say it too ([idle-ask])
   const LINE = ()=>{
@@ -11217,7 +11220,8 @@ function figShelfRun(wrap, slide0){
   // [t2-5fb] (2026-12-02) 12 s of complete stillness (no touch anywhere, no line sounding) and the latest line is said again — the only
   // way now (no 🔊 chip). [t3-5c] (2026-12-02) with it, instead of all the buttons pulsing: the balls — no smiley yet → the hand taps
   // the +, else only the ✓ pulses; the teddies — the + pulses while it is on the screen (even past the answer), once it has gone the
-  // ✓; the 3rd wrong check's turn — its own button pulses already. The nudge stays until the child touches the screen again
+  // ✓; the 3rd wrong check's turn — its own button pulses already. The nudge stays until the child taps its button ([hand-stay]; was:
+  // until the child touches the screen again)
   const clearNudge = ()=>{
     [bMinus, bPlus, bTick].forEach(b =>{ if(b) b.classList.remove("np"); });
     if(nudgeOn){ nudgeOn = null; placeHand(); }   // [t4-5hand] its hand goes (back to the help's button, if one pulses)
@@ -11228,6 +11232,16 @@ function figShelfRun(wrap, slide0){
     if(P.guide && count === 0) nudgeOn = bPlus;   // (the + pulsing already: the hand alone, as before)
     else { nudgeOn = P.guide ? bTick : bPlus.classList.contains("in") ? bPlus : bTick; nudgeOn.classList.add("np"); }
     placeHand();   // [t4-5hand] the hand on it as it pulses
+  };
+  // [hand-stay] the nudge's button has left (the − emptying the row takes the ✓ away): the nudge goes over to the button it points at
+  // now, picked as nudge() picks it — its hand gliding there (page 3's glide), the pulse with it
+  const nudgeMove = ()=>{
+    if(!nudgeOn || !P || solved || mode3 || !live()) return;
+    if(nudgeOn.classList.contains("in") && !nudgeOn.classList.contains("bye")) return;
+    nudgeOn.classList.remove("np");
+    if(P.guide && count === 0) nudgeOn = bPlus;   // (the + pulsing already: the hand alone, as before)
+    else { nudgeOn = P.guide ? bTick : bPlus.classList.contains("in") ? bPlus : bTick; nudgeOn.classList.add("np"); }
+    placeHand();
   };
   const idleSay = ()=>{
     if(!live()) return;
@@ -14525,7 +14539,7 @@ function figFishingRun(wrap, slide){
     }
   };
   // ---- the hand: on a fish (it rides along with it), tapping; shown and hidden at once, as the lesson's hand is ----
-  const nudge = { on: false, f: null, until: 0, pt: null };
+  const nudge = { on: false, f: null, until: 0, pt: null, lf: null };   // ([hand-stay] lf: the fish page 20's hand at the line is for)
   const handAt = f =>{
     const M = P.fish[f.kind], px = f.x + f.dir * 0.12 * M.vw, py = f.y + 4;
     handEl.style.transform = "translate(" + (px - 34.2).toFixed(1) + "px," + (py - 15.8).toFixed(1) + "px)";
@@ -14535,10 +14549,10 @@ function figFishingRun(wrap, slide){
     handEl.style.setProperty("--hd", (pressIn - 0.585).toFixed(3) + "s");
     handEl.classList.remove("tap"); handEl.classList.add("show"); void handEl.offsetWidth; handEl.classList.add("tap");
   };
-  const handHide = ()=>{ nudge.on = false; nudge.f = null; nudge.pt = null; handEl.classList.remove("show", "tap"); };
+  const handHide = ()=>{ nudge.on = false; nudge.f = null; nudge.pt = null; nudge.lf = null; handEl.classList.remove("show", "tap"); };
   // [p2-v10] page 20: the hand still, at the line (where the hook goes up and down) on a fish's level — it never rides on the fish
   const handShowAt = (x, y, pressIn)=>{
-    nudge.on = true; nudge.f = null; nudge.pt = [x, y];
+    nudge.on = true; nudge.f = null; nudge.pt = [x, y]; nudge.lf = null;
     handEl.style.transform = "translate(" + (x - 34.2).toFixed(1) + "px," + (y - 15.8).toFixed(1) + "px)";
     handEl.style.setProperty("--hd", (pressIn - 0.585).toFixed(3) + "s");
     handEl.classList.remove("tap"); handEl.classList.add("show"); void handEl.offsetWidth; handEl.classList.add("tap");
@@ -14555,7 +14569,7 @@ function figFishingRun(wrap, slide){
   };
   const nudgeFor = (dur, pressIn)=>{
     if(G){ const g = pickLineFish(); if(!g) return false;   // [p2-v10] page 20: at the line, on the level of a fish coming to it
-      handShowAt(P.lineX, g.ly + 4, pressIn == null ? 0.35 : pressIn); nudge.until = T + dur; return true; }
+      handShowAt(P.lineX, g.ly + 4, pressIn == null ? 0.35 : pressIn); nudge.lf = g; nudge.until = T + dur; return true; }   // ([hand-stay] its fish)
     const f = pickNudgeFish(); if(!f) return false;
     handShow(f, pressIn == null ? 0.35 : pressIn); nudge.until = T + dur;
     return true;
@@ -14597,7 +14611,11 @@ function figFishingRun(wrap, slide){
     } else {
       if(hit && !foe(hit.kind)) fishTapped = true;   // (round 8) the first tap on a fish: the tutorial's hand is done
       if(hit && hit.kind === "jelly") jellyPoke += JZ.tapK;   // [p9-jelly] a poke at the jellyfish: it comes more seldom
-      if(nudge.on && fishTapped) handHide();               // (before it, the hand stays on its fish)
+      // [hand-stay] (2026-12-05, the user's) the hand goes only on a tap on what it points at: a fish (never the shark or the
+      // jellyfish) — page 20's hand at the line also on a tap that brings the hook to its fish's level (as its guided start's hand);
+      // a tap anywhere else keeps it (was: once a fish had been tapped, any tap in the water)
+      const onLv = !!nudge.lf && Math.abs(Math.max(P.range[0], Math.min(P.range[1], y)) - nudge.lf.ly) <= 0.3 * P.fish[nudge.lf.kind].vh + 8;
+      if(nudge.on && ((hit && !foe(hit.kind)) || onLv)) handHide();
     }
     if(hook.busy){ hook.queued = Math.max(P.range[0], Math.min(P.range[1], y)); return; }
     sendHook(y);
@@ -15261,7 +15279,7 @@ function figFishingRun(wrap, slide){
   // complete stillness (page 20's idle hand: on a creature then on the screen for 2 s, then again only after 12 s more of it)
   const turnOn = ()=>{
     catching = true; playing = true;
-    fishTapped = true;   // (no tutorial hand to end: a tap hides the idle hand, as on page 20 after its first tap)
+    fishTapped = true;   // (no tutorial hand to end; [hand-stay] the idle hand goes on a tap on a fish, as on page 20)
     idleOn = true; nextNudge = T + P.beat.idle;
     nextShark = T + P.sharkFirst;
   };
