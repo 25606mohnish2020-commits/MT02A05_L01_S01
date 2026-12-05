@@ -3948,6 +3948,15 @@ body.vo-speaking .tut-card.fig-aq .tut-audio svg, .tut-card.fig-aq .tut-audio.pl
 @keyframes celArrowPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
 #endBtn.cel-ready{animation:celArrowPulse 1.3s ease-in-out infinite;}
 @media (prefers-reduced-motion:reduce){ #endBtn.cel-ready{animation:none;} }
+/* [load-hold] (2026-12-05) a page waiting for its pictures: a light veil with a spinner (pure CSS: nothing to download) */
+.page-load-veil{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99990;display:flex;align-items:center;justify-content:center;
+  background:rgba(240,246,255,.94);visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s;}
+.page-load-veil.hold{visibility:visible;pointer-events:auto;transition:opacity .25s ease;}   /* ([load-hold2] taps wait too) */
+.page-load-veil.show{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .25s ease;}
+.page-load-veil i{display:block;width:min(11vmin,64px);height:min(11vmin,64px);box-sizing:border-box;border-radius:50%;
+  border:min(1.6vmin,9px) solid rgba(21,101,244,.18);border-top-color:#1565F4;}
+.page-load-veil.show i{animation:pageLoadSpin .8s linear infinite;}
+@keyframes pageLoadSpin{to{transform:rotate(360deg);}}
 </style>
 </head>
 <body class="is-start">
@@ -4047,6 +4056,9 @@ body.vo-speaking .tut-card.fig-aq .tut-audio svg, .tut-card.fig-aq .tut-audio.pl
     <img id="phaseGateImg" alt="">
     <canvas id="phaseGateCv" style="display:none" aria-hidden="true"></canvas>
 </div>
+
+<!-- [load-hold] a page waiting for its pictures: a light veil with a spinner -->
+<div class="page-load-veil" id="pageLoadVeil" aria-hidden="true"><i></i></div>
 
 <!-- confetti layer (reference): full viewport, above everything -->
 <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
@@ -5350,31 +5362,85 @@ body.vo-speaking .tut-card.fig-aq .tut-audio svg, .tut-card.fig-aq .tut-audio.pl
   W.setInterval = function(fn, ms, ...a){ return make(fn, ms, a, Math.max(4, +ms || 0)); };
   W.clearTimeout = W.clearInterval = function(id){ const r = T.get(id); if(r){ if(r.nid) nCT(r.nid); T.delete(id); return; } nCT(id); };
   // every sound the lesson starts is known here, so it can be held and resumed
-  const live = new Set(), wait = new Set(), mp = HTMLMediaElement.prototype.play;
+  // [load-hold] (2026-12-05) the stop has levels: 1 the timers and the sounds asked for wait (nothing seen or heard stops) — 2 the
+  // sounds playing, the animations (CSS and scripted: their frames) stop too — 3 the lesson's music (an element marked __tpKeep) and
+  // the tones as well. The tab put away and QA are 3 (all of it, as before); a page waiting for its pictures is 1, then 2.
+  let lvl = 0, anims = [];
+  const live = new Set(), wait = new Set(), stopped = new Set(), away = new Set();
+  const mp = HTMLMediaElement.prototype.play, mpz = HTMLMediaElement.prototype.pause;
   HTMLMediaElement.prototype.play = function(){
     const m = this; live.add(m);
-    if(!m.__tp){ m.__tp = 1; m.addEventListener("ended", ()=>{ live.delete(m); wait.delete(m); }); }
-    if(held){ wait.add(m); return Promise.resolve(); }   // started while away: it sounds when the tab is back
+    if(!m.__tp){ m.__tp = 1; m.addEventListener("ended", ()=>{ live.delete(m); wait.delete(m); stopped.delete(m); away.delete(m); }); }
+    if(m.__tpKeep){ if(lvl >= 3){ away.add(m); return Promise.resolve(); } }   // (the music: on through a page's wait for its pictures)
+    else if(held){ wait.add(m); return Promise.resolve(); }   // started while away: it sounds when the tab is back
     return mp.apply(m, arguments);
   };
-  let anims = [];
-  const hold = ()=>{
-    if(held) return; held = true;
-    const now = performance.now();
-    T.forEach(r =>{ if(r.nid){ nCT(r.nid); r.nid = 0; r.left = Math.max(0, r.due - now); } });
-    live.forEach(m =>{ if(!m.paused && !m.ended){ try{ m.pause(); }catch(e){} wait.add(m); } });
-    try{ anims = document.getAnimations().filter(a => a.playState === "running"); anims.forEach(a =>{ try{ a.pause(); }catch(e){} }); }catch(e){ anims = []; }
-    try{ if(typeof _juiceAC !== "undefined" && _juiceAC && _juiceAC.state === "running") _juiceAC.suspend(); }catch(e){}
+  HTMLMediaElement.prototype.pause = function(){   // (a sound the lesson stops itself while held stays stopped)
+    wait.delete(this); stopped.delete(this); away.delete(this); return mpz.apply(this, arguments); };
+  // animation frames too: from level 2 a frame asked for waits (as in a hidden tab, where the browser holds them)
+  const nRAF = W.requestAnimationFrame.bind(W), nCAF = W.cancelAnimationFrame.bind(W), RQ = new Map(); let rseq = 0;
+  W.requestAnimationFrame = function(fn){ if(lvl < 2 || typeof fn !== "function") return nRAF(fn); const id = -(++rseq); RQ.set(id, fn); return id; };
+  W.cancelAnimationFrame = function(id){ if(RQ.delete(id)) return; nCAF(id); };
+  const go = m =>{ try{ const p = mp.call(m); if(p && p.catch) p.catch(()=>{}); }catch(e){} };
+  const stop = (m, into)=>{ if(!m.paused && !m.ended){ try{ mpz.call(m); }catch(e){} into.add(m); } };
+  const AC = ()=> (typeof _juiceAC !== "undefined" && _juiceAC) || null;
+  const set = n =>{
+    if(n === lvl) return; const was = lvl; lvl = n;
+    if(n > was){
+      if(was < 1){ held = true; const now = performance.now();
+        T.forEach(r =>{ if(r.nid){ nCT(r.nid); r.nid = 0; r.left = Math.max(0, r.due - now); } }); }
+      if(was < 2 && n >= 2){ live.forEach(m =>{ if(!m.__tpKeep) stop(m, stopped); });
+        try{ anims = document.getAnimations().filter(a => a.playState === "running"); anims.forEach(a =>{ try{ a.pause(); }catch(e){} }); }catch(e){ anims = []; } }
+      if(n >= 3){ live.forEach(m =>{ if(m.__tpKeep) stop(m, away); });
+        try{ const c = AC(); if(c && c.state === "running") c.suspend(); }catch(e){} }
+      return;
+    }
+    if(was >= 3){ try{ const c = AC(); if(c && c.state === "suspended") c.resume(); }catch(e){} away.forEach(go); away.clear(); }
+    if(was >= 2 && n < 2){ anims.forEach(a =>{ try{ if(a.playState === "paused") a.play(); }catch(e){} }); anims = []; stopped.forEach(go); stopped.clear(); }
+    if(n < 1){ held = false; wait.forEach(go); wait.clear(); T.forEach((r, id)=>{ if(!r.nid) arm(id, r, r.left); }); }
+    if(was >= 2 && n < 2){ const q = Array.from(RQ.values()); RQ.clear(); q.forEach(fn => nRAF(fn)); }   // (the frames asked for meanwhile)
   };
-  const resume = ()=>{
-    if(!held) return; held = false;
-    try{ if(typeof _juiceAC !== "undefined" && _juiceAC && _juiceAC.state === "suspended") _juiceAC.resume(); }catch(e){}
-    anims.forEach(a =>{ try{ if(a.playState === "paused") a.play(); }catch(e){} }); anims = [];
-    wait.forEach(m =>{ try{ const p = mp.call(m); if(p && p.catch) p.catch(()=>{}); }catch(e){} }); wait.clear();
-    T.forEach((r, id)=>{ if(!r.nid) arm(id, r, r.left); });
-  };
-  document.addEventListener("visibilitychange", ()=>{ if(document.hidden) hold(); else resume(); });
-  W.__tabPause = { get held(){ return held; }, hold, resume, timers: ()=> T.size };   // (QA)
+  // the stop has reasons — the tab put away, a page waiting for its pictures, a QA call — each with its level, and the lesson stops as
+  // far as the highest asks (a tab shown again never lets go of a page that is still waiting for its pictures, nor the other way round)
+  const why = new Map();
+  const sync = ()=>{ let n = 0; why.forEach(v =>{ if(v > n) n = v; }); set(n); };
+  const holdFor = (r, n)=>{ why.set(r, Math.max(1, Math.min(3, Math.round(+n) || 3))); sync(); };
+  const releaseFor = r =>{ why.delete(r); sync(); };
+  document.addEventListener("visibilitychange", ()=>{ if(document.hidden) holdFor("tab"); else releaseFor("tab"); });
+  W.__tabPause = { get held(){ return held; }, get level(){ return lvl; }, hold: ()=> holdFor("qa"), resume: ()=> releaseFor("qa"), holdFor, releaseFor,
+    setTimeout: nST, clearTimeout: nCT, timers: ()=> T.size };   // (QA; holdFor / releaseFor and the browser's own timers: [load-hold])
+})();
+/* [snd-mp3] (2026-12-05) Safari — every iPhone and iPad before iOS 18.4, Macs before Safari 18.4 — cannot play .ogg files: there every
+   sound effect, the music and the tank / beach / sea beds were silent. Each .ogg has an .mp3 twin beside it, and where the browser
+   can't play Ogg every sound asks for its twin (an <audio>'s src, new Audio(url), the background warm-ups); where it can (Chrome,
+   Edge, Firefox, Android) nothing changes. */
+const SND_OGG_OK = (()=>{ try{ const a = document.createElement("audio"); return !!(a.canPlayType && a.canPlayType('audio/ogg; codecs="vorbis"')); }catch(e){ return true; } })();
+function sndUrl(u){ return (SND_OGG_OK || typeof u !== "string") ? u : u.replace(/\.ogg(?=$|[?#])/i, ".mp3"); }
+if(!SND_OGG_OK) (function(){
+  try{
+    const d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "src");
+    if(d && d.set) Object.defineProperty(HTMLMediaElement.prototype, "src", { configurable: true, enumerable: d.enumerable,
+      get: d.get, set: function(v){ d.set.call(this, sndUrl(v)); } });
+    const A0 = window.Audio;
+    if(A0){ const A1 = function Audio(src){ return arguments.length ? new A0(sndUrl(src)) : new A0(); }; A1.prototype = A0.prototype; window.Audio = A1; }
+  }catch(e){}
+})();
+/* [img-retry] (2026-12-05) a picture whose download fails — a phone network dropping a request — is asked for again (after 1.5, 4 and
+   9 s) instead of staying missing for the rest of the lesson (a page waiting for its pictures, [load-hold], waits for a try under way) */
+(function(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  const later = (window.__tabPause && window.__tabPause.setTimeout) || window.setTimeout, WAIT = [1500, 4000, 9000];
+  window.addEventListener("error", e =>{
+    const im = e.target; if(!im || im.tagName !== "IMG") return;
+    const src = im.getAttribute("src") || "", n = im._figRetryN || 0;
+    if(!src || /^(data|blob):/i.test(src) || n >= WAIT.length) return;
+    im._figRetryN = n + 1; im._figRetryWait = true;   // ([load-hold] still not in)
+    later(()=>{ im._figRetryWait = false;
+      if(!im.isConnected || (im.getAttribute("src") || "") !== src) return;
+      const base = src.replace(/[?&]figr=\d+$/, "");
+      im.src = base + (base.indexOf("?") >= 0 ? "&" : "?") + "figr=" + (n + 1);
+    }, WAIT[n]);
+  }, true);
 })();
 const CARD = JSON.parse(document.getElementById('cardData').textContent);
   const AUDIO_EXT = (CARD.assets && CARD.assets.audio_ext) || "mp3";  // .ogg (maths) / .ogg (Hindi FLN)
@@ -5404,7 +5470,7 @@ const Assets = (function(){
   function url(src){ if(!blobs.has(src)) return src;
     if(!urls.has(src)) urls.set(src, URL.createObjectURL(blobs.get(src))); return urls.get(src); }
   function fresh(src){ const b = blobs.get(src); return b ? URL.createObjectURL(b) : src + "?r=" + Date.now(); }
-  return { blobOf: blobOf, blob: s => blobs.get(s) || null, when: when, url: url, fresh: fresh,
+  return { blobOf: blobOf, blob: s => blobs.get(s) || null, when: when, url: url, fresh: fresh, started: s => pend.has(s),   // ([load-lean])
            prefetch(list){ list.forEach(s => blobOf(s)); } };
 })();
 /* [load-queue] (2026-12-04) one queue for the lesson's background downloads. Every page used to warm its own pictures and sounds
@@ -5421,9 +5487,9 @@ const Assets = (function(){
    Warm.img / snd / blob / call (url or fn, order); a file already queued keeps the earliest order asked for. */
 const Warm = (function(){
   const HTTP = /^https?:$/.test(location.protocol), MAX = 4, SLOT_MS = 30000;
-  const Q = [], byUrl = new Map(); let seq = 0, active = 0, open = false, all = false;
+  const Q = [], byUrl = new Map(); let seq = 0, active = 0, open = false, all = false, paused = false;
   function pump(){
-    if(!open) return;
+    if(!open || paused) return;   // ([load-hold] a page waiting for its pictures has the network to itself)
     while(active < MAX && Q.length && (all || Q[0].o <= 0)){
       const j = Q.shift(); j.started = true; active++;
       let fin = false; const end = ()=>{ if(fin) return; fin = true; active--; pump(); };
@@ -5439,16 +5505,19 @@ const Warm = (function(){
   }
   function img(u, o, keep){ if(u) add(o, ()=> new Promise(res =>{
     try{ const i = new Image(); i.decoding = "async"; i.fetchPriority = "low"; i.onload = i.onerror = ()=> res(); i.src = u;
-      if(keep){ if(i.decode) i.decode().catch(()=>{}); (window.__warm = window.__warm || []).push(i); } }catch(e){ res(); } }), "i " + u); }
-  function snd(u, o){ if(u) add(o, ()=> HTTP
+      if(keep && i.decode) i.decode().catch(()=>{});
+      (window.__warm = window.__warm || []).push(i);   // ([load-hold] kept: the page's own copy is then ready at its first frame)
+    }catch(e){ res(); } }), "i " + u); }
+  function snd(u, o){ u = sndUrl(u); if(u) add(o, ()=> HTTP
     ? fetch(u, { priority: "low" }).then(r => r.ok ? r.arrayBuffer() : null).catch(()=> null)
     : new Promise(res =>{ try{ const a = new Audio(); a.preload = "auto"; a.oncanplaythrough = a.onerror = ()=> res(); a.src = u; setTimeout(res, 4000); }catch(e){ res(); } }), "s " + u); }
   function blob(u, o){ if(u) add(o, ()=> Assets.blobOf(u), "b " + u); }
   function call(fn, o){ add(o, ()=>{ try{ fn(); }catch(e){} }); }
   function start(){ if(open) return; open = true; pump(); }
+  function pause(on){ paused = !!on; if(!paused) pump(); }   // [load-hold]
   (document.readyState === "complete" ? Promise.resolve() : new Promise(res => window.addEventListener("load", res)))
     .then(()=> setTimeout(()=>{ all = true; pump(); }, 4800));   // (the pages put their files in 0.8-4.6 s after the load)
-  return { img: img, snd: snd, blob: blob, call: call, start: start, get left(){ return Q.length + active; }, get open(){ return open; } };
+  return { img: img, snd: snd, blob: blob, call: call, start: start, pause: pause, get left(){ return Q.length + active; }, get open(){ return open; } };
 })();
 function srcOf(el){ return el ? (el.getAttribute("data-asset") || el.getAttribute("src") || "") : ""; }
 
@@ -5694,7 +5763,7 @@ function bgmPlay(track, onMissing){
   if(!BGM_TRACKS[track]){ if(onMissing) onMissing(); return; }
   try{
     const old = BGM.el; if(old){ old.pause(); old.onerror = null; }
-    const a = new Audio(); a.loop = true; a.preload = "auto";
+    const a = new Audio(); a.loop = true; a.preload = "auto"; a.__tpKeep = 1;   // ([load-hold] on through a page's wait for its pictures)
     a.onerror = ()=>{ a.onerror = null; if(BGM.el === a && onMissing) onMissing(); };
     a.src = SFX_DIR + track + ".ogg";
     a.volume = isPlaying ? BGM.DUCK : BGM.VOL;
@@ -8694,7 +8763,8 @@ const FIG_AQ_LAYER_IMGS = ["plate", "line", "plant_l", "plant_r"].concat([0, 1, 
   [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => "eye_" + i)).map(n => "assets/Images/fig_t1_aq_" + n + ".webp");
 const FIG_AQ_IMGS = FIG_AQ_LAYER_IMGS.concat(["assets/Images/fig_t1_fish_yellow.webp",
   "assets/Images/fig_t1_fish_pink.webp", "assets/Images/fig_t1_fish_purple.webp",
-  "assets/UI/title_swiftie_hello.webp", "assets/UI/story_grid.svg", "assets/UI/nudge_hand_new.svg"]);
+  "assets/UI/title_swiftie_hello.webp", "assets/UI/story_grid.svg", "assets/UI/nudge_hand_new.svg"],
+  ["6", "7", "8", "9", "11", "11b", "19"].map(n => "assets/UI/fig_t1_line" + n + ".svg"), ["assets/UI/start_mascot.webp"]);   // ([load-hold2] the table's lines, the card's mascot)
 function figAqTankHTML(alt){
   const L = FIG_AQ_LAYERS, P = (v, d)=> (v / d * 100).toFixed(4) + "%";
   const box = s => "left:" + P(s[0], L.W) + ";top:" + P(s[1], L.H) + ";width:" + P(s[2], L.W) + ";height:" + P(s[3], L.H);
@@ -8762,7 +8832,7 @@ function figAquariumHTML(d){
 }
 /* [gate-h04] [cel-h04] (2026-11-30) the transition bird and the celebration's three sheets decoded while the lesson plays */
 window.addEventListener("load", ()=> setTimeout(()=>{
-  ["assets/UI/peeking_talk_up.webp", "assets/UI/cel_shabaash.webp", "assets/UI/cel_talk.webp", "assets/UI/cel_idle.webp"].forEach((u, k) => Warm.img(u, k ? 15 : 0, true));
+  ["assets/UI/cel_shabaash.webp", "assets/UI/cel_talk.webp", "assets/UI/cel_idle.webp"].forEach(u => Warm.img(u, 15, true));   // ([load-lean] the bird no more: his screen plays his own download, Warm.blob — this was a second copy)
   Warm.snd("assets/Audio/sfx_confetti.wav", 15);
 }, 2000));
 /* warm page 1's pictures while the cover is up, so the page opens complete */
@@ -16226,6 +16296,36 @@ function figSweetsRun(wrap, slide){
   slideLater(enter, 1500);
 }
 
+/* [load-hold] (2026-12-05, the user: on other devices and browsers some pages did not fully load, with options missing) a page opened
+   before its pictures have arrived — a slow phone network, a device with nothing saved yet — waits at its very first frame: every timer,
+   sound and animation of it held (the tab-pause's own stop), a light veil with a spinner over it, the background downloads paused so
+   the page has the network to itself; it starts the moment its pictures are all in (PAGE_LOAD_CAP_MS at most). A page whose pictures
+   are ready — nearly always: the downloads run ahead of the child — starts at once, exactly as before.
+   [load-hold2] the wait is gentle: at first only the page's timers and the sounds it asks for wait (nothing seen or heard stops), and
+   the page goes on the moment its last picture comes (its load event) — a picture coming from the browser's cache takes a few ms;
+   only a wait past PAGE_LOAD_STILL_MS stops its sounds and animations too, and past PAGE_LOAD_VEIL_MS the veil shows. The lesson's
+   music never stops for it. Taps wait too (the veil, still invisible, takes them). A picture waiting for its retry is not in yet. */
+const PAGE_LOAD_CAP_MS = 20000, PAGE_LOAD_STILL_MS = 100, PAGE_LOAD_VEIL_MS = 300;
+let _loadHoldTok = 0;
+function pageLoadHold(host){
+  const TP = window.__tabPause; if(!TP || !TP.holdFor || !host) return;
+  const tok = ++_loadHoldTok, later = TP.setTimeout, t0 = performance.now(), veil = $("pageLoadVeil");
+  const pend = ()=> Array.from(host.querySelectorAll("img")).filter(i => ((i.getAttribute("src") || "") && !i.complete) || i._figRetryWait);
+  let imgs = [];
+  const done = ()=>{ if(tok !== _loadHoldTok) return; _loadHoldTok++;
+    imgs.forEach(i =>{ i.removeEventListener("load", check); i.removeEventListener("error", check); });
+    if(veil) veil.classList.remove("hold", "show"); Warm.pause(false); TP.releaseFor("load"); };
+  const check = ()=>{ if(tok !== _loadHoldTok) return;
+    if(!pend().length || performance.now() - t0 >= PAGE_LOAD_CAP_MS) done(); };
+  imgs = pend();
+  if(!imgs.length){ done(); return; }   // (and a hold left by a page before is let go)
+  TP.holdFor("load", 1); Warm.pause(true); if(veil) veil.classList.add("hold");
+  imgs.forEach(i =>{ i.addEventListener("load", check); i.addEventListener("error", check); });
+  later(()=>{ if(tok === _loadHoldTok) TP.holdFor("load", 2); }, PAGE_LOAD_STILL_MS);
+  later(()=>{ if(tok === _loadHoldTok && veil) veil.classList.add("show"); }, PAGE_LOAD_VEIL_MS);
+  const poll = ()=>{ if(tok !== _loadHoldTok) return; check(); if(tok === _loadHoldTok) later(poll, 120); };
+  later(poll, 120);
+}
 function mountSlide(idx){
   state.idx = idx;
   state.mountSeq = (state.mountSeq || 0) + 1;   // [dev nav] identifies this mount for slideLater()
@@ -16298,6 +16398,7 @@ function mountSlide(idx){
     mountHost = inner;
   }
   mod.mount(mountHost, slide);
+  pageLoadHold($("slideHost"));   // [load-hold] its pictures not in yet: it waits for them at its first frame
   spkHoldArm();   // [spk-ready] its speaker waits for the page's lines to be heard once
   // game-feel: animate the slide content in on every mount
   { const _sh = $("slideHost"); _sh.classList.remove("slide-in"); void _sh.offsetWidth; _sh.classList.add("slide-in"); }
@@ -16473,7 +16574,11 @@ function phaseBlurTransition(cb, toPhase){
   const gate = $("phaseGate"), img = $("phaseGateImg"), title = $("phaseGateTitle"), cv = $("phaseGateCv");
   const G = GATE_H04, GATE_MS = G.hold_ms, BEAT_MS = G.beat_ms, SINK_MS = G.sink_ms;
   if(cv) cv.style.display = "none";
-  if(img){ img.style.display = ""; img.removeAttribute("src"); void img.offsetWidth; img.src = Assets.fresh(G.anim); }   // from its first frame
+  if(img){ img.style.display = ""; img.removeAttribute("src"); void img.offsetWidth;
+    // [load-lean] (2026-12-05) the bird only from his one download: still on its way, he joins the screen as it arrives; not begun yet (a
+    // slow network: page 1's pictures first), this screen goes without him — before, a second and a third copy were fetched at once
+    if(Assets.blob(G.anim) || !/^https?:$/.test(location.protocol)) img.src = Assets.fresh(G.anim);   // from its first frame
+    else if(Assets.started(G.anim)) Assets.blobOf(G.anim).then(()=>{ if(tok === _gateToken && gate.classList.contains("show")) img.src = Assets.fresh(G.anim); }); }
   if(title){ title.textContent = ""; title.classList.remove("pg-pop"); title.style.removeProperty("top"); title.style.scale = ""; }
   gate.classList.remove("pg-say", "pg-sink", "talking", "leaving");
   gate.classList.add("pg-ref", "pg-up");                             // he lifts in over .3 s, already up and talking
@@ -16813,7 +16918,12 @@ function boot(){
     play(landSrc, ()=>{ if(voEl.ended){ _greetingHeard = true; releaseStart(); } });
     const tok = _playTok, p = voEl.play();
     if(p && p.catch) p.catch(err =>{ if(err && err.name === "NotAllowedError" && tok === _playTok && onLandingNow() && !_greetingHeard){
-      _landBlocked = true; clearTimeout(_startWatchT); stopAudio(); } });
+      _landBlocked = true; clearTimeout(_startWatchT); stopAudio();
+      // [title-blocked] (2026-12-05) the browser holds every sound until a first tap (a new phone or tablet, Safari, Firefox, a Chrome that
+      // has not played this site before): the play button comes at once — its tap says the greeting, brings the smileys and then starts
+      // the lesson by itself (the reference's own path, below); before, the button stayed hidden until the child happened to tap the
+      // screen. (Held even after that tap: the lesson starts anyway.)
+      if(!_askedOnTap) setStartBtnReady(true); else if(_goAfterGreeting){ _goAfterGreeting = false; startGame(true); } } });
   };
 
   window.addEventListener("pointerdown", ()=>{ if(onLandingNow() && !startWaiting()) armStartPulse(); }, true);
@@ -16887,7 +16997,7 @@ function boot(){
   })();
   // warm the animated Swiftie clips (transition / title-bar / celebration) so each plays from frame 0
   // ([load-queue] through the queue: the transition's bird first, the heads with the first pages, the celebration's clips last)
-  Warm.blob(GATE_H04.anim, 0);   // [gate-h04]
+  Warm.blob(GATE_H04.anim, 1.5);   // [gate-h04] ([load-lean] right after page 1's pictures: on a slow network page 1 comes first)
   ["assets/gif/sw_head_celebrate_anim.webp", "assets/gif/sw_head_hint_anim.webp", "assets/gif/sw_head_tryagain_anim.webp"].forEach(u => Warm.blob(u, 3));
   ["assets/UI/cel_shabaash.webp", "assets/UI/cel_talk.webp", "assets/UI/cel_idle.webp", "assets/last_swifty_end.webp"].forEach(u => Warm.blob(u, 15));   // [cel-h04]
   { const A = (CARD.assets && CARD.assets.audio) || {};   // [load-queue] what the play button's tap needs, then each transition's line before its phase
@@ -16923,7 +17033,7 @@ function boot(){
     setTimeout(go, 10000); }
 
   window.addEventListener("click", ev =>{
-    if(!onLandingNow() || _greetingHeard || isPlaying || !startWaiting()) return;
+    if(!onLandingNow() || _greetingHeard || isPlaying || !(startWaiting() || (_landBlocked && !_askedOnTap))) return;   // ([title-blocked] a tap beside the button still says the greeting)
     if(ev && ev.target && ev.target.closest && ev.target.closest("#sgBtn, #sgVo, .dev-nav")) return;
     playLanding(); }, true);
 
@@ -16934,7 +17044,11 @@ function boot(){
     }
     if(_landBlocked && !_greetingHeard && !_askedOnTap){
       _askedOnTap = true; _goAfterGreeting = true;
-      sfxPlay(); _ac(); playLanding(); return; }
+      sfxPlay(); _ac(); playLanding();
+      // [title-blocked] the music's player readied by this very tap (a phone lets a player sound later only if a tap started it), paused
+      // until the lesson starts — as after a normal play tap
+      bgmStart(); if(BGM.el){ try{ BGM.el.pause(); }catch(e){} }
+      return; }
     startGame(false);
   };
   function startGame(auto){
@@ -16944,10 +17058,12 @@ function boot(){
     stopAudio();          // silence the landing greeting BEFORE slide 0 speaks (no VO overlap)
     if(!auto) sfxPlay();
     bgmStart();           // background music runs from here to the end of the lesson
+    if(BGM.el && BGM.el.paused && !document.hidden) BGM.el.play().catch(()=>{});   // ([title-blocked] readied by the play tap, paused till now)
     _ac();                // unlock/resume WebAudio on the start gesture so the first clip never clips
     _starting = true;
     // peek gate into the tutorial; the landing stays visible behind the frosted gate until the tutorial mounts
-    Assets.when(GATE_H04.anim, PG_LOAD_CAP_MS, ()=>{
+    // ([load-lean] its bird waited for only if his download is already on its way: on a slow network page 1's pictures come first)
+    (Assets.started(GATE_H04.anim) ? fn => Assets.when(GATE_H04.anim, PG_LOAD_CAP_MS, fn) : fn => fn())(()=>{
       _gatedPhases.add("tutorial");
       phaseBlurTransition(()=>{
         _starting = false;
