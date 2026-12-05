@@ -11812,6 +11812,7 @@ const FIG_G3_PULSE_GAP_MS = 650;   // the 2nd wrong: on "गिनिए", one c
 const FIG_G3_FLY_AT_MS  = 180;     // the right tap → the 3 lifts off its card …
 const FIG_G3_FLY_MS     = 760;     // … its flight to the box
 const FIG_G3_SW_REL_MS  = 420;     // [g3-v2] a key pressed → the sweets' light let go (g3SwRel .4 s), then unseen again
+const FIG_G3_KID_GONE_MS = 540;    // [g3-back] the 2nd wrong's children's glow faded (fadeKids: g3GlowOut .5 s, cleared at 520 ms) → the sweets light
 function figSweetQ(slide){ return !!figSQ(slide); }   // pages 10–13
 const FIG_G3_IMGS = ["assets/Images/fig_g2_shop.webp"].concat(["fig_g3_kid_1", "fig_g3_kid_2", "fig_g3_kid_3", "fig_g3_laddoo", "fig_g3_kaju",
   "fig_g3_jalebi", "fig_g3_jamun", "fig_g4_kid_1", "fig_g4_kid_2", "fig_g4_kid_3", "fig_g5_kid_1", "fig_g5_kid_2", "fig_g5_kid_3",
@@ -11971,8 +11972,8 @@ function figSweetQRun(wrap, slide){
   const setBusy = v =>{ busy = v; if(chip) chip.classList.toggle("busy", v || solved); };
   // [g3-v2] (2026-12-05, the user's) page 10: the sweets in the children's hands light up — a little light-golden glow, a slight pop and
   // hold — on the question's first sound, held until a key is pressed (any answer lets them go); the question said again on 12 s of
-  // stillness lights them again, until the next press — before the third wrong only. The 1st wrong's own repeat, the chip and the rest
-  // of the feedback as before.
+  // stillness lights them again, until the next press — before the third wrong only ([g3-back]: and so do the 1st and 2nd wrongs' ends).
+  // The chip and the rest of the feedback as before.
   const sweets = Array.from(wrap.querySelectorAll(".g3-sw"));
   let swOn = false, swTok = 0;
   const swLight = ()=>{ if(!sweets.length || swOn || solved || !live()) return; swOn = true; swTok++;
@@ -11981,6 +11982,11 @@ function figSweetQRun(wrap, slide){
     sweets.forEach(s => s.classList.add("rel"));
     slideLater(()=>{ if(tok === swTok) sweets.forEach(s => s.classList.remove("on", "rel")); }, FIG_G3_SW_REL_MS); };
   const swAsk = ()=> sweets.length && wrongs < 3 && P.at.askSweets != null ? [{ at: P.at.askSweets, fn: swLight }] : [];
+  // [g3-back] (2026-12-05, the user's) the 1st and the 2nd wrong: once its feedback and its line are over (the 2nd's children's glow gone
+  // too), the sweets light up again — the same pop, hold and glow — held until the next press; never after the 3rd wrong. A press
+  // before then (wrongs / solved changed, or the wrong's lock) keeps them unlit.
+  const swBack = ms =>{ const w = wrongs;
+    slideLater(()=>{ if(live() && !solved && !qLock && wrongs === w && wrongs < 3) swLight(); }, ms || 0); };
   // the title bar's bird (pages 4–8's)
   const bird = wrap.querySelector(".tb-bird");
   let birdTok = 0;
@@ -12082,7 +12088,7 @@ function figSweetQRun(wrap, slide){
     slideLater(()=>{
       if(!live() || solved) return;
       qLock = false; if(chip) chip.classList.toggle("busy", busy);
-      if(w === 1){ level = 1; say("retry", [], ()=> setBird("talk")); }   // the question again (all cards stay active)
+      if(w === 1){ level = 1; say("retry", [], ()=>{ setBird("talk"); swBack(0); }); }   // the question again (all cards stay active) — [g3-back] then the sweets
       else if(w === 2){ level = 2; hint(); }
       else { level = 3; showRight(); }
     }, FIG_AQ_WRONG_LOCK_MS);
@@ -12099,7 +12105,7 @@ function figSweetQRun(wrap, slide){
                            pulsesEnd = performance.now() + kids.length * FIG_G3_PULSE_GAP_MS;
                            kids.forEach((k, i)=> slideLater(()=>{ if(live() && tok === hintTok && !solved) pulse(k); }, i * FIG_G3_PULSE_GAP_MS)); } }],
       ()=>{ setBird("talk");
-        slideLater(()=>{ if(live() && tok === hintTok) fadeKids(); }, Math.max(FIG_TB_UNGLOW_MS, pulsesEnd - performance.now() + 200)); });
+        slideLater(()=>{ if(live() && tok === hintTok){ fadeKids(); swBack(FIG_G3_KID_GONE_MS); } }, Math.max(FIG_TB_UNGLOW_MS, pulsesEnd - performance.now() + 200)); });   // [g3-back]
   };
   // 3rd: the other cards switch off; on "तीन पर" the hand taps on 3 — held until it is tapped
   // [g3-v2] (page 10) … and on "तीन (बच्चे लड्डू खा रहे हैं)" the three laddoo children light up (the 2nd wrong's glow) and pop and hold,
