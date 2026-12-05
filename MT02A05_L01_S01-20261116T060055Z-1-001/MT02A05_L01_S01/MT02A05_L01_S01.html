@@ -3356,6 +3356,44 @@ body.vo-speaking .fig-t12 .t3-chip{filter:none;}
 @keyframes g11PicIn{0%{transform:translateX(567px);}100%{transform:none;}}
 @keyframes g11PicFadeIn{0%{opacity:0;}100%{opacity:1;}}
 
+/* ================= [g4-v2] (2026-12-05, the user's) PAGES 11–13 (G4–G6) on page 10's layout ([g3-v2], Figma 1498:52): the frame's
+   own picture in its stroked box, the table on 1498:65's rows, the number pad 6 px lower — and page 10's lights on each page's own
+   question: the sweets in the children's hands light up (a little light-golden glow, a slight pop and hold) on its first sound, held
+   until a key is pressed; again with its 12 s repeat and once the 1st / 2nd wrong's feedback is over (never after the third wrong); the
+   third wrong's line lights that page's children with a pop and hold on its number word (each page's own children, cut from that
+   picture: fig_g4v2_kid_1–3, fig_g5v2_kid_1–4, fig_g6v2_kid_1–2). Pages 10 → 11 → 12 → 13 are one screen again ([kp-soft]): only the
+   question's text and the keys go out and come back in, at their new places. (All by .g3-v2: no rules of their own) ================= */
+
+/* ================= [g7-v2] (2026-12-05, the user's) PAGES 14–17 (G7–G10) on page 13's new screen ([g4-v2]): page 14 opens on it as
+   page 13 ended (the picture in its stroked box, 597x336 at 131,156; the table, 378x344 at 772,152) and makes the same move on page 1's
+   table clock — the picture slides out to the left, fading, as the table slides to the middle, to the same place as before (451,171:
+   1056:917's), the two by the same 321 px so the 44 px between them never closes; pages 15–17 show that table there, with the same
+   cards, lights and moves. It stays page 13's table (1498:65's rows) — 1056:894's 1 px nudges belonged to the old one (no g7-nudge) —
+   and the rows' lights sit between its lines ================= */
+.fig-t12.fig-g3.fig-g7.g3-tn.g3-v2:not(.g7-mid) .g3-pic{top:156px;}
+.fig-t12.fig-g3.fig-g7.g3-tn.g3-v2:not(.g7-mid) .g3-tbl{top:152px;}
+.fig-t12.fig-g3.fig-g7.g3-v2.g7-move .g3-pic{animation:g7PicSlideV2 1.5s cubic-bezier(.22,.61,.36,1) both,g7PicFade 1.5s ease-in both;}
+@keyframes g7PicSlideV2{0%{transform:none;}100%{transform:translate(-321px,19px);}}   /* = g7TblMoveV2: the table's 772,152 → 451,171 */
+.fig-t12.fig-g3.fig-g7.g3-v2.g7-move .g3-tbl{animation:g7TblMoveV2 1.5s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes g7TblMoveV2{0%{opacity:1;transform:none;}100%{opacity:1;transform:translate(-321px,19px);}}
+/* the rows' lights between its lines' inner edges (the 3 px lines at 58 / 128 / 198 / 268.476 — that one tilted .1443deg: the lights
+   meet it under its edges) */
+.fig-t12.g3-v2 .g3-tbl .g7-band{top:199.5px;height:68px;}                 /* the jalebi row (pages 14, 16) */
+.fig-t12.fig-g8.g3-v2 .g3-tbl .g7-band{top:269.5px;height:69.1px;}        /* the gulab jamun row, to the table's foot (page 15) */
+.fig-t12.g3-v2 .g3-tbl .g10-band.b-ld{top:59.5px;height:67px;}            /* the laddoo row (pages 16–17) */
+.fig-t12.g3-v2 .g3-tbl .g10-band.b-kk{top:129.5px;height:67px;}           /* the kaju katli row (page 17) */
+
+/* ================= [g11-v2] (2026-12-05, the user's) PAGE 18 (G11): the same page, moves and count — on pages 10–17's picture (1498:52's,
+   1672x941) in place of the sweet-shop one, on the same card in the same place, covering 623.218x351.54 as before (y 351.54/941: 0.7 px
+   cut at each side); its twelve children the cut-outs pages 10–13 light, each number circle over its child's head (held inside the
+   picture where a head is near its top); the table that slides out is pages 14–17's ([g7-v2]); the running count over the picture's
+   top-left corner, 12 px in (its top-right corner is over the girl in the blue dress now: her circle would be under it) ================= */
+.fig-t12.fig-g3.fig-g11 .g3-pic .g3-scene{left:-.705px;width:1672px;height:941px;transform:scale(.37358130);}
+.fig-t12.fig-g3.fig-g11 .g3-scene .g3-base{width:1672px;height:941px;}
+.fig-t12.fig-g3.fig-g11 .g3-tbl{height:344px;}
+.fig-t12.fig-g3.fig-g11 .g3-tbl .ln.t{transform:rotate(.1443deg);}
+.fig-t12.fig-g3.fig-g11 .g11-count{left:340.517px;}
+
 /* ================= [fig-p1] page 19 (P1): the practice section's opening — Figma 1139:2 / 1153:59 / 1157:86 / 1160:98 / 1161:113 /
    1162:128 (FLN-by-MJ). The beach and its pier on the whole stage (no title bar, no chip, no आगे); every part in its frame box (frame
    px). The beach picture (1282x721 at -1,0; drawn 1672x941) has its three far gulls lifted out into their own layers; the sea below the
@@ -5273,7 +5311,7 @@ body.vo-speaking .tut-card.fig-aq .tut-audio svg, .tut-card.fig-aq .tut-audio.pl
       "ball": "assets/Images/ball.png",
       "scn_toys_pair": "assets/Images/scn_toys_pair.png",
       "scn_sweet_shop": "assets/Images/fig_g2_shop_v2.webp",
-      "scn_sweet_table": "assets/Images/fig_g2_shop.webp",
+      "scn_sweet_table": "assets/Images/fig_g3v2_scene.webp",
       "fish_p": "assets/Images/fish_p.png",
       "fish_u": "assets/Images/fish_u.png",
       "tis_fish_table": "assets/Images/tis_fish_table.png",
@@ -8296,11 +8334,11 @@ const SlideModules = {
       else if(figPicto(slide)){ wrap.className = "fig-t12 fig-t14 pc-" + figPictoPage(slide).right + (figPictoPage(slide).v2 ? " t14-v2" : "") + (figPictoPage(slide).nt ? " t15-n" : ""); wrap.innerHTML = figPictoHTML(d, figPictoPage(slide)); }   // [fig-t14] pages 6–7
       else if(figSweets(slide)){ wrap.className = "fig-t12 fig-g2n"; wrap.innerHTML = figSweetsHTML(d); }   // [fig-g2] page 9 ([fig-g2n] 2026-12-02: the whole screen)
       else if(figSweetQ(slide)){ wrap.className = "fig-t12 fig-g3" + (slide.id !== "G3" ? " fig-" + slide.id.toLowerCase() : "") + (figSQ(slide).nc ? " g3-n" : "") + (figSQ(slide).kp ? " g3-kp" : "") + (figSQ(slide).v2 ? " g3-v2" : ""); wrap.innerHTML = figSweetQHTML(d, figSQ(slide)); }   // [fig-g3] page 10; [fig-g4] page 11; [fig-g5] page 12; [fig-g6] page 13
-      else if(figSweetCount(slide)){ wrap.className = "fig-t12 fig-g3 fig-g11 g3-tn g7-nudge"; wrap.innerHTML = figSweetCountHTML(d, FIG_G11); }   // [fig-g11] page 18 ([g7-soft] its table for the opening from page 17)
+      else if(figSweetCount(slide)){ wrap.className = "fig-t12 fig-g3 fig-g11 g3-tn"; wrap.innerHTML = figSweetCountHTML(d, FIG_G11); }   // [fig-g11] page 18 ([g7-soft] its table for the opening from page 17; [g7-v2] page 13's table: no g7-nudge)
       else if(figBeach(slide)){ wrap.className = "fig-t12 fig-p1"; wrap.innerHTML = figBeachHTML(d); }   // [fig-p1] page 19
       else if(figFishing(slide)){ const FP = figFishCfg(slide); wrap.className = "fig-t12 fig-p2" + (FP.cls ? " " + FP.cls : ""); wrap.innerHTML = figFishingHTML(d, FP); }   // [fig-p2] page 20; [fig-p9] page 27
       else if(figTotal(slide)){ const TP = figTotalCfg(slide); wrap.className = "fig-t12 fig-p3" + (TP.cls ? " " + TP.cls : ""); wrap.innerHTML = figTotalHTML(d, TP); }   // [fig-p3] page 21; [fig-p4] page 22; [fig-p5] page 23; [fig-p6] page 24; [fig-p7] page 25; [fig-p8] page 26
-      else if(figSweetMost(slide)){ const P = figSMP(slide); wrap.className = "fig-t12 fig-g3 fig-g7 g3-tn" + (P.mid ? " " + (P.cls || "fig-g8") + " g7-mid g7-nudge" : ""); wrap.innerHTML = figSweetMostHTML(d, P); }   // [g7-soft] the new table; [fig-g7] page 14; [fig-g8] page 15; [fig-g9] page 16; [fig-g10] page 17
+      else if(figSweetMost(slide)){ const P = figSMP(slide); wrap.className = "fig-t12 fig-g3 fig-g7 g3-tn g3-v2" + (P.mid ? " " + (P.cls || "fig-g8") + " g7-mid" : ""); wrap.innerHTML = figSweetMostHTML(d, P); }   // [g7-soft] the new table; [fig-g7] page 14; [fig-g8] page 15; [fig-g9] page 16; [fig-g10] page 17 ([g7-v2] on page 13's new screen and table)
       else wrap.innerHTML =
         '<div class="story-frame">' +
           '<img class="story-img" src="assets/Images/' + d.image_id + '.' + IMG_EXT + '" alt="' + (d.alt_hi||'') + '" ' +
@@ -11759,7 +11797,7 @@ function figPictoRun(wrap, slide){
 const FIG_G3 = { id: "G3", image_id: "scn_sweet_table", opts: [2, 3, 4, 5], right: 3, row: "ld", filled: {}, kid: "fig_g3v2_kid_", numPx: 44,   // ([g3-kp] 1445:1075's 3: 44 px, was 40)
   kp: true,   // [g3-kp] (2026-12-02) the number pad in place of the cards, on 1445:1042's layout
   nc: true,   // [fig-g3n] the revised 1047:274's cards (2026-11-29; pages 10–13)
-  // [g3-v2] (2026-12-05) page 10 only: the Figma frame 1498:52's layout and its own picture (pages 11–13 keep 1445:1042's), the pad 6 px
+  // [g3-v2] (2026-12-05) page 10 ([g4-v2], later that day: pages 11–13 too): the Figma frame 1498:52's layout and its own picture, the pad 6 px
   // lower, its children (fig_g3v2_kid_, were fig_g3_kid_) and the sweets in the children's hands cut from that picture (MobileSAM masks)
   v2: true, pic: "assets/Images/fig_g3v2_scene.webp", kpDy: 6,
   // the sweets, left → right: kind, x, y, w, h in the picture's px (fig_g3v2_sweet_01 … 12)
@@ -11777,32 +11815,49 @@ FIG_G3.kids = FIG_G3_KIDS;
    4 / 2 / 3 / 5 (3 is the right one again), the kaju katli row's box the one the 3 flies into, its own three children glowing
    (the boy on the mat, the girl in pink and purple, the girl in the blue dress); the lines vo_g4_ask (also the 1st wrong's) /
    vo_g3_hint (word for word the same) / vo_g4_show / vo_g4_correct */
-const FIG_G4 = { id: "G4", image_id: "scn_sweet_table", opts: [4, 2, 3, 5], right: 3, row: "kk", filled: { ld: 3 }, kid: "fig_g4_kid_", numPx: 44,
+const FIG_G4 = { id: "G4", image_id: "scn_sweet_table", opts: [4, 2, 3, 5], right: 3, row: "kk", filled: { ld: 3 }, kid: "fig_g4v2_kid_", numPx: 44,
   kp: true,   // [g3-kp] (2026-12-02) the number pad in place of the cards, on 1434:981's layout
   nc: true,   // [fig-g3n] the revised 1114:355's cards (2026-11-29: page 10's new ones)
-  kids: [[565, 641, 191, 272], [915, 232, 167, 282], [1481, 319, 176, 350]],   // left → right: x, y, w, h in the picture's px
-  // word onsets, s into each clip (vo_g3_recipe.py / vo_g4_recipe.py)
-  at: {"glow": 0.28, "count": 1.62, "hand": 4.02, "kids": 1.77} };   // kids: "तीन" in vo_g4_correct
+  // [g4-v2] (2026-12-05, the user's) page 10's layout (1498:52): its picture, its table, its pad 6 px lower and its sweets, lit with this
+  // page's question; its own children cut from that picture (MobileSAM masks: fig_g4v2_kid_, were fig_g4_kid_)
+  v2: true, pic: FIG_G3.pic, kpDy: FIG_G3.kpDy, sweets: FIG_G3.sweets,
+  // left → right: x, y, w, h in the picture's px ([g4-v2] in 1498:51's picture: the boy on the mat, the girl in pink and purple, the girl
+  // in the blue dress; were [[565, 641, 191, 272], [915, 232, 167, 282], [1481, 319, 176, 350]] in fig_g2_shop's)
+  kids: [[406, 569, 247, 353], [772, 53, 244, 411], [1441, 186, 230, 450]],
+  // word onsets, s into each clip (vo_g3_recipe.py / vo_g4_recipe.py; [g4-v2] askSweets: the question's first sound (vo_g4_ask),
+  // showKids: "तीन" in vo_g4_show (the end of the pause after "देखिए,") — both from its 10 ms envelope)
+  at: {"glow": 0.28, "count": 1.62, "hand": 4.02, "kids": 1.77, "askSweets": 0.27, "showKids": 1.33} };   // kids: "तीन" in vo_g4_correct
 /* [fig-g5] PAGE 12 (G5) = the Figma frame 1114:408: the same page and flow for जलेबी — the laddoo and kaju katli rows' 3s written in,
    the cards 3 / 5 / 2 / 4 (4 is the right one), the jalebi row's box the one the 4 flies into, its own four children glowing (the girl
    in yellow on the mat, the girl in the orange dress, the boy in blue on the bench, the boy in red on the stool); the lines vo_g5_ask
    (also the 1st wrong's) / vo_g3_hint (word for word the same) / vo_g5_show / vo_g5_correct */
-const FIG_G5 = { id: "G5", image_id: "scn_sweet_table", opts: [3, 5, 2, 4], right: 4, row: "jl", filled: { ld: 3, kk: 3 }, kid: "fig_g5_kid_", numPx: 44,
+const FIG_G5 = { id: "G5", image_id: "scn_sweet_table", opts: [3, 5, 2, 4], right: 4, row: "jl", filled: { ld: 3, kk: 3 }, kid: "fig_g5v2_kid_", numPx: 44,
   kp: true,   // [g3-kp] (2026-12-02) the number pad in place of the cards, on 1445:1081's layout
   nc: true,   // [fig-g3n] the revised 1114:408's cards (2026-11-29: page 10's new ones)
-  kids: [[303, 644, 202, 269], [581, 241, 208, 298], [844, 460, 155, 321], [1307, 366, 201, 330]],   // left → right: x, y, w, h in the picture's px
-  // word onsets, s into each clip (vo_g3_recipe.py / vo_g5_recipe.py)
-  at: {"glow": 0.28, "count": 1.62, "hand": 3.61, "kids": 1.91} };   // kids: "चार" in vo_g5_correct
+  // [g4-v2] (2026-12-05, the user's) page 10's layout, picture, pad and sweets; its own children cut from that picture (fig_g5v2_kid_)
+  v2: true, pic: FIG_G3.pic, kpDy: FIG_G3.kpDy, sweets: FIG_G3.sweets,
+  // left → right: x, y, w, h in the picture's px ([g4-v2] in 1498:51's picture: the girl on the mat, the girl in the flowered dress, the
+  // boy in blue on the bench, the boy in red on the stool; were [[303, 644, 202, 269], [581, 241, 208, 298], [844, 460, 155, 321],
+  // [1307, 366, 201, 330]] in fig_g2_shop's)
+  kids: [[140, 579, 250, 345], [315, 72, 278, 419], [692, 380, 198, 419], [1231, 224, 254, 424]],
+  // word onsets, s into each clip (vo_g3_recipe.py / vo_g5_recipe.py; [g4-v2] askSweets: vo_g5_ask's first sound, showKids: "चार" in
+  // vo_g5_show — 10 ms envelope)
+  at: {"glow": 0.28, "count": 1.62, "hand": 3.61, "kids": 1.91, "askSweets": 0.28, "showKids": 1.21} };   // kids: "चार" in vo_g5_correct
 /* [fig-g6] PAGE 13 (G6) = the Figma frame 1114:462: the same page and flow for गुलाब जामुन — the laddoo, kaju katli and jalebi rows'
    3 / 3 / 4 written in, the cards 2 / 3 / 1 / 4 (2 is the right one), the gulab jamun row's box the one the 2 flies into, its own two
    children glowing (the girl in the purple polka-dot dress, the boy in the purple shirt on the bench); the lines vo_g6_ask (also the
    1st wrong's) / vo_g3_hint (word for word the same) / vo_g6_show / vo_g6_correct */
-const FIG_G6 = { id: "G6", image_id: "scn_sweet_table", opts: [2, 3, 1, 4], right: 2, row: "gj", filled: { ld: 3, kk: 3, jl: 4 }, kid: "fig_g6_kid_", numPx: 44,
+const FIG_G6 = { id: "G6", image_id: "scn_sweet_table", opts: [2, 3, 1, 4], right: 2, row: "gj", filled: { ld: 3, kk: 3, jl: 4 }, kid: "fig_g6v2_kid_", numPx: 44,
   kp: true,   // [g3-kp] (2026-12-02) the number pad in place of the cards, on 1445:1120's layout
   nc: true,   // [fig-g3n] the revised 1114:462's cards (2026-11-29: page 10's new ones)
-  kids: [[450, 477, 183, 334], [1145, 473, 156, 305]],   // left → right: x, y, w, h in the picture's px
-  // word onsets, s into each clip (vo_g3_recipe.py / vo_g6_recipe.py)
-  at: {"glow": 0.28, "count": 1.62, "hand": 3.59, "kids": 1.65} };   // kids: "दो" in vo_g6_correct
+  // [g4-v2] (2026-12-05, the user's) page 10's layout, picture, pad and sweets; its own children cut from that picture (fig_g6v2_kid_)
+  v2: true, pic: FIG_G3.pic, kpDy: FIG_G3.kpDy, sweets: FIG_G3.sweets,
+  // left → right: x, y, w, h in the picture's px ([g4-v2] in 1498:51's picture: the girl in the polka-dot skirt, the boy in the purple
+  // shirt on the bench; were [[450, 477, 183, 334], [1145, 473, 156, 305]] in fig_g2_shop's)
+  kids: [[252, 365, 235, 436], [1061, 401, 195, 407]],
+  // word onsets, s into each clip (vo_g3_recipe.py / vo_g6_recipe.py; [g4-v2] askSweets: vo_g6_ask's first sound, showKids: "दो" in
+  // vo_g6_show — 10 ms envelope)
+  at: {"glow": 0.28, "count": 1.62, "hand": 3.59, "kids": 1.65, "askSweets": 0.27, "showKids": 1.17} };   // kids: "दो" in vo_g6_correct
 function figSQ(slide){
   if(!slide || slide.type !== "STORY_SCENE" || !slide.data) return null;
   const P = [FIG_G3, FIG_G4, FIG_G5, FIG_G6].find(c => c.id === slide.id) || null;
@@ -11814,13 +11869,13 @@ const FIG_G3_FLY_MS     = 760;     // … its flight to the box
 const FIG_G3_SW_REL_MS  = 420;     // [g3-v2] a key pressed → the sweets' light let go (g3SwRel .4 s), then unseen again
 const FIG_G3_KID_GONE_MS = 540;    // [g3-back] the 2nd wrong's children's glow faded (fadeKids: g3GlowOut .5 s, cleared at 520 ms) → the sweets light
 function figSweetQ(slide){ return !!figSQ(slide); }   // pages 10–13
-const FIG_G3_IMGS = ["assets/Images/fig_g2_shop.webp"].concat(["fig_g3_kid_1", "fig_g3_kid_2", "fig_g3_kid_3", "fig_g3_laddoo", "fig_g3_kaju",
-  "fig_g3_jalebi", "fig_g3_jamun", "fig_g4_kid_1", "fig_g4_kid_2", "fig_g4_kid_3", "fig_g5_kid_1", "fig_g5_kid_2", "fig_g5_kid_3",
-  "fig_g5_kid_4", "fig_g6_kid_1", "fig_g6_kid_2", "fig_g3_keypad"].map(n => "assets/Images/" + n + ".webp"));   // ([g3-kp] + the pad)
-// [g3-v2] page 10's own picture, its three children and the twelve sweets in their hands, warmed next after the shop picture
-// (FIG_G3_IMGS[0] stays pages 11–13's and 18's picture; fig_g3_kid_1–3 stay warmed too: page 18 still counts those children)
-FIG_G3_IMGS.splice.apply(FIG_G3_IMGS, [1, 0, FIG_G3.pic].concat(["fig_g3v2_kid_1", "fig_g3v2_kid_2", "fig_g3v2_kid_3"].map(n => "assets/Images/" + n + ".webp"),
-  FIG_G3.sweets.map((s, i)=> "assets/Images/fig_g3v2_sweet_" + String(i + 1).padStart(2, "0") + ".webp")));
+// [g4-v2] (2026-12-05) pages 10–18 all on 1498:52's picture: it first (FIG_G3_IMGS[0]: pages 10–18's picture now), page 10's three
+// children and the twelve sweets in their hands, the table's pictures and the pad, then pages 11–13's children (page 18 counts all twelve).
+// (The sweet-shop picture fig_g2_shop and its cut-outs fig_g3/g4/g5/g6_kid_* are not shown any more: not warmed)
+const FIG_G3_IMGS = [FIG_G3.pic].concat(["fig_g3v2_kid_1", "fig_g3v2_kid_2", "fig_g3v2_kid_3"].map(n => "assets/Images/" + n + ".webp"),
+  FIG_G3.sweets.map((s, i)=> "assets/Images/fig_g3v2_sweet_" + String(i + 1).padStart(2, "0") + ".webp"),
+  ["fig_g3_laddoo", "fig_g3_kaju", "fig_g3_jalebi", "fig_g3_jamun", "fig_g3_keypad"].map(n => "assets/Images/" + n + ".webp"),   // ([g3-kp] + the pad)
+  [FIG_G4, FIG_G5, FIG_G6].reduce((a, P)=> a.concat(P.kids.map((k, i)=> "assets/Images/" + P.kid + (i + 1) + ".webp")), []));
 const FIG_G3_SOUNDS = ["vo_g3_ask", "vo_g3_hint", "vo_g3_show", "vo_g3_correct", "vo_g4_ask", "vo_g4_show", "vo_g4_correct", "vo_g5_ask", "vo_g5_show",
   "vo_g5_correct", "vo_g6_ask", "vo_g6_show", "vo_g6_correct"].map(n => "assets/Audio/" + n + ".mp3");
 window.addEventListener("load", ()=> setTimeout(()=>{
@@ -11953,7 +12008,7 @@ function figSweetQRun(wrap, slide){
   if(soft) wrap.classList.add("kp-soft", "tb-go");
   // … and at its own end the next page on this same screen, if it has the pad too (10 → 11 → 12 → 13) — [g7-soft] or is page 14 (13 → 14)
   const nextSl = CARD.slides[state.idx + 1], nextP = figSQ(nextSl);
-  // ([g3-v2] page 10's layout and picture are not page 11's: 10 → 11 is a page change, page 11 coming in as it opens by itself)
+  // (a page on another layout is a page change — [g3-v2]'s 10 → 11, until [g4-v2] put pages 11–13 on page 10's layout: one screen again)
   const softNext = kp && ((!!nextP && !!nextP.kp && !nextP.v2 === !P.v2) || figSweetMost(nextSl));
   state.ownsAudio = true;
   setNavActive(false);
@@ -12129,7 +12184,8 @@ function figSweetQRun(wrap, slide){
     wrap.classList.add("kp-out", "kp-soft");
     if(cell) cell.classList.remove("hot");
     if(cellNum && cellNum.classList.contains("in")){ cellNum.classList.add("on"); cellNum.classList.remove("in"); }
-    kids.forEach(k => k.classList.remove("on", "out", "pp"));
+    kids.forEach(k => k.classList.remove("on", "out", "pp", "ph"));   // ([g4-v2] and the third wrong's hold)
+    swOn = false; swTok++; sweets.forEach(s => s.classList.remove("on", "rel"));   // ([g4-v2] the sweets unlit, as the next page draws them)
     opts.forEach(o =>{ if(o.classList.contains("in") && o.animate)
       o.animate([{ opacity: 0, scale: .3 }, { opacity: 1, scale: 1 }], { duration: FIG_KP_POP_MS, easing: FIG_KP_POP_EASE, direction: "reverse", fill: "forwards" }); });
     slideLater(()=>{ if(!live()) return; if(nextP) figKpSoftSeq = state.mountSeq + 1; else figSmSoftSeq = state.mountSeq + 1; completeSlide(ok); }, FIG_AQ_QOUT_MS);
@@ -12311,7 +12367,7 @@ function figSweetMostHTML(d, P){
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   // page 13's page as it ended (pages 10–13's builder: the title bar, the picture, the table all filled, the hand) — no number cards,
   // no children cut-outs (the picture never comes back); the jalebi row's light goes in under the table's lines and words
-  const base = figG7Tbl(figSweetQHTML(d, { opts: [], right: 0, row: null, filled: P.filled, kid: "", kids: [], tn: true }))
+  const base = figG7Tbl(figSweetQHTML(d, { opts: [], right: 0, row: null, filled: P.filled, kid: "", kids: [], tn: true, v2: true, pic: FIG_G3.pic }))   // [g7-v2] page 13's new screen
     .replace('<div class="h-cr"></div>', '<div class="h-cr"></div>' +
       (P.rows ? P.rows.map(c => '<div class="g7-band g10-band b-' + c + '"></div>').join("") : '<div class="g7-band"></div>') +
       // [g9-qrow] a light for each row its question names that has none yet (page 16: the laddoo row's)
@@ -12571,11 +12627,11 @@ function figSweetMostRun(wrap, slide){
   const move = ()=>{
     if(!live() || solved) return;
     wrap.classList.remove("g7-hold");
-    wrap.classList.add("g7-move", "g7-nudge");
+    wrap.classList.add("g7-move");   // ([g7-v2] page 13's table as it is: no g7-nudge)
     const tbl = wrap.querySelector(".g3-tbl");
     let set = false;
     const settle = ()=>{ if(set || !live()) return; set = true; wrap.classList.add("g7-mid", "g7-set"); wrap.classList.remove("g7-move"); };
-    if(tbl) tbl.addEventListener("animationend", e =>{ if(e.target === tbl && e.animationName === "g7TblMove") settle(); });
+    if(tbl) tbl.addEventListener("animationend", e =>{ if(e.target === tbl && /^g7TblMove/.test(e.animationName)) settle(); });   // ([g7-v2] g7TblMoveV2)
     slideLater(settle, FIG_G7_MOVE_MS + 150);
     slideLater(ask, FIG_G7_MOVE_MS + FIG_G7_ASK_MS);
   };
@@ -12605,12 +12661,13 @@ function figSweetMostRun(wrap, slide){
         later); all twelve children light up together for a moment. Before a third wrong tap, "शाबाश! चित्र में कुल बारह बच्चे हैं।"
         (vo_g11_correct) follows; then the page moves on. The title bar's chip says the page's current instruction again. */
 const FIG_G11 = { id: "G11", image_id: "scn_sweet_count", opts: [10, 12, 13], right: 12, row: null, filled: {},   // no table (the revised 1114:573)
-  kid: "fig_g3_kid_", kids: [], numPx: 44,
+  kid: "fig_g3v2_kid_", kids: [], numPx: 44,
   // the twelve children in counting order, left → right (by their middles): image, x, y, w, h in the picture's px (pages 10–13's)
-  count: [["fig_g3_kid_1", 144, 472, 159, 374], ["fig_g5_kid_1", 303, 644, 202, 269], ["fig_g6_kid_1", 450, 477, 183, 334],
-          ["fig_g4_kid_1", 565, 641, 191, 272], ["fig_g5_kid_2", 581, 241, 208, 298], ["fig_g3_kid_2", 776, 215, 123, 302],
-          ["fig_g5_kid_3", 844, 460, 155, 321], ["fig_g4_kid_2", 915, 232, 167, 282], ["fig_g3_kid_3", 1006, 478, 157, 299],
-          ["fig_g6_kid_2", 1145, 473, 156, 305], ["fig_g5_kid_4", 1307, 366, 201, 330], ["fig_g4_kid_3", 1481, 319, 176, 350]],
+  // ([g11-v2] 2026-12-05: in 1498:51's picture — pages 10–17's — the cut-outs pages 10–13 light; were fig_g3/g4/g5/g6_kid_* in fig_g2_shop's)
+  count: [["fig_g3v2_kid_1", 17, 340, 211, 480], ["fig_g5v2_kid_1", 140, 579, 250, 345], ["fig_g6v2_kid_1", 252, 365, 235, 436],
+          ["fig_g5v2_kid_2", 315, 72, 278, 419], ["fig_g4v2_kid_1", 406, 569, 247, 353], ["fig_g3v2_kid_2", 568, 28, 188, 435],
+          ["fig_g5v2_kid_3", 692, 380, 198, 419], ["fig_g4v2_kid_2", 772, 53, 244, 411], ["fig_g3v2_kid_3", 875, 408, 210, 387],
+          ["fig_g6v2_kid_2", 1061, 401, 195, 407], ["fig_g5v2_kid_4", 1231, 224, 254, 424], ["fig_g4v2_kid_3", 1441, 186, 230, 450]],
   // word onsets, s into each clip (vo_g11_recipe.py): एक … बारह (vo_g11_hint); the 2nd "बारह" (vo_g11_show)
   at: { n: [2.53, 3.59, 4.64, 6.25, 7.6, 8.83, 10.17, 11.42, 12.65, 13.91, 15.19, 16.53], hand: 2.75 } };
 const FIG_G11_ALL_MS = 1800;   // the right tap: how long all twelve children stay lit
@@ -12629,14 +12686,14 @@ function figSweetCountHTML(d, P){
   const full = figSweetQHTML(d, P);
   const t0 = full.indexOf('<div class="g3-tbl"'), t1 = full.indexOf('<div class="t12-opt', t0);
   // [g7-soft] … and pages 14–17's table in its place, at the middle — seen only when page 18 opens from page 17 (then it slides out)
-  const tf = figG7Tbl(figSweetQHTML(d, { opts: [], right: 0, row: null, filled: FIG_G7.filled, kid: "", kids: [], tn: true }));
+  const tf = figG7Tbl(figSweetQHTML(d, { opts: [], right: 0, row: null, filled: FIG_G7.filled, kid: "", kids: [], tn: true, v2: true }));   // ([g7-v2] pages 14–17's: page 13's table)
   const u0 = tf.indexOf('<div class="g3-tbl"'), u1 = tf.indexOf('<div class="fig-q-hand"', u0);
   const tbl = u0 < 0 || u1 < 0 ? "" : tf.slice(u0, u1);
   const base = t0 < 0 || t1 < 0 ? full : full.slice(0, t0) + tbl + '<div class="g11-count" aria-hidden="true"><span>1</span></div>' + full.slice(t1);
   const kids = P.count.map((k, i)=> ({ k, i })).sort((a, b)=> (a.k[2] + a.k[4]) - (b.k[2] + b.k[4])).map(({ k, i })=>
     '<div class="g3-kid g11-kid" data-i="' + i + '" style="left:' + k[1] + "px;top:" + k[2] + "px;width:" + k[3] + "px;height:" + k[4] + 'px">' +
     '<img src="assets/Images/' + k[0] + '.webp" alt="" draggable="false"></div>').join("");
-  const tags = P.count.map((k, i)=> '<div class="g11-tag" data-i="' + i + '" style="left:' + (k[1] + k[3] / 2 - 42) + "px;top:" + (k[2] - 72) +
+  const tags = P.count.map((k, i)=> '<div class="g11-tag" data-i="' + i + '" style="left:' + (k[1] + k[3] / 2 - 42) + "px;top:" + Math.max(10, k[2] - 72) +   // ([g11-v2] held inside the picture: a head near its top)
     'px"><span>' + (i + 1) + "</span></div>").join("");
   const scene = '<img class="g3-base" src="' + FIG_G3_IMGS[0] + '" alt="" draggable="false">';
   return base.replace(scene, scene + kids + tags);
